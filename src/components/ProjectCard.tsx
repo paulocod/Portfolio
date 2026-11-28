@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface Technology {
   name: string;
@@ -23,14 +23,20 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const t = useTranslations('InfoText');
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.article
       initial={{ scale: 0.9, opacity: 0 }}
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true }}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : { y: -4, transition: { duration: 0.2, ease: 'easeOut' } }
+      }
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="rounded-lg overflow-hidden shadow-md flex flex-col md:flex-row bg-zinc-800 hover:bg-zinc-700 transition duration-300 transform hover:scale-105"
+      className="rounded-lg overflow-hidden shadow-md flex flex-col md:flex-row bg-zinc-800 hover:bg-zinc-700 transition-[box-shadow,background-color] duration-300 motion-reduce:transition-none hover:shadow-xl"
       tabIndex={0}
     >
       <div className="w-full md:w-1/2 relative">
