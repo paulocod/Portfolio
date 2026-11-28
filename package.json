@@ -13,6 +13,7 @@
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run format:check",
     "type-check": "tsc --noEmit",
+    "verify": "npm run -s lint; a=$?; npm run -s format:check; b=$?; npm run -s type-check; c=$?; exit $((a|b|c))",
     "build:analyze": "NEXT_PUBLIC_ANALYZE=true next build"
   },
   "dependencies": {
