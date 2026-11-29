@@ -47,20 +47,15 @@ export const metadata: Metadata = {
 import enMessages from '@/messages/en.json';
 import ptMessages from '@/messages/pt.json';
 
-const messagesMap = {
-  en: enMessages,
-  pt: ptMessages,
-};
-
 export default async function RootLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: 'en' | 'pt' }>;
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const messages = messagesMap[locale] || messagesMap['en'];
+  const messages = locale === 'pt' ? ptMessages : enMessages;
 
   return (
     <html className={jetBrains.className} lang={locale} dir="ltr">
