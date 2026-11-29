@@ -1,14 +1,36 @@
 import type { Metadata } from 'next'
+import '../../styles/tokens.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
 
 const jetBrains = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  display: 'swap',
+  variable: '--font-space-grotesk',
+})
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-space-mono',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-inter',
 })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
@@ -58,7 +80,11 @@ export default async function RootLayout({
   const messages = locale === 'pt' ? ptMessages : enMessages
 
   return (
-    <html className={jetBrains.className} lang={locale} dir="ltr">
+    <html
+      className={`${jetBrains.className} ${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}
+      lang={locale}
+      dir="ltr"
+    >
       <body className="bg-zinc-900 text-zinc-50">
         <a
           href="#main-content"
