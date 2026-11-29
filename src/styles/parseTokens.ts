@@ -11,7 +11,7 @@ export const parseBlocks = (css: string): TokenBlock[] => {
   const blocks: TokenBlock[] = []
   for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const tokens: TokenMap = {}
-    for (const [, name, value] of body.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
+    for (const [, name, value] of body.matchAll(/--([\w-]+)\s*:\s*([^;]+?)\s*(?:;|$)/g)) {
       tokens[name] = value.trim()
     }
     blocks.push({ selector: rawSelector.replace(/\s+/g, ' ').trim(), tokens })
