@@ -117,3 +117,66 @@ describe('tokens de cor', () => {
     },
   )
 })
+
+const DESIGN: Record<Theme, TokenMap> = {
+  dark: {
+    bg: '#080909',
+    surface: '#121415',
+    elevated: '#202326',
+    text: '#f0eee9',
+    'text-2': '#9ba1a6',
+    border: '#f0eee9',
+    divider: '#4b5156',
+    accent: '#ff4d00',
+    'accent-hover': '#ff7a45',
+    'accent-text': '#ff4d00',
+    'on-accent': '#080909',
+    secondary: '#4a78ff',
+    'secondary-text': '#6f93ff',
+    'on-secondary': '#080909',
+    success: '#4cc38a',
+    warning: '#ffb020',
+    error: '#ff5c73',
+  },
+  light: {
+    bg: '#f0eee9',
+    surface: '#e4e1d9',
+    elevated: '#faf9f6',
+    text: '#080909',
+    'text-2': '#4b5156',
+    border: '#080909',
+    divider: '#4b5156',
+    accent: '#ff4d00',
+    'accent-hover': '#ff7a45',
+    'accent-text': '#b52f00',
+    'on-accent': '#080909',
+    secondary: '#2750d6',
+    'secondary-text': '#2750d6',
+    'on-secondary': '#f0eee9',
+    success: '#11683f',
+    warning: '#7a5000',
+    error: '#b21b34',
+  },
+}
+
+const INFERRED = ['focus']
+
+describe('fidelidade ao artboard Cor', () => {
+  it.each(['dark', 'light'] as const)(
+    'o tema %s tem os hex do design, token por token',
+    (theme) => {
+      const { focus: _focus, ...defined } = tokens[theme]
+      expect(
+        Object.fromEntries(Object.entries(defined).map(([k, v]) => [k, v.toLowerCase()])),
+      ).toEqual(DESIGN[theme])
+    },
+  )
+
+  it('só o foco é inferido, porque nenhum artboard o define', () => {
+    for (const theme of ['dark', 'light'] as const) {
+      expect(Object.keys(tokens[theme]).filter((name) => !(name in DESIGN[theme]))).toEqual(
+        INFERRED,
+      )
+    }
+  })
+})
