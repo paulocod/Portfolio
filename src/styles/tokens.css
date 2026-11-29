@@ -1,3 +1,25 @@
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 160px;
+  --radius-0: 0;
+  --radius-full: 999px;
+  --shadow-1: 3px 3px 0 var(--accent);
+  --shadow-2: 6px 6px 0 var(--accent);
+  --shadow-3: 10px 10px 0 var(--accent);
+  --bp-mobile: 390px;
+  --bp-tablet: 768px;
+  --bp-laptop: 1024px;
+  --bp-desktop: 1440px;
+}
+
 :root,
 :root[data-theme="dark"] {
   --bg: #080909;
