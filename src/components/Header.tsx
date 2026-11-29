@@ -1,30 +1,30 @@
-'use client';
+'use client'
 
-import { HouseSimple, DownloadSimple } from '@phosphor-icons/react/dist/ssr';
-import Navbar from './Navbar';
-import { useTranslations } from 'next-intl';
-import Switcher from './LanguageSwitcher';
-import { motion } from 'framer-motion';
-import { getResumePath } from '@/utils/helpers';
-import { usePathname } from 'next/navigation';
+import { DownloadSimple, HouseSimple } from '@phosphor-icons/react/dist/ssr'
+import { motion } from 'framer-motion'
+import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { getResumePath } from '@/utils/helpers'
+import Switcher from './LanguageSwitcher'
+import Navbar from './Navbar'
 
 interface HeaderProps {
-  onButtonClick: (sectionId: string) => void;
+  onButtonClick: (sectionId: string) => void
 }
 
 const Header: React.FC<HeaderProps> = ({ onButtonClick }) => {
-  const t = useTranslations('InfoText');
-  const pathname = usePathname();
-  const isPt = pathname.startsWith('/pt');
-  const locale = isPt ? 'pt' : 'en';
-  const resumePath = getResumePath(locale);
+  const t = useTranslations('InfoText')
+  const pathname = usePathname()
+  const isPt = pathname.startsWith('/pt')
+  const locale = isPt ? 'pt' : 'en'
+  const resumePath = getResumePath(locale)
 
   const navButtons = [
     { icon: <HouseSimple size={32} />, section: 'home' },
     { label: t('NavbarButtonsText1'), section: 'about' },
     { label: t('NavbarButtonsText2'), section: 'projects' },
     { label: t('NavbarButtonsText3'), section: 'contact' },
-  ];
+  ]
 
   return (
     <header>
@@ -69,7 +69,7 @@ const Header: React.FC<HeaderProps> = ({ onButtonClick }) => {
         </div>
       </motion.div>
     </header>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header

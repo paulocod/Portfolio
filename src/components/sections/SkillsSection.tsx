@@ -1,11 +1,11 @@
-'use client';
+'use client'
 
-import React from 'react';
-import MovingIcons from '@/components/MovingItems';
+import type React from 'react'
+import MovingIcons from '@/components/MovingItems'
 
 type Props = {
-  t: any;
-};
+  t: any
+}
 
 const SkillsSection: React.FC<Props> = ({ t }) => (
   <section className="my-28 md:my-40">
@@ -22,6 +22,6 @@ const SkillsSection: React.FC<Props> = ({ t }) => (
     </p>
     <MovingIcons />
   </section>
-);
+)
 
-export default SkillsSection;
+export default SkillsSection

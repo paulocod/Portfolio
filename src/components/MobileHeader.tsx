@@ -1,21 +1,21 @@
-'use client';
+'use client'
 
-import { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
-import Switcher from './LanguageSwitcher';
-import { usePathname } from 'next/navigation';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { DownloadSimple } from '@phosphor-icons/react'
+import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
+import Switcher from './LanguageSwitcher'
 
 const getResumePath = (locale: string): string =>
-  locale === 'pt' ? 'software-engineer.pdf' : 'desenvolvedor.pdf';
+  locale === 'pt' ? 'software-engineer.pdf' : 'desenvolvedor.pdf'
 
 const MobileHeader: React.FC = () => {
-  const pathname = usePathname();
-  const isPt = pathname.startsWith('/pt');
-  const locale = isPt ? 'pt' : 'en';
-  const t = useTranslations('InfoText');
+  const pathname = usePathname()
+  const isPt = pathname.startsWith('/pt')
+  const locale = isPt ? 'pt' : 'en'
+  const t = useTranslations('InfoText')
 
-  const resumePath = getResumePath(locale);
+  const resumePath = getResumePath(locale)
 
   return (
     <div className="my-12 flex flex-col items-center sm:flex-row sm:justify-between sm:items-center">
@@ -39,7 +39,7 @@ const MobileHeader: React.FC = () => {
         </a>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default MobileHeader;
+export default MobileHeader

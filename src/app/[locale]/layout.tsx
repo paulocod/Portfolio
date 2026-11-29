@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { NextIntlClientProvider } from 'next-intl';
-import ScrollToTopClient from '@/components/ScrollToTopClient';
-import { JetBrains_Mono } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import type { Metadata } from 'next'
+import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import { JetBrains_Mono } from 'next/font/google'
+import { NextIntlClientProvider } from 'next-intl'
+import ScrollToTopClient from '@/components/ScrollToTopClient'
 
 const jetBrains = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
-});
+})
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export const metadata: Metadata = {
   title: 'Paulo Campos',
@@ -42,20 +42,20 @@ export const metadata: Metadata = {
     description: 'Welcome to my portfolio',
     images: [`${siteUrl}/imgs/grid-home.svg`],
   },
-};
+}
 
-import enMessages from '@/messages/en.json';
-import ptMessages from '@/messages/pt.json';
+import enMessages from '@/messages/en.json'
+import ptMessages from '@/messages/pt.json'
 
 export default async function RootLayout({
   children,
   params,
 }: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params;
-  const messages = locale === 'pt' ? ptMessages : enMessages;
+  const { locale } = await params
+  const messages = locale === 'pt' ? ptMessages : enMessages
 
   return (
     <html className={jetBrains.className} lang={locale} dir="ltr">
@@ -74,5 +74,5 @@ export default async function RootLayout({
         </NextIntlClientProvider>
       </body>
     </html>
-  );
+  )
 }

@@ -1,28 +1,28 @@
-'use client';
+'use client'
 
-import Image from 'next/image';
-import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 
 interface Technology {
-  name: string;
+  name: string
 }
 
 interface Project {
-  id: string;
-  image: string;
-  title: string;
-  descriptionKey: string;
-  githubLink: string;
-  technologies: Technology[];
+  id: string
+  image: string
+  title: string
+  descriptionKey: string
+  githubLink: string
+  technologies: Technology[]
 }
 
 interface ProjectCardProps {
-  project: Project;
+  project: Project
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
-  const t = useTranslations('InfoText');
+  const t = useTranslations('InfoText')
 
   return (
     <motion.article
@@ -72,7 +72,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </a>
       </div>
     </motion.article>
-  );
-};
+  )
+}
 
-export default ProjectCard;
+export default ProjectCard

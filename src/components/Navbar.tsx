@@ -1,35 +1,34 @@
-'use client';
+'use client'
 
-import React, { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { contactIcons } from '@/data/contactButtons';
+import { motion } from 'framer-motion'
+import type React from 'react'
+import type { ReactNode } from 'react'
+import { contactIcons } from '@/data/contactButtons'
 
 type NavbarButton = {
-  section?: string;
-  icon?: ReactNode;
-  label?: string;
-  link?: string;
-};
+  section?: string
+  icon?: ReactNode
+  label?: string
+  link?: string
+}
 
 type NavbarProps = {
-  onButtonClick?: (sectionId: string) => void;
-  buttons: NavbarButton[];
-};
+  onButtonClick?: (sectionId: string) => void
+  buttons: NavbarButton[]
+}
 
 const NavbarItem: React.FC<{
-  button: NavbarButton;
-  onButtonClick?: (sectionId: string) => void;
+  button: NavbarButton
+  onButtonClick?: (sectionId: string) => void
 }> = ({ button, onButtonClick }) => {
-  const { section, icon, label, link } = button;
+  const { section, icon, label, link } = button
 
   const handleClick = () => {
-    if (section && onButtonClick) onButtonClick(section);
-  };
+    if (section && onButtonClick) onButtonClick(section)
+  }
 
   const IconComponent =
-    typeof icon === 'string'
-      ? contactIcons[icon as keyof typeof contactIcons]
-      : null;
+    typeof icon === 'string' ? contactIcons[icon as keyof typeof contactIcons] : null
 
   return link ? (
     <motion.a
@@ -67,8 +66,8 @@ const NavbarItem: React.FC<{
         </span>
       )}
     </motion.button>
-  );
-};
+  )
+}
 
 const Navbar: React.FC<NavbarProps> = ({ onButtonClick, buttons }) => (
   <motion.nav
@@ -82,6 +81,6 @@ const Navbar: React.FC<NavbarProps> = ({ onButtonClick, buttons }) => (
       <NavbarItem key={index} button={button} onButtonClick={onButtonClick} />
     ))}
   </motion.nav>
-);
+)
 
-export default Navbar;
+export default Navbar

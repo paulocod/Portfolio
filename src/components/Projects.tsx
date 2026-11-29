@@ -1,12 +1,12 @@
-'use client';
+'use client'
 
-import { projects } from '@/data/projects';
-import ProjectCard from './ProjectCard';
-import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
+import { projects } from '@/data/projects'
+import ProjectCard from './ProjectCard'
 
 const Projects: React.FC = () => {
-  const t = useTranslations('InfoText');
+  const t = useTranslations('InfoText')
 
   return (
     <motion.section
@@ -18,19 +18,12 @@ const Projects: React.FC = () => {
       transition={{ duration: 0.6 }}
     >
       <header className="text-start">
-        <h1
-          id="projects-heading"
-          className="text-2xl mb-4 md:text-3xl xl:text-4xl"
-        >
+        <h1 id="projects-heading" className="text-2xl mb-4 md:text-3xl xl:text-4xl">
           {t('ProjectsSectionText1')}
         </h1>
       </header>
 
-      <div
-        className="grid grid-cols-1 gap-8"
-        role="list"
-        aria-labelledby="projects-heading"
-      >
+      <div className="grid grid-cols-1 gap-8" role="list" aria-labelledby="projects-heading">
         {projects.length > 0 ? (
           projects.map((project) => (
             <motion.div
@@ -48,13 +41,11 @@ const Projects: React.FC = () => {
             </motion.div>
           ))
         ) : (
-          <p className="text-center text-gray-400">
-            {t('NoProjectsAvailable')}
-          </p>
+          <p className="text-center text-gray-400">{t('NoProjectsAvailable')}</p>
         )}
       </div>
     </motion.section>
-  );
-};
+  )
+}
 
-export default Projects;
+export default Projects
