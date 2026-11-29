@@ -28,11 +28,11 @@ const Footer: React.FC = () => {
         </div>
 
         <nav className="flex gap-4 justify-center">
-          {contactButtons.map((button, idx) => {
+          {contactButtons.map((button) => {
             const Icon = contactIcons[button.icon]
             return (
               <a
-                key={idx}
+                key={button.link}
                 href={button.link}
                 target="_blank"
                 rel="noopener noreferrer"

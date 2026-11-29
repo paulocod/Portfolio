@@ -77,8 +77,12 @@ const Navbar: React.FC<NavbarProps> = ({ onButtonClick, buttons }) => (
     transition={{ duration: 0.6, ease: 'easeOut' }}
     aria-label="Navegação principal"
   >
-    {buttons.map((button, index) => (
-      <NavbarItem key={index} button={button} onButtonClick={onButtonClick} />
+    {buttons.map((button) => (
+      <NavbarItem
+        key={button.section ?? button.link ?? button.label}
+        button={button}
+        onButtonClick={onButtonClick}
+      />
     ))}
   </motion.nav>
 )
