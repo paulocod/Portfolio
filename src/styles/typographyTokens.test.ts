@@ -81,6 +81,15 @@ describe('escala tipográfica fluida', () => {
     },
   )
 
+  it.each(SCALE)(
+    '--fs-$name fica em $min px abaixo de 390 e em $max px acima de 1440',
+    ({ name, min, max }) => {
+      const value = base[`fs-${name}`]
+      expect(sizeAt(value, 320)).toBe(min)
+      expect(sizeAt(value, 2560)).toBe(max)
+    },
+  )
+
   it('os limites crescem com o tamanho de fonte do navegador', () => {
     const value = base['fs-h1']
     expect(sizeAt(value, MIN_VIEWPORT, 20)).toBe(50)
