@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest'
+import { readTokens } from './parseTokens'
+
+const { base } = readTokens()
+
+const MIN_VIEWPORT = 390
+const MAX_VIEWPORT = 1440
+
+interface Style {
+  name: string
+  min: number
+  max: number
+  leading: string
+  weight: string
+  tracking: string
+}
+
+const SCALE: Style[] = [
+  { name: 'display-xl', min: 84, max: 196, leading: '0.86', weight: '700', tracking: '-0.05em' },
+  { name: 'display-l', min: 56, max: 120, leading: '0.9', weight: '700', tracking: '-0.04em' },
+  { name: 'h1', min: 40, max: 80, leading: '0.95', weight: '700', tracking: '-0.03em' },
+  { name: 'h2', min: 28, max: 48, leading: '1.05', weight: '700', tracking: '-0.02em' },
+  { name: 'h3', min: 20, max: 28, leading: '1.15', weight: '500', tracking: '-0.01em' },
+  { name: 'body-l', min: 17, max: 20, leading: '1.5', weight: '400', tracking: '0' },
+  { name: 'body', min: 15, max: 16, leading: '1.55', weight: '400', tracking: '0' },
+  { name: 'label', min: 11, max: 12, leading: '1.4', weight: '700', tracking: '0.08em' },
+  { name: 'caption', min: 11, max: 11, leading: '1.4', weight: '400', tracking: '0.04em' },
+]
+
+const CLAMP =
+  /^clamp\((\d+)px, calc\((\d+)px \+ (\d+) \* \(\(100vw - 390px\) \/ 1050\)\), (\d+)px\)$/
+
+const sizeAt = (value: string, viewport: number): number => {
+  const fixed = /^(\d+)px$/.exec(value)
+  if (fixed) return Number(fixed[1])
+  const match = CLAMP.exec(value)
+  if (!match) throw new Error(`tamanho fora do formato fluido: ${value}`)
+  const [min, start, slope, max] = match.slice(1).map(Number)
+  const raw = start + slope * ((viewport - MIN_VIEWPORT) / (MAX_VIEWPORT - MIN_VIEWPORT))
+  return Math.min(max, Math.max(min, raw))
+}
+
+describe('escala tipográfica fluida', () => {
+  it.each(SCALE)('--fs-$name vai de $min a $max px entre 390 e 1440', ({ name, min, max }) => {
+    const value = base[`fs-${name}`]
+    expect(value, `--fs-${name}`).toBeDefined()
+    expect(sizeAt(value, MIN_VIEWPORT)).toBe(min)
+    expect(sizeAt(value, MAX_VIEWPORT)).toBe(max)
+  })
+
+  it.each(SCALE.filter(({ min, max }) => min !== max))('--fs-$name usa clamp()', ({ name }) => {
+    expect(base[`fs-${name}`]).toMatch(/^clamp\(/)
+  })
+
+  it.each(SCALE.filter(({ min, max }) => min !== max))(
+    '--fs-$name cresce sem saltos entre 390 e 1440',
+    ({ name }) => {
+      const value = base[`fs-${name}`]
+      let previous = sizeAt(value, MIN_VIEWPORT)
+      for (let viewport = MIN_VIEWPORT + 10; viewport <= MAX_VIEWPORT; viewport += 10) {
+        const current = sizeAt(value, viewport)
+        expect(current).toBeGreaterThanOrEqual(previous)
+        previous = current
+      }
+    },
+  )
+
+  it.each(SCALE)(
+    '--lh, --fw e --ls de $name seguem o design',
+    ({ name, leading, weight, tracking }) => {
+      expect(base[`lh-${name}`]).toBe(leading)
+      expect(base[`fw-${name}`]).toBe(weight)
+      expect(base[`ls-${name}`]).toBe(tracking)
+    },
+  )
+
+  it('não passa de 1440 nem desce de 390', () => {
+    const value = base['fs-display-xl']
+    expect(sizeAt(value, 2560)).toBe(196)
+    expect(sizeAt(value, 320)).toBe(84)
+  })
+})
+
+describe('famílias de fonte', () => {
+  it.each([
+    ['font-display', 'space-grotesk'],
+    ['font-mono', 'space-mono'],
+    ['font-body', 'inter'],
+  ])('--%s aponta para a variável de %s com fallback', (name, family) => {
+    expect(base[name]).toMatch(new RegExp(`^var\\(--font-${family}\\), `))
+  })
+})

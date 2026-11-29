@@ -18,6 +18,45 @@
   --bp-tablet: 768px;
   --bp-laptop: 1024px;
   --bp-desktop: 1440px;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --fs-display-xl: clamp(84px, calc(84px + 112 * ((100vw - 390px) / 1050)), 196px);
+  --lh-display-xl: 0.86;
+  --fw-display-xl: 700;
+  --ls-display-xl: -0.05em;
+  --fs-display-l: clamp(56px, calc(56px + 64 * ((100vw - 390px) / 1050)), 120px);
+  --lh-display-l: 0.9;
+  --fw-display-l: 700;
+  --ls-display-l: -0.04em;
+  --fs-h1: clamp(40px, calc(40px + 40 * ((100vw - 390px) / 1050)), 80px);
+  --lh-h1: 0.95;
+  --fw-h1: 700;
+  --ls-h1: -0.03em;
+  --fs-h2: clamp(28px, calc(28px + 20 * ((100vw - 390px) / 1050)), 48px);
+  --lh-h2: 1.05;
+  --fw-h2: 700;
+  --ls-h2: -0.02em;
+  --fs-h3: clamp(20px, calc(20px + 8 * ((100vw - 390px) / 1050)), 28px);
+  --lh-h3: 1.15;
+  --fw-h3: 500;
+  --ls-h3: -0.01em;
+  --fs-body-l: clamp(17px, calc(17px + 3 * ((100vw - 390px) / 1050)), 20px);
+  --lh-body-l: 1.5;
+  --fw-body-l: 400;
+  --ls-body-l: 0;
+  --fs-body: clamp(15px, calc(15px + 1 * ((100vw - 390px) / 1050)), 16px);
+  --lh-body: 1.55;
+  --fw-body: 400;
+  --ls-body: 0;
+  --fs-label: clamp(11px, calc(11px + 1 * ((100vw - 390px) / 1050)), 12px);
+  --lh-label: 1.4;
+  --fw-label: 700;
+  --ls-label: 0.08em;
+  --fs-caption: 11px;
+  --lh-caption: 1.4;
+  --fw-caption: 400;
+  --ls-caption: 0.04em;
 }
 
 :root,
