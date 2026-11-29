@@ -28,4 +28,13 @@ describe('layout carrega os tokens', () => {
     const opening = layout.slice(layout.indexOf('<html'), layout.indexOf('<body'))
     expect(opening.match(/\.variable/g)).toHaveLength(fontVariables.length)
   })
+
+  it('não pré-carrega fontes que nenhum componente usa ainda', () => {
+    const declared = layout.match(/variable: '--font-(?:space-grotesk|space-mono|inter)'/g) ?? []
+    const withoutPreload =
+      layout.match(
+        /preload: false,\s*\n\s*variable: '--font-(?:space-grotesk|space-mono|inter)'/g,
+      ) ?? []
+    expect(withoutPreload).toHaveLength(declared.length)
+  })
 })

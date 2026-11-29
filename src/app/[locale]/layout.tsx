@@ -16,6 +16,7 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   display: 'swap',
+  preload: false,
   variable: '--font-space-grotesk',
 })
 
@@ -23,6 +24,7 @@ const spaceMono = Space_Mono({
   subsets: ['latin'],
   weight: ['400', '700'],
   display: 'swap',
+  preload: false,
   variable: '--font-space-mono',
 })
 
@@ -30,6 +32,7 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
+  preload: false,
   variable: '--font-inter',
 })
 
