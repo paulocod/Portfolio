@@ -4,7 +4,23 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
-const LEGACY = ['src/app/[locale]/globals.css']
+const LEGACY = [
+  'src/app/[locale]/globals.css',
+  'src/app/[locale]/layout.tsx',
+  'src/app/[locale]/not-found.tsx',
+  'src/components/Footer.tsx',
+  'src/components/Header.tsx',
+  'src/components/LanguageSwitcher.tsx',
+  'src/components/MobileHeader.tsx',
+  'src/components/Navbar.tsx',
+  'src/components/ProjectCard.tsx',
+  'src/components/Projects.tsx',
+  'src/components/ScrollToTopButton.tsx',
+  'src/components/sections/AboutSection.tsx',
+  'src/components/sections/ContactSection.tsx',
+  'src/components/sections/HomeSection.tsx',
+  'src/components/sections/SkillsSection.tsx',
+]
 
 const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/
@@ -19,24 +35,55 @@ const sources = files(ROOT)
   .map((path) => relative('.', path).split(sep).join('/'))
   .filter((path) => SOURCE.test(path) && !TEST.test(path) && path !== TOKENS)
 
+const UTILITY =
+  'bg|text|border|ring|outline|fill|stroke|from|via|to|divide|shadow|accent|decoration|caret|placeholder'
+const PALETTE =
+  'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose'
+const NAMED = 'white|black|red|orange|blue|green|gray|grey|yellow|purple|pink'
+
 const LITERALS: [string, RegExp][] = [
   [
     'cor hexadecimal',
     /(?<![\w&])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/,
   ],
   ['cor funcional', /\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/i],
-  ['família de fonte', /\bfont-family\s*:|\bfontFamily\s*:/],
+  [
+    'cor da paleta do Tailwind',
+    new RegExp(
+      `\\b(?:${UTILITY})-(?:${PALETTE})-(?:50|100|200|300|400|500|600|700|800|900|950)\\b`,
+    ),
+  ],
+  ['cor branca ou preta do Tailwind', new RegExp(`\\b(?:${UTILITY})-(?:white|black)\\b`)],
+  [
+    'cor por nome',
+    new RegExp(
+      `\\b(?:color|background|backgroundColor|borderColor|fill|stroke)\\s*[:=]\\s*['"](?:${NAMED})['"]`,
+    ),
+  ],
+  ['família de fonte', /\bfont-family\s*:|\bfontFamily\b\s*[:=]/],
+  ['fonte abreviada', /(?<![\w-])font\s*:\s*[^;{}]*\d(?:px|r?em|pt)\b/],
+  ['fonte do Tailwind', /\bfont-(?:sans|serif|mono)\b/],
 ]
 
+const matches = (path: string): string[] => {
+  const content = readFileSync(path, 'utf8')
+  return LITERALS.filter(([, pattern]) => pattern.test(content)).map(([label]) => label)
+}
+
 describe('cor e fonte vêm só dos tokens', () => {
-  it.each(LITERALS)('nenhum arquivo usa %s literal', (_label, pattern) => {
+  it.each(LITERALS)('nenhum arquivo fora da lista de legados usa %s', (_label, pattern) => {
     const offenders = sources
       .filter((path) => !LEGACY.includes(path))
       .filter((path) => pattern.test(readFileSync(path, 'utf8')))
     expect(offenders).toEqual([])
   })
 
-  it('a lista de legados só tem arquivos que ainda existem', () => {
+  it('todo legado listado ainda existe', () => {
     for (const path of LEGACY) expect(existsSync(path), path).toBe(true)
+  })
+
+  it('todo legado listado ainda tem literal, senão sai da lista', () => {
+    for (const path of LEGACY)
+      expect(matches(path), `${path} está limpo; remova da lista`).not.toEqual([])
   })
 })
