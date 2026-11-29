@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import type React from 'react'
-import contactButtons, { type ContactButton, contactIcons } from '@/data/contactButtons'
+import type { ContactButton } from '@/data/contactButtons'
 
 type Props = {
   t: any

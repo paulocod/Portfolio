@@ -7,7 +7,6 @@ const Switcher: React.FC = () => {
   const pathname = usePathname()
 
   const isPt = pathname.startsWith('/pt')
-  const currentLocale = isPt ? 'pt' : 'en'
   const nextLocale = isPt ? 'en' : 'pt'
 
   const handleSwitch = () => {

@@ -3,7 +3,6 @@
 import { DownloadSimple } from '@phosphor-icons/react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
 import Switcher from './LanguageSwitcher'
 
 const getResumePath = (locale: string): string =>

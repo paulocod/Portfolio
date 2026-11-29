@@ -2,14 +2,12 @@
 
 import Image from 'next/image'
 import type React from 'react'
-import { useScrollToSection } from '@/hooks/useScrollToSection'
 
 type Props = {
   t: any
 }
 
 const HomeSection: React.FC<Props> = ({ t }) => {
-  const scrollToSection = useScrollToSection()
   return (
     <section
       id="home"
