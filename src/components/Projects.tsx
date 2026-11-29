@@ -23,10 +23,10 @@ const Projects: React.FC = () => {
         </h1>
       </header>
 
-      <div className="grid grid-cols-1 gap-8" role="list" aria-labelledby="projects-heading">
-        {projects.length > 0 ? (
-          projects.map((project) => (
-            <motion.div
+      {projects.length > 0 ? (
+        <ul className="grid grid-cols-1 gap-8" aria-labelledby="projects-heading">
+          {projects.map((project) => (
+            <motion.li
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -35,15 +35,14 @@ const Projects: React.FC = () => {
                 duration: 0.6,
                 delay: 0.2 * projects.indexOf(project),
               }}
-              role="listitem"
             >
               <ProjectCard project={project} />
-            </motion.div>
-          ))
-        ) : (
-          <p className="text-center text-gray-400">{t('NoProjectsAvailable')}</p>
-        )}
-      </div>
+            </motion.li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-center text-gray-400">{t('NoProjectsAvailable')}</p>
+      )}
     </motion.section>
   )
 }

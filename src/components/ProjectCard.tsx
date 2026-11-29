@@ -55,7 +55,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             <div
               key={tech.name}
               className="p-2 rounded-lg transform transition duration-300 hover:scale-105 bg-zinc-600 hover:bg-orange-500"
-              aria-label={`Technology: ${tech.name}`}
             >
               <p>{tech.name}</p>
             </div>
