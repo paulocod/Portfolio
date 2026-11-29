@@ -27,17 +27,24 @@ const SCALE: Style[] = [
   { name: 'caption', min: 11, max: 11, leading: '1.4', weight: '400', tracking: '0.04em' },
 ]
 
-const CLAMP =
-  /^clamp\((\d+)px, calc\((\d+)px \+ (\d+) \* \(\(100vw - 390px\) \/ 1050\)\), (\d+)px\)$/
+const ROOT_PX = 16
 
-const sizeAt = (value: string, viewport: number): number => {
-  const fixed = /^(\d+)px$/.exec(value)
-  if (fixed) return Number(fixed[1])
+const CLAMP =
+  /^clamp\(([\d.]+)rem, calc\(([\d.]+)rem \+ (\d+) \* \(\(100vw - 390px\) \/ 1050\)\), ([\d.]+)rem\)$/
+
+const sizeAt = (value: string, viewport: number, rootPx = ROOT_PX): number => {
+  const fixed = /^([\d.]+)rem$/.exec(value)
+  if (fixed) return Number(fixed[1]) * rootPx
   const match = CLAMP.exec(value)
-  if (!match) throw new Error(`tamanho fora do formato fluido: ${value}`)
-  const [min, start, slope, max] = match.slice(1).map(Number)
-  const raw = start + slope * ((viewport - MIN_VIEWPORT) / (MAX_VIEWPORT - MIN_VIEWPORT))
-  return Math.min(max, Math.max(min, raw))
+  if (!match) throw new Error(`tamanho fora do formato fluido em rem: ${value}`)
+  const [min, start, slope, max] = [
+    Number(match[1]),
+    Number(match[2]),
+    Number(match[3]),
+    Number(match[4]),
+  ]
+  const raw = start * rootPx + slope * ((viewport - MIN_VIEWPORT) / (MAX_VIEWPORT - MIN_VIEWPORT))
+  return Math.min(max * rootPx, Math.max(min * rootPx, raw))
 }
 
 describe('escala tipográfica fluida', () => {
@@ -73,6 +80,18 @@ describe('escala tipográfica fluida', () => {
       expect(base[`ls-${name}`]).toBe(tracking)
     },
   )
+
+  it('os limites crescem com o tamanho de fonte do navegador', () => {
+    const value = base['fs-h1']
+    expect(sizeAt(value, MIN_VIEWPORT, 20)).toBe(50)
+    expect(sizeAt(value, 2560, 20)).toBe(100)
+  })
+
+  it('nenhum tamanho de fonte usa px', () => {
+    for (const [name, value] of Object.entries(base).filter(([key]) => key.startsWith('fs-'))) {
+      expect(value, `--${name}`).not.toMatch(/\bpx\b(?!\))/)
+    }
+  })
 
   it('não passa de 1440 nem desce de 390', () => {
     const value = base['fs-display-xl']
