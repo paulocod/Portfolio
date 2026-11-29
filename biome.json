@@ -13,7 +13,9 @@
       "!!**/node_modules",
       "!!**/coverage",
       "!!.playwright-mcp",
-      "!!public"
+      "!!public",
+      "!!**/*.yml",
+      "!!**/*.yaml"
     ]
   },
   "formatter": {
