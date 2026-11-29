@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/.next", "!!**/build", "!!**/node_modules", "!!**/coverage", "!!.playwright-mcp"]
+    "includes": [
+      "**",
+      "!!**/.next",
+      "!!**/build",
+      "!!**/node_modules",
+      "!!**/coverage",
+      "!!.playwright-mcp",
+      "!!public"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -21,7 +29,7 @@
       "next": "recommended"
     },
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnusedVariables": "error",
         "noUndeclaredVariables": "error",
@@ -29,7 +37,13 @@
       },
       "suspicious": {
         "noExplicitAny": "warn",
-        "noConsole": "warn"
+        "noConsole": "warn",
+        "noUnknownAtRules": {
+          "level": "error",
+          "options": {
+            "ignore": ["tailwind", "apply", "layer", "config", "screen", "variants", "responsive"]
+          }
+        }
       },
       "style": {
         "useConst": "error",
