@@ -26,11 +26,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run ESLint
+      - name: Lint and format
         run: npm run lint
-
-      - name: Check code formatting
-        run: npm run format:check
 
       - name: Type check
         run: npm run type-check
