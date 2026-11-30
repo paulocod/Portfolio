@@ -67,12 +67,12 @@ describe('página Escrita e Lab em português', () => {
     expect(featured?.text).toContain('#arquitetura #ia')
   })
 
-  it('o destaque tem nome de região descritivo e o aside é nomeado pelo seu título', () => {
+  it('o destaque tem nome de região descritivo e o painel de assuntos é um bloco comum com o h2, sem landmark dentro de landmark', () => {
     expect(html).toContain(
       '<section class="lab-section lab-featured-section" aria-label="Artigo em destaque">',
     )
-    expect(html).toMatch(/<aside class="lab-aside" aria-labelledby="subjects-title">/)
-    expect(html).toContain('id="subjects-title"')
+    expect(html).toMatch(/<div class="lab-aside"><h2 class="lab-section__label">/)
+    expect(html).not.toContain('<aside')
   })
 
   it('o sumário do destaque é decorativo e tem as quatro seções', () => {
