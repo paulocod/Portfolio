@@ -106,15 +106,25 @@ describe('currículo', () => {
     }
   })
 
-  it('cada PDF declara o idioma do arquivo, qualquer que seja o idioma da página', () => {
+  it('cada PDF declara o idioma do arquivo em hreflang, qualquer que seja o idioma da página', () => {
     for (const locale of ['pt', 'en'] as const) {
       const items = anchors(render(locale))
-      expect(items.find((item) => item.href === '/files/desenvolvedor.pdf')?.attributes).toContain(
-        'lang="pt"',
+      expect(items.find((item) => item.href === '/files/desenvolvedor.pdf')?.attributes).toMatch(
+        /hreflang="pt"/i,
       )
       expect(
         items.find((item) => item.href === '/files/software-engineer.pdf')?.attributes,
-      ).toContain('lang="en"')
+      ).toMatch(/hreflang="en"/i)
+    }
+  })
+
+  it('lang só marca o texto que está em outro idioma: "PDF in English" em qualquer página', () => {
+    for (const locale of ['pt', 'en'] as const) {
+      const items = anchors(render(locale))
+      const portuguese = items.find((item) => item.href === '/files/desenvolvedor.pdf')
+      const english = items.find((item) => item.href === '/files/software-engineer.pdf')
+      expect(portuguese?.attributes).not.toMatch(/\slang=/)
+      expect(english?.attributes).toMatch(/\slang="en"/)
     }
   })
 

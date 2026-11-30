@@ -287,5 +287,19 @@
       "Demo": "View demo",
       "Code": "View code"
     }
+  },
+  "Contact": {
+    "Eyebrow": "06 — Contact ·",
+    "TitleA": "Let’s",
+    "TitleB": "talk",
+    "Lead": "Opportunities, projects or just an architecture question. Pick the channel that suits you best.",
+    "ListLabel": "Contact channels",
+    "Email": "Email",
+    "Linkedin": "LinkedIn",
+    "Github": "GitHub",
+    "Others": "Other networks",
+    "Resume": "Resume",
+    "ResumePt": "PDF in Portuguese",
+    "ResumeEn": "PDF in English"
   }
 }
