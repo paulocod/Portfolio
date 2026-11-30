@@ -1,0 +1,22 @@
+.magnetic {
+  display: inline-block;
+}
+
+.magnetic__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.magnetic__inner[data-phase="follow"] {
+  transition: transform 300ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.magnetic__inner[data-phase="release"] {
+  transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic__inner[data-phase] {
+    transition: none;
+  }
+}
