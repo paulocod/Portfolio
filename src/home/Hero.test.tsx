@@ -25,8 +25,15 @@ describe('hero no HTML do servidor', () => {
   })
 
   it('a seção é nomeada pelo h1 e não usa o container: ocupa a largura toda', () => {
-    expect(html).toMatch(/^<section[^>]*class="hero"[^>]*aria-labelledby="hero-title"/)
+    expect(html).toMatch(/<section[^>]*class="hero"[^>]*aria-labelledby="hero-title"/)
     expect(html).toContain('id="hero-title"')
+  })
+
+  it('o hero vem dentro do invólucro do scroll, com o trilho depois e escondido dos leitores de tela', () => {
+    expect(html).toMatch(/^<div class="hero-story"><section/)
+    expect(html).toMatch(
+      /<\/section><div class="hero-story__track" aria-hidden="true"><\/div><\/div>$/,
+    )
   })
 
   it('o conteúdo fica num container, que segue a margem e a grade do layout', () => {
