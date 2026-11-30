@@ -392,3 +392,15 @@ describe('cortina de página', () => {
     expect(curtain).toContain('pointer-events: none')
   })
 })
+
+describe('foco do seletor de idioma', () => {
+  it('o anel fica por dentro, para não encostar no chip vizinho preenchido', () => {
+    expect(bodiesOf('.lang-switch__link:focus-visible')).toMatch(/outline-offset:\s*-3px/)
+  })
+
+  it('no chip preenchido, o anel usa a cor do fundo da página, que contrasta com o preenchimento', () => {
+    expect(bodiesOf('.lang-switch__link[aria-current="true"]:focus-visible')).toContain(
+      'outline-color: var(--bg)',
+    )
+  })
+})
