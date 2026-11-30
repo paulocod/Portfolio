@@ -170,7 +170,7 @@ describe('fontes do site', () => {
     expect(config).toContain(`weight: ${weights}`)
   })
 
-  it('só a fonte dos títulos é pré-carregada: a troca dela era o salto de layout, e pré-carregar as três custava 19% de FCP', () => {
+  it('só a fonte dos títulos é pré-carregada: a troca dela era o salto de layout, e pré-carregar as três custava 30% de FCP sobre a escolhida', () => {
     expect(block('spaceGrotesk')).not.toContain('preload')
     expect(block('spaceMono')).toContain('preload: false')
     expect(block('inter')).toContain('preload: false')
