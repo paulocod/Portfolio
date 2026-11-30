@@ -50,8 +50,12 @@ describe('título', () => {
     expect(body).toContain('font-family: var(--font-display)')
     expect(body).toContain('font-size: var(--fs-display-xl)')
     expect(body).toContain('line-height: var(--lh-display-xl)')
-    expect(body).toContain('letter-spacing: var(--ls-display-xl)')
     expect(body).toContain('text-transform: uppercase')
+  })
+
+  it('a Home fixa -.055em de espaçamento e, no desktop, entrelinha de .84', () => {
+    expect(bodyOf('.hero__title')).toContain('letter-spacing: -0.055em')
+    expect(bodyOf('.hero__title', DESKTOP)).toContain('line-height: 0.84')
   })
 
   it('o título pode passar da coluna: não quebra nem corta o sobrenome', () => {
@@ -107,6 +111,7 @@ describe('texto de apoio', () => {
     expect(lead).toContain('font-weight: 500')
     expect(lead).toContain('line-height: 1.15')
     const body = bodyOf('.hero__body')
+    expect(body).toContain('font-family: var(--font-body)')
     expect(body).toContain('color: var(--text-2)')
     expect(body).toContain('font-size: var(--fs-body)')
     expect(body).toContain('line-height: 1.55')
@@ -135,18 +140,25 @@ describe('botões e selo', () => {
     expect(cta).toContain('font-family: var(--font-mono)')
     expect(cta).toContain('font-weight: 700')
     expect(cta).toContain('text-transform: uppercase')
-    expect(cta).toMatch(/box-shadow:\s*5px 5px 0/)
+    expect(cta).toContain('gap: 8px')
+  })
+
+  it('a sombra dura é de 4 px no mobile e de 5 px no desktop', () => {
+    for (const name of ['.hero__cta--primary', '.hero__cta--secondary']) {
+      expect(bodyOf(name), name).toMatch(/box-shadow:\s*4px 4px 0/)
+      expect(bodyOf(name, DESKTOP), name).toMatch(/box-shadow:\s*5px 5px 0/)
+    }
   })
 
   it('o principal é laranja com texto on-accent; o secundário é vazado com sombra de divisor', () => {
     const primary = bodyOf('.hero__cta--primary')
     expect(primary).toContain('background: var(--accent)')
     expect(primary).toContain('color: var(--on-accent)')
-    expect(primary).toMatch(/box-shadow:\s*5px 5px 0 var\(--text\)/)
+    expect(primary).toMatch(/box-shadow:\s*4px 4px 0 var\(--text\)/)
     const secondary = bodyOf('.hero__cta--secondary')
     expect(secondary).toContain('background: transparent')
     expect(secondary).toMatch(/border-color:\s*var\(--text\)/)
-    expect(secondary).toMatch(/box-shadow:\s*5px 5px 0 var\(--divider\)/)
+    expect(secondary).toMatch(/box-shadow:\s*4px 4px 0 var\(--divider\)/)
   })
 
   it('no hover sobem 3 px, e o foco usa o token com 3 px', () => {
@@ -162,6 +174,7 @@ describe('botões e selo', () => {
   it('o selo de status usa o verde de sucesso dos tokens, em pílula quadrada de 2 px', () => {
     const body = bodyOf('.hero__status')
     expect(body).toMatch(/border:\s*2px solid var\(--success\)/)
+    expect(body).toContain('font-size: 0.6875rem')
     expect(body).toContain('color: var(--success)')
     expect(bodyOf('.hero__status-dot')).toContain('background: var(--success)')
   })
