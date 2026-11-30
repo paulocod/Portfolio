@@ -19,6 +19,7 @@ interface Workflow {
   on: { push?: { branches?: string[] }; pull_request?: { branches?: string[] } | null }
   env?: Record<string, string>
   concurrency?: { group?: string; 'cancel-in-progress'?: boolean }
+  permissions?: Record<string, string>
   jobs: Record<string, Job>
 }
 
@@ -116,6 +117,12 @@ describe.each([
 
   it('o grupo leva o nome do workflow, para um não cancelar o outro', () => {
     expect(workflow.concurrency?.group).toContain('github.workflow')
+  })
+})
+
+describe('ci.yml: permissões', () => {
+  it('o token só lê o conteúdo', () => {
+    expect(ci.permissions).toEqual({ contents: 'read' })
   })
 })
 
