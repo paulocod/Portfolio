@@ -524,10 +524,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.case-pager__link:first-child {
-  border-right: 1px solid var(--divider);
-}
-
 .case-pager__link {
   display: flex;
   flex-direction: column;
@@ -535,6 +531,10 @@
   padding: 20px 0;
   color: var(--text);
   text-decoration: none;
+}
+
+.case-pager__link:first-child {
+  border-right: 1px solid var(--divider);
 }
 
 .case-pager__link--next {

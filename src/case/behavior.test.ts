@@ -27,7 +27,7 @@ describe('Disclosure', () => {
   it('abre também ao clicar no item do índice que já está no hash, quando o hashchange não dispara', () => {
     expect(source).toContain("document.addEventListener('click', onClick)")
     expect(source).toContain("document.removeEventListener('click', onClick)")
-    expect(source).toContain('closest(`a[href="#${id}"]`)')
+    expect(source).toContain('closest(`a[href="#$' + '{id}"]`)')
   })
 
   it('o ícone é decorativo e o nome do botão é o rótulo da parte', () => {
