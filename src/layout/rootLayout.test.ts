@@ -87,6 +87,32 @@ describe('cortina de página', () => {
   })
 })
 
+describe('estilos globais', () => {
+  it('o layout carrega os estilos do reveal depois dos tokens e do layout', () => {
+    const tokens = layout.indexOf("'../../styles/tokens.css'")
+    const shell = layout.indexOf("'../../layout/layout.css'")
+    const reveal = layout.indexOf("'../../reveal/reveal.css'")
+    expect(reveal).toBeGreaterThan(shell)
+    expect(shell).toBeGreaterThan(tokens)
+  })
+})
+
+describe('scripts do head', () => {
+  it('o mesmo script inline leva o tema e a classe js, dentro do head e antes do body', () => {
+    expect(layout).toContain("from '@/reveal/boot'")
+    const script = layout.indexOf('__html: ')
+    expect(script).toBeGreaterThan(layout.indexOf('<head>'))
+    expect(script).toBeLessThan(layout.indexOf('</head>'))
+    expect(layout.slice(script, layout.indexOf('}}', script))).toMatch(
+      /themeBootScript[\s\S]*revealBootScript/,
+    )
+  })
+
+  it('só há uma tag script no layout', () => {
+    expect(layout.toLowerCase().split('<script').length - 1).toBe(1)
+  })
+})
+
 describe('colisão com o Tailwind', () => {
   it('nenhum componente usa a classe container do Tailwind', () => {
     for (const path of sources) {
