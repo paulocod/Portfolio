@@ -1,4 +1,5 @@
 export type TransitionSteps = {
+  begin?: () => void
   enter: () => Promise<void>
   navigate: () => Promise<void>
   exit: () => Promise<void>
@@ -22,6 +23,7 @@ export const createTransitionRunner = (steps: TransitionSteps) => {
       setBusy(true)
       let arrived = false
       try {
+        steps.begin?.()
         await steps.enter()
         await steps.navigate()
         steps.scrollToTop()

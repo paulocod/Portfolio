@@ -20,6 +20,7 @@ const setup = (overrides: Partial<Parameters<typeof createTransitionRunner>[0]> 
     exit: async () => void calls.push('exit'),
     scrollToTop: () => void calls.push('scrollToTop'),
     focusMain: () => void calls.push('focusMain'),
+    begin: () => void calls.push('begin'),
     onBusy: (busy: boolean) => void busyStates.push(busy),
     ...overrides,
   }
@@ -30,7 +31,7 @@ describe('sequência da transição', () => {
   it('cobre, navega, volta ao topo, descobre e só então leva o foco ao main', async () => {
     const { runner, calls } = setup()
     expect(await runner.run()).toBe(true)
-    expect(calls).toEqual(['enter', 'navigate', 'scrollToTop', 'exit', 'focusMain'])
+    expect(calls).toEqual(['begin', 'enter', 'navigate', 'scrollToTop', 'exit', 'focusMain'])
   })
 
   it('só navega depois de a cortina cobrir a tela', async () => {
@@ -43,10 +44,10 @@ describe('sequência da transição', () => {
     })
     const running = runner.run()
     await Promise.resolve()
-    expect(calls).toEqual(['enter'])
+    expect(calls).toEqual(['begin', 'enter'])
     entering.resolve()
     await running
-    expect(calls[1]).toBe('navigate')
+    expect(calls[2]).toBe('navigate')
   })
 
   it('só descobre depois de a página nova estar pronta', async () => {
@@ -59,10 +60,10 @@ describe('sequência da transição', () => {
     })
     const running = runner.run()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(calls).toEqual(['enter', 'navigate'])
+    expect(calls).toEqual(['begin', 'enter', 'navigate'])
     ready.resolve()
     await running
-    expect(calls).toEqual(['enter', 'navigate', 'scrollToTop', 'exit', 'focusMain'])
+    expect(calls).toEqual(['begin', 'enter', 'navigate', 'scrollToTop', 'exit', 'focusMain'])
   })
 })
 
@@ -125,7 +126,7 @@ describe('falha na navegação', () => {
       },
     })
     expect(await runner.run()).toBe(false)
-    expect(calls).toEqual(['enter', 'exit'])
+    expect(calls).toEqual(['begin', 'enter', 'exit'])
     expect(runner.isBusy()).toBe(false)
     expect(busyStates).toEqual([true, false])
   })
@@ -161,5 +162,32 @@ describe('falha na navegação', () => {
     expect(await runner.run()).toBe(false)
     expect(runner.isBusy()).toBe(false)
     expect(calls).not.toContain('focusMain')
+  })
+
+  it('o begin roda antes de a cortina começar, para a busca da página correr junto', async () => {
+    const order: string[] = []
+    const { runner } = setup({
+      begin: () => void order.push('begin'),
+      enter: async () => void order.push('enter'),
+    })
+    await runner.run()
+    expect(order).toEqual(['begin', 'enter'])
+  })
+
+  it('sem begin a sequência segue igual', async () => {
+    const { runner, calls } = setup({ begin: undefined })
+    expect(await runner.run()).toBe(true)
+    expect(calls).toEqual(['enter', 'navigate', 'scrollToTop', 'exit', 'focusMain'])
+  })
+
+  it('falha no begin libera a trava e descobre a tela', async () => {
+    const { runner, calls } = setup({
+      begin: () => {
+        throw new Error('prefetch')
+      },
+    })
+    expect(await runner.run()).toBe(false)
+    expect(calls).toEqual(['exit'])
+    expect(runner.isBusy()).toBe(false)
   })
 })
