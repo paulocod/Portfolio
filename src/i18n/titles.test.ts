@@ -11,40 +11,42 @@ describe('títulos por página', () => {
   it.each(LOCALES)(
     'em %s, cada página tem um título próprio, com o nome no fim ou no começo',
     (locale) => {
-      const titles = TITLE_KEYS.map((key) => pageTitle(locale, key, { slug: CASE_SLUGS[0] }))
+      const titles = TITLE_KEYS.map((key) =>
+        pageTitle(locale, key === 'case' ? { key, slug: CASE_SLUGS[0] } : { key }),
+      )
       expect(new Set(titles).size).toBe(titles.length)
       for (const title of titles) expect(title).toContain('Paulo Campos')
     },
   )
 
   it('em português, nomeia cada página', () => {
-    expect(pageTitle('pt', 'home')).toBe('Paulo Campos · Engenheiro de software backend')
-    expect(pageTitle('pt', 'about')).toBe('Sobre · Paulo Campos')
-    expect(pageTitle('pt', 'projects')).toBe('Projetos · Paulo Campos')
-    expect(pageTitle('pt', 'experience')).toBe('Experiência · Paulo Campos')
-    expect(pageTitle('pt', 'lab')).toBe('Escrita e Lab · Paulo Campos')
-    expect(pageTitle('pt', 'contact')).toBe('Contato · Paulo Campos')
-    expect(pageTitle('pt', 'notFound')).toBe('Página não encontrada · Paulo Campos')
+    expect(pageTitle('pt', { key: 'home' })).toBe('Paulo Campos · Engenheiro de software backend')
+    expect(pageTitle('pt', { key: 'about' })).toBe('Sobre · Paulo Campos')
+    expect(pageTitle('pt', { key: 'projects' })).toBe('Projetos · Paulo Campos')
+    expect(pageTitle('pt', { key: 'experience' })).toBe('Experiência · Paulo Campos')
+    expect(pageTitle('pt', { key: 'lab' })).toBe('Escrita e Lab · Paulo Campos')
+    expect(pageTitle('pt', { key: 'contact' })).toBe('Contato · Paulo Campos')
+    expect(pageTitle('pt', { key: 'notFound' })).toBe('Página não encontrada · Paulo Campos')
   })
 
   it('em inglês, os mesmos títulos traduzidos', () => {
-    expect(pageTitle('en', 'home')).toBe('Paulo Campos · Backend software engineer')
-    expect(pageTitle('en', 'about')).toBe('About · Paulo Campos')
-    expect(pageTitle('en', 'projects')).toBe('Projects · Paulo Campos')
-    expect(pageTitle('en', 'experience')).toBe('Experience · Paulo Campos')
-    expect(pageTitle('en', 'lab')).toBe('Writing and Lab · Paulo Campos')
-    expect(pageTitle('en', 'contact')).toBe('Contact · Paulo Campos')
-    expect(pageTitle('en', 'notFound')).toBe('Page not found · Paulo Campos')
+    expect(pageTitle('en', { key: 'home' })).toBe('Paulo Campos · Backend software engineer')
+    expect(pageTitle('en', { key: 'about' })).toBe('About · Paulo Campos')
+    expect(pageTitle('en', { key: 'projects' })).toBe('Projects · Paulo Campos')
+    expect(pageTitle('en', { key: 'experience' })).toBe('Experience · Paulo Campos')
+    expect(pageTitle('en', { key: 'lab' })).toBe('Writing and Lab · Paulo Campos')
+    expect(pageTitle('en', { key: 'contact' })).toBe('Contact · Paulo Campos')
+    expect(pageTitle('en', { key: 'notFound' })).toBe('Page not found · Paulo Campos')
   })
 
   it('o estudo de caso leva o nome do projeto e cada caso tem o seu', () => {
-    expect(pageTitle('pt', 'case', { slug: 'rede-de-maquinas' })).toBe(
+    expect(pageTitle('pt', { key: 'case', slug: 'rede-de-maquinas' })).toBe(
       'Rede de máquinas conectadas · Projetos · Paulo Campos',
     )
-    expect(pageTitle('en', 'case', { slug: 'rede-de-maquinas' })).toMatch(
+    expect(pageTitle('en', { key: 'case', slug: 'rede-de-maquinas' })).toMatch(
       /^.+ · Projects · Paulo Campos$/,
     )
-    const titles = CASE_SLUGS.map((slug) => pageTitle('pt', 'case', { slug }))
+    const titles = CASE_SLUGS.map((slug) => pageTitle('pt', { key: 'case', slug }))
     expect(new Set(titles).size).toBe(CASE_SLUGS.length)
   })
 
@@ -71,10 +73,5 @@ describe('localizedMetadata com título', () => {
       slug: 'rede-de-maquinas',
     })
     expect(metadata.title).toBe('Rede de máquinas conectadas · Projetos · Paulo Campos')
-  })
-
-  it('sem título, só o canonical, como antes', async () => {
-    const metadata = await localizedMetadata(params('pt'))
-    expect(metadata.title).toBeUndefined()
   })
 })

@@ -534,6 +534,7 @@
   }
 
   .contact-cta__action {
+    flex-shrink: 8;
     align-items: flex-start;
   }
 

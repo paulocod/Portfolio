@@ -47,18 +47,18 @@ describe('localizedMetadata', () => {
   const params = (locale: string) => Promise.resolve({ locale })
 
   it.each(['en', 'pt'] as const)('a página em %s declara o próprio canonical', async (locale) => {
-    const metadata = await localizedMetadata(params(locale))
+    const metadata = await localizedMetadata(params(locale), '', { key: 'home' })
     expect(metadata.alternates?.canonical).toBe(`${siteUrl.replace(/\/+$/, '')}/${locale}`)
   })
 
   it('mantém o caminho da página', async () => {
-    const metadata = await localizedMetadata(params('pt'), '/projetos')
+    const metadata = await localizedMetadata(params('pt'), '/projetos', { key: 'projects' })
     expect(metadata.alternates?.canonical).toMatch(/\/pt\/projetos$/)
     expect(metadata.alternates?.languages).toHaveProperty('x-default')
   })
 
   it('responde 404 para idioma inválido', async () => {
-    await expect(localizedMetadata(params('xx'))).rejects.toMatchObject({
+    await expect(localizedMetadata(params('xx'), '', { key: 'home' })).rejects.toMatchObject({
       digest: expect.stringContaining('404'),
     })
   })

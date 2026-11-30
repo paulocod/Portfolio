@@ -16,21 +16,14 @@ export const TITLE_KEYS = [
 
 export type TitleKey = (typeof TITLE_KEYS)[number]
 
-export interface TitleSpec {
-  key: TitleKey
-  slug?: string
-}
+export type TitleSpec = { key: Exclude<TitleKey, 'case'> } | { key: 'case'; slug: string }
 
 const catalogs = { pt, en }
 
-export const pageTitle = (
-  locale: Locale,
-  key: TitleKey,
-  options: { slug?: string } = {},
-): string => {
+export const pageTitle = (locale: Locale, spec: TitleSpec): string => {
   const messages = catalogs[locale]
   const titles = createTranslator({ locale, messages, namespace: 'Titles' })
-  if (key !== 'case') return titles(key)
+  if (spec.key !== 'case') return titles(spec.key)
   const projects = createTranslator({ locale, messages, namespace: 'Projects.Items' })
-  return titles('case', { project: projects(`${options.slug}.title` as never) })
+  return titles('case', { project: projects(`${spec.slug}.title` as never) })
 }

@@ -248,4 +248,8 @@ describe('espaçamento de texto do usuário no bloco final', () => {
     expect(bodyOf('.contact-cta__copy')).toMatch(/min-width:\s*0/)
     expect(bodyOf('.contact-cta__title')).toContain('overflow-wrap: anywhere')
   })
+
+  it('no desktop, quem encolhe primeiro é a coluna da ação, para a palavra do título não se partir sem necessidade', () => {
+    expect(bodyOf('.contact-cta__action', DESKTOP)).toContain('flex-shrink: 8')
+  })
 })

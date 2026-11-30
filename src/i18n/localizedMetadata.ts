@@ -7,10 +7,9 @@ import { pageTitle, type TitleSpec } from './titles'
 export const localizedMetadata = async (
   params: Promise<{ locale: string }>,
   path = '',
-  title?: TitleSpec,
+  title: TitleSpec,
 ): Promise<Metadata> => {
   const locale = requireLocale((await params).locale)
   const alternates = buildAlternates(siteUrl, locale, path)
-  if (!title) return { alternates }
-  return { title: pageTitle(locale, title.key, { slug: title.slug }), alternates }
+  return { title: pageTitle(locale, title), alternates }
 }
