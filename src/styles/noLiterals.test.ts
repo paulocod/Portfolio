@@ -10,7 +10,6 @@ const LEGACY = [
   'src/app/[locale]/not-found.tsx',
   'src/components/ProjectCard.tsx',
   'src/components/Projects.tsx',
-  'src/components/ScrollToTopButton.tsx',
   'src/components/sections/AboutSection.tsx',
   'src/components/sections/ContactSection.tsx',
   'src/components/sections/HomeSection.tsx',

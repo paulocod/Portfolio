@@ -7,8 +7,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import ScrollToTopClient from '@/components/ScrollToTopClient'
 import { requireLocale } from '@/i18n/requireLocale'
+import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
 import { themeBootScript } from '@/theme/theme'
@@ -108,7 +108,7 @@ export default async function RootLayout({
           <SiteFooter locale={locale} />
           <Analytics />
           <SpeedInsights />
-          <ScrollToTopClient />
+          <ScrollToTop />
         </NextIntlClientProvider>
       </body>
     </html>
