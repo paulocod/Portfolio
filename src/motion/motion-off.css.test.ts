@@ -44,14 +44,21 @@ describe('regra global do botão de parar as animações', () => {
 })
 
 describe('revelações de título com o botão ligado', () => {
+  it('a classe js e o atributo ficam no mesmo elemento, o html, e não em ancestral e descendente', () => {
+    expect(reveal).not.toContain(`${ATTR} .js `)
+    expect(readFileSync('src/reveal/boot.ts', 'utf8')).toContain(
+      "documentElement.classList.add('js')",
+    )
+  })
+
   it('o título pendente fica visível e sem deslocamento, como com a preferência do sistema', () => {
-    expect(bodyIn(reveal, `${ATTR} .js .reveal-title[data-state="pending"]`)).toContain(
+    expect(bodyIn(reveal, `${ATTR}.js .reveal-title[data-state="pending"]`)).toContain(
       'visibility: visible',
     )
     expect(bodyIn(reveal, `${ATTR} .reveal-title[data-state] .reveal-title__line`)).toContain(
       'transform: none',
     )
-    const head = bodyIn(reveal, `${ATTR} .js .section-head[data-state] .section-head__line`)
+    const head = bodyIn(reveal, `${ATTR}.js .section-head[data-state] .section-head__line`)
     expect(head).toContain('transform: none')
     expect(head).toContain('clip-path: none')
   })
