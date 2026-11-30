@@ -35,6 +35,7 @@ const AboutSection: React.FC<Props> = ({ t }) => {
             src="/imgs/profile-pic-sm.jpeg"
             alt="Foto de Paulo Campos"
             fill
+            sizes="(min-width: 1280px) 512px, (min-width: 768px) 448px, 320px"
             className="object-cover"
             style={{ objectPosition: 'center top' }}
             priority
