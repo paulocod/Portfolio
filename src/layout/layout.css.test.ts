@@ -52,6 +52,24 @@ describe('nomes de classe', () => {
   })
 })
 
+describe('espaço antes dos ícones de seta', () => {
+  it.each(['.site-cta', '.site-footer__link'])(
+    '%s separa o texto da seta com gap, porque o espaço final de um item flex colapsa',
+    (selector) => {
+      expect(bodiesOf(selector)).toMatch(/\bgap:/)
+    },
+  )
+})
+
+describe('fonte do corpo', () => {
+  it.each(['.site-header', '.site-footer'])(
+    '%s usa a fonte de corpo dos tokens, e não a do site antigo',
+    (selector) => {
+      expect(bodiesOf(selector)).toContain('font-family: var(--font-body)')
+    },
+  )
+})
+
 describe('alvos de toque de pelo menos 44 px', () => {
   it.each([
     '.site-logo',
