@@ -3,9 +3,14 @@
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero-story {
+    background: var(--bg);
+  }
+
   .hero-story .hero {
     position: sticky;
     top: 0;
+    min-height: 100svh;
   }
 
   .hero-story__track {

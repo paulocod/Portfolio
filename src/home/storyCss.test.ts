@@ -31,6 +31,11 @@ describe('trecho preso do hero', () => {
     expect(bodyOf('.hero-story__track', pinned)).toContain('height: 100svh')
   })
 
+  it('o hero preso ocupa 100% da altura da tela e o invólucro pinta o fundo do tema, sem vão escuro', () => {
+    expect(bodyOf('.hero-story .hero', pinned)).toContain('min-height: 100svh')
+    expect(bodyOf('.hero-story', pinned)).toContain('background: var(--bg)')
+  })
+
   it('o título sobe com a variável de scroll e só no trecho preso', () => {
     expect(bodyOf('.hero-story .hero__title', pinned)).toMatch(
       /transform:\s*translateY\(calc\(var\(--story,\s*0\)\s*\*\s*-\d+px\)\)/,
