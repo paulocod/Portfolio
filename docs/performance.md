@@ -66,10 +66,50 @@ Dados brutos, versionados em `docs/perf/`: `2026-11-30-linha-de-base.json` (a ta
 
 ## O que a linha de base mostrou
 
-1. **CLS de `/pt/contato` no mobile: 0,0558, de 17 a 186 vezes o das outras páginas no mobile (0,0003 a 0,0032).** Um deslocamento de 0,0557 aos 2,5 s, nos canais de contato, no texto de abertura e no rodapé (`docs/perf/2026-11-30-contato-mobile.json`). Numa medição avulsa, não versionada, as fontes (JetBrains Mono, Space Mono, Space Grotesk e Inter) terminaram de carregar aos 1,9 s. Hipótese: troca da fonte de reserva pela fonte final, já que três delas têm `preload: false` em `src/app/[locale]/layout.tsx`. Para validar: carregar as fontes com preload ou reservar as métricas da fonte e ver o deslocamento sumir. Fica para a #67.
-2. **CLS de `/pt` no desktop com as animações paradas: de 0,0469 a 0,0506, contra 0,0027 com animações.** Era o item que a #107 deixou para esta issue. Um deslocamento aos 383 ms, no contorno do título do hero, na faixa de palavras, no menu e no botão magnético (`docs/perf/2026-11-30-home-desktop-animacoes-paradas.json`); os valores de 0,0469 a 0,0506 vêm de 3 rodadas, e o arquivo versionado tem uma. Hipótese: o servidor sempre responde com o movimento completo e, ao hidratar, o cliente descobre a escolha guardada e troca a estrutura desses componentes (título dividido em linhas, botão magnético), o que muda a altura. Vale também para quem tem `prefers-reduced-motion`, por dedução do código: o script não emula essa preferência e isso não foi medido. Para validar: renderizar os componentes com a mesma geometria nos dois estados e conferir que o CLS volta a cerca de 0,003. Sem issue ainda.
-3. **FCP da 404 no mobile: 1840 ms, contra 610 a 660 ms nas outras páginas** (no desktop, 400 ms contra 170 a 210 ms). Consistente com a #66: o conteúdo da 404 chega por streaming e só aparece depois do JavaScript. Para validar: comparar com uma 404 renderizada no servidor (`global-not-found`).
+1. **CLS de `/pt/contato` no mobile: 0,0558, de 17 a 186 vezes o das outras páginas no mobile (0,0003 a 0,0032).** Um deslocamento de 0,0557 aos 2,5 s, nos canais de contato, no texto de abertura e no rodapé (`docs/perf/2026-11-30-contato-mobile.json`). Numa medição avulsa, não versionada, as fontes (JetBrains Mono, Space Mono, Space Grotesk e Inter) terminaram de carregar aos 1,9 s. Hipótese: troca da fonte de reserva pela fonte final. Confirmada e corrigida na #67: a causa é a troca da Space Grotesk dos títulos (seção "Fontes e imagens", abaixo).
+2. **CLS de `/pt` no desktop com as animações paradas: de 0,0469 a 0,0506, contra 0,0027 com animações.** Era o item que a #107 deixou para esta issue. Um deslocamento aos 383 ms, no contorno do título do hero, na faixa de palavras, no menu e no botão magnético (`docs/perf/2026-11-30-home-desktop-animacoes-paradas.json`); os valores de 0,0469 a 0,0506 vêm de 3 rodadas, e o arquivo versionado tem uma. Hipótese: o servidor sempre responde com o movimento completo e, ao hidratar, o cliente descobre a escolha guardada e troca a estrutura desses componentes (título dividido em linhas, botão magnético), o que muda a altura. Vale também para quem tem `prefers-reduced-motion`, por dedução do código: o script não emula essa preferência e isso não foi medido. Para validar: renderizar os componentes com a mesma geometria nos dois estados e conferir que o CLS volta a cerca de 0,003. Issue #111.
+3. **FCP da 404 no mobile: 1840 ms, contra 610 a 660 ms nas outras páginas** (no desktop, 400 ms contra 170 a 210 ms). Consistente com a #66: o conteúdo da 404 chega por streaming e só aparece depois do JavaScript. Para validar: comparar com uma 404 renderizada no servidor (`global-not-found`). Issue #112.
 4. **INP de `/pt/projetos` no mobile: 112 ms**, o maior da tabela, ainda abaixo de 200 ms. Causa não investigada.
+
+## Fontes e imagens (#67)
+
+Medido em 2026-11-30, no build de produção, com os mesmos perfis e as mesmas 9 páginas da linha de base (5 rodadas, mediana). Os dados brutos das três configurações comparadas estão em `docs/perf/2026-11-30-fontes-*.json`.
+
+### O que mudou
+
+- A JetBrains Mono, herdada do site antigo, saiu. Era a única fonte pré-carregada (40 KB em toda página) e só servia ao texto oculto "(abre em nova aba)", que herdava a fonte do `<html>`. O corpo agora usa a Inter, definida em `body` no `layout.css`.
+- Só a Space Grotesk, a fonte dos títulos, é pré-carregada. Space Mono e Inter ficam com `preload: false`.
+- Só os pesos usados: Space Grotesk 500 e 700 (o 400 nunca carregou), Space Mono 400 e 700, Inter 400 e 600 (o 500 nunca carregou; o 600 é o negrito do navegador na página de caso).
+- Todas com subset `latin` e `display: swap`.
+
+### Inspeção da rede, `/pt` no mobile
+
+|                       | Antes                        | Depois                      |
+| --------------------- | ---------------------------- | --------------------------- |
+| Arquivos de fonte     | 5                            | 4                           |
+| Bytes de fonte        | 130 248                      | 89 768 (−31%)               |
+| Fontes pré-carregadas | 1 (JetBrains Mono, 40 480 B) | 1 (Space Grotesk, 22 320 B) |
+| 404: bytes de fonte   | 203 240                      | 162 760                     |
+
+Faces que cada página carrega de fato: Inter 400 (todas; 600 só na página de caso), Space Grotesk 700 (todas) e 500 (home, contato, en), Space Mono 400 e 700 (todas), Rubik Glitch (só a 404). A conferência foi por `document.fonts` e pelas respostas de rede no Chromium; no navegador, a aba Rede filtrada por "Font" mostra o mesmo.
+
+### Quatro configurações comparadas
+
+| Configuração                                      | FCP mediano, mobile | FCP mediano, desktop | CLS de `/pt/contato`, mobile | Maior CLS nas outras páginas (sem a 404) |
+| ------------------------------------------------- | ------------------- | -------------------- | ---------------------------- | ---------------------------------------- |
+| Linha de base (só a JetBrains Mono pré-carregada) | 628 ms              | 180 ms               | 0,0558                       | 0,0033                                   |
+| Nenhuma fonte pré-carregada                       | 508 ms              | 160 ms               | 0,0558                       | 0,0044                                   |
+| **Só a Space Grotesk pré-carregada (escolhida)**  | **576 ms**          | **164 ms**           | **0,0000**                   | **0,0023**                               |
+| As três pré-carregadas                            | 748 ms              | 236 ms               | 0,0000                       | 0,0000                                   |
+
+A escolhida zera o CLS do `/pt/contato` e deixa o FCP 8% abaixo da linha de base no mobile. Pré-carregar as três zerava o CLS do mesmo jeito, mas custava 19% de FCP. Sem nenhuma pré-carregada o FCP é o menor, mas o salto de 0,0558 continua: a causa era a troca da Space Grotesk dos títulos, e não a falta de pré-carregamento das outras. O CLS da 404 não muda (0,0016 no mobile, 0,0044 no desktop). Os dois são "bom" em todas as páginas; a escolha mede o custo de cada opção.
+
+### Imagens e SVGs
+
+- As páginas novas não renderizam nenhuma imagem: nem `next/image` nem `<img>`. Não há `sizes`, `priority`, AVIF ou WebP a configurar.
+- Os arquivos que sobram em `public/` pertencem ao site antigo e só são usados por componentes antigos: `icons/` (21 SVGs, 592 KB), `profile-pic-lg.jpeg`, `profile-pic-sm.jpeg` e `grid-footer.svg`. Não entram no bundle do JavaScript, mas vão no deploy. A #74 remove os componentes e deve remover estes arquivos junto.
+- `imgs/grid-home.svg` é a única imagem em uso: aparece nos metadados de compartilhamento do layout e no `manifest.json`. Fica para a #71.
+- A Rubik Glitch da 404 pesa 73 KB (72 992 B) para renderizar só o numeral "404". Não foi alterada aqui.
 
 ## Speed Insights
 
