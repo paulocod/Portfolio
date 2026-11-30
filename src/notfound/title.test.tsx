@@ -7,7 +7,7 @@ import pt from '../messages/pt.json'
 const getLocale = vi.fn<() => Promise<string>>()
 
 vi.mock('next-intl/server', () => ({ getLocale: () => getLocale() }))
-vi.mock('./rubik', () => ({ rubikGlitch: { className: 'rubik' } }))
+vi.mock('@/notfound/rubik', () => ({ rubikGlitch: { className: 'rubik' } }))
 
 const { generateMetadata } = await import('../app/[locale]/not-found')
 const { default: NotFoundPage } = await import('./NotFoundPage')
@@ -22,7 +22,7 @@ const render = (locale: 'en' | 'pt') =>
   )
 
 describe('título da 404 dentro da página', () => {
-  it('a página leva o próprio título, que o React mantém no head depois da hidratação', () => {
+  it('a página leva o próprio título, junto do generateMetadata', () => {
     expect(render('pt')).toContain('<title>Página não encontrada · Paulo Campos</title>')
     expect(render('en')).toContain('<title>Page not found · Paulo Campos</title>')
   })

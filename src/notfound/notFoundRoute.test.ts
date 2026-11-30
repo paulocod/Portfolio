@@ -7,8 +7,8 @@ describe('not-found do idioma', () => {
   it('é de servidor, sem framer-motion, e usa a página nova com a fonte experimental', () => {
     expect(page).not.toContain("'use client'")
     expect(page).not.toContain('framer-motion')
-    expect(page).toContain("from '../../notfound/NotFoundPage'")
-    expect(page).toContain("from '../../notfound/rubik'")
+    expect(page).toContain("from '@/notfound/NotFoundPage'")
+    expect(page).toContain("from '@/notfound/rubik'")
     expect(page).toContain('numeralClassName={rubikGlitch.className}')
   })
 
