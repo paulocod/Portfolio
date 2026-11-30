@@ -110,7 +110,7 @@ describe('scripts do head', () => {
     expect(script).toBeGreaterThan(layout.indexOf('<head>'))
     expect(script).toBeLessThan(layout.indexOf('</head>'))
     expect(layout.slice(script, layout.indexOf('}}', script))).toMatch(
-      /themeBootScript[\s\S]*revealBootScript/,
+      /themeBootScript[\s\S]*revealBootScript[\s\S]*motionBootScript/,
     )
   })
 
