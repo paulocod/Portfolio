@@ -109,7 +109,7 @@ describe('scripts do head', () => {
   })
 
   it('só há uma tag script no layout', () => {
-    expect(layout.match(/<script[\s>]/g)).toHaveLength(1)
+    expect(layout.toLowerCase().split('<script').length - 1).toBe(1)
   })
 })
 
