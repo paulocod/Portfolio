@@ -69,7 +69,11 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
 
     const media = window.matchMedia(MENU_DESKTOP_QUERY)
     const onWide = () => {
-      if (media.matches) setOpen(false)
+      if (!media.matches) return
+      if (panel.current?.contains(document.activeElement)) {
+        document.querySelector<HTMLElement>('.site-header .site-logo')?.focus()
+      }
+      setOpen(false)
     }
 
     document.addEventListener('keydown', onKeyDown)
@@ -114,7 +118,12 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
           <circle cx="100" cy="100" r="96" />
         </svg>
         <div className="mobile-menu__bar">
-          <Link className="site-logo" href={`/${locale}`}>
+          <Link
+            className="site-logo"
+            prefetch={false}
+            href={`/${locale}`}
+            onClick={() => close(false)}
+          >
             <span className="site-logo__mark" aria-hidden="true" />
             {t('Home')}
           </Link>
@@ -138,6 +147,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
               prefetch={false}
               href={hrefFor(item.href)}
               aria-current={current(item.href)}
+              onClick={() => close(false)}
             >
               <span className="mobile-menu__number">{item.number}</span>{' '}
               <span className="mobile-menu__label">{t(`Nav.${item.key}`)}</span>
@@ -148,6 +158,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
             prefetch={false}
             href={localizedHref(locale, ctaItem.href)}
             aria-current={current(ctaItem.href)}
+            onClick={() => close(false)}
           >
             <span className="mobile-menu__number">{ctaItem.number}</span>{' '}
             <span className="mobile-menu__label">

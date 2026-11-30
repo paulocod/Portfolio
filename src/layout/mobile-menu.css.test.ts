@@ -5,7 +5,8 @@ const css = readFileSync('src/layout/mobile-menu.css', 'utf8')
 const layout = readFileSync('src/layout/layout.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
-const MOBILE_ONLY = '@media (max-width: 1023px)'
+const MOBILE_ONLY = '@media (max-width: 1023.98px)'
+const TALL = '@media (min-height: 790px)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
 const blockAfter = (source: string, query: string): string => {
@@ -50,8 +51,15 @@ describe('cabeçalho no mobile', () => {
     expect(mobile('.site-header .site-header__bar')).toMatch(/min-height:\s*62px/)
   })
 
-  it('o logo do cabeçalho tem 17 px no mobile', () => {
+  it('o logo do cabeçalho tem 17 px e 10 px entre a bolinha e o texto no mobile', () => {
     expect(mobile('.site-header .site-logo')).toContain('font-size: 1.0625rem')
+    expect(mobile('.site-header .site-logo')).toContain('gap: 10px')
+  })
+
+  it('o ícone do botão tem 22 px e traço de 1,5 como no artboard', () => {
+    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle svg')).toMatch(/width:\s*22px/)
+    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle svg')).toMatch(/height:\s*22px/)
+    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle__bar')).toContain('stroke-width: 1.5')
   })
 
   it('o botão de abrir tem 44 px, borda de 2 px e sem sombra, como no artboard', () => {
@@ -84,15 +92,18 @@ describe('painel aberto', () => {
     expect(baseOf('.mobile-menu__panel[hidden]')).toContain('display: none')
   })
 
-  it('o painel fica abaixo da cortina de página e do cursor', () => {
+  it('o painel fica acima do botão de topo e abaixo da cortina de página e do cursor, lidos do layout.css', () => {
+    const zOf = (selector: string) => Number(/z-index:\s*(\d+)/.exec(bodyIn(layout, selector))?.[1])
     const index = Number(/z-index:\s*(\d+)/.exec(baseOf('.mobile-menu__panel'))?.[1])
-    expect(index).toBeGreaterThan(40)
-    expect(index).toBeLessThan(9000)
+    expect(index).toBeGreaterThan(zOf('.scroll-top'))
+    expect(index).toBeLessThan(zOf('.page-curtain'))
+    expect(index).toBeLessThan(zOf('.cursor'))
   })
 
   it('a barra do painel tem 64 px, borda de 2 px e o botão de fechar de 44 px cheio', () => {
     expect(baseOf('.mobile-menu__bar')).toMatch(/height:\s*64px/)
     expect(baseOf('.mobile-menu__bar')).toMatch(/border-bottom:\s*2px solid var\(--border\)/)
+    expect(bodyIn(css, '.mobile-menu__bar .site-logo')).toMatch(/min-height:\s*44px/)
     const close = baseOf('.mobile-menu__close')
     expect(close).toMatch(/width:\s*44px/)
     expect(close).toMatch(/height:\s*44px/)
@@ -107,6 +118,8 @@ describe('painel aberto', () => {
     expect(baseOf('.mobile-menu__dots')).toContain('pointer-events: none')
     expect(baseOf('.mobile-menu__sun')).toContain('pointer-events: none')
     expect(baseOf('.mobile-menu__sun')).toMatch(/width:\s*260px/)
+    expect(baseOf('.mobile-menu__sun')).toContain('display: none')
+    expect(bodyIn(blockAfter(css, TALL), '.mobile-menu__sun')).toContain('display: block')
     expect(bodyIn(css, '.mobile-menu__sun circle')).toContain('fill: var(--accent)')
   })
 })
@@ -122,7 +135,7 @@ describe('itens do menu', () => {
     expect(baseOf('.mobile-menu__number')).toContain('font-size: 0.8125rem')
     expect(baseOf('.mobile-menu__number')).toContain('color: var(--accent-text)')
     const label = baseOf('.mobile-menu__label')
-    expect(label).toMatch(/font-size:\s*min\(2\.75rem,\s*11vw\)/)
+    expect(label).toMatch(/font-size:\s*min\(2\.75rem,\s*11.3vw\)/)
     expect(label).toContain('letter-spacing: -0.04em')
     expect(label).toContain('text-transform: uppercase')
   })
@@ -130,7 +143,7 @@ describe('itens do menu', () => {
   it('o título mais longo quebra em vez de vazar em 320 px', () => {
     expect(baseOf('.mobile-menu__label')).toContain('overflow-wrap: anywhere')
     expect(baseOf('.mobile-menu__label')).toMatch(/min-width:\s*0/)
-    expect(baseOf('.mobile-menu__label')).toMatch(/font-size:\s*min\(2\.75rem,\s*11vw\)/)
+    expect(baseOf('.mobile-menu__label')).toMatch(/font-size:\s*min\(2\.75rem,\s*11.3vw\)/)
   })
 
   it('a página atual fica em cinza, como a home no artboard', () => {
@@ -150,6 +163,10 @@ describe('itens do menu', () => {
     expect(baseOf('.mobile-menu__cta .mobile-menu__number')).toContain('color: var(--on-accent)')
   })
 
+  it('o anel de foco do contato usa a cor do texto escuro, que contrasta com o laranja', () => {
+    expect(baseOf('.mobile-menu__cta:focus-visible')).toContain('outline-color: var(--on-accent)')
+  })
+
   it('o foco por teclado tem anel de 3 px, por dentro para não cortar na borda do painel', () => {
     const ring = baseOf('.mobile-menu__link:focus-visible')
     expect(ring).toMatch(/outline:\s*3px solid var\(--focus\)/)
@@ -163,6 +180,7 @@ describe('rodapé do painel', () => {
     expect(footer).toMatch(/border-top:\s*2px solid var\(--border\)/)
     expect(footer).toContain('justify-content: space-between')
     expect(footer).toContain('padding: 16px')
+    expect(bodyIn(css, '.mobile-menu__footer .lang-switch')).toContain('font-size: 0.8125rem')
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-height:\s*44px/)
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-width:\s*44px/)
     const theme = bodyIn(css, '.mobile-menu__footer .theme-toggle')

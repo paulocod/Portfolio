@@ -62,8 +62,20 @@ describe('rolagem da página', () => {
 describe('links', () => {
   it('nenhum link do painel liga o prefetch, como o nav do desktop', () => {
     expect(source.match(/<Link\b/g)).toHaveLength(3)
-    expect(source.match(/prefetch=\{false\}/g)).toHaveLength(2)
-    expect(source).toContain('<Link className="site-logo" href={`/${locale}`}>')
+    expect(source.match(/prefetch=\{false\}/g)).toHaveLength(3)
+  })
+
+  it('tocar em qualquer link do painel fecha o menu sem mexer no foco, mesmo para a página atual', () => {
+    expect(source.match(/onClick=\{\(\) => close\(false\)\}/g)).toHaveLength(3)
+  })
+})
+
+describe('fechamento por redimensionamento', () => {
+  it('se o foco estava no painel, passa ao logo do cabeçalho, que continua visível', () => {
+    expect(source).toContain('panel.current?.contains(document.activeElement)')
+    expect(source).toContain(
+      "document.querySelector<HTMLElement>('.site-header .site-logo')?.focus()",
+    )
   })
 })
 
