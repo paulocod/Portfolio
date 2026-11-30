@@ -168,6 +168,16 @@ describe('botão de voltar ao topo', () => {
     expect(hidden).toContain('pointer-events: none')
   })
 
+  it('o rodapé reserva espaço na base para o botão não cobrir a faixa final', () => {
+    const footer = bodiesOf('.site-footer__bottom')
+    const reserved = /padding-bottom:\s*var\(--space-(\d+)\)/.exec(footer)
+    const bottom = /bottom:\s*var\(--space-(\d+)\)/.exec(body)
+    expect(reserved).not.toBeNull()
+    const { base } = readTokens()
+    const px = (token: string | undefined) => Number.parseInt(base[`space-${token}`] ?? '0', 10)
+    expect(px(reserved?.[1])).toBeGreaterThanOrEqual(px(bottom?.[1]) + 44)
+  })
+
   it('tem foco visível pelo token e respeita reduzir movimento', () => {
     expect(css).toMatch(/\.scroll-top:focus-visible[^{]*\{[^}]*3px solid var\(--focus\)/)
     const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
