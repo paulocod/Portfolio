@@ -87,6 +87,22 @@ describe('cortina de página', () => {
   })
 })
 
+describe('scripts do head', () => {
+  it('o mesmo script inline leva o tema e a classe js, dentro do head e antes do body', () => {
+    expect(layout).toContain("from '@/reveal/boot'")
+    const script = layout.indexOf('__html: ')
+    expect(script).toBeGreaterThan(layout.indexOf('<head>'))
+    expect(script).toBeLessThan(layout.indexOf('</head>'))
+    expect(layout.slice(script, layout.indexOf('}}', script))).toMatch(
+      /themeBootScript[\s\S]*revealBootScript/,
+    )
+  })
+
+  it('só há uma tag script no layout', () => {
+    expect(layout.match(/<script[\s>]/g)).toHaveLength(1)
+  })
+})
+
 describe('colisão com o Tailwind', () => {
   it('nenhum componente usa a classe container do Tailwind', () => {
     for (const path of sources) {

@@ -12,6 +12,7 @@ import Cursor from '@/layout/Cursor'
 import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
+import { revealBootScript } from '@/reveal/boot'
 import { themeBootScript } from '@/theme/theme'
 import PageCurtain from '@/transition/PageCurtain'
 import { siteUrl } from '@/utils/siteUrl'
@@ -93,7 +94,7 @@ export default async function RootLayout({
     >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeBootScript};${revealBootScript}` }} />
       </head>
       <body className="bg-zinc-900 text-zinc-50">
         <a className="site-skip-link" href="#main-content">
