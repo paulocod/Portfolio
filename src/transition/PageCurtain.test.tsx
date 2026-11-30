@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: () => {} }),
+  useRouter: () => ({ push: () => {}, prefetch: () => {} }),
   usePathname: () => '/pt',
 }))
 
@@ -34,6 +34,17 @@ describe('módulo', () => {
   it('escuta o clique no documento, em captura, para vir antes do Link do Next', () => {
     expect(source).toMatch(/document\.addEventListener\('click',\s*\w+,\s*true\)/)
     expect(source).toMatch(/document\.removeEventListener\('click',\s*\w+,\s*true\)/)
+  })
+
+  it('começa a buscar a página junto com a cortina, em vez de esperar ela cobrir', () => {
+    expect(source).toMatch(
+      /begin:\s*\(\)\s*=>\s*routerRef\.current\.prefetch\(targetRef\.current\)/,
+    )
+  })
+
+  it('promove a camada só enquanto anima e solta depois', () => {
+    expect(source).toContain("style.willChange = 'clip-path'")
+    expect(source).toContain("style.willChange = ''")
   })
 
   it('devolve o foco ao main do layout e volta ao topo', () => {

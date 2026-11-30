@@ -49,8 +49,10 @@ const PageCurtain = () => {
     }
 
     const runner = createTransitionRunner({
+      begin: () => routerRef.current.prefetch(targetRef.current),
       enter: async () => {
         overlay.style.visibility = 'visible'
+        overlay.style.willChange = 'clip-path'
         overlay.style.pointerEvents = 'auto'
         await play(curtainPlan(reducedRef.current).enter)
       },
@@ -70,6 +72,7 @@ const PageCurtain = () => {
         } finally {
           for (const animation of overlay.getAnimations?.() ?? []) animation.cancel()
           overlay.style.visibility = 'hidden'
+          overlay.style.willChange = ''
           overlay.style.pointerEvents = 'none'
         }
       },
