@@ -6,7 +6,7 @@ export const generateMetadata = ({
   params,
 }: {
   params: Promise<{ locale: string }>
-}): Promise<Metadata> => localizedMetadata(params, '/projetos')
+}): Promise<Metadata> => localizedMetadata(params, '/projetos', { key: 'projects' })
 
 export default function Projetos() {
   return <ProjectsPage />

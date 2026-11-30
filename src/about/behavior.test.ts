@@ -49,7 +49,7 @@ describe('rota /sobre', () => {
     const page = read(path)
     expect(page).not.toContain("'use client'")
     expect(page).toContain("from '@/about/AboutPage'")
-    expect(page).toContain("localizedMetadata(params, '/sobre')")
+    expect(page).toContain("localizedMetadata(params, '/sobre', { key: 'about' })")
     expect(page).toContain('<AboutPage />')
   })
 })

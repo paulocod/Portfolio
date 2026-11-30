@@ -68,7 +68,7 @@ describe('home', () => {
   const page = readFileSync('src/app/[locale]/page.tsx', 'utf8')
 
   it('usa localizedMetadata com os params da rota, sem idioma fixo', () => {
-    expect(page).toContain('localizedMetadata(params)')
+    expect(page).toContain("localizedMetadata(params, '', { key: 'home' })")
     expect(page).not.toContain('buildAlternates(')
   })
 })

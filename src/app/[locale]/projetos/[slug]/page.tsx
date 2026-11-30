@@ -9,7 +9,7 @@ type Params = Promise<{ locale: string; slug: string }>
 export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {
   const { slug } = await params
   if (!isCaseSlug(slug)) notFound()
-  return localizedMetadata(params, `/projetos/${slug}`)
+  return localizedMetadata(params, `/projetos/${slug}`, { key: 'case', slug })
 }
 
 export default async function Caso({ params }: { params: Params }) {

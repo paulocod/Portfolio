@@ -88,5 +88,6 @@ describe('rota', () => {
     expect(page).toContain('<CasePage slug={slug} />')
     expect(page).toContain('localizedMetadata(')
     expect(page).toContain('`/projetos/${')
+    expect(page).toContain("{ key: 'case', slug }")
   })
 })
