@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../motion/hooks'
+import './wireframe.css'
 import {
   advanceAngle,
   edgesPath,
