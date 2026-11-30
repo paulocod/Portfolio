@@ -1,0 +1,132 @@
+import { NextIntlClientProvider } from 'next-intl'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { visibleText } from '../layout/testHtml'
+import en from '../messages/en.json'
+import pt from '../messages/pt.json'
+import ContactPage from './ContactPage'
+
+const render = (locale: 'en' | 'pt') =>
+  renderToString(
+    <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
+      <ContactPage />
+    </NextIntlClientProvider>,
+  )
+
+const anchors = (html: string) =>
+  [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
+    attributes,
+    href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
+    text: visibleText(content.replace(/></g, '> <')),
+  }))
+
+describe('página de contato em português', () => {
+  const html = render('pt')
+
+  it('tem um h1 só, "Vamos conversar", com a segunda palavra em contorno, e o japonês marcado', () => {
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Vamos conversar')
+    expect(html).toContain('<span class="contact-hero__outline">conversar</span>')
+    expect(visibleText(html)).toContain('06 — Contato · 連絡')
+    expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
+  })
+
+  it('não tem formulário nesta fase', () => {
+    for (const tag of ['<form', '<input', '<textarea', '<select', 'type="submit"']) {
+      expect(html).not.toContain(tag)
+    }
+  })
+
+  it('o sol e o fundo pontilhado são decorativos', () => {
+    expect(html).toMatch(
+      /<svg[^>]*class="contact-hero__sun"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="contact-hero__sun"/,
+    )
+    expect(html).toMatch(/<div class="contact-hero__dots" aria-hidden="true">/)
+  })
+
+  it('lista os canais numa ul nomeada, com cinco linhas', () => {
+    expect(html).toMatch(/<ul class="contact-list" aria-label="Canais de contato">/)
+    expect(html.match(/<li class="contact-row/g)).toHaveLength(5)
+  })
+
+  it('e-mail é mailto, no mesmo contexto, com o nome "E-mail" e o endereço', () => {
+    const email = anchors(html).find((item) => item.href.startsWith('mailto:'))
+    expect(email?.text).toBe('E-mail paulo.campos.dev@gmail.com')
+    expect(email?.attributes).not.toContain('target=')
+  })
+
+  it('LinkedIn e GitHub abrem em nova aba com rel seguro e avisam quem usa leitor de tela', () => {
+    const links = anchors(html)
+    const linkedin = links.find((item) => item.href.includes('linkedin.com'))
+    const github = links.find((item) => item.href.includes('github.com'))
+    expect(linkedin?.text).toBe('LinkedIn /in/paulovcampos (abre em nova aba)')
+    expect(github?.text).toBe('GitHub github.com/paulocod (abre em nova aba)')
+    for (const link of [linkedin, github]) {
+      expect(link?.attributes).toContain('target="_blank"')
+      expect(link?.attributes).toContain('rel="noopener noreferrer"')
+    }
+  })
+
+  it('todo link externo tem rel seguro, e nenhum link tem href vazio nem "#"', () => {
+    for (const link of anchors(html)) {
+      expect(link.href).not.toBe('')
+      expect(link.href).not.toBe('#')
+      if (link.href.startsWith('https://')) {
+        expect(link.attributes).toContain('target="_blank"')
+        expect(link.attributes).toContain('rel="noopener noreferrer"')
+      }
+    }
+  })
+
+  it('as outras redes são três links, cada um com nome e aviso de nova aba', () => {
+    const names = anchors(html).filter((item) => item.attributes.includes('contact-row__chip'))
+    expect(names.map((item) => item.text)).toEqual([
+      'Medium ↗ (abre em nova aba)',
+      'DEV ↗ (abre em nova aba)',
+      'TabNews ↗ (abre em nova aba)',
+    ])
+  })
+
+  it('o currículo tem os dois PDFs para baixar, cada um no idioma do arquivo', () => {
+    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
+    expect(resumes.map((item) => item.href)).toEqual([
+      '/files/desenvolvedor.pdf',
+      '/files/software-engineer.pdf',
+    ])
+    expect(resumes[0].attributes).toContain('lang="pt"')
+    expect(resumes[1].attributes).toContain('lang="en"')
+    for (const resume of resumes) expect(resume.attributes).toContain('download=""')
+    expect(resumes.map((item) => item.text)).toEqual(['PDF em português ↓', 'PDF in English ↓'])
+  })
+
+  it('os rótulos das linhas são texto, na ordem do design', () => {
+    const labels = [...html.matchAll(/<span class="contact-row__label">([^<]*)<\/span>/g)].map(
+      (m) => m[1],
+    )
+    expect(labels).toEqual(['E-mail', 'LinkedIn', 'GitHub', 'Outras redes', 'Currículo'])
+  })
+
+  it('não declara landmarks próprios', () => {
+    for (const tag of ['<main', '<header', '<footer', '<nav']) expect(html).not.toContain(tag)
+  })
+})
+
+describe('página de contato em inglês', () => {
+  const html = render('en')
+
+  it('traduz textos e rótulos', () => {
+    const text = visibleText(html)
+    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Let’s talk')
+    expect(text).toContain('06 — Contact · 連絡')
+    expect(text).toContain('Other networks')
+    expect(text).toContain('Resume')
+    expect(text).toContain('PDF in Portuguese ↓')
+    expect(html).toMatch(/<ul class="contact-list" aria-label="Contact channels">/)
+  })
+})
+
+describe('mensagens', () => {
+  it('pt e en têm as mesmas chaves', () => {
+    expect(Object.keys(pt.Contact).sort()).toEqual(Object.keys(en.Contact).sort())
+  })
+})
