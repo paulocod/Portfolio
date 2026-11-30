@@ -32,6 +32,9 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+      - name: Tests
+        run: npm test
+
   build-test:
     name: Build Test
     runs-on: ubuntu-latest
