@@ -184,3 +184,44 @@ describe('botão de voltar ao topo', () => {
     expect(reduced).toContain('.scroll-top')
   })
 })
+
+describe('cursor', () => {
+  const ring = bodiesOf('.cursor')
+  const size = (selector: string) => {
+    const body = bodiesOf(selector)
+    return [/width:\s*(\d+)px/.exec(body)?.[1], /height:\s*(\d+)px/.exec(body)?.[1]]
+  }
+
+  it('o anel é de 24 px, o link cresce 1,5 vez e o view vira 64 px', () => {
+    expect(size('.cursor')).toEqual(['24', '24'])
+    expect(size('.cursor[data-mode="link"]')).toEqual(['36', '36'])
+    expect(size('.cursor[data-mode="view"]')).toEqual(['64', '64'])
+  })
+
+  it('segue o ponteiro com atraso de 120 ms e ease-out', () => {
+    expect(ring).toMatch(/transform\s+120ms ease-out/)
+  })
+
+  it('não captura o ponteiro e fica acima de tudo, inclusive do botão de subir', () => {
+    expect(ring).toContain('pointer-events: none')
+    const z = Number(/z-index:\s*(\d+)/.exec(ring)?.[1])
+    const top = Number(/z-index:\s*(\d+)/.exec(bodiesOf('.scroll-top'))?.[1])
+    expect(z).toBeGreaterThan(top)
+  })
+
+  it('usa só tokens: anel na cor do texto e disco accent com rótulo on-accent', () => {
+    expect(ring).toContain('border: 2px solid var(--text)')
+    const view = bodiesOf('.cursor[data-mode="view"]')
+    expect(view).toContain('background: var(--accent)')
+    expect(bodiesOf('.cursor__label')).toContain('color: var(--on-accent)')
+  })
+
+  it('escondido até o primeiro movimento', () => {
+    expect(bodiesOf('.cursor[data-visible="false"]')).toContain('opacity: 0')
+  })
+
+  it('o rótulo só aparece no modo view', () => {
+    expect(bodiesOf('.cursor__label')).toContain('opacity: 0')
+    expect(bodiesOf('.cursor[data-mode="view"] .cursor__label')).toContain('opacity: 1')
+  })
+})

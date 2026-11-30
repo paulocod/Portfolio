@@ -423,6 +423,61 @@
   visibility: hidden;
 }
 
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  transition:
+    transform 120ms ease-out,
+    width 200ms ease-out,
+    height 200ms ease-out,
+    margin 200ms ease-out,
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.cursor[data-visible="false"] {
+  opacity: 0;
+}
+
+.cursor[data-mode="link"] {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+}
+
+.cursor[data-mode="view"] {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--bg);
+  background: var(--accent);
+}
+
+.cursor__label {
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.cursor[data-mode="view"] .cursor__label {
+  opacity: 1;
+}
+
 .site-logo:focus-visible,
 .scroll-top:focus-visible,
 .site-nav__link:focus-visible,
@@ -456,7 +511,8 @@
 @media (prefers-reduced-motion: reduce) {
   .site-cta,
   .site-skip-link,
-  .scroll-top {
+  .scroll-top,
+  .cursor {
     transition: none;
   }
 
