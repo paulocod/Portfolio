@@ -31,8 +31,19 @@ describe('landmark do rodapé', () => {
     expect(render('en')).toMatch(/<nav\b[^>]*aria-label="Footer"/)
   })
 
-  it('usa o container e a grade de 12 colunas', () => {
-    expect(html).toMatch(/class="page-container grid-12 site-footer__main"/)
+  it('o conteúdo fica no contêiner, com a grade própria do rodapé', () => {
+    expect(html).toMatch(/class="page-container site-footer__main"/)
+    expect(html).not.toContain('grid-12')
+  })
+
+  it('a faixa final ocupa a largura toda e o texto fica no contêiner', () => {
+    expect(html).toMatch(
+      /<div class="site-footer__bottom"><div class="page-container site-footer__bottom-inner">/,
+    )
+  })
+
+  it('o texto do tema tem classe própria, para sumir no mobile', () => {
+    expect(html).toMatch(/<span class="site-footer__note">/)
   })
 })
 

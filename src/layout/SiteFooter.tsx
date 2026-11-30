@@ -22,7 +22,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
   return (
     <footer className="site-footer">
       <div className="site-footer__rule" />
-      <div className="page-container grid-12 site-footer__main">
+      <div className="page-container site-footer__main">
         <div className="site-footer__brand">
           <div className="site-footer__name">
             <span className="site-logo__mark" aria-hidden="true" />
@@ -109,10 +109,12 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           </svg>
         </div>
       </div>
-      <div className="page-container site-footer__bottom">
-        <span>{f('Rights')}</span>
-        <span>{f('Bilingual')}</span>
-        <span>{f('ThemeNote')}</span>
+      <div className="site-footer__bottom">
+        <div className="page-container site-footer__bottom-inner">
+          <span>{f('Rights')}</span>
+          <span>{f('Bilingual')}</span>
+          <span className="site-footer__note">{f('ThemeNote')}</span>
+        </div>
       </div>
     </footer>
   )

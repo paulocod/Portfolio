@@ -44,9 +44,25 @@ describe('mensagens do botão', () => {
 describe('estilo do botão', () => {
   const css = readFileSync('src/theme/theme-toggle.css', 'utf8')
 
-  it('tem alvo de toque de pelo menos 44 px', () => {
-    expect(css).toMatch(/min-width:\s*44px/)
-    expect(css).toMatch(/min-height:\s*44px/)
+  it('tem 32 por 28 px com ponteiro fino, como o design, e 44 px em tela de toque', () => {
+    const base = /\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(base).toMatch(/min-width:\s*32px/)
+    expect(base).toMatch(/min-height:\s*28px/)
+    const coarse =
+      /@media \(pointer: coarse\)\s*\{[\s\S]*?\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(coarse).toMatch(/min-width:\s*44px/)
+    expect(coarse).toMatch(/min-height:\s*44px/)
+  })
+
+  it('é quadrado, com borda de 2 px na cor da borda do tema, como o design', () => {
+    const base = /\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(base).toMatch(/border:\s*2px solid var\(--border\)/)
+    expect(base).not.toContain('border-radius')
+    expect(base).toContain('color: var(--text)')
+  })
+
+  it('o ícone tem 16 px', () => {
+    expect(css).toMatch(/\.theme-toggle svg\s*\{[^}]*width:\s*16px[^}]*height:\s*16px/)
   })
 
   it('tem foco visível, com a cor de foco do token', () => {
