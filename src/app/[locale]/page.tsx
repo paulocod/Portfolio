@@ -1,17 +1,12 @@
 import type { Metadata } from 'next'
-import { buildAlternates } from '@/i18n/alternates'
-import { requireLocale } from '@/i18n/requireLocale'
-import { siteUrl } from '@/utils/siteUrl'
+import { localizedMetadata } from '@/i18n/localizedMetadata'
 import HomeClient from '../../components/HomeClient'
 
-export async function generateMetadata({
+export const generateMetadata = ({
   params,
 }: {
   params: Promise<{ locale: string }>
-}): Promise<Metadata> {
-  const locale = requireLocale((await params).locale)
-  return { alternates: buildAlternates(siteUrl, locale) }
-}
+}): Promise<Metadata> => localizedMetadata(params)
 
 export default function Home() {
   return <HomeClient />

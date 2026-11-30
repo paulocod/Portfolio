@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { siteUrl } from '../utils/siteUrl'
 import { buildAlternates } from './alternates'
+import { localizedMetadata } from './localizedMetadata'
 import { routing } from './routing'
 
 const SITE = 'https://exemplo.dev'
@@ -41,10 +43,32 @@ describe('buildAlternates', () => {
   })
 })
 
-describe('páginas', () => {
-  it('a home declara os alternates da própria página', () => {
-    const page = readFileSync('src/app/[locale]/page.tsx', 'utf8')
-    expect(page).toContain('generateMetadata')
-    expect(page).toContain('buildAlternates(')
+describe('localizedMetadata', () => {
+  const params = (locale: string) => Promise.resolve({ locale })
+
+  it.each(['en', 'pt'] as const)('a página em %s declara o próprio canonical', async (locale) => {
+    const metadata = await localizedMetadata(params(locale))
+    expect(metadata.alternates?.canonical).toBe(`${siteUrl.replace(/\/+$/, '')}/${locale}`)
+  })
+
+  it('mantém o caminho da página', async () => {
+    const metadata = await localizedMetadata(params('pt'), '/projetos')
+    expect(metadata.alternates?.canonical).toMatch(/\/pt\/projetos$/)
+    expect(metadata.alternates?.languages).toHaveProperty('x-default')
+  })
+
+  it('responde 404 para idioma inválido', async () => {
+    await expect(localizedMetadata(params('xx'))).rejects.toMatchObject({
+      digest: expect.stringContaining('404'),
+    })
+  })
+})
+
+describe('home', () => {
+  const page = readFileSync('src/app/[locale]/page.tsx', 'utf8')
+
+  it('usa localizedMetadata com os params da rota, sem idioma fixo', () => {
+    expect(page).toContain('localizedMetadata(params)')
+    expect(page).not.toContain('buildAlternates(')
   })
 })
