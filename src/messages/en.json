@@ -64,6 +64,11 @@
   },
   "Home": {
     "HeroLead": "Backend software engineer and tech lead.",
-    "HeroSceneLabel": "Isometric scene: a computer, a tower and a cassette on a platform, with the sun behind."
+    "HeroSceneLabel": "Isometric scene: a computer, a tower and a cassette on a platform, with the sun behind.",
+    "HeroEyebrow": "01 — Home",
+    "HeroBody": "I build services, cloud and devices that stay up when traffic doubles, and I explain the decisions calmly.",
+    "HeroCtaProjects": "See projects",
+    "HeroCtaContact": "Talk to me",
+    "HeroStatus": "Open to conversations"
   }
 }
