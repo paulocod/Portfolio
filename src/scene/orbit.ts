@@ -1,0 +1,28 @@
+export interface Orbit {
+  yaw: number
+  pitch: number
+}
+
+export const MAX_ORBIT_DEG = 8
+
+export const ORBIT_EASE = 0.08
+
+const MAX_ORBIT_RAD = (MAX_ORBIT_DEG * Math.PI) / 180
+
+const SETTLE_EPSILON = 1e-4
+
+const clampUnit = (value: number) => Math.min(1, Math.max(-1, value))
+
+export const pointerToOrbit = (x: number, y: number): Orbit => ({
+  yaw: clampUnit(x) * MAX_ORBIT_RAD,
+  pitch: clampUnit(y) * MAX_ORBIT_RAD,
+})
+
+export const stepOrbit = (current: Orbit, target: Orbit, ease = ORBIT_EASE): Orbit => ({
+  yaw: current.yaw + (target.yaw - current.yaw) * ease,
+  pitch: current.pitch + (target.pitch - current.pitch) * ease,
+})
+
+export const isSettled = (current: Orbit, target: Orbit) =>
+  Math.abs(target.yaw - current.yaw) < SETTLE_EPSILON &&
+  Math.abs(target.pitch - current.pitch) < SETTLE_EPSILON
