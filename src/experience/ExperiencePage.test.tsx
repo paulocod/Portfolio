@@ -89,13 +89,32 @@ describe('página Experiência em português', () => {
     }
   })
 
+  it('a chave ResumeLabel, que ninguém usava, saiu', () => {
+    for (const messages of [pt, en])
+      expect(Object.keys(messages.Experience)).not.toContain('ResumeLabel')
+  })
+
   it('os rótulos são h3, para a hierarquia ficar h1, h2 (empresa) e h3', () => {
     const first = html.split(JOB)[1]
     expect(first.match(/<h3 class="experience-job__label"/g)).toHaveLength(3)
   })
 
-  it('o ano em contorno é decorativo para quem lê, porque o período já diz o tempo', () => {
-    expect(html.match(/<p class="experience-job__year" aria-hidden="true">/g)).toHaveLength(3)
+  it('o ano em contorno é lido, porque o período do cargo atual ("até hoje") não traz o ano', () => {
+    expect(html.match(/<p class="experience-job__year">/g)).toHaveLength(3)
+    expect(html).not.toContain('experience-job__year" aria-hidden')
+  })
+
+  it('todo cargo tem um ano, no ano em contorno ou no período', () => {
+    for (const messages of [pt, en]) {
+      for (const job of messages.Experience.Jobs) {
+        expect(`${job.year} ${job.period}`).toMatch(/\[AAAA\]|\d{4}/)
+        expect(job.year).toMatch(/\[AAAA\]|\d{4}/)
+      }
+    }
+  })
+
+  it('as contribuições existem no HTML de todos os cargos, em qualquer largura', () => {
+    expect(html.match(/<div class="experience-job__contribution">/g)).toHaveLength(3)
   })
 
   it('não declara landmarks próprios nem links vazios', () => {

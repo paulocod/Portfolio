@@ -52,7 +52,8 @@ describe('cabeçalho', () => {
     const title = bodyOf('.experience-hero__title')
     expect(title).toContain('letter-spacing: -0.06em')
     expect(title).toContain('line-height: 0.86')
-    expect(title).toMatch(/font-size:\s*min\(clamp\(3\.5rem,[^;]*9\.375rem\),\s*14vw\)/)
+    expect(title).toMatch(/font-size:\s*min\(clamp\(3\.5rem,[^;]*9\.375rem\),\s*14\.4vw\)/)
+    expect(title).toContain('calc(3.5rem + 94 * ((100vw - 390px) / 1050))')
     expect(title).toContain('overflow-wrap: anywhere')
     expect(bodyOf('.experience-hero__title', DESKTOP)).toContain('line-height: 0.82')
   })
@@ -76,6 +77,10 @@ describe('cabeçalho', () => {
     )
   })
 
+  it('o texto dos botões não quebra em duas linhas', () => {
+    expect(bodyOf('.experience-hero__button')).toContain('white-space: nowrap')
+  })
+
   it('o foco tem anel de 3 px e o hover só vale com hover', () => {
     expect(bodyOf('.experience-hero__button:focus-visible')).toMatch(
       /outline:\s*3px solid var\(--focus\)/,
@@ -96,6 +101,8 @@ describe('cargo', () => {
     expect(wide).toContain('grid-template-columns: 280px minmax(0, 1fr) 360px')
     expect(wide).toContain('column-gap: 40px')
     expect(wide).toContain('align-items: center')
+    expect(wide).not.toContain('flex: 1')
+    expect(wide).toContain('width: min(100% - 2 * var(--page-margin), 1280px)')
     expect(bodyOf('.experience-job')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
     expect(bodyOf('.experience-job', DESKTOP)).toContain('min-height: 398px')
   })
@@ -135,10 +142,19 @@ describe('cargo', () => {
     )
   })
 
-  it('as contribuições só aparecem no desktop, como no artboard mobile, e têm no máximo 54ch', () => {
-    expect(bodyOf('.experience-job__contribution')).toContain('display: none')
-    expect(bodyOf('.experience-job__contribution', DESKTOP)).toContain('display: block')
+  it('as contribuições aparecem em todas as larguras, com 14 px no mobile e 15 px no desktop, e no máximo 54ch', () => {
+    expect(bodyOf('.experience-job__contribution')).not.toContain('display: none')
     expect(bodyOf('.experience-job__contribution p')).toContain('max-width: 54ch')
+    expect(bodyOf('.experience-job__contribution p')).not.toContain('display: none')
+    expect(bodyOf('.experience-job__contribution p', DESKTOP)).not.toContain('display: none')
+    expect(bodyOf('.experience-job__contribution p')).toContain('font-size: 0.875rem')
+    expect(bodyOf('.experience-job__contribution p', DESKTOP)).toContain('font-size: 0.9375rem')
+  })
+
+  it('a linha do título e dos botões quebra em vez de apertar o título até partir a palavra', () => {
+    const row = bodyOf('.experience-hero__row', DESKTOP)
+    expect(row).toContain('flex-wrap: wrap')
+    expect(row).toContain('gap: 14px 24px')
   })
 
   it('o cartão de resultados é de superfície, com sombra dura de 5 px no mobile e 6 px no desktop', () => {

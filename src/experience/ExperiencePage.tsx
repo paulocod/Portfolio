@@ -61,9 +61,7 @@ const ExperiencePage = () => {
               aria-labelledby={`job-${index}-company`}
             >
               <div className="experience-job__head">
-                <p className="experience-job__year" aria-hidden="true">
-                  {job.year}
-                </p>
+                <p className="experience-job__year">{job.year}</p>
                 <p className="experience-job__period">{job.period}</p>
                 <h2 className="experience-job__company" id={`job-${index}-company`}>
                   {job.company}
