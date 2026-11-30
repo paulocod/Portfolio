@@ -18,6 +18,7 @@ export const PrimaryNav = ({ locale, pathname }: PrimaryNavProps) => {
         <Link
           key={item.key}
           className="site-nav__link"
+          prefetch={false}
           href={localizedHref(locale, item.href)}
           aria-current={current(item.href)}
         >
@@ -26,6 +27,7 @@ export const PrimaryNav = ({ locale, pathname }: PrimaryNavProps) => {
       ))}
       <Link
         className="site-cta"
+        prefetch={false}
         href={localizedHref(locale, ctaItem.href)}
         aria-current={current(ctaItem.href)}
       >

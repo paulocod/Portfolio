@@ -42,7 +42,11 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
             </li>
             {navItems.map((item) => (
               <li key={item.key}>
-                <Link className="site-footer__link" href={localizedHref(locale, item.href)}>
+                <Link
+                  className="site-footer__link"
+                  href={localizedHref(locale, item.href)}
+                  prefetch={false}
+                >
                   {item.number} {t(`Nav.${item.key}`)}
                 </Link>
               </li>
