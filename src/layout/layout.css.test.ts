@@ -404,3 +404,9 @@ describe('foco do seletor de idioma', () => {
     )
   })
 })
+
+describe('fonte do corpo da página', () => {
+  it('o texto sem família própria usa a fonte do corpo do design, não uma herdada do html', () => {
+    expect(baseOf('body')).toContain('font-family: var(--font-body)')
+  })
+})

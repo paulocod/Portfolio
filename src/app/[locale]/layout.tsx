@@ -7,7 +7,7 @@ import '../../motion/motion-off.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
+import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
@@ -21,16 +21,10 @@ import { themeBootScript } from '@/theme/theme'
 import PageCurtain from '@/transition/PageCurtain'
 import { siteUrl } from '@/utils/siteUrl'
 
-const jetBrains = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-})
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['500', '700'],
   display: 'swap',
-  preload: false,
   variable: '--font-space-grotesk',
 })
 
@@ -44,7 +38,7 @@ const spaceMono = Space_Mono({
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '600'],
   display: 'swap',
   preload: false,
   variable: '--font-inter',
@@ -89,7 +83,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className={`${jetBrains.className} ${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}
+      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}
       lang={locale}
       dir="ltr"
       data-theme="dark"

@@ -141,3 +141,38 @@ describe('componentes antigos substituídos', () => {
     for (const path of sources) expect(readFileSync(path, 'utf8'), path).not.toMatch(removed)
   })
 })
+
+describe('fontes do site', () => {
+  const block = (name: string) =>
+    new RegExp(`const ${name} = \\w+\\(\\{([\\s\\S]*?)\\}\\)`).exec(layout)?.[1] ?? ''
+
+  it('só as três famílias do design, sem a JetBrains Mono do site antigo', () => {
+    expect(layout).toContain("import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'")
+    expect(layout).not.toContain('JetBrains')
+    expect(layout).not.toContain('jetBrains')
+  })
+
+  it('o html leva só as variáveis das fontes, sem classe de fonte que carregue outra por padrão', () => {
+    expect(layout).toMatch(
+      /className=\{`\$\{spaceGrotesk\.variable\} \$\{spaceMono\.variable\} \$\{inter\.variable\}`\}/,
+    )
+    expect(layout).not.toContain('.className')
+  })
+
+  it.each([
+    ['spaceGrotesk', "['500', '700']"],
+    ['spaceMono', "['400', '700']"],
+    ['inter', "['400', '600']"],
+  ])('%s: subset latin, display swap e só os pesos usados', (name, weights) => {
+    const config = block(name)
+    expect(config).toContain("subsets: ['latin']")
+    expect(config).toContain("display: 'swap'")
+    expect(config).toContain(`weight: ${weights}`)
+  })
+
+  it('só a fonte dos títulos é pré-carregada: a troca dela era o salto de layout, e pré-carregar as três custava 30% de FCP sobre a escolhida', () => {
+    expect(block('spaceGrotesk')).not.toContain('preload')
+    expect(block('spaceMono')).toContain('preload: false')
+    expect(block('inter')).toContain('preload: false')
+  })
+})
