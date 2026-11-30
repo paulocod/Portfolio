@@ -38,6 +38,13 @@ describe('botão de voltar ao topo', () => {
     expect(source).not.toMatch(/\b(?:bg|text|ring)-(?:orange|white|zinc)/)
   })
 
+  it('a rolagem suave respeita o estado global de movimento, não só o sistema', () => {
+    const source = readFileSync('src/layout/ScrollToTop.tsx', 'utf8')
+    expect(source).toContain('useReducedMotion()')
+    expect(source).toContain('scrollBehavior(reducedMotion)')
+    expect(source).not.toContain('matchMedia')
+  })
+
   it('os componentes antigos foram removidos', () => {
     for (const path of [
       'src/components/ScrollToTopButton.tsx',

@@ -88,6 +88,14 @@ describe('título 3D', () => {
     expect(fallback).toContain('text-shadow: 6px 6px 0 var(--accent)')
     expect(fallback).toContain('transform: none')
   })
+
+  it('o botão de parar as animações dá o mesmo resultado que a preferência do sistema', () => {
+    const fallback = bodyOf('html[data-motion="reduced"] .case-hero__title')
+    expect(fallback).toContain('-webkit-text-stroke: 3px var(--text)')
+    expect(fallback).toContain('color: transparent')
+    expect(fallback).toContain('text-shadow: 6px 6px 0 var(--accent)')
+    expect(fallback).toContain('transform: none')
+  })
 })
 
 describe('ficha', () => {

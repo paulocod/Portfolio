@@ -13,6 +13,8 @@ const bodyOf = (selector: string, source: string): string =>
     .map((match) => match[2])
     .join('\n')
 
+const GUARD = 'html:not([data-motion="reduced"]) '
+
 const base = css.split('@media')[0]
 
 const pinned = css.split(MEDIA)[1] ?? ''
@@ -25,26 +27,26 @@ describe('trecho preso do hero', () => {
   })
 
   it('no desktop o hero fica preso no topo e o trilho tem 100% da altura da tela', () => {
-    expect(bodyOf('.hero-story .hero', pinned)).toMatch(/position:\s*sticky/)
-    expect(bodyOf('.hero-story .hero', pinned)).toMatch(/top:\s*0/)
-    expect(bodyOf('.hero-story__track', pinned)).toContain('display: block')
-    expect(bodyOf('.hero-story__track', pinned)).toContain('height: 100svh')
+    expect(bodyOf(`${GUARD}.hero-story .hero`, pinned)).toMatch(/position:\s*sticky/)
+    expect(bodyOf(`${GUARD}.hero-story .hero`, pinned)).toMatch(/top:\s*0/)
+    expect(bodyOf(`${GUARD}.hero-story__track`, pinned)).toContain('display: block')
+    expect(bodyOf(`${GUARD}.hero-story__track`, pinned)).toContain('height: 100svh')
   })
 
   it('o hero preso ocupa 100% da altura da tela e o invólucro pinta o fundo do tema, sem vão escuro', () => {
-    expect(bodyOf('.hero-story .hero', pinned)).toContain('min-height: 100svh')
-    expect(bodyOf('.hero-story', pinned)).toContain('background: var(--bg)')
+    expect(bodyOf(`${GUARD}.hero-story .hero`, pinned)).toContain('min-height: 100svh')
+    expect(bodyOf(`${GUARD}.hero-story`, pinned)).toContain('background: var(--bg)')
   })
 
   it('o título sobe com a variável de scroll e só no trecho preso', () => {
-    expect(bodyOf('.hero-story .hero__title', pinned)).toMatch(
+    expect(bodyOf(`${GUARD}.hero-story .hero__title`, pinned)).toMatch(
       /transform:\s*translateY\(calc\(var\(--story,\s*0\)\s*\*\s*-120px\)\)/,
     )
     expect(bodyOf('.hero-story .hero__title', base)).toBe('')
   })
 
   it('o título anima por transform, sem mexer em layout', () => {
-    expect(bodyOf('.hero-story .hero__title', pinned)).toContain('will-change: transform')
+    expect(bodyOf(`${GUARD}.hero-story .hero__title`, pinned)).toContain('will-change: transform')
   })
 
   it('só usa tokens e variáveis, sem cor fixa', () => {

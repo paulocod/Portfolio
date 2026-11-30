@@ -1,14 +1,16 @@
 'use client'
 
 import { type ReactNode, useEffect, useRef } from 'react'
-import { useMedia } from '../motion/hooks'
+import { useMedia, useReducedMotion } from '../motion/hooks'
 import { STORY_QUERY, storyProgress, storyStore } from './story'
 import './hero-story.css'
 
 const HeroStory = ({ children }: { children: ReactNode }) => {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
-  const pinned = useMedia(STORY_QUERY)
+  const wide = useMedia(STORY_QUERY)
+  const reduced = useReducedMotion()
+  const pinned = wide && !reduced
 
   useEffect(() => {
     const wrapper = wrapperRef.current
