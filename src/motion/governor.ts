@@ -23,6 +23,7 @@ export const createQualityGovernor = ({
 
   return {
     push(frameMs: number) {
+      if (!Number.isFinite(frameMs) || frameMs < 0) return
       samples.push(frameMs)
       if (samples.length < window) return
       const typical = median(samples)
