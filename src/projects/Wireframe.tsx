@@ -81,6 +81,7 @@ const Wireframe = () => {
       viewBox="0 0 96 96"
       aria-hidden="true"
       focusable="false"
+      tabIndex={-1}
     >
       <path ref={pathRef} d={edgesPath(STATIC_ANGLE)} />
     </svg>
