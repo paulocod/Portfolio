@@ -1,10 +1,3 @@
-import {
-  DevToLogo,
-  EnvelopeOpen,
-  LinkedinLogo,
-  MediumLogo,
-  TerminalWindow,
-} from '@phosphor-icons/react'
 import { contactLinks } from './contactLinks'
 
 export type ContactButton = {
@@ -40,13 +33,5 @@ const contactButtons: ContactButton[] = [
     name: 'TabNews',
   },
 ]
-
-export const contactIcons = {
-  LinkedinLogo,
-  EnvelopeOpen,
-  MediumLogo,
-  DevToLogo,
-  TerminalWindow,
-}
 
 export default contactButtons
