@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Hero from '@/home/Hero'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
 import HomeClient from '../../components/HomeClient'
 
@@ -9,5 +10,10 @@ export const generateMetadata = ({
 }): Promise<Metadata> => localizedMetadata(params)
 
 export default function Home() {
-  return <HomeClient />
+  return (
+    <>
+      <Hero />
+      <HomeClient />
+    </>
+  )
 }

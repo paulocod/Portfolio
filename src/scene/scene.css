@@ -1,0 +1,108 @@
+.iso-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 520;
+}
+
+.iso-stage__fallback {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--iso-appear, 0));
+}
+
+.iso-stage[data-plan="static"] .iso-stage__fallback {
+  opacity: 1;
+}
+
+.iso-stage__canvas {
+  position: absolute;
+  inset: 0;
+  opacity: var(--iso-appear, 0);
+  pointer-events: none;
+}
+
+.iso-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.iso-box {
+  stroke: var(--iso-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.iso-box--platform {
+  stroke: var(--iso-platform-stroke);
+  stroke-width: 1.5;
+}
+
+.iso-grid {
+  stroke: var(--iso-platform-stroke);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.iso-sun {
+  fill: var(--iso-sun);
+}
+
+.iso-screen {
+  fill: var(--iso-screen);
+  stroke: var(--iso-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.iso-screen-line {
+  fill: var(--iso-screen-line-on);
+}
+
+.iso-fill-graphite-top {
+  fill: var(--iso-graphite-top);
+}
+
+.iso-fill-graphite-left {
+  fill: var(--iso-graphite-left);
+}
+
+.iso-fill-graphite-right {
+  fill: var(--iso-graphite-right);
+}
+
+.iso-fill-orange-top {
+  fill: var(--iso-orange-top);
+}
+
+.iso-fill-orange-left {
+  fill: var(--iso-orange-left);
+}
+
+.iso-fill-orange-right {
+  fill: var(--iso-orange-right);
+}
+
+.iso-fill-offwhite-top {
+  fill: var(--iso-offwhite-top);
+}
+
+.iso-fill-offwhite-left {
+  fill: var(--iso-offwhite-left);
+}
+
+.iso-fill-offwhite-right {
+  fill: var(--iso-offwhite-right);
+}
+
+.iso-fill-platform-top {
+  fill: var(--iso-platform-top);
+}
+
+.iso-fill-platform-left {
+  fill: var(--iso-platform-left);
+}
+
+.iso-fill-platform-right {
+  fill: var(--iso-platform-right);
+}

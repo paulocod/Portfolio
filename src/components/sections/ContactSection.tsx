@@ -32,6 +32,7 @@ const ContactSection: React.FC<Props> = ({ t, contactButtons }) => (
         alt="grid image"
         className="object-cover"
         fill
+        sizes="100vw"
         aria-hidden="true"
         role="presentation"
       />

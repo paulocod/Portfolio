@@ -39,6 +39,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           src={project.image}
           alt={`Imagem do projeto: ${project.title} - Clique para ver no GitHub`}
           fill
+          sizes="(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw"
           className="rounded-t-lg md:rounded-l-lg md:rounded-t-none object-cover"
         />
       </div>

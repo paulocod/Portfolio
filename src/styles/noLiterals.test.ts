@@ -12,7 +12,6 @@ const LEGACY = [
   'src/components/Projects.tsx',
   'src/components/sections/AboutSection.tsx',
   'src/components/sections/ContactSection.tsx',
-  'src/components/sections/HomeSection.tsx',
   'src/components/sections/SkillsSection.tsx',
 ]
 

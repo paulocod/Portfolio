@@ -57,6 +57,24 @@
   --lh-caption: 1.4;
   --fw-caption: 400;
   --ls-caption: 0.04em;
+  --iso-graphite-top: #4b5156;
+  --iso-graphite-left: #353a3e;
+  --iso-graphite-right: #2a2e31;
+  --iso-orange-top: #ff4d00;
+  --iso-orange-left: #d63f00;
+  --iso-orange-right: #a83000;
+  --iso-offwhite-top: #f0eee9;
+  --iso-offwhite-left: #cfccc5;
+  --iso-offwhite-right: #a9a69f;
+  --iso-platform-top: #202326;
+  --iso-platform-left: #181b1d;
+  --iso-platform-right: #121415;
+  --iso-platform-stroke: #4b5156;
+  --iso-ink: #080909;
+  --iso-sun: #ff4d00;
+  --iso-screen: #080909;
+  --iso-screen-line-on: #ff4d00;
+  --iso-screen-line-off: #080909;
 }
 
 :root,
