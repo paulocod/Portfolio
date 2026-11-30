@@ -35,5 +35,8 @@
     "Title": "404",
     "Description": "A página que você procura não foi encontrada.",
     "Button": "Voltar para a página inicial"
+  },
+  "Theme": {
+    "Label": "Tema escuro"
   }
 }
