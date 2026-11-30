@@ -14,31 +14,43 @@ const render = (locale: 'en' | 'pt') =>
     </NextIntlClientProvider>,
   )
 
+const textOf = (html: string, pattern: RegExp) => visibleText(pattern.exec(html)?.[0] ?? '')
+
 describe('hero no HTML do servidor', () => {
   const html = render('pt')
 
   it('tem um h1 só, com o nome inteiro', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
-    const heading = /<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? ''
-    expect(visibleText(heading)).toBe('Paulo Campos')
+    expect(textOf(html, /<h1[\s\S]*?<\/h1>/)).toBe('Paulo Campos')
   })
 
-  it('usa o container e a grade de 12 colunas do layout', () => {
-    expect(html).toMatch(/<section[^>]*class="hero page-container grid-12"/)
-  })
-
-  it('a seção é nomeada pelo h1', () => {
-    expect(html).toMatch(/<section[^>]*aria-labelledby="hero-title"/)
+  it('a seção é nomeada pelo h1 e não usa o container: ocupa a largura toda', () => {
+    expect(html).toMatch(/^<section[^>]*class="hero"[^>]*aria-labelledby="hero-title"/)
     expect(html).toContain('id="hero-title"')
   })
 
-  it('a linha de apoio vem traduzida em cada idioma', () => {
-    expect(visibleText(/<p class="hero__lead"[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+  it('o conteúdo fica num container, que segue a margem e a grade do layout', () => {
+    expect(html).toContain('class="hero__inner page-container"')
+  })
+
+  it('a etiqueta traz o número da seção e o japonês marcado com o idioma', () => {
+    const eyebrow = textOf(html, /<p class="hero__eyebrow"[\s\S]*?<\/p>/)
+    expect(eyebrow).toBe('01 — Home · 表紙')
+    expect(html).toMatch(/<span lang="ja">表紙<\/span>/)
+  })
+
+  it('a linha de apoio e o parágrafo vêm traduzidos em cada idioma', () => {
+    expect(textOf(html, /<p class="hero__lead"[\s\S]*?<\/p>/)).toBe(
       'Engenheiro de software backend e tech lead.',
     )
-    expect(visibleText(/<p class="hero__lead"[\s\S]*?<\/p>/.exec(render('en'))?.[0] ?? '')).toBe(
+    expect(textOf(html, /<p class="hero__body"[\s\S]*?<\/p>/)).toBe(
+      'Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.',
+    )
+    const english = render('en')
+    expect(textOf(english, /<p class="hero__lead"[\s\S]*?<\/p>/)).toBe(
       'Backend software engineer and tech lead.',
     )
+    expect(textOf(english, /<p class="hero__body"[\s\S]*?<\/p>/)).toContain('I build services')
   })
 
   it('a cena vem com SVG de fallback nomeado no idioma da página', () => {
@@ -51,9 +63,76 @@ describe('hero no HTML do servidor', () => {
     expect(html).not.toContain('<canvas')
     expect(html).not.toContain('iso-stage__canvas')
   })
+})
 
-  it('o texto vem antes da cena na ordem do documento', () => {
-    expect(html.indexOf('hero__text')).toBeLessThan(html.indexOf('hero__scene'))
+describe('botões', () => {
+  const html = render('pt')
+
+  it('são dois links para as páginas do idioma: projetos em destaque e contato como secundário', () => {
+    const links = [...html.matchAll(/<a [^>]*class="hero__cta[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map(
+      (m) => m[0],
+    )
+    expect(links).toHaveLength(2)
+    expect(links[0]).toContain('href="/pt/projetos"')
+    expect(links[0]).toContain('hero__cta--primary')
+    expect(visibleText(links[0])).toBe('Ver projetos →')
+    expect(links[1]).toContain('href="/pt/contato"')
+    expect(links[1]).toContain('hero__cta--secondary')
+    expect(visibleText(links[1])).toBe('Falar comigo')
+  })
+
+  it('em inglês os links levam a /en e o texto está traduzido', () => {
+    const english = render('en')
+    expect(english).toContain('href="/en/projetos"')
+    expect(english).toContain('href="/en/contato"')
+    expect(english).toContain('See projects')
+    expect(english).toContain('Talk to me')
+  })
+
+  it('a seta é decorativa e ambos os botões são magnéticos', () => {
+    expect(html).toMatch(/<span aria-hidden="true">→<\/span>/)
+    expect(html.match(/class="magnetic"/g)).toHaveLength(2)
+  })
+
+  it('o selo de status traz o texto e o ponto decorativo', () => {
+    expect(
+      textOf(
+        html,
+        /<span class="hero__status"[\s\S]*?<\/span><\/span>|<p class="hero__status"[\s\S]*?<\/p>/,
+      ),
+    ).toContain('Aberto a conversas')
+    expect(html).toMatch(
+      /class="hero__status-dot"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="hero__status-dot"/,
+    )
+    expect(render('en')).toContain('Open to conversations')
+  })
+})
+
+describe('camadas decorativas e ordem', () => {
+  const html = render('pt')
+
+  it('o fundo pontilhado e o ruído são decorativos', () => {
+    expect(html).toMatch(
+      /class="hero__dots"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="hero__dots"/,
+    )
+    expect(html).toMatch(
+      /<svg[^>]*class="hero__noise"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="hero__noise"/,
+    )
+    expect(html).toContain('feTurbulence')
+  })
+
+  it('a ordem do documento é etiqueta, título, cena, apoio, botões e selo', () => {
+    const order = [
+      'hero__eyebrow',
+      'hero__title',
+      'hero__scene',
+      'hero__lead',
+      'hero__actions',
+      'hero__status"',
+    ]
+    const positions = order.map((name) => html.indexOf(name))
+    for (const position of positions) expect(position).toBeGreaterThan(-1)
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions)
   })
 })
 
@@ -63,5 +142,11 @@ describe('módulo', () => {
   it('é de servidor: sem diretiva de cliente e carrega o próprio CSS', () => {
     expect(source).not.toContain("'use client'")
     expect(source).toContain("import './hero.css'")
+  })
+
+  it('os links vêm do idioma da página, e não de um prefixo fixo', () => {
+    expect(source).toContain('useLocale()')
+    expect(source).toContain('localizedHref(')
+    expect(source).not.toMatch(/href="\/(pt|en)\//)
   })
 })
