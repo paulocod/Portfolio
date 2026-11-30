@@ -1,0 +1,133 @@
+import { NextIntlClientProvider } from 'next-intl'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import en from '../messages/en.json'
+import pt from '../messages/pt.json'
+import { MobileMenu } from './MobileMenu'
+import { visibleText } from './testHtml'
+
+const render = (locale: 'en' | 'pt', pathname: string) =>
+  renderToString(
+    <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
+      <MobileMenu locale={locale} pathname={pathname} />
+    </NextIntlClientProvider>,
+  )
+
+const panelOf = (html: string) =>
+  /<div\b[^>]*id="menu-principal"[^>]*>([\s\S]*)<\/div><\/div>$/.exec(html)?.[1] ?? ''
+
+const anchors = (html: string) =>
+  [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
+    attributes,
+    href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
+    text: visibleText(content),
+  }))
+
+describe('botão que abre o menu', () => {
+  const html = render('pt', '/pt')
+
+  it('é um botão com nome, fechado, ligado ao painel', () => {
+    expect(html).toMatch(/<button[^>]*aria-label="Abrir menu"/)
+    expect(html).toMatch(/<button[^>]*aria-expanded="false"/)
+    expect(html).toMatch(/<button[^>]*aria-controls="menu-principal"/)
+  })
+
+  it('o nome segue o idioma', () => {
+    expect(render('en', '/en')).toMatch(/<button[^>]*aria-label="Open menu"/)
+  })
+})
+
+describe('painel fechado', () => {
+  const html = render('pt', '/pt')
+
+  it('é um diálogo modal nomeado, escondido e fora do teclado enquanto fechado', () => {
+    expect(html).toMatch(/<div\b[^>]*id="menu-principal"/)
+    const tag = /<div\b[^>]*id="menu-principal"[^>]*>/.exec(html)?.[0] ?? ''
+    expect(tag).toContain('role="dialog"')
+    expect(tag).toContain('aria-modal="true"')
+    expect(tag).toContain('aria-label="Menu principal"')
+    expect(tag).toMatch(/\shidden(=""|\s|>)/)
+  })
+})
+
+describe('itens do menu', () => {
+  const html = render('pt', '/pt/projetos')
+  const nav = /<nav\b[^>]*class="mobile-menu__nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? ''
+
+  it('lista a home, os quatro destinos e o contato, no idioma da página', () => {
+    expect(anchors(nav).map((item) => item.href)).toEqual([
+      '/pt',
+      '/pt/sobre',
+      '/pt/projetos',
+      '/pt/experiencia',
+      '/pt/lab',
+      '/pt/contato',
+    ])
+    expect(anchors(nav).map((item) => item.text)).toEqual([
+      '01 Home',
+      '02 Sobre',
+      '03 Projetos',
+      '04 Experiência',
+      '05 Escrita e Lab',
+      '06 Contato →',
+    ])
+  })
+
+  it('em inglês, os destinos levam a /en', () => {
+    const english = /<nav\b[^>]*class="mobile-menu__nav"[^>]*>([\s\S]*?)<\/nav>/.exec(
+      render('en', '/en'),
+    )?.[1]
+    for (const item of anchors(english ?? '')) expect(item.href).toMatch(/^\/en(\/|$)/)
+  })
+
+  it('só o destino da página atual leva aria-current', () => {
+    const current = anchors(nav).filter((item) => item.attributes.includes('aria-current="page"'))
+    expect(current.map((item) => item.href)).toEqual(['/pt/projetos'])
+  })
+
+  it('na home, é a home que leva aria-current', () => {
+    const home = /<nav\b[^>]*class="mobile-menu__nav"[^>]*>([\s\S]*?)<\/nav>/.exec(
+      render('pt', '/pt'),
+    )?.[1]
+    expect(
+      anchors(home ?? '')
+        .filter((item) => item.attributes.includes('aria-current="page"'))
+        .map((item) => item.href),
+    ).toEqual(['/pt'])
+  })
+
+  it('o contato é o único com a classe de chamada', () => {
+    const cta = anchors(nav).filter((item) => item.attributes.includes('mobile-menu__cta'))
+    expect(cta.map((item) => item.href)).toEqual(['/pt/contato'])
+  })
+
+  it('o nav tem o mesmo nome do nav principal', () => {
+    expect(html).toMatch(/<nav\b[^>]*aria-label="Principal"[^>]*class="mobile-menu__nav"/)
+  })
+})
+
+describe('rodapé do painel', () => {
+  const html = render('pt', '/pt')
+
+  it('traz o seletor de idioma e o botão de tema', () => {
+    expect(panelOf(html)).toContain('class="lang-switch"')
+    expect(panelOf(html)).toContain('class="theme-toggle"')
+  })
+
+  it('o texto japonês e o sol são decorativos, e o japonês declara o idioma', () => {
+    expect(panelOf(html)).toMatch(
+      /<span[^>]*lang="ja"[^>]*aria-hidden="true"[^>]*>作品集<\/span>|<span[^>]*aria-hidden="true"[^>]*lang="ja"[^>]*>作品集<\/span>/,
+    )
+    expect(panelOf(html)).toMatch(
+      /<svg[^>]*aria-hidden="true"[^>]*class="mobile-menu__sun"|<svg[^>]*class="mobile-menu__sun"[^>]*aria-hidden="true"/,
+    )
+  })
+})
+
+describe('botão de fechar', () => {
+  it('está no painel, com nome e ícone decorativo', () => {
+    const html = render('pt', '/pt')
+    expect(panelOf(html)).toMatch(/<button[^>]*aria-label="Fechar menu"/)
+    expect(panelOf(html)).toMatch(/<button[^>]*class="mobile-menu__close"/)
+  })
+})

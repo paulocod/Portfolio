@@ -1,0 +1,223 @@
+.mobile-menu__opener {
+  display: block;
+}
+
+.mobile-menu__opener .menu-toggle {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-menu__panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.mobile-menu__panel[hidden] {
+  display: none;
+}
+
+.mobile-menu__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--divider) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.mobile-menu__sun {
+  position: absolute;
+  right: -90px;
+  bottom: 60px;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+}
+
+.mobile-menu__sun circle {
+  fill: var(--accent);
+}
+
+.mobile-menu__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 64px;
+  flex-shrink: 0;
+  padding-inline: var(--page-margin);
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+}
+
+.mobile-menu__bar .site-logo {
+  font-size: 1.0625rem;
+}
+
+.mobile-menu__bar .site-logo__mark {
+  width: 16px;
+  height: 16px;
+}
+
+.mobile-menu__close {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.mobile-menu__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.mobile-menu__nav {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px var(--page-margin) 0;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  min-height: 76px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mobile-menu__number {
+  flex-shrink: 0;
+  width: 28px;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.mobile-menu__label {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: min(2.75rem, 11vw);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.mobile-menu__cta {
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  border-bottom: 2px solid var(--border);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.mobile-menu__cta .mobile-menu__number {
+  color: var(--on-accent);
+}
+
+.mobile-menu__link[aria-current="page"] {
+  color: var(--text-2);
+}
+
+.mobile-menu__link[aria-current="page"] .mobile-menu__number {
+  color: var(--text-2);
+}
+
+.mobile-menu__cta[aria-current="page"],
+.mobile-menu__cta[aria-current="page"] .mobile-menu__number {
+  color: var(--on-accent);
+}
+
+.mobile-menu__footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--page-margin);
+  border-top: 2px solid var(--border);
+  background: var(--bg);
+}
+
+.mobile-menu__footer .lang-switch__link {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-menu__footer .theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-menu__jp {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mobile-menu__link:focus-visible,
+.mobile-menu__close:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+html[data-menu-open="true"] {
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .site-header .site-header__top {
+    display: none;
+  }
+
+  .site-header .site-nav {
+    display: none;
+  }
+
+  .site-header .site-header__bar {
+    min-height: 62px;
+    flex-wrap: nowrap;
+  }
+
+  .site-header .site-logo {
+    font-size: 1.0625rem;
+  }
+
+  .site-header .site-logo__mark {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none;
+  }
+}

@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import type { Locale } from '../i18n/routing'
 import ThemeToggle from '../theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
+import { MobileMenu } from './MobileMenu'
 import { pathWithoutLocale } from './nav'
 import { PrimaryNav } from './PrimaryNav'
 
@@ -32,6 +33,7 @@ export const SiteHeaderView = ({ locale, pathname }: SiteHeaderViewProps) => {
           {t('Home')}
         </Link>
         <PrimaryNav locale={locale} pathname={pathname} />
+        <MobileMenu locale={locale} pathname={pathname} />
       </div>
     </header>
   )
