@@ -42,6 +42,13 @@ describe('módulo', () => {
     )
   })
 
+  it('avisa a chegada da página no commit, antes da pintura, e espera um único quadro', () => {
+    expect(source).toMatch(/useLayoutEffect\(\(\)\s*=>\s*\{\s*gateRef\.current\.notify\(pathname\)/)
+    expect(source).not.toMatch(/useEffect\(\(\)\s*=>\s*\{\s*gateRef\.current\.notify/)
+    expect(source).toMatch(/await nextFrame\(\)\s*\n\s*\},\s*\n\s*scrollToTop/)
+    expect(source.match(/nextFrame\(\)/g)).toHaveLength(1)
+  })
+
   it('promove a camada só enquanto anima e solta depois', () => {
     expect(source).toContain("style.willChange = 'clip-path'")
     expect(source).toContain("style.willChange = ''")

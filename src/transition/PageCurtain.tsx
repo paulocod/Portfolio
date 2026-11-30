@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useReducedMotion } from '../motion/hooks'
 import { createArrivalGate } from './arrival'
 import { type CurtainStep, curtainPlan } from './curtain'
@@ -9,11 +9,6 @@ import { shouldInterceptClick, transitionPath } from './intercept'
 import { createTransitionRunner } from './runner'
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-
-const settle = async () => {
-  await nextFrame()
-  await nextFrame()
-}
 
 const PageCurtain = () => {
   const router = useRouter()
@@ -30,7 +25,7 @@ const PageCurtain = () => {
     routerRef.current = router
   }, [reducedMotion, router])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     gateRef.current.notify(pathname)
   }, [pathname])
 
@@ -61,7 +56,7 @@ const PageCurtain = () => {
         const arrived = gateRef.current.wait(target)
         routerRef.current.push(target)
         await arrived
-        await settle()
+        await nextFrame()
       },
       scrollToTop: () => {
         if (!targetRef.current.includes('#')) window.scrollTo(0, 0)
