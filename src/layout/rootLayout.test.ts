@@ -68,6 +68,16 @@ describe('landmarks únicos', () => {
   })
 })
 
+describe('cursor', () => {
+  it('o layout monta o cursor depois do rodapé e do botão de subir, fora do main', () => {
+    const cursor = layout.indexOf('<Cursor />')
+    expect(cursor).toBeGreaterThan(layout.indexOf('<SiteFooter'))
+    expect(cursor).toBeGreaterThan(layout.indexOf('<ScrollToTop />'))
+    expect(cursor).toBeGreaterThan(layout.indexOf('</main>'))
+    expect(layout).toContain("from '@/layout/Cursor'")
+  })
+})
+
 describe('colisão com o Tailwind', () => {
   it('nenhum componente usa a classe container do Tailwind', () => {
     for (const path of sources) {

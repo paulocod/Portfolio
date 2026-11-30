@@ -32,6 +32,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className="rounded-lg overflow-hidden shadow-md flex flex-col md:flex-row bg-zinc-800 hover:bg-zinc-700 transition duration-300 transform hover:scale-105"
       tabIndex={0}
+      data-cursor="view"
     >
       <div className="w-full md:w-1/2 relative">
         <Image
