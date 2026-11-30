@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import '../../styles/tokens.css'
 import '../../layout/layout.css'
+import '../../reveal/reveal.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'

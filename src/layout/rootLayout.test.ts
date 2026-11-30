@@ -87,6 +87,16 @@ describe('cortina de página', () => {
   })
 })
 
+describe('estilos globais', () => {
+  it('o layout carrega os estilos do reveal depois dos tokens e do layout', () => {
+    const tokens = layout.indexOf("'../../styles/tokens.css'")
+    const shell = layout.indexOf("'../../layout/layout.css'")
+    const reveal = layout.indexOf("'../../reveal/reveal.css'")
+    expect(reveal).toBeGreaterThan(shell)
+    expect(shell).toBeGreaterThan(tokens)
+  })
+})
+
 describe('scripts do head', () => {
   it('o mesmo script inline leva o tema e a classe js, dentro do head e antes do body', () => {
     expect(layout).toContain("from '@/reveal/boot'")
