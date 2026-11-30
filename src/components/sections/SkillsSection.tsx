@@ -1,7 +1,6 @@
 'use client'
 
 import type React from 'react'
-import MovingIcons from '@/components/MovingItems'
 
 type Props = {
   t: any
@@ -20,7 +19,6 @@ const SkillsSection: React.FC<Props> = ({ t }) => (
           'Aqui estão algumas das principais tecnologias e ferramentas que domino e utilizo no meu dia a dia como desenvolvedor.',
       })}
     </p>
-    <MovingIcons />
   </section>
 )
 
