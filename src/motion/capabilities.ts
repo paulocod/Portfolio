@@ -1,22 +1,57 @@
 export type ScenePlan = 'full' | 'lite' | 'static'
 
-export interface Capabilities {
+export type PlanOverride = ScenePlan | 'auto'
+
+export type Capabilities = {
   webgl: boolean
   reducedMotion: boolean
   coarsePointer: boolean
-  width: number
+  wide: boolean
   cores?: number
   memoryGb?: number
 }
 
-export const MOBILE_MAX_WIDTH = 767
+export type DeviceProbe = {
+  webgl: boolean
+  cores?: number
+  memoryGb?: number
+}
+
+export const WIDE_QUERY = '(min-width: 768px)'
 
 export const decideScenePlan = (c: Capabilities): ScenePlan => {
-  if (!c.webgl || c.reducedMotion || c.width <= MOBILE_MAX_WIDTH) return 'static'
+  if (!c.webgl || c.reducedMotion || !c.wide) return 'static'
   if (c.coarsePointer) return 'lite'
   const weakCpu = c.cores !== undefined && c.cores <= 4
   const weakMemory = c.memoryGb !== undefined && c.memoryGb <= 4
   return weakCpu || weakMemory ? 'lite' : 'full'
+}
+
+type ResolveInput = {
+  override: PlanOverride
+  probe: DeviceProbe | null
+  reducedMotion: boolean
+  coarsePointer: boolean
+  wide: boolean
+}
+
+export const resolveScenePlan = ({
+  override,
+  probe,
+  reducedMotion,
+  coarsePointer,
+  wide,
+}: ResolveInput): ScenePlan => {
+  if (override !== 'auto') return override
+  if (!probe) return 'static'
+  return decideScenePlan({
+    webgl: probe.webgl,
+    reducedMotion,
+    coarsePointer,
+    wide,
+    cores: probe.cores,
+    memoryGb: probe.memoryGb,
+  })
 }
 
 export const detectWebgl = (doc: Document): boolean => {

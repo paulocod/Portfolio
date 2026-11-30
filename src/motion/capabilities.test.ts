@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { decideScenePlan, detectWebgl } from './capabilities'
+import { readTokens } from '../styles/parseTokens'
+import { decideScenePlan, detectWebgl, resolveScenePlan, WIDE_QUERY } from './capabilities'
 
 const desktop = {
   webgl: true,
   reducedMotion: false,
   coarsePointer: false,
-  width: 1440,
+  wide: true,
 }
 
 describe('decideScenePlan', () => {
@@ -18,7 +19,7 @@ describe('decideScenePlan', () => {
   })
 
   it('usa a versão estática em tela de celular', () => {
-    expect(decideScenePlan({ ...desktop, width: 390, coarsePointer: true })).toBe('static')
+    expect(decideScenePlan({ ...desktop, wide: false, coarsePointer: true })).toBe('static')
   })
 
   it('usa a versão leve em dispositivo fraco', () => {
@@ -33,13 +34,8 @@ describe('decideScenePlan', () => {
     expect(decideScenePlan({ ...desktop, cores: 16, memoryGb: 4 })).toBe('lite')
   })
 
-  it('em 768 px já deixa de ser estática', () => {
-    expect(decideScenePlan({ ...desktop, width: 768 })).toBe('full')
-    expect(decideScenePlan({ ...desktop, width: 767 })).toBe('static')
-  })
-
   it('usa a versão leve em tablet com toque', () => {
-    expect(decideScenePlan({ ...desktop, width: 1024, coarsePointer: true })).toBe('lite')
+    expect(decideScenePlan({ ...desktop, coarsePointer: true })).toBe('lite')
   })
 
   it('usa a versão completa em desktop capaz', () => {
@@ -80,5 +76,53 @@ describe('detectWebgl', () => {
       },
     } as unknown as Document
     expect(detectWebgl(doc)).toBe(false)
+  })
+})
+
+describe('WIDE_QUERY', () => {
+  it('segue o breakpoint de tablet dos tokens', () => {
+    expect(WIDE_QUERY).toBe(`(min-width: ${readTokens().base['bp-tablet']})`)
+  })
+})
+
+describe('resolveScenePlan', () => {
+  const probe = { webgl: true, cores: 8, memoryGb: 8 }
+  const base = {
+    override: 'auto' as const,
+    probe,
+    reducedMotion: false,
+    coarsePointer: false,
+    wide: true,
+  }
+
+  it('é static enquanto o ambiente não foi lido', () => {
+    expect(resolveScenePlan({ ...base, probe: null })).toBe('static')
+  })
+
+  it('o override vale mesmo sem ambiente', () => {
+    expect(resolveScenePlan({ ...base, probe: null, override: 'full' })).toBe('full')
+    expect(resolveScenePlan({ ...base, override: 'lite' })).toBe('lite')
+  })
+
+  it('devolve full em desktop capaz', () => {
+    expect(resolveScenePlan(base)).toBe('full')
+  })
+
+  it('repassa reduzir movimento: quem pediu menos movimento recebe static', () => {
+    expect(resolveScenePlan({ ...base, reducedMotion: true })).toBe('static')
+  })
+
+  it('repassa o ponteiro de toque', () => {
+    expect(resolveScenePlan({ ...base, coarsePointer: true })).toBe('lite')
+  })
+
+  it('repassa a largura', () => {
+    expect(resolveScenePlan({ ...base, wide: false })).toBe('static')
+  })
+
+  it('repassa núcleos, memória e WebGL', () => {
+    expect(resolveScenePlan({ ...base, probe: { ...probe, cores: 2 } })).toBe('lite')
+    expect(resolveScenePlan({ ...base, probe: { ...probe, memoryGb: 2 } })).toBe('lite')
+    expect(resolveScenePlan({ ...base, probe: { ...probe, webgl: false } })).toBe('static')
   })
 })

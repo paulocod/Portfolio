@@ -1,17 +1,23 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { decideScenePlan, hasWebgl, type ScenePlan } from './capabilities'
+import {
+  type DeviceProbe,
+  hasWebgl,
+  type PlanOverride,
+  resolveScenePlan,
+  type ScenePlan,
+  WIDE_QUERY,
+} from './capabilities'
 import { mediaSource } from './media'
 
-export type PlanOverride = ScenePlan | 'auto'
-
-type Environment = {
-  width: number
-  webgl: boolean
-}
-
 type NavigatorWithMemory = Navigator & { deviceMemory?: number }
+
+const readProbe = (): DeviceProbe => ({
+  webgl: hasWebgl(document),
+  cores: navigator.hardwareConcurrency,
+  memoryGb: (navigator as NavigatorWithMemory).deviceMemory,
+})
 
 export const useMedia = (query: string): boolean => {
   const { subscribe, snapshot } = mediaSource(query)
@@ -23,23 +29,12 @@ export const useReducedMotion = (): boolean => useMedia('(prefers-reduced-motion
 export const useScenePlan = (override: PlanOverride = 'auto'): ScenePlan => {
   const reducedMotion = useReducedMotion()
   const coarsePointer = useMedia('(pointer: coarse)')
-  const [environment, setEnvironment] = useState<Environment | null>(null)
+  const wide = useMedia(WIDE_QUERY)
+  const [probe, setProbe] = useState<DeviceProbe | null>(null)
 
   useEffect(() => {
-    const read = () => setEnvironment({ width: window.innerWidth, webgl: hasWebgl(document) })
-    read()
-    window.addEventListener('resize', read)
-    return () => window.removeEventListener('resize', read)
+    setProbe(readProbe())
   }, [])
 
-  if (override !== 'auto') return override
-  if (!environment) return 'static'
-  return decideScenePlan({
-    webgl: environment.webgl,
-    reducedMotion,
-    coarsePointer,
-    width: environment.width,
-    cores: navigator.hardwareConcurrency,
-    memoryGb: (navigator as NavigatorWithMemory).deviceMemory,
-  })
+  return resolveScenePlan({ override, probe, reducedMotion, coarsePointer, wide })
 }
