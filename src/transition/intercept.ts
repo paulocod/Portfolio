@@ -1,3 +1,5 @@
+import { routing } from '../i18n/routing'
+
 export type ClickLike = {
   button: number
   metaKey: boolean
@@ -25,6 +27,8 @@ export const shouldInterceptClick = (event: ClickLike): boolean => {
   return !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 }
 
+const APP_ROUTE = new RegExp(`^/(?:${routing.locales.join('|')})(?:/|$)`)
+
 const parse = (href: string): URL | null => {
   try {
     return new URL(href)
@@ -39,5 +43,6 @@ export const transitionPath = (anchor: AnchorInfo, here: Here): string | null =>
   const url = parse(anchor.href)
   if (!url || url.origin !== here.origin) return null
   if (url.pathname === here.pathname) return null
+  if (!APP_ROUTE.test(url.pathname)) return null
   return `${url.pathname}${url.search}${url.hash}`
 }

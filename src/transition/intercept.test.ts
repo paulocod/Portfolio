@@ -99,4 +99,37 @@ describe('transitionPath', () => {
     expect(transitionPath(anchor({ href: 'http://' }), here)).toBeNull()
     expect(transitionPath(anchor({ href: '' }), here)).toBeNull()
   })
+
+  it.each([
+    'https://paulocampos.dev.br/files/desenvolvedor.pdf',
+    'https://paulocampos.dev.br/sitemap.xml',
+    'https://paulocampos.dev.br/robots.txt',
+    'https://paulocampos.dev.br/manifest.json',
+    'https://paulocampos.dev.br/_next/static/x.js',
+    'https://paulocampos.dev.br/',
+    'https://paulocampos.dev.br/ptx',
+    'https://paulocampos.dev.br/fr/sobre',
+  ])('não intercepta %s: não é rota do app', (href) => {
+    expect(transitionPath(anchor({ href }), here)).toBeNull()
+  })
+
+  it.each(['/en', '/en/lab', '/pt/', '/pt/projetos/caso-1'])(
+    'intercepta a rota do app %s',
+    (path) => {
+      expect(
+        transitionPath(anchor({ href: `https://paulocampos.dev.br${path}` }), {
+          ...here,
+          pathname: '/x',
+        }),
+      ).toBe(path)
+    },
+  )
+
+  it.each([
+    'https://paulocampos.dev.br//evil.com',
+    'https://paulocampos.dev.br//pt/sobre',
+    'https://paulocampos.dev.br///evil.com/x',
+  ])('recusa o caminho com barra dupla %s, que o router leria como outro site', (href) => {
+    expect(transitionPath(anchor({ href }), here)).toBeNull()
+  })
 })
