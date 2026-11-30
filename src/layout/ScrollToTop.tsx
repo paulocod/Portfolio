@@ -2,11 +2,13 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
+import { useReducedMotion } from '../motion/hooks'
 import { scrollBehavior, shouldShow } from './scrollTop'
 
 const ScrollToTop = () => {
   const t = useTranslations('Layout')
   const [visible, setVisible] = useState(false)
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
     const update = () => setVisible(shouldShow(window.scrollY))
@@ -16,8 +18,7 @@ const ScrollToTop = () => {
   }, [])
 
   const goToTop = () => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: scrollBehavior(reduced) })
+    window.scrollTo({ top: 0, behavior: scrollBehavior(reducedMotion) })
   }
 
   return (

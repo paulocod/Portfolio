@@ -3,22 +3,22 @@
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .hero-story {
+  html:not([data-motion="reduced"]) .hero-story {
     background: var(--bg);
   }
 
-  .hero-story .hero {
+  html:not([data-motion="reduced"]) .hero-story .hero {
     position: sticky;
     top: 0;
     min-height: 100svh;
   }
 
-  .hero-story__track {
+  html:not([data-motion="reduced"]) .hero-story__track {
     display: block;
     height: 100svh;
   }
 
-  .hero-story .hero__title {
+  html:not([data-motion="reduced"]) .hero-story .hero__title {
     transform: translateY(calc(var(--story, 0) * -120px));
     will-change: transform;
   }

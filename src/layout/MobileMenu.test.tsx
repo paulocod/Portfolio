@@ -114,6 +114,14 @@ describe('rodapé do painel', () => {
     expect(panelOf(html)).toContain('class="theme-toggle"')
   })
 
+  it('traz o botão de parar as animações, depois do de tema', () => {
+    const panel = panelOf(html)
+    expect(panel).toContain('class="motion-toggle"')
+    expect(panel.indexOf('class="theme-toggle"')).toBeLessThan(
+      panel.indexOf('class="motion-toggle"'),
+    )
+  })
+
   it('o texto japonês e o sol são decorativos, e o japonês declara o idioma', () => {
     expect(panelOf(html)).toMatch(
       /<span[^>]*lang="ja"[^>]*aria-hidden="true"[^>]*>作品集<\/span>|<span[^>]*aria-hidden="true"[^>]*lang="ja"[^>]*>作品集<\/span>/,

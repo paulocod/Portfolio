@@ -111,3 +111,21 @@
     transition: none;
   }
 }
+
+html[data-motion="reduced"].js .reveal-title[data-state="pending"] {
+  visibility: visible;
+  animation: none;
+}
+
+html[data-motion="reduced"] .reveal-title[data-state] .reveal-title__line {
+  transform: none;
+  transition: none;
+}
+
+html[data-motion="reduced"].js .section-head[data-state] .section-head__line,
+html[data-motion="reduced"].js .section-head[data-state] .section-head__number {
+  transform: none;
+  clip-path: none;
+  animation: none;
+  transition: none;
+}

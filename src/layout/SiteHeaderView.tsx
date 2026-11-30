@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import type { Locale } from '../i18n/routing'
+import MotionToggle from '../motion/MotionToggle'
 import ThemeToggle from '../theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import { MobileMenu } from './MobileMenu'
@@ -24,6 +25,7 @@ export const SiteHeaderView = ({ locale, pathname }: SiteHeaderViewProps) => {
           <div className="site-header__tools">
             <LanguageSwitch locale={locale} pathname={pathname} />
             <ThemeToggle />
+            <MotionToggle />
           </div>
         </div>
       </div>

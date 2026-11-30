@@ -7,7 +7,9 @@ describe('ligação do scroll com a cena', () => {
   const story = read('src/home/HeroStory.tsx')
 
   it('só escuta o scroll quando o trecho está preso, e limpa tudo ao sair', () => {
-    expect(story).toContain('useMedia(STORY_QUERY)')
+    expect(story).toContain('const wide = useMedia(STORY_QUERY)')
+    expect(story).toContain('const reduced = useReducedMotion()')
+    expect(story).toContain('const pinned = wide && !reduced')
     expect(story).toMatch(/if \(!pinned \|\| !wrapper \|\| !track\) return/)
     expect(story).toMatch(/addEventListener\('scroll',\s*schedule,\s*\{\s*passive:\s*true\s*\}\)/)
     expect(story).toContain("removeEventListener('scroll', schedule)")

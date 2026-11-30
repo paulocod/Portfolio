@@ -38,6 +38,18 @@ describe('landmarks do cabeçalho', () => {
   })
 })
 
+describe('botão de parar as animações', () => {
+  const html = render('pt', '/pt')
+
+  it('fica nas ferramentas do topo, logo depois do botão de tema', () => {
+    expect(html.indexOf('class="theme-toggle"')).toBeGreaterThan(-1)
+    expect(html.indexOf('class="theme-toggle"')).toBeLessThan(html.indexOf('class="motion-toggle"'))
+    const tools =
+      /<div class="site-header__tools">([\s\S]*?)<\/div><\/div><\/div>/.exec(html)?.[1] ?? ''
+    expect(tools).toContain('class="motion-toggle"')
+  })
+})
+
 describe('menu', () => {
   it('tem cinco itens, com o contato como CTA no fim', () => {
     const items = links(render('pt', '/pt'), NAV)

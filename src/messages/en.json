@@ -33,6 +33,10 @@
   "Theme": {
     "Label": "Dark theme"
   },
+  "Motion": {
+    "Label": "Stop animations",
+    "System": "Animations stopped by the system preference"
+  },
   "Layout": {
     "SkipLink": "Skip to main content",
     "Role": "Backend / Software Engineer · Tech lead",

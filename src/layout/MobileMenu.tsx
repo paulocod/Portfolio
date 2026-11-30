@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '../i18n/routing'
 import MenuToggle from '../motion/MenuToggle'
+import MotionToggle from '../motion/MotionToggle'
 import ThemeToggle from '../theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import {
@@ -170,6 +171,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
         <div className="mobile-menu__footer">
           <LanguageSwitch locale={locale} pathname={pathname} />
           <ThemeToggle />
+          <MotionToggle />
           <span className="mobile-menu__jp" lang="ja" aria-hidden="true">
             作品集
           </span>

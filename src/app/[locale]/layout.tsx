@@ -3,6 +3,7 @@ import '../../styles/tokens.css'
 import '../../layout/layout.css'
 import '../../motion/magnetic.css'
 import '../../reveal/reveal.css'
+import '../../motion/motion-off.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -14,6 +15,7 @@ import Cursor from '@/layout/Cursor'
 import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
+import { motionBootScript } from '@/motion/motion'
 import { revealBootScript } from '@/reveal/boot'
 import { themeBootScript } from '@/theme/theme'
 import PageCurtain from '@/transition/PageCurtain'
@@ -94,8 +96,12 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema */}
-        <script dangerouslySetInnerHTML={{ __html: `${themeBootScript};${revealBootScript}` }} />
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema
+          dangerouslySetInnerHTML={{
+            __html: `${themeBootScript};${revealBootScript};${motionBootScript}`,
+          }}
+        />
       </head>
       <body className="bg-zinc-900 text-zinc-50">
         <a className="site-skip-link" href="#main-content">
