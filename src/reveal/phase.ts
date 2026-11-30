@@ -16,3 +16,13 @@ export const revealPhase = ({
 
 export const isEntering = (entries: { isIntersecting: boolean }[]): boolean =>
   entries.some((entry) => entry.isIntersecting)
+
+export type HeadPhase = 'pending' | 'shown'
+
+export const headPhase = ({
+  reducedMotion,
+  seen,
+}: {
+  reducedMotion: boolean
+  seen: boolean
+}): HeadPhase => (reducedMotion || seen ? 'shown' : 'pending')
