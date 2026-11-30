@@ -24,6 +24,27 @@ const createFakeMedia = (matches: boolean) => {
   }
 }
 
+const createFakeEvents = () => {
+  const listeners = new Set<(event: { key: string | null }) => void>()
+  return {
+    events: {
+      addEventListener: (_type: 'storage', listener: (event: { key: string | null }) => void) => {
+        listeners.add(listener)
+      },
+      removeEventListener: (
+        _type: 'storage',
+        listener: (event: { key: string | null }) => void,
+      ) => {
+        listeners.delete(listener)
+      },
+    },
+    emit: (key: string | null) => {
+      for (const listener of [...listeners]) listener({ key })
+    },
+    count: () => listeners.size,
+  }
+}
+
 const setup = ({
   system = false,
   stored = {},
@@ -34,8 +55,9 @@ const setup = ({
   const storage = createFakeStorage(stored)
   const doc = createFakeDocument()
   const fake = createFakeMedia(system)
-  const store = createMotionStore(storage, doc, fake.media)
-  return { storage, doc, fake, store }
+  const tabs = createFakeEvents()
+  const store = createMotionStore(storage, doc, fake.media, tabs.events)
+  return { storage, doc, fake, store, tabs }
 }
 
 describe('estado inicial', () => {
@@ -59,6 +81,7 @@ describe('estado inicial', () => {
       brokenStorage,
       createFakeDocument(),
       createFakeMedia(false).media,
+      createFakeEvents().events,
     )
     expect(store.get().reduced).toBe(false)
   })
@@ -111,10 +134,61 @@ describe('toggle', () => {
 
   it('armazenamento quebrado não impede de parar', () => {
     const doc = createFakeDocument()
-    const store = createMotionStore(brokenStorage, doc, createFakeMedia(false).media)
+    const store = createMotionStore(
+      brokenStorage,
+      doc,
+      createFakeMedia(false).media,
+      createFakeEvents().events,
+    )
     store.toggle()
     expect(store.get().reduced).toBe(true)
     expect(doc.documentElement.dataset.motion).toBe('reduced')
+  })
+})
+
+describe('outras abas', () => {
+  it('parar em uma aba para as outras, e animar de novo também', () => {
+    const { store, storage, doc, tabs } = setup()
+    const listener = vi.fn()
+    store.subscribe(listener)
+    storage.setItem(MOTION_KEY, 'reduced')
+    tabs.emit(MOTION_KEY)
+    expect(store.get()).toEqual({ system: false, paused: true, reduced: true })
+    expect(doc.documentElement.dataset.motion).toBe('reduced')
+    expect(listener).toHaveBeenCalledTimes(1)
+    storage.setItem(MOTION_KEY, 'full')
+    tabs.emit(MOTION_KEY)
+    expect(store.get().reduced).toBe(false)
+  })
+
+  it('ignora outras chaves e mudanças que não alteram o estado', () => {
+    const { store, storage, tabs } = setup()
+    const listener = vi.fn()
+    store.subscribe(listener)
+    storage.setItem(MOTION_KEY, 'reduced')
+    tabs.emit('outra')
+    expect(listener).not.toHaveBeenCalled()
+    expect(store.get().paused).toBe(false)
+    storage.setItem(MOTION_KEY, 'full')
+    tabs.emit(MOTION_KEY)
+    expect(listener).not.toHaveBeenCalled()
+  })
+
+  it('limpar o armazenamento (chave nula) volta ao que está guardado', () => {
+    const { store, tabs, storage } = setup({ stored: { [MOTION_KEY]: 'reduced' } })
+    store.subscribe(() => {})
+    storage.setItem(MOTION_KEY, 'full')
+    tabs.emit(null)
+    expect(store.get().paused).toBe(false)
+  })
+
+  it('só ouve o armazenamento enquanto há assinantes', () => {
+    const { store, tabs } = setup()
+    expect(tabs.count()).toBe(0)
+    const off = store.subscribe(() => {})
+    expect(tabs.count()).toBe(1)
+    off()
+    expect(tabs.count()).toBe(0)
   })
 })
 

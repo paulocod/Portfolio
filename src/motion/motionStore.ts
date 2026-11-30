@@ -2,6 +2,11 @@ import { isReduced, MOTION_KEY, type MotionState, resolveChoice } from './motion
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
 
+interface TabsLike {
+  addEventListener: (type: 'storage', listener: (event: { key: string | null }) => void) => void
+  removeEventListener: (type: 'storage', listener: (event: { key: string | null }) => void) => void
+}
+
 interface MediaLike {
   matches: boolean
   addEventListener: (type: 'change', listener: () => void) => void
@@ -30,7 +35,12 @@ const stateOf = (system: boolean, paused: boolean): MotionState => ({
   reduced: isReduced({ system, paused }),
 })
 
-export const createMotionStore = (storage: StorageLike, doc: Document, media: MediaLike) => {
+export const createMotionStore = (
+  storage: StorageLike,
+  doc: Document,
+  media: MediaLike,
+  tabs: TabsLike,
+) => {
   let state = stateOf(media.matches, resolveChoice(readStored(storage)))
   const listeners = new Set<() => void>()
 
@@ -42,14 +52,27 @@ export const createMotionStore = (storage: StorageLike, doc: Document, media: Me
 
   const onSystemChange = () => publish(stateOf(media.matches, state.paused))
 
+  const onStorage = (event: { key: string | null }) => {
+    if (event.key !== null && event.key !== MOTION_KEY) return
+    const paused = resolveChoice(readStored(storage))
+    if (paused === state.paused) return
+    publish(stateOf(state.system, paused))
+  }
+
   return {
     get: (): MotionState => state,
     subscribe(listener: () => void) {
-      if (listeners.size === 0) media.addEventListener('change', onSystemChange)
+      if (listeners.size === 0) {
+        media.addEventListener('change', onSystemChange)
+        tabs.addEventListener('storage', onStorage)
+      }
       listeners.add(listener)
       return () => {
         listeners.delete(listener)
-        if (listeners.size === 0) media.removeEventListener('change', onSystemChange)
+        if (listeners.size === 0) {
+          media.removeEventListener('change', onSystemChange)
+          tabs.removeEventListener('storage', onStorage)
+        }
       }
     },
     toggle() {

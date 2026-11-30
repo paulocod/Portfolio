@@ -34,6 +34,7 @@ const getMotionStore = () =>
     getSafeStorage(window),
     document,
     window.matchMedia(SYSTEM_MOTION_QUERY),
+    window,
   ))
 
 const SERVER_MOTION: MotionState = { system: false, paused: false, reduced: false }

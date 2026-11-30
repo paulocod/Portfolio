@@ -43,6 +43,12 @@ describe('comportamento', () => {
     expect(source).toContain('aria-pressed={state.reduced}')
   })
 
+  it('o ícone é de pausa com as animações rodando e de play quando estão paradas', () => {
+    expect(source).toContain("import { Pause, Play } from '@phosphor-icons/react'")
+    expect(source).toMatch(/state\.reduced \? \(\s*<Play/)
+    expect(source).toMatch(/\)\s*:\s*\(\s*<Pause/)
+  })
+
   it('com o sistema pedindo menos movimento, o botão fica pressionado e avisa o motivo', () => {
     expect(source).toContain("state.system ? t('System') : t('Label')")
     expect(source).toContain('aria-disabled={state.system || undefined}')
@@ -90,6 +96,13 @@ describe('estilo', () => {
     expect(base).not.toContain('border-radius')
     expect(bodyOf('.motion-toggle svg')).toMatch(/width:\s*16px/)
     expect(bodyOf('.motion-toggle svg')).toMatch(/height:\s*16px/)
+  })
+
+  it('o hover inverte as cores, mas não quando o botão está desabilitado pelo sistema', () => {
+    expect(bodyOf('.motion-toggle:not([aria-disabled="true"]):hover')).toContain(
+      'background: var(--text)',
+    )
+    expect(bodyOf('.motion-toggle:hover')).toBe('')
   })
 
   it('quando as animações estão paradas, o botão fica preenchido', () => {

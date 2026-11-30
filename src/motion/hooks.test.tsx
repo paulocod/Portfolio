@@ -55,6 +55,10 @@ describe('movimento reduzido', () => {
     expect(source).not.toContain("useMedia('(prefers-reduced-motion")
   })
 
+  it('o store ouve as outras abas pela janela', () => {
+    expect(source).toMatch(/window\.matchMedia\(SYSTEM_MOTION_QUERY\),\s*window,/)
+  })
+
   it('o armazenamento só é criado no cliente, uma vez', () => {
     expect(source).toContain('(motionStore ??= createMotionStore(')
     expect(source).toContain("typeof window === 'undefined' ? undefined : getMotionStore()")

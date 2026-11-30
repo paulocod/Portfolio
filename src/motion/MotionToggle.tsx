@@ -1,6 +1,6 @@
 'use client'
 
-import { Pause } from '@phosphor-icons/react'
+import { Pause, Play } from '@phosphor-icons/react'
 import { useTranslations } from 'next-intl'
 import { useMotion } from './hooks'
 import './motion-toggle.css'
@@ -20,7 +20,11 @@ const MotionToggle: React.FC = () => {
       aria-label={label}
       title={label}
     >
-      <Pause size={20} weight="bold" aria-hidden="true" />
+      {state.reduced ? (
+        <Play size={20} weight="bold" aria-hidden="true" />
+      ) : (
+        <Pause size={20} weight="bold" aria-hidden="true" />
+      )}
     </button>
   )
 }
