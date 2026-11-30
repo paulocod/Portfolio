@@ -1,13 +1,12 @@
 import { useTranslations } from 'next-intl'
 import { ArticlesBlock, FrontsBlock } from './blocks'
-import { articles, fronts } from './content'
+import { articles, featuredTags, fronts } from './content'
 import './lab.css'
 
 const LabPage = () => {
   const t = useTranslations('Lab')
   const layout = useTranslations('Layout')
   const outline = t.raw('Featured.Outline') as string[]
-  const featuredTags = t.raw('Featured.Tags') as ('arquitetura' | 'ia')[]
 
   return (
     <>
@@ -28,7 +27,10 @@ const LabPage = () => {
       </section>
 
       {articles.length > 0 ? (
-        <section className="lab-section lab-featured-section" aria-label={t('Featured.Label')}>
+        <section
+          className="lab-section lab-featured-section"
+          aria-label={t('Featured.SectionLabel')}
+        >
           <div className="page-container">
             <a
               className="lab-featured"
@@ -45,7 +47,7 @@ const LabPage = () => {
                 <span className="lab-featured__tags">
                   {featuredTags.map((tag) => (
                     <span key={tag} className="lab-featured__tag">
-                      #{t(`Articles.Tags.${tag === 'ia' ? 'ia' : 'arquitetura'}`)}
+                      #{t(`Articles.Tags.${tag}`)}
                     </span>
                   ))}
                 </span>

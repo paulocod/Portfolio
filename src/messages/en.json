@@ -464,9 +464,8 @@
       "Title": "[Latest article title, up to two lines]",
       "Summary": "A short summary of what the text answers and why it is worth reading.",
       "Cta": "Read article",
-      "Tags": ["architecture", "ai"],
       "Outline": ["[First section]", "[Second section]", "[Third section]", "[Fourth section]"],
-      "OutlineLabel": "Article sections"
+      "SectionLabel": "Featured article"
     },
     "Articles": {
       "Label": "Articles",

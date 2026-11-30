@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { footerLinks } from '../layout/footerLinks'
+import { contactLinks } from '../data/contactLinks'
 import type { Article, Front } from './content'
 
 const NewTab = () => {
@@ -22,7 +22,7 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
             {hasArticles ? (
               <a
                 className="lab-articles__all"
-                href={articles[0].href}
+                href={contactLinks.medium}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -36,7 +36,7 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
           {hasArticles ? (
             <ul className="lab-articles__list" aria-label={t('Articles.ListLabel')}>
               {articles.map((article) => (
-                <li key={article.tag} className="lab-article">
+                <li key={article.id} className="lab-article">
                   <a
                     className="lab-article__link"
                     href={article.href}
@@ -53,12 +53,10 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
             </ul>
           ) : (
             <>
-              <p className="lab-empty" role="status">
-                {t('Articles.Empty')}
-              </p>
+              <p className="lab-empty">{t('Articles.Empty')}</p>
               <a
                 className="lab-empty__action"
-                href={footerLinks.linkedin}
+                href={contactLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -68,8 +66,10 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
             </>
           )}
         </div>
-        <aside className="lab-aside" aria-label={t('Aside.SubjectsLabel')}>
-          <h2 className="lab-section__label">{t('Aside.SubjectsLabel')}</h2>
+        <aside className="lab-aside" aria-labelledby="subjects-title">
+          <h2 id="subjects-title" className="lab-section__label">
+            {t('Aside.SubjectsLabel')}
+          </h2>
           <ul className="lab-aside__subjects">
             <li className="lab-aside__subject lab-aside__subject--all">{t('Aside.SubjectAll')}</li>
             {(['arquitetura', 'infra', 'ia', 'carreira'] as const).map((tag) => (
@@ -125,7 +125,7 @@ export const FrontsBlock = ({ fronts }: { fronts: readonly Front[] }) => {
                 </a>
               </li>
             ))}
-            <li>
+            <li className="lab-fronts__reserved">
               <div className="lab-front lab-front--placeholder">
                 <span className="lab-front__number">
                   {String(fronts.length + 1).padStart(2, '0')}
@@ -136,9 +136,7 @@ export const FrontsBlock = ({ fronts }: { fronts: readonly Front[] }) => {
             </li>
           </ul>
         ) : (
-          <p className="lab-empty" role="status">
-            {t('Fronts.Empty')}
-          </p>
+          <p className="lab-empty">{t('Fronts.Empty')}</p>
         )}
       </div>
     </section>

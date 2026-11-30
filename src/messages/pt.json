@@ -464,9 +464,8 @@
       "Title": "[Título do artigo mais recente, em até duas linhas]",
       "Summary": "Resumo curto do que o texto responde e por que vale a leitura.",
       "Cta": "Ler artigo",
-      "Tags": ["arquitetura", "ia"],
       "Outline": ["[Primeira seção]", "[Segunda seção]", "[Terceira seção]", "[Quarta seção]"],
-      "OutlineLabel": "Seções do artigo"
+      "SectionLabel": "Artigo em destaque"
     },
     "Articles": {
       "Label": "Artigos",

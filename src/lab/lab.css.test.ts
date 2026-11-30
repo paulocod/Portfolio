@@ -94,6 +94,11 @@ describe('destaque', () => {
     expect(panel).toMatch(/border-left:\s*2px solid var\(--text\)/)
   })
 
+  it('os assuntos do destaque só aparecem no desktop, como no artboard mobile', () => {
+    expect(bodyOf('.lab-featured__tags')).toContain('display: none')
+    expect(bodyOf('.lab-featured__tags', DESKTOP)).toContain('display: flex')
+  })
+
   it('a chamada é laranja legível, e o foco tem anel de 3 px', () => {
     expect(bodyOf('.lab-featured__cta')).toContain('color: var(--accent-text)')
     expect(bodyOf('.lab-featured:focus-visible')).toMatch(/outline:\s*3px solid var\(--focus\)/)
@@ -125,12 +130,20 @@ describe('artigos', () => {
     expect(bodyOf('.lab-articles__all-text')).toMatch(/border-bottom:\s*2px solid var\(--accent\)/)
   })
 
-  it('a linha é data e título empilhados no mobile e três colunas 110 / 1fr / 130 no desktop, com 62 px', () => {
-    expect(bodyOf('.lab-article__link')).toContain('flex-direction: column')
+  it('no mobile a data e o assunto dividem a primeira linha e o título fica embaixo; no desktop são três colunas 110 / 1fr / 130, com 62 px', () => {
+    const mobile = bodyOf('.lab-article__link')
+    expect(mobile).toContain('display: grid')
+    expect(mobile).toContain('grid-template-columns: auto minmax(0, 1fr)')
+    expect(bodyOf('.lab-article__title')).toContain('grid-column: 1 / -1')
+    expect(bodyOf('.lab-article__tag')).not.toContain('display: none')
+    expect(css).not.toMatch(/order:\s*-1/)
     const wide = bodyOf('.lab-article__link', DESKTOP)
     expect(wide).toContain('grid-template-columns: 110px minmax(0, 1fr) 130px')
     expect(wide).toContain('column-gap: 20px')
-    expect(wide).toContain('min-height: 62px')
+    expect(wide).toContain('min-height: 61px')
+    expect(bodyOf('.lab-article:last-child .lab-article__link', DESKTOP)).toContain(
+      'min-height: 60px',
+    )
   })
 
   it('cada linha tem borda de cima de 1 px e a última também embaixo', () => {
@@ -164,12 +177,12 @@ describe('frentes', () => {
     expect(bodyOf('.lab-front', DESKTOP)).toContain('box-shadow: 6px 6px 0 var(--divider)')
   })
 
-  it('o cartão reservado é tracejado, sem sombra, e só aparece no desktop', () => {
+  it('o cartão reservado é tracejado e sem sombra, e o item da lista que o envolve só aparece no desktop', () => {
     const placeholder = bodyOf('.lab-front--placeholder')
     expect(placeholder).toMatch(/border:\s*2px dashed var\(--divider\)/)
     expect(placeholder).toContain('box-shadow: none')
-    expect(placeholder).toContain('display: none')
-    expect(bodyOf('.lab-front--placeholder', DESKTOP)).toContain('display: flex')
+    expect(bodyOf('.lab-fronts__reserved')).toContain('display: none')
+    expect(bodyOf('.lab-fronts__reserved', DESKTOP)).toContain('display: block')
   })
 
   it('o título da frente tem 22 px no mobile e 24 px no desktop', () => {
