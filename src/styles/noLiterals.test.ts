@@ -8,8 +8,6 @@ const LEGACY = [
   'src/app/[locale]/globals.css',
   'src/app/[locale]/layout.tsx',
   'src/app/[locale]/not-found.tsx',
-  'src/components/ProjectCard.tsx',
-  'src/components/Projects.tsx',
   'src/components/sections/AboutSection.tsx',
   'src/components/sections/ContactSection.tsx',
   'src/components/sections/SkillsSection.tsx',
