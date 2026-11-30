@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import type { Locale } from '../i18n/routing'
+import MagneticButton from '../motion/MagneticButton'
 import { ctaItem, isActive, localizedHref, mainItems } from './nav'
 
 interface PrimaryNavProps {
@@ -25,15 +26,17 @@ export const PrimaryNav = ({ locale, pathname }: PrimaryNavProps) => {
           <span className="site-nav__number">{item.number}</span> {t(`Nav.${item.key}`)}
         </Link>
       ))}
-      <Link
-        className="site-cta"
-        prefetch={false}
-        href={localizedHref(locale, ctaItem.href)}
-        aria-current={current(ctaItem.href)}
-      >
-        {`${ctaItem.number} ${t('Nav.contact')} `}
-        <span aria-hidden="true">→</span>
-      </Link>
+      <MagneticButton>
+        <Link
+          className="site-cta"
+          prefetch={false}
+          href={localizedHref(locale, ctaItem.href)}
+          aria-current={current(ctaItem.href)}
+        >
+          {`${ctaItem.number} ${t('Nav.contact')} `}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </MagneticButton>
     </nav>
   )
 }

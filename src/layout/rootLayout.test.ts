@@ -88,6 +88,12 @@ describe('cortina de página', () => {
 })
 
 describe('estilos globais', () => {
+  it('o layout carrega os estilos do ímã depois dos do layout', () => {
+    const shell = layout.indexOf("'../../layout/layout.css'")
+    const magnetic = layout.indexOf("'../../motion/magnetic.css'")
+    expect(magnetic).toBeGreaterThan(shell)
+  })
+
   it('o layout carrega os estilos do reveal depois dos tokens e do layout', () => {
     const tokens = layout.indexOf("'../../styles/tokens.css'")
     const shell = layout.indexOf("'../../layout/layout.css'")

@@ -74,6 +74,32 @@ describe('menu', () => {
   })
 })
 
+describe('botão magnético do CTA', () => {
+  const html = render('pt', '/pt')
+
+  it('só o CTA de contato é magnético, e o link continua sendo o filho direto', () => {
+    expect(html.match(/class="magnetic"/g)).toHaveLength(1)
+    expect(html).toMatch(
+      /<span class="magnetic"><span class="magnetic__inner"><a [^>]*class="site-cta"/,
+    )
+  })
+
+  it('os itens do menu não são magnéticos', () => {
+    const nav = NAV.exec(html)?.[1] ?? ''
+    const links = nav.match(/<a [^>]*class="site-nav__link"/g) ?? []
+    expect(links).toHaveLength(4)
+    expect(nav.indexOf('class="magnetic"')).toBeGreaterThan(nav.lastIndexOf('site-nav__link'))
+  })
+
+  it('o CTA mantém o destino e o item ativo', () => {
+    const active = render('pt', '/pt/contato')
+    expect(active).toMatch(
+      /class="site-cta"[^>]*aria-current="page"|aria-current="page"[^>]*class="site-cta"/,
+    )
+    expect(html).toContain('href="/pt/contato"')
+  })
+})
+
 describe('item ativo', () => {
   const activeOf = (pathname: string) =>
     links(render('pt', pathname), NAV)
