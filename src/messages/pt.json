@@ -67,5 +67,9 @@
     "NewTab": "(abre em nova aba)",
     "BackToTop": "Voltar ao topo",
     "CursorView": "VER"
+  },
+  "Home": {
+    "HeroLead": "Engenheiro de software backend e tech lead.",
+    "HeroSceneLabel": "Cena isométrica: um computador, uma torre e um cassete sobre uma plataforma, com o sol atrás."
   }
 }
