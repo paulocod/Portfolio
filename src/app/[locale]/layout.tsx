@@ -69,9 +69,6 @@ export const metadata: Metadata = {
   },
 }
 
-import enMessages from '@/messages/en.json'
-import ptMessages from '@/messages/pt.json'
-
 export default async function RootLayout({
   children,
   params,
@@ -80,7 +77,6 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>
 }) {
   const locale = requireLocale((await params).locale)
-  const messages = locale === 'pt' ? ptMessages : enMessages
 
   return (
     <html
@@ -95,7 +91,7 @@ export default async function RootLayout({
         >
           Pular para o conteúdo principal
         </a>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider>
           {children}
           <Analytics />
           <SpeedInsights />

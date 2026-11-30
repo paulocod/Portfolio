@@ -51,6 +51,18 @@ describe('uma só configuração de i18n', () => {
   })
 })
 
+describe('layout usa a configuração única', () => {
+  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+
+  it('não importa os JSON de mensagens por conta própria', () => {
+    expect(layout).not.toMatch(/messages\/(en|pt)\.json/)
+  })
+
+  it('o provider herda mensagens e idioma do request.ts', () => {
+    expect(layout).not.toMatch(/<NextIntlClientProvider[^>]*\b(messages|locale)=/)
+  })
+})
+
 describe('mensagens', () => {
   it('pt e en têm exatamente as mesmas chaves', () => {
     expect(keys(pt).sort()).toEqual(keys(en).sort())
