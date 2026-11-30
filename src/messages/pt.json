@@ -131,5 +131,50 @@
     "ContactTitleB": "conversar?",
     "ContactCta": "Escrever",
     "ContactNote": "resposta em até 2 dias úteis"
+  },
+  "Projects": {
+    "Title": "Projetos",
+    "Eyebrow": "03 — Projetos ·",
+    "Lead": "Estudos de caso com o problema, a arquitetura, as decisões e o que ficou de fora.",
+    "Count": "{count, plural, one {# projeto} other {# projetos}} · mais recentes primeiro",
+    "ListLabel": "Lista de projetos",
+    "Code": "[AAAA]",
+    "ReadCase": "Ler estudo de caso",
+    "ViewCode": "Ver código",
+    "OpenSource": "Open source",
+    "CtaTitle": "Tem um problema parecido?",
+    "CtaButton": "Escrever",
+    "Items": {
+      "plataforma-de-servicos": {
+        "title": "Plataforma de serviços",
+        "text": "Fronteiras entre serviços, eventos e contratos. [MÉTRICA] de impacto.",
+        "tags": ["TypeScript", "Eventos", "Postgres"]
+      },
+      "rede-de-maquinas": {
+        "title": "Rede de máquinas conectadas",
+        "text": "Identidade, sincronização e atualização de dispositivos em campo.",
+        "tags": ["IoT", "AWS", "Edge"]
+      },
+      "pagamentos-e-cobranca": {
+        "title": "Pagamentos e cobrança",
+        "text": "Quem paga, quando e por quê, com regras por país e trilha de auditoria.",
+        "tags": ["Backend", "Segurança"]
+      },
+      "infra-como-codigo": {
+        "title": "Infra como código",
+        "text": "Ambientes reproduzíveis na AWS, com revisão de plano antes de aplicar.",
+        "tags": ["AWS", "Terraform"]
+      },
+      "pipelines-de-entrega": {
+        "title": "Pipelines de entrega",
+        "text": "Integração e entrega contínuas que travam o que não está verde.",
+        "tags": ["CI/CD", "Infra"]
+      },
+      "projeto-pessoal": {
+        "title": "[Projeto pessoal]",
+        "text": "Espaço para um experimento, uma ferramenta ou uma contribuição aberta.",
+        "tags": ["[Stack]"]
+      }
+    }
   }
 }

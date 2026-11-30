@@ -1,0 +1,165 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+
+const css = readFileSync('src/projects/projects.css', 'utf8')
+
+const TABLET = '@media (min-width: 768px)'
+const DESKTOP = '@media (min-width: 1024px)'
+const REDUCED = '@media (prefers-reduced-motion: reduce)'
+
+const bodyOf = (selector: string, media?: string): string => {
+  const source = media ? (css.split(media)[1] ?? '') : (css.split('@media')[0] ?? '')
+  return [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
+    .filter((match) =>
+      match[1].split(',').some((part) => part.replace(/\s+/g, ' ').trim() === selector),
+    )
+    .map((match) => match[2])
+    .join('\n')
+}
+
+describe('grade de cards', () => {
+  it('1 coluna no mobile, 2 no tablet e 3 no desktop', () => {
+    expect(bodyOf('.projects__grid')).toContain('grid-template-columns: minmax(0, 1fr)')
+    expect(bodyOf('.projects__grid', TABLET)).toContain(
+      'grid-template-columns: repeat(2, minmax(0, 1fr))',
+    )
+    expect(bodyOf('.projects__grid', DESKTOP)).toContain(
+      'grid-template-columns: repeat(3, minmax(0, 1fr))',
+    )
+  })
+
+  it('o intervalo é de 24 px no mobile e de 32 px no desktop', () => {
+    expect(bodyOf('.projects__grid')).toContain('gap: 24px')
+    expect(bodyOf('.projects__grid', DESKTOP)).toContain('gap: 32px')
+  })
+
+  it('a lista não tem marcador', () => {
+    expect(bodyOf('.projects__grid')).toContain('list-style: none')
+  })
+})
+
+describe('card', () => {
+  it('é um bloco de superfície, com borda de 2 px e sombra dura de 5 px no mobile e 6 px no desktop', () => {
+    const card = bodyOf('.project-card')
+    expect(card).toContain('background: var(--surface)')
+    expect(card).toMatch(/border:\s*2px solid var\(--text\)/)
+    expect(card).toContain('box-shadow: 5px 5px 0 var(--divider)')
+    expect(card).toContain('padding: 20px')
+    expect(bodyOf('.project-card', DESKTOP)).toContain('box-shadow: 6px 6px 0 var(--divider)')
+    expect(bodyOf('.project-card', DESKTOP)).toContain('padding: 24px')
+    expect(bodyOf('.project-card', DESKTOP)).toContain('min-height: 440px')
+  })
+
+  it('no hover e no foco sobe 4 px e a sombra de 10 px vira laranja', () => {
+    const block =
+      /\.project-card:hover,\s*\.project-card:focus-visible\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(block).toContain('transform: translate(-4px, -4px)')
+    expect(block).toContain('box-shadow: 10px 10px 0 var(--accent)')
+  })
+
+  it('o foco por teclado tem anel de 3 px na cor de foco', () => {
+    const ring = bodyOf('.project-card:focus-visible')
+    expect(ring).toMatch(/outline:\s*3px solid var\(--focus\)/)
+    expect(ring).toContain('outline-offset: 3px')
+  })
+
+  it('a transição é de 160 ms e o texto de chamada vira laranja no hover', () => {
+    expect(bodyOf('.project-card')).toMatch(/transition:[^;]*160ms ease-out/)
+    expect(css).toMatch(
+      /\.project-card:hover \.project-card__cta[\s\S]*?color: var\(--accent-text\)/,
+    )
+  })
+
+  it('o título sobe de 30 para 36 px e o texto de 14 para 15 px', () => {
+    expect(bodyOf('.project-card__title')).toContain('font-size: 1.875rem')
+    expect(bodyOf('.project-card__title', TABLET)).toContain('font-size: 2.25rem')
+    expect(bodyOf('.project-card__title')).toContain('letter-spacing: -0.03em')
+    expect(bodyOf('.project-card__text')).toContain('font-size: 0.875rem')
+    expect(bodyOf('.project-card__text', TABLET)).toContain('font-size: 0.9375rem')
+    expect(bodyOf('.project-card__text')).toContain('font-family: var(--font-body)')
+  })
+
+  it('o card de open source tem borda tracejada, sem sombra, e selo azul', () => {
+    const open = bodyOf('.project-card--open')
+    expect(open).toMatch(/border:\s*2px dashed var\(--divider\)/)
+    expect(open).toContain('box-shadow: none')
+    expect(bodyOf('.project-card__badge')).toContain('background: var(--secondary)')
+  })
+
+  it('as etiquetas têm 10 px, borda de 2 px e 3 px por 7 px', () => {
+    const tag = bodyOf('.project-card__tag')
+    expect(tag).toContain('font-size: 0.625rem')
+    expect(tag).toMatch(/border:\s*2px solid var\(--text\)/)
+    expect(tag).toContain('padding: 3px 7px')
+  })
+})
+
+describe('wireframe', () => {
+  it('desenha só as arestas, com traço de 2 px que não escala', () => {
+    const path = bodyOf('.wireframe path')
+    expect(path).toContain('fill: none')
+    expect(path).toContain('stroke: currentColor')
+    expect(path).toContain('stroke-width: 2px')
+    expect(path).toContain('vector-effect: non-scaling-stroke')
+  })
+
+  it('tem 44 px no mobile, 56 px no desktop e fica laranja no hover e no foco do card', () => {
+    expect(bodyOf('.wireframe')).toContain('width: 44px')
+    expect(bodyOf('.wireframe', DESKTOP)).toContain('width: 56px')
+    expect(css).toMatch(/\.project-card:hover \.wireframe[\s\S]*?color: var\(--accent\)/)
+  })
+})
+
+describe('cabeçalho da página', () => {
+  it('o título sobe de 72 para 200 px, com entrelinha 0,82 e -0,06em', () => {
+    const title = bodyOf('.projects-hero__title')
+    expect(title).toContain('letter-spacing: -0.06em')
+    expect(title).toContain('line-height: 0.84')
+    expect(bodyOf('.projects-hero__title', DESKTOP)).toContain('line-height: 0.82')
+    expect(title).toMatch(/font-size:\s*min\(clamp\(4\.5rem,[^;]*12\.5rem\),\s*19vw\)/)
+  })
+
+  it('tem fundo pontilhado, borda de 2 px e 360 px de altura no desktop', () => {
+    expect(bodyOf('.projects-hero__dots')).toContain(
+      'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
+    )
+    expect(bodyOf('.projects-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.projects-hero', DESKTOP)).toContain('min-height: 360px')
+  })
+
+  it('pinta o fundo e o texto do tema', () => {
+    const hero = bodyOf('.projects-hero')
+    expect(hero).toContain('background: var(--bg)')
+    expect(hero).toContain('color: var(--text)')
+  })
+})
+
+describe('bloco final', () => {
+  it('é invertido, com título de 44 e 64 px e botão de 56 px com sombra laranja', () => {
+    const cta = bodyOf('.projects-cta')
+    expect(cta).toContain('background: var(--text)')
+    expect(cta).toContain('color: var(--bg)')
+    expect(bodyOf('.projects-cta__title')).toContain('font-size: 2.75rem')
+    expect(bodyOf('.projects-cta__title', DESKTOP)).toContain('font-size: 4rem')
+    const button = bodyOf('.projects-cta__button')
+    expect(button).toContain('min-height: 56px')
+    expect(button).toContain('box-shadow: 5px 5px 0 var(--accent)')
+    expect(button).toMatch(/border:\s*2px solid var\(--bg\)/)
+  })
+
+  it('o anel de foco do botão contrasta com o fundo invertido', () => {
+    expect(bodyOf('.projects-cta__button:focus-visible')).toContain('outline-color: var(--bg)')
+  })
+})
+
+describe('movimento e tokens', () => {
+  it('reduzir movimento desliga transições e deslocamentos', () => {
+    const reduce = css.split(REDUCED)[1] ?? ''
+    expect(reduce).toContain('transition: none')
+    expect(reduce).toContain('transform: none')
+  })
+
+  it('só usa cores dos tokens', () => {
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+  })
+})

@@ -131,5 +131,50 @@
     "ContactTitleB": "talk?",
     "ContactCta": "Write",
     "ContactNote": "reply within 2 business days"
+  },
+  "Projects": {
+    "Title": "Projects",
+    "Eyebrow": "03 — Projects ·",
+    "Lead": "Case studies with the problem, the architecture, the decisions and what was left out.",
+    "Count": "{count, plural, one {# project} other {# projects}} · newest first",
+    "ListLabel": "Project list",
+    "Code": "[AAAA]",
+    "ReadCase": "Read case study",
+    "ViewCode": "View code",
+    "OpenSource": "Open source",
+    "CtaTitle": "Have a similar problem?",
+    "CtaButton": "Write",
+    "Items": {
+      "plataforma-de-servicos": {
+        "title": "Services platform",
+        "text": "Boundaries between services, events and contracts. [METRIC] of impact.",
+        "tags": ["TypeScript", "Events", "Postgres"]
+      },
+      "rede-de-maquinas": {
+        "title": "Connected machine network",
+        "text": "Identity, sync and updates for devices in the field.",
+        "tags": ["IoT", "AWS", "Edge"]
+      },
+      "pagamentos-e-cobranca": {
+        "title": "Payments and billing",
+        "text": "Who pays, when and why, with per-country rules and an audit trail.",
+        "tags": ["Backend", "Security"]
+      },
+      "infra-como-codigo": {
+        "title": "Infrastructure as code",
+        "text": "Reproducible environments on AWS, with plan review before apply.",
+        "tags": ["AWS", "Terraform"]
+      },
+      "pipelines-de-entrega": {
+        "title": "Delivery pipelines",
+        "text": "Continuous integration and delivery that block anything not green.",
+        "tags": ["CI/CD", "Infra"]
+      },
+      "projeto-pessoal": {
+        "title": "[Personal project]",
+        "text": "Room for an experiment, a tool or an open contribution.",
+        "tags": ["[Stack]"]
+      }
+    }
   }
 }

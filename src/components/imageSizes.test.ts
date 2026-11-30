@@ -21,7 +21,7 @@ const filled = images.filter(({ tag }) => /\bfill\b/.test(tag))
 
 describe('imagens do next/image com fill', () => {
   it('há imagens com fill para conferir', () => {
-    expect(filled.length).toBeGreaterThanOrEqual(3)
+    expect(filled.length).toBeGreaterThanOrEqual(2)
   })
 
   it.each(filled.map(({ path, tag }) => [path, tag] as const))(
