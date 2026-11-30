@@ -148,6 +148,10 @@ describe('cabeçalho da página', () => {
 })
 
 describe('bloco final', () => {
+  it('o botão tem 8 px entre o texto e a seta', () => {
+    expect(bodyOf('.projects-cta__button')).toContain('gap: 8px')
+  })
+
   it('é invertido, com título de 44 e 64 px e botão de 56 px com sombra laranja', () => {
     const cta = bodyOf('.projects-cta')
     expect(cta).toContain('background: var(--text)')
