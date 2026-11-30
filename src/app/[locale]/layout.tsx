@@ -8,6 +8,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/goog
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
+import Cursor from '@/layout/Cursor'
 import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
@@ -106,6 +107,7 @@ export default async function RootLayout({
           <Analytics />
           <SpeedInsights />
           <ScrollToTop />
+          <Cursor />
         </NextIntlClientProvider>
       </body>
     </html>
