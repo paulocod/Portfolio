@@ -20,6 +20,7 @@
   height: 100%;
   opacity: 0.07;
   pointer-events: none;
+  display: none;
 }
 
 .hero__inner {
@@ -58,7 +59,7 @@
   margin: 0 0 0 -4px;
   color: var(--text);
   font-family: var(--font-display);
-  font-size: var(--fs-display-xl);
+  font-size: min(var(--fs-display-xl), 21.5vw);
   font-weight: var(--fw-display-xl);
   letter-spacing: -0.055em;
   line-height: var(--lh-display-xl);
@@ -178,6 +179,10 @@
 }
 
 @media (min-width: 1024px) {
+  .hero__noise {
+    display: block;
+  }
+
   .hero {
     min-height: 760px;
   }

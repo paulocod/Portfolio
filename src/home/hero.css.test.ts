@@ -32,6 +32,11 @@ describe('seção', () => {
     expect(body).toContain('opacity: 0.4')
   })
 
+  it('o ruído só existe no desktop, porque a Home mobile não tem', () => {
+    expect(bodyOf('.hero__noise')).toContain('display: none')
+    expect(bodyOf('.hero__noise', DESKTOP)).toContain('display: block')
+  })
+
   it('o ruído é decorativo: 7% de opacidade e não captura o ponteiro', () => {
     const body = bodyOf('.hero__noise')
     expect(body).toContain('opacity: 0.07')
@@ -48,7 +53,7 @@ describe('título', () => {
   it('usa a fonte de exibição e o tamanho display dos tokens, em maiúsculas', () => {
     const body = bodyOf('.hero__title')
     expect(body).toContain('font-family: var(--font-display)')
-    expect(body).toContain('font-size: var(--fs-display-xl)')
+    expect(body).toContain('font-size: min(var(--fs-display-xl), 21.5vw)')
     expect(body).toContain('line-height: var(--lh-display-xl)')
     expect(body).toContain('text-transform: uppercase')
   })
