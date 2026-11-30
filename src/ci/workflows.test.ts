@@ -99,6 +99,26 @@ describe.each([
   })
 })
 
+describe.each([
+  ['ci.yml', ci],
+  ['dependency-review.yml', review],
+])('%s: concorrência', (_name, workflow) => {
+  it('cancela execuções antigas do mesmo PR', () => {
+    expect(workflow.concurrency?.['cancel-in-progress']).toBe(true)
+  })
+
+  it('agrupa pelo número do PR, e push nunca cancela outro push', () => {
+    const group = workflow.concurrency?.group ?? ''
+    expect(group).toContain('github.event.pull_request.number')
+    expect(group).toContain('github.run_id')
+    expect(group).not.toContain('head_ref')
+  })
+
+  it('o grupo leva o nome do workflow, para um não cancelar o outro', () => {
+    expect(workflow.concurrency?.group).toContain('github.workflow')
+  })
+})
+
 describe('ci.yml: push', () => {
   it('roda em push na main e na dev', () => {
     expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))
