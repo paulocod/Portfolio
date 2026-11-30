@@ -539,6 +539,14 @@
   outline-offset: 3px;
 }
 
+.lang-switch__link:focus-visible {
+  outline-offset: -3px;
+}
+
+.lang-switch__link[aria-current="true"]:focus-visible {
+  outline-color: var(--bg);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

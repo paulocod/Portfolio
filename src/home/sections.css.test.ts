@@ -242,3 +242,14 @@ describe('movimento e tokens', () => {
     expect(css).toContain('var(--focus)')
   })
 })
+
+describe('espaçamento de texto do usuário no bloco final', () => {
+  it('o texto grande quebra em vez de ser cortado, e a coluna pode encolher', () => {
+    expect(bodyOf('.contact-cta__copy')).toMatch(/min-width:\s*0/)
+    expect(bodyOf('.contact-cta__title')).toContain('overflow-wrap: anywhere')
+  })
+
+  it('no desktop, quem encolhe primeiro é a coluna da ação, para a palavra do título não se partir sem necessidade', () => {
+    expect(bodyOf('.contact-cta__action', DESKTOP)).toContain('flex-shrink: 8')
+  })
+})

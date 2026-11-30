@@ -528,5 +528,15 @@
         "text": "Reserved space."
       }
     }
+  },
+  "Titles": {
+    "home": "Paulo Campos · Backend software engineer",
+    "about": "About · Paulo Campos",
+    "projects": "Projects · Paulo Campos",
+    "experience": "Experience · Paulo Campos",
+    "lab": "Writing and Lab · Paulo Campos",
+    "contact": "Contact · Paulo Campos",
+    "notFound": "Page not found · Paulo Campos",
+    "case": "{project} · Projects · Paulo Campos"
   }
 }

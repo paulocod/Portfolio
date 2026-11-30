@@ -66,10 +66,8 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
             </>
           )}
         </div>
-        <aside className="lab-aside" aria-labelledby="subjects-title">
-          <h2 id="subjects-title" className="lab-section__label">
-            {t('Aside.SubjectsLabel')}
-          </h2>
+        <div className="lab-aside">
+          <h2 className="lab-section__label">{t('Aside.SubjectsLabel')}</h2>
           <ul className="lab-aside__subjects">
             <li className="lab-aside__subject lab-aside__subject--all">{t('Aside.SubjectAll')}</li>
             {(['arquitetura', 'infra', 'ia', 'carreira'] as const).map((tag) => (
@@ -86,7 +84,7 @@ export const ArticlesBlock = ({ articles }: { articles: readonly Article[] }) =>
               ))}
             </ul>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   )

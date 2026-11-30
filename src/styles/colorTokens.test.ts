@@ -44,6 +44,7 @@ const PAIRS: Pair[] = [
   { theme: 'dark', foreground: 'warning', background: 'bg', minimum: TEXT, published: 10.9 },
   { theme: 'dark', foreground: 'error', background: 'bg', minimum: TEXT, published: 6.67 },
   { theme: 'dark', foreground: 'focus', background: 'bg', minimum: UI },
+  { theme: 'dark', foreground: 'focus', background: 'text', minimum: UI },
   { theme: 'light', foreground: 'text', background: 'bg', minimum: TEXT, published: 17.19 },
   { theme: 'light', foreground: 'text', background: 'surface', minimum: TEXT },
   { theme: 'light', foreground: 'text', background: 'elevated', minimum: TEXT },
@@ -84,6 +85,7 @@ const PAIRS: Pair[] = [
   { theme: 'light', foreground: 'warning', background: 'bg', minimum: TEXT, published: 6.09 },
   { theme: 'light', foreground: 'error', background: 'bg', minimum: TEXT, published: 5.84 },
   { theme: 'light', foreground: 'focus', background: 'bg', minimum: UI },
+  { theme: 'light', foreground: 'focus', background: 'text', minimum: UI },
 ]
 
 const tokens = readTokens()

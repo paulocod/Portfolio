@@ -9,7 +9,7 @@ describe('rota /experiencia', () => {
     const page = readFileSync(path, 'utf8')
     expect(page).not.toContain("'use client'")
     expect(page).toContain("from '@/experience/ExperiencePage'")
-    expect(page).toContain("localizedMetadata(params, '/experiencia')")
+    expect(page).toContain("localizedMetadata(params, '/experiencia', { key: 'experience' })")
     expect(page).toContain('<ExperiencePage />')
   })
 })
