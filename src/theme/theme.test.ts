@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it } from 'vitest'
 import { brokenStorage, createFakeDocument, createFakeStorage, type FakeStorage } from './fakes'
 import { nextTheme, resolveTheme, THEME_KEY, themeBootScript } from './theme'
@@ -70,5 +71,19 @@ describe('themeBootScript, antes da primeira pintura', () => {
       doc,
     )
     expect(Object.keys(doc.documentElement.dataset)).toEqual(['theme'])
+  })
+})
+
+describe('layout raiz', () => {
+  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+
+  it('embute o script do módulo, sem cópia divergente', () => {
+    expect(layout).toContain('themeBootScript')
+    expect(layout).not.toContain('localStorage.getItem')
+  })
+
+  it('declara o tema escuro como padrão e tolera a troca antes da hidratação', () => {
+    expect(layout).toMatch(/data-theme="dark"/)
+    expect(layout).toContain('suppressHydrationWarning')
   })
 })
