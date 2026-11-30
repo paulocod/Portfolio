@@ -10,6 +10,32 @@ const bodiesOf = (selector: string): string =>
     .map(([, , body]) => body)
     .join('\n')
 
+const rulesAt = (selector: string, width: number): string[] => {
+  const rules: { min: number; body: string }[] = []
+  for (const [, rawSelector, body] of css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
+    if (rawSelector.replace(/\s+/g, ' ').trim() !== selector) continue
+    const before = css.slice(0, css.indexOf(`${rawSelector}{${body}}`))
+    const medias = [...before.matchAll(/@media \(min-width:\s*(\d+)px\)\s*\{/g)]
+    const last = medias.at(-1)
+    const opened = last ? before.slice((last.index ?? 0) + last[0].length) : ''
+    const nested = last && (opened.match(/\{/g)?.length ?? 0) === (opened.match(/\}/g)?.length ?? 0)
+    rules.push({ min: nested && last ? Number(last[1]) : 0, body })
+  }
+  return rules
+    .filter((rule) => rule.min <= width)
+    .sort((x, y) => x.min - y.min)
+    .map((rule) => rule.body)
+}
+
+const cascade = (selector: string, property: string, width: number): string | undefined => {
+  let value: string | undefined
+  for (const body of rulesAt(selector, width)) {
+    const found = new RegExp(`(?:^|[;\\s])${property}:\\s*([^;]+);`).exec(body)
+    if (found) value = found[1].trim()
+  }
+  return value
+}
+
 describe('container e grade', () => {
   it('o conteúdo tem no máximo 1280 px e fica centralizado', () => {
     const body = bodiesOf('.page-container')
@@ -18,21 +44,19 @@ describe('container e grade', () => {
   })
 
   it.each([
-    ['16px', 'base'],
-    ['32px', '768'],
-    ['48px', '1024'],
-    ['80px', '1440'],
-  ])('a margem lateral de %s existe (%s)', (margin) => {
-    expect(css).toMatch(new RegExp(`--page-margin:\\s*${margin}`))
-  })
-
-  it.each([
-    ['4', '16px'],
-    ['8', '24px'],
-    ['12', '24px'],
-  ])('a grade tem %s colunas com gutter de %s', (columns, gutter) => {
-    expect(css).toMatch(new RegExp(`repeat\\(${columns},\\s*minmax\\(0,\\s*1fr\\)\\)`))
-    expect(css).toMatch(new RegExp(`column-gap:\\s*${gutter}`))
+    [0, '16px', '16px', 4],
+    [768, '32px', '24px', 8],
+    [1024, '48px', '24px', 12],
+    [1440, '80px', '24px', 12],
+  ])('a partir de %s px: margem %s, gutter %s e %s colunas', (width, margin, gutter, columns) => {
+    const margins = cascade(':root', '--page-margin', width)
+    const gutters = cascade(':root', '--grid-gutter', width)
+    const grid = cascade('.grid-12', 'grid-template-columns', width)
+    const gap = cascade('.grid-12', 'column-gap', width)
+    expect(margins).toBe(margin)
+    expect(gutters).toBe(gutter)
+    expect(grid).toBe(`repeat(${columns}, minmax(0, 1fr))`)
+    expect(gap).toBe(gutter)
   })
 
   it('só consulta os breakpoints definidos nos tokens', () => {
