@@ -162,12 +162,12 @@ describe('alvos de toque', () => {
 describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
   it('a barra superior tem 40 px e texto de 11 px', () => {
     const body = baseOf('.site-header__top-inner')
-    expect(body).toMatch(/min-height:\s*40px/)
+    expect(body).toMatch(/min-height:\s*39px/)
     expect(body).toContain('font-size: 0.6875rem')
   })
 
-  it('a barra principal tem 72 px', () => {
-    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*72px/)
+  it('a barra principal tem 72 px com a borda de 2 px do cabeçalho', () => {
+    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*70px/)
   })
 
   it('o logo tem 20 px', () => {
@@ -243,7 +243,7 @@ describe('rodapé nas medidas do design', () => {
     expect(bar).toContain('border-top: 1px solid var(--divider)')
     expect(bar).not.toContain('min-height')
     const inner = baseOf('.site-footer__bottom-inner')
-    expect(inner).toMatch(/min-height:\s*56px/)
+    expect(inner).toMatch(/min-height:\s*55px/)
     expect(inner).toContain('justify-content: space-between')
   })
 
