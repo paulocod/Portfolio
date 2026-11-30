@@ -47,7 +47,7 @@ const SURFACE_OFFSET = 0.003
 const STATS_INTERVAL_MS = 300
 const DASH = 2 * WORLD_PER_SVG_PX
 const GAP = 6 * WORLD_PER_SVG_PX
-const REST: Orbit = { yaw: 0, pitch: 0 }
+const REST: Orbit = { yaw: 0, pitch: 0, lift: 0 }
 
 const viewDirection = (orbit: Orbit, out = new Vector3()) => {
   const azimuth = BASE_AZIMUTH + orbit.yaw
@@ -183,7 +183,12 @@ const Contents = ({
   const sampler = useMemo(() => createFrameSampler(), [])
   const levelRef = useRef<QualityLevel>(governor.level())
   const scratch = useMemo(
-    () => ({ direction: new Vector3(), position: new Vector3(), facing: new Vector3() }),
+    () => ({
+      direction: new Vector3(),
+      position: new Vector3(),
+      facing: new Vector3(),
+      target: new Vector3(),
+    }),
     [],
   )
   const lineOff = useMemo(() => new Color(colors.screenLineOff), [colors])
@@ -222,9 +227,10 @@ const Contents = ({
 
     const camera = state.camera
     viewDirection(orbitRef.current, scratch.direction)
-    camera.position.copy(TARGET).addScaledVector(scratch.direction, CAMERA_DISTANCE)
+    scratch.target.copy(TARGET).addScaledVector(UP, orbitRef.current.lift * WORLD_PER_SVG_PX)
+    camera.position.copy(scratch.target).addScaledVector(scratch.direction, CAMERA_DISTANCE)
     camera.up.set(0, 1, 0)
-    camera.lookAt(TARGET)
+    camera.lookAt(scratch.target)
     camera.zoom = fitZoom(state.size.width, state.size.height, liveRef.current.zoom)
     camera.updateProjectionMatrix()
 

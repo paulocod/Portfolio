@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { isSettled, MAX_ORBIT_DEG, ORBIT_EASE, pointerToOrbit, stepOrbit } from './orbit'
+import {
+  isSettled,
+  MAX_LIFT_PX,
+  MAX_ORBIT_DEG,
+  ORBIT_EASE,
+  pointerToOrbit,
+  stepOrbit,
+} from './orbit'
 
 const rad = (deg: number) => (deg * Math.PI) / 180
 
 describe('pointerToOrbit', () => {
   it('centro do palco não gira', () => {
-    expect(pointerToOrbit(0, 0)).toEqual({ yaw: 0, pitch: 0 })
+    expect(pointerToOrbit(0, 0)).toEqual({ yaw: 0, pitch: 0, lift: 0 })
   })
 
   it('chega a no máximo 8 graus nas bordas', () => {
@@ -22,14 +29,14 @@ describe('pointerToOrbit', () => {
 describe('stepOrbit', () => {
   it('anda 8% da distância por quadro', () => {
     expect(ORBIT_EASE).toBe(0.08)
-    const next = stepOrbit({ yaw: 0, pitch: 0 }, { yaw: 1, pitch: -1 })
+    const next = stepOrbit({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 1, pitch: -1, lift: 0 })
     expect(next.yaw).toBeCloseTo(0.08)
     expect(next.pitch).toBeCloseTo(-0.08)
   })
 
   it('para quando chega perto do alvo', () => {
-    const target = { yaw: 0.1, pitch: 0 }
-    let current = { yaw: 0, pitch: 0 }
+    const target = { yaw: 0.1, pitch: 0, lift: 0 }
+    let current = { yaw: 0, pitch: 0, lift: 0 }
     let frames = 0
     while (!isSettled(current, target) && frames < 1000) {
       current = stepOrbit(current, target)
@@ -41,11 +48,46 @@ describe('stepOrbit', () => {
 })
 
 describe('isSettled por eixo', () => {
-  const target = { yaw: 0.1, pitch: 0.1 }
+  const target = { yaw: 0.1, pitch: 0.1, lift: 0 }
 
   it('só está assentado quando os dois eixos chegaram', () => {
-    expect(isSettled({ yaw: 0.1, pitch: 0.1 }, target)).toBe(true)
-    expect(isSettled({ yaw: 0, pitch: 0.1 }, target)).toBe(false)
-    expect(isSettled({ yaw: 0.1, pitch: 0 }, target)).toBe(false)
+    expect(isSettled({ yaw: 0.1, pitch: 0.1, lift: 0 }, target)).toBe(true)
+    expect(isSettled({ yaw: 0, pitch: 0.1, lift: 0 }, target)).toBe(false)
+    expect(isSettled({ yaw: 0.1, pitch: 0, lift: 0 }, target)).toBe(false)
+  })
+})
+
+describe('elevação da câmera', () => {
+  it('a câmera sobe no máximo 12 px', () => {
+    expect(MAX_LIFT_PX).toBe(12)
+  })
+
+  it('com o ponteiro no meio a câmera fica no nível do repouso', () => {
+    expect(pointerToOrbit(0, 0).lift).toBeCloseTo(0)
+  })
+
+  it('segue o ponteiro na vertical: no topo sobe 12 px e embaixo desce 12 px', () => {
+    expect(pointerToOrbit(0, -1).lift).toBeCloseTo(12)
+    expect(pointerToOrbit(0, 1).lift).toBeCloseTo(-12)
+    expect(pointerToOrbit(0, -0.5).lift).toBeCloseTo(6)
+  })
+
+  it('não depende da posição horizontal', () => {
+    expect(pointerToOrbit(-1, -1).lift).toBeCloseTo(pointerToOrbit(1, -1).lift)
+  })
+
+  it('nunca passa de 12 px, mesmo com o ponteiro fora do palco', () => {
+    expect(pointerToOrbit(0, -5).lift).toBeCloseTo(12)
+    expect(pointerToOrbit(0, 9).lift).toBeCloseTo(-12)
+  })
+
+  it('a elevação também é amortecida em 0,08 por quadro', () => {
+    const next = stepOrbit({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 0, pitch: 0, lift: 10 })
+    expect(next.lift).toBeCloseTo(10 * ORBIT_EASE)
+  })
+
+  it('só assenta quando a elevação também chegou', () => {
+    expect(isSettled({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 0, pitch: 0, lift: 0 })).toBe(true)
+    expect(isSettled({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 0, pitch: 0, lift: 5 })).toBe(false)
   })
 })
