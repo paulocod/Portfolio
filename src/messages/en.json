@@ -176,5 +176,120 @@
         "tags": ["[Stack]"]
       }
     }
+  },
+  "Case": {
+    "Back": "Projects",
+    "Code": "[AAAA]",
+    "Prev": "Previous",
+    "Next": "Next",
+    "NavTitle": "In this case",
+    "PagerLabel": "Other projects",
+    "Meta": {
+      "Role": "Role",
+      "Period": "Period",
+      "Stack": "Stack",
+      "Links": "Links"
+    },
+    "MetaValues": {
+      "Role": "Tech lead and author",
+      "Period": "[AAAA] — [AAAA]",
+      "Stack": "TypeScript · Postgres · AWS",
+      "Links": "Code ↗ · Demo ↗"
+    },
+    "Context": {
+      "Nav": "Context",
+      "Label": "Problem context",
+      "Title": "A system that had to grow without ever stopping.",
+      "Text": "[Describe in three sentences: who used it, what broke and what was at stake. Sample text.]"
+    },
+    "Architecture": {
+      "Nav": "Architecture",
+      "Label": "Architecture",
+      "Caption": "Fig. 2 · Simplified architecture · sample diagram",
+      "Alt": "Sample diagram: the app calls a gateway, which talks to four services (identity, payments, bookings and devices). The services exchange events through a bus and each one has its own database."
+    },
+    "Diagram": {
+      "App": "App",
+      "Gateway": "Gateway",
+      "Identity": "Identity",
+      "Payments": "Payments",
+      "Bookings": "Bookings",
+      "Devices": "Devices",
+      "Bus": "Event bus",
+      "Database": "Own database",
+      "Shared": "One database per service"
+    },
+    "Stack": {
+      "Nav": "Stack",
+      "Label": "Stack",
+      "Items": ["TypeScript", "Node", "Postgres", "AWS", "Terraform"],
+      "Other": "[Other]"
+    },
+    "Decisions": {
+      "Nav": "Decisions",
+      "Label": "Technical decisions",
+      "Alternative": "Alternative:",
+      "Reason": "Reason:",
+      "ReasonText": "[sample text].",
+      "Items": [
+        {
+          "title": "One database per service",
+          "alternative": "shared database."
+        },
+        {
+          "title": "Events between services",
+          "alternative": "synchronous calls."
+        },
+        {
+          "title": "Infrastructure as code",
+          "alternative": "manual console."
+        }
+      ]
+    },
+    "Tradeoffs": {
+      "Nav": "Trade-offs",
+      "Label": "Trade-offs",
+      "Gained": "Gained",
+      "Lost": "Lost",
+      "GainedItems": ["Failure isolation", "Independent teams", "Per-service evolution"],
+      "LostItems": ["Immediate consistency", "Operational simplicity", "Cross-service queries"]
+    },
+    "Challenges": {
+      "Nav": "Challenges",
+      "Label": "Challenges",
+      "Items": [
+        "[Data challenge]. Sample text.",
+        "[Migration challenge]. Sample text.",
+        "[Team challenge]. Sample text."
+      ]
+    },
+    "Results": {
+      "Nav": "Results",
+      "Label": "Results and impact",
+      "Items": [
+        {
+          "value": "[N]%",
+          "label": "[METRIC 1]"
+        },
+        {
+          "value": "[N]×",
+          "label": "[METRIC 2]"
+        },
+        {
+          "value": "[N]",
+          "label": "[METRIC 3]"
+        }
+      ]
+    },
+    "Links": {
+      "Nav": "Links",
+      "Label": "Links",
+      "Demo": "View demo",
+      "Code": "View code"
+    },
+    "Toggle": {
+      "Collapse": "Collapse",
+      "Expand": "Expand"
+    }
   }
 }

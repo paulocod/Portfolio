@@ -176,5 +176,120 @@
         "tags": ["[Stack]"]
       }
     }
+  },
+  "Case": {
+    "Back": "Projetos",
+    "Code": "[AAAA]",
+    "Prev": "Anterior",
+    "Next": "Próximo",
+    "NavTitle": "Neste caso",
+    "PagerLabel": "Outros projetos",
+    "Meta": {
+      "Role": "Papel",
+      "Period": "Período",
+      "Stack": "Stack",
+      "Links": "Links"
+    },
+    "MetaValues": {
+      "Role": "Tech lead e autor",
+      "Period": "[AAAA] — [AAAA]",
+      "Stack": "TypeScript · Postgres · AWS",
+      "Links": "Código ↗ · Demonstração ↗"
+    },
+    "Context": {
+      "Nav": "Contexto",
+      "Label": "Contexto do problema",
+      "Title": "Um sistema que precisava crescer sem parar de funcionar.",
+      "Text": "[Descreva em três frases: quem usava, o que quebrava e o que estava em jogo. Texto de exemplo.]"
+    },
+    "Architecture": {
+      "Nav": "Arquitetura",
+      "Label": "Arquitetura",
+      "Caption": "Fig. 2 · Arquitetura simplificada · diagrama de exemplo",
+      "Alt": "Diagrama de exemplo: o app chama um gateway, que fala com quatro serviços (identidade, pagamentos, reservas e dispositivos). Os serviços trocam eventos por um barramento e cada um tem o seu próprio banco."
+    },
+    "Diagram": {
+      "App": "App",
+      "Gateway": "Gateway",
+      "Identity": "Identidade",
+      "Payments": "Pagamentos",
+      "Bookings": "Reservas",
+      "Devices": "Dispositivos",
+      "Bus": "Barramento de eventos",
+      "Database": "Banco próprio",
+      "Shared": "Um banco por serviço"
+    },
+    "Stack": {
+      "Nav": "Stack",
+      "Label": "Stack",
+      "Items": ["TypeScript", "Node", "Postgres", "AWS", "Terraform"],
+      "Other": "[Outra]"
+    },
+    "Decisions": {
+      "Nav": "Decisões",
+      "Label": "Decisões técnicas",
+      "Alternative": "Alternativa:",
+      "Reason": "Motivo:",
+      "ReasonText": "[texto de exemplo].",
+      "Items": [
+        {
+          "title": "Um banco por serviço",
+          "alternative": "banco compartilhado."
+        },
+        {
+          "title": "Eventos entre serviços",
+          "alternative": "chamadas síncronas."
+        },
+        {
+          "title": "Infra como código",
+          "alternative": "console manual."
+        }
+      ]
+    },
+    "Tradeoffs": {
+      "Nav": "Trade-offs",
+      "Label": "Trade-offs",
+      "Gained": "Ganhei",
+      "Lost": "Perdi",
+      "GainedItems": ["Isolamento de falhas", "Times independentes", "Evolução por serviço"],
+      "LostItems": ["Consistência imediata", "Simplicidade de operar", "Consultas entre serviços"]
+    },
+    "Challenges": {
+      "Nav": "Desafios",
+      "Label": "Desafios",
+      "Items": [
+        "[Desafio com dados]. Texto de exemplo.",
+        "[Desafio de migração]. Texto de exemplo.",
+        "[Desafio de equipe]. Texto de exemplo."
+      ]
+    },
+    "Results": {
+      "Nav": "Resultados",
+      "Label": "Resultados e impacto",
+      "Items": [
+        {
+          "value": "[N]%",
+          "label": "[MÉTRICA 1]"
+        },
+        {
+          "value": "[N]×",
+          "label": "[MÉTRICA 2]"
+        },
+        {
+          "value": "[N]",
+          "label": "[MÉTRICA 3]"
+        }
+      ]
+    },
+    "Links": {
+      "Nav": "Links",
+      "Label": "Links",
+      "Demo": "Ver demonstração",
+      "Code": "Ver código"
+    },
+    "Toggle": {
+      "Collapse": "Recolher",
+      "Expand": "Expandir"
+    }
   }
 }
