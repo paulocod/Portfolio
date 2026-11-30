@@ -47,9 +47,6 @@ export const metadata: Metadata = {
   title: 'Paulo Campos',
   description: 'Welcome to my portfolio',
   metadataBase: new URL(siteUrl),
-  icons: {
-    icon: '/favicon.ico',
-  },
   manifest: '/manifest.json',
   openGraph: {
     title: 'Paulo Campos',
