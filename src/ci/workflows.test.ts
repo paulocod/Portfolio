@@ -25,6 +25,7 @@ interface Workflow {
 const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/${file}`, 'utf8'))
 
 const ci = load('ci.yml')
+const review = load('dependency-review.yml')
 
 const stepsOf = (workflow: Workflow): Step[] =>
   Object.values(workflow.jobs).flatMap((job) => job.steps)
@@ -85,6 +86,16 @@ describe('ci.yml: build como na Vercel', () => {
       .flatMap(([, job]) => job.steps.filter((step) => step.run?.startsWith('npm ci')))
     expect(installs.length).toBeGreaterThan(0)
     for (const step of installs) expect(step.run).toBe('npm ci')
+  })
+})
+
+describe.each([
+  ['ci.yml', ci],
+  ['dependency-review.yml', review],
+])('%s: gatilho', (_name, workflow) => {
+  it('roda em PR contra qualquer branch', () => {
+    expect(workflow.on.pull_request).toBeDefined()
+    expect(workflow.on.pull_request?.branches).toBeUndefined()
   })
 })
 
