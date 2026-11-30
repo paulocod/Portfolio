@@ -49,6 +49,10 @@ describe('módulo', () => {
     expect(source.match(/nextFrame\(\)/g)).toHaveLength(1)
   })
 
+  it('espera a primeira troca de rota a partir da rota atual, e não o destino pedido', () => {
+    expect(source).toContain('gateRef.current.wait(window.location.pathname)')
+  })
+
   it('promove a camada só enquanto anima e solta depois', () => {
     expect(source).toContain("style.willChange = 'clip-path'")
     expect(source).toContain("style.willChange = ''")

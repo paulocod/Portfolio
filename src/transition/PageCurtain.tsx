@@ -53,7 +53,7 @@ const PageCurtain = () => {
       },
       navigate: async () => {
         const target = targetRef.current
-        const arrived = gateRef.current.wait(target)
+        const arrived = gateRef.current.wait(window.location.pathname)
         routerRef.current.push(target)
         await arrived
         await nextFrame()
