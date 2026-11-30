@@ -73,6 +73,12 @@ describe('ci.yml: Node e cache', () => {
 })
 
 describe('ci.yml: build como na Vercel', () => {
+  it('o job de build instala sem devDependencies', () => {
+    const build = ci.jobs['build-test']
+    const install = build.steps.find((step) => step.run?.startsWith('npm ci'))
+    expect(install?.run).toBe('npm ci --omit=dev')
+  })
+
   it('os jobs de lint e de segurança instalam tudo', () => {
     const installs = Object.entries(ci.jobs)
       .filter(([name]) => name !== 'build-test')
