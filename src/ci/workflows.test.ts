@@ -132,6 +132,14 @@ describe('ci.yml: jobs independentes', () => {
   })
 })
 
+describe('ci.yml: artefatos', () => {
+  it('não há upload de artefato que não sobe nada', () => {
+    expect(stepsOf(ci).filter((step) => step.uses?.startsWith('actions/upload-artifact'))).toEqual(
+      [],
+    )
+  })
+})
+
 describe('ci.yml: push', () => {
   it('roda em push na main e na dev', () => {
     expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))

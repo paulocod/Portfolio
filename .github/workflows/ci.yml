@@ -62,12 +62,6 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://paulocampos.dev.br
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-files
-          path: .next/
-
   security:
     name: Security Analysis
     runs-on: ubuntu-latest
