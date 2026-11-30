@@ -1,0 +1,52 @@
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.motion-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.motion-toggle:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.motion-toggle[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.motion-toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.motion-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .motion-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    transition: none;
+  }
+}

@@ -186,6 +186,7 @@
   min-height: 44px;
 }
 
+.mobile-menu__footer .motion-toggle,
 .mobile-menu__footer .theme-toggle {
   min-width: 44px;
   min-height: 44px;
