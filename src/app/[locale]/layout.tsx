@@ -6,6 +6,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
+import { requireLocale } from '@/i18n/requireLocale'
 
 const jetBrains = JetBrains_Mono({
   subsets: ['latin'],
@@ -79,7 +80,7 @@ export default async function RootLayout({
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
+  const locale = requireLocale((await params).locale)
   const messages = locale === 'pt' ? ptMessages : enMessages
 
   return (
