@@ -8,6 +8,7 @@ interface Step {
   run?: string
   with?: Record<string, unknown>
   'continue-on-error'?: boolean
+  if?: string
 }
 
 interface Job {
@@ -137,6 +138,37 @@ describe('ci.yml: artefatos', () => {
     expect(stepsOf(ci).filter((step) => step.uses?.startsWith('actions/upload-artifact'))).toEqual(
       [],
     )
+  })
+})
+
+describe('falha não é escondida', () => {
+  it.each([
+    ['ci.yml', ci],
+    ['dependency-review.yml', review],
+  ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
+    for (const [name, job] of Object.entries(workflow.jobs)) {
+      expect(job['continue-on-error'], name).not.toBe(true)
+      for (const step of job.steps) {
+        expect(step.run ?? '').not.toMatch(/\|\|\s*true/)
+        expect(step['continue-on-error']).not.toBe(true)
+        expect(step.if ?? '').not.toMatch(/always\(\)/)
+      }
+    }
+  })
+
+  it('o dependency-review barra a partir da severidade moderada', () => {
+    const step = stepsOf(review).find((item) =>
+      item.uses?.startsWith('actions/dependency-review-action'),
+    )
+    expect(['low', 'moderate']).toContain(step?.with?.['fail-on-severity'])
+  })
+
+  it('o build roda depois da instalação de produção, no mesmo job', () => {
+    const steps = ci.jobs['build-test'].steps
+    const install = steps.findIndex((step) => step.run === 'npm ci --omit=dev')
+    const build = steps.findIndex((step) => step.run === 'npm run build')
+    expect(install).toBeGreaterThanOrEqual(0)
+    expect(build).toBeGreaterThan(install)
   })
 })
 
