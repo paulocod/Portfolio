@@ -10,6 +10,9 @@ const ContactCta = () => {
 
   return (
     <section className="contact-cta" aria-labelledby="contact-title">
+      <svg className="contact-cta__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="96" />
+      </svg>
       <div className="page-container contact-cta__inner">
         <div className="contact-cta__copy">
           <p className="contact-cta__eyebrow">
@@ -20,14 +23,6 @@ const ContactCta = () => {
           </h2>
         </div>
         <div className="contact-cta__action">
-          <svg
-            className="contact-cta__sun"
-            viewBox="0 0 200 200"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="100" cy="100" r="96" />
-          </svg>
           <Link
             className="contact-cta__button"
             href={localizedHref(locale, '/contato')}

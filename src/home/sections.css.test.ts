@@ -184,6 +184,7 @@ describe('Vamos conversar?', () => {
     expect(title).toContain('line-height: 0.86')
     expect(title).toContain('letter-spacing: -0.055em')
     expect(title).toMatch(/clamp\(4\.5rem,[^;]*9\.375rem\)/)
+    expect(title).toMatch(/font-size:\s*min\(clamp\([^;]*\),\s*15\.5vw\)/)
   })
 
   it('o texto secundário mistura fundo e texto do tema, e por isso inverte junto com o bloco', () => {
@@ -199,12 +200,14 @@ describe('Vamos conversar?', () => {
     expect(bodyOf('.contact-cta__button:focus-visible')).toContain('outline-color: var(--bg)')
   })
 
-  it('o sol sai da coluna da ação: -130 px em cima e -10 px à direita, só no desktop', () => {
+  it('o sol fica inteiro dentro do bloco, a 2 px do topo e 10 px além da borda direita do contêiner, só no desktop', () => {
     const sun = bodyOf('.contact-cta__sun', DESKTOP)
-    expect(sun).toContain('top: -130px')
-    expect(sun).toContain('right: -10px')
+    expect(sun).toContain('top: 2px')
+    expect(sun).toContain(
+      'right: calc((100% - min(100% - 2 * var(--page-margin), 1280px)) / 2 - 10px)',
+    )
     expect(sun).toContain('display: block')
-    expect(bodyOf('.contact-cta__action')).toContain('position: relative')
+    expect(bodyOf('.contact-cta__sun')).toContain('display: none')
   })
 
   it('o botão tem 56 px no mobile e 60 px no desktop, sombra laranja de 5 e 6 px', () => {

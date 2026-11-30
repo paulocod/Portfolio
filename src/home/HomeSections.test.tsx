@@ -109,8 +109,10 @@ describe('seções da Home em português', () => {
     expect(html).not.toContain('mailto:')
   })
 
-  it('o sol do contato fica dentro da coluna da ação', () => {
-    expect(html).toMatch(/<div class="contact-cta__action"><svg class="contact-cta__sun"/)
+  it('o sol do contato é filho direto do bloco, antes do contêiner', () => {
+    expect(html).toMatch(
+      /<section class="contact-cta"[^>]*><svg class="contact-cta__sun"[^>]*>[\s\S]*?<\/svg><div class="page-container contact-cta__inner">/,
+    )
   })
 
   it('o contador de especialidades segue o tamanho da lista', () => {
