@@ -1,0 +1,130 @@
+import { NextIntlClientProvider } from 'next-intl'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { visibleText } from '../layout/testHtml'
+import en from '../messages/en.json'
+import pt from '../messages/pt.json'
+import AboutPage from './AboutPage'
+
+const render = (locale: 'en' | 'pt') =>
+  renderToString(
+    <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
+      <AboutPage />
+    </NextIntlClientProvider>,
+  )
+
+const spaced = (html: string) => visibleText(html.replace(/></g, '> <'))
+
+describe('página Sobre em português', () => {
+  const html = render('pt')
+
+  it('tem um h1 só, "Sobre mim", com a segunda palavra em contorno, e o japonês marcado', () => {
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Sobre mim')
+    expect(html).toContain('<span class="about-hero__outline">mim</span>')
+    expect(visibleText(html)).toContain('02 — Sobre · 自己紹介')
+    expect(html).toMatch(/<span lang="ja">自己紹介<\/span>/)
+  })
+
+  it('traz o apoio com os trechos de exemplo marcados e os três marcos', () => {
+    expect(visibleText(html)).toContain('Comecei [AAAA] em [ÁREA]')
+    const list =
+      /<ul class="about-hero__milestones" aria-label="Marcos da carreira">([\s\S]*?)<\/ul>/.exec(
+        html,
+      )?.[1] ?? ''
+    expect(spaced(list)).toBe('[AAAA] começo [AAAA] primeiro time [AAAA] tech lead')
+  })
+
+  it('os três planos são decorativos, na ordem grid, formas e ilustração, com a ilustração em círculos', () => {
+    expect(html).toMatch(/<div class="about-layers" aria-hidden="true">/)
+    const order = [...html.matchAll(/class="about-layer about-layer--(grid|shapes|art)"/g)].map(
+      (m) => m[1],
+    )
+    expect(order).toEqual(['grid', 'shapes', 'art'])
+    expect(html.match(/<circle/g)).toHaveLength(2)
+  })
+
+  it('cada plano declara o seu fator de deslocamento: 10%, 25% e 40%', () => {
+    const factors = [
+      ...html.matchAll(/class="about-layer about-layer--[a-z]+" style="--plane-factor:([0-9.]+)"/g),
+    ].map((m) => m[1])
+    expect(factors).toEqual(['0.1', '0.25', '0.4'])
+  })
+
+  it('as quatro partes têm h2 e são seções nomeadas, fora o cabeçalho', () => {
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(3)
+    for (const id of ['philosophy-title', 'interests-title', 'method-title']) {
+      expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
+      expect(html).toContain(`id="${id}"`)
+    }
+  })
+
+  it('a filosofia tem quatro regras numeradas, em lista ordenada', () => {
+    const items = [...html.matchAll(/<li class="about-rule">([\s\S]*?)<\/li>/g)].map((m) =>
+      spaced(m[1]),
+    )
+    expect(items).toHaveLength(4)
+    expect(items[0]).toBe(
+      '01 O simples primeiro A solução mais chata que resolve costuma ser a certa. Complexidade entra quando o dado pede.',
+    )
+    expect(html).toMatch(/<ol class="about-rules">/)
+    expect(visibleText(html)).toContain('Quatro regras · texto de exemplo')
+  })
+
+  it('os interesses são sete chips, e o último é o tracejado', () => {
+    const chips = [
+      ...html.matchAll(/<li class="about-chip about-chip--([a-z]+)">([^<]*)<\/li>/g),
+    ].map((m) => [m[1], m[2]])
+    expect(chips).toEqual([
+      ['outline', 'Sistemas distribuídos'],
+      ['accent', 'Eventos e filas'],
+      ['outline', 'Infra como código'],
+      ['outline', 'Firmware e IoT'],
+      ['light', 'IA no fluxo de trabalho'],
+      ['outline', 'Self-hosting'],
+      ['dashed', 'Hardware retrô'],
+    ])
+  })
+
+  it('o método tem quatro passos numerados', () => {
+    const steps = [...html.matchAll(/<li class="about-step">([\s\S]*?)<\/li>/g)].map((m) =>
+      spaced(m[1]),
+    )
+    expect(steps).toEqual([
+      '01 Fecho o escopo Perguntas até o problema ficar pequeno e claro.',
+      '02 Plano curto Aprovado antes de escrever código.',
+      '03 Teste primeiro Um teste vermelho para cada critério de aceite.',
+      '04 Revisão de fora Quem escreveu não revisa. Verde só com a saída do comando.',
+    ])
+  })
+
+  it('não declara landmarks próprios nem links vazios', () => {
+    for (const tag of ['<main', '<header', '<footer', '<nav', 'href="#"'])
+      expect(html).not.toContain(tag)
+  })
+})
+
+describe('página Sobre em inglês', () => {
+  const html = render('en')
+
+  it('traduz', () => {
+    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('About me')
+    const text = visibleText(html)
+    expect(text).toContain('Engineering philosophy')
+    expect(text).toContain('Technical interests')
+    expect(text).toContain('How I think and work')
+    expect(html.match(/<li class="about-chip/g)).toHaveLength(7)
+  })
+})
+
+describe('mensagens', () => {
+  it('pt e en têm as mesmas chaves e listas do mesmo tamanho', () => {
+    const shape = (value: unknown): unknown =>
+      Array.isArray(value)
+        ? value.map(shape)
+        : value && typeof value === 'object'
+          ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
+          : typeof value
+    expect(shape(pt.About)).toEqual(shape(en.About))
+  })
+})
