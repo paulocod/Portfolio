@@ -13,7 +13,7 @@ const Specialties = () => {
           <h2 id="specialties-title" className="specialties__title">
             {t('SpecialtiesTitle')}
           </h2>
-          <p className="specialties__meta">{t('SpecialtiesMeta')}</p>
+          <p className="specialties__meta">{t('SpecialtiesMeta', { count: items.length })}</p>
         </header>
         <ol className="specialties__list">
           {items.map((item, index) => (

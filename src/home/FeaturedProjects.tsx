@@ -37,8 +37,10 @@ const FeaturedProjects = () => {
             <p className="featured__eyebrow">
               {t('FeaturedEyebrow')} <span lang="ja">作品</span>
             </p>
-            <Link className="featured__all" href={href} prefetch={false}>
-              {t('FeaturedAll')} <span aria-hidden="true">→</span>
+            <Link className="featured__all featured__all--head" href={href} prefetch={false}>
+              <span className="featured__all-text">
+                {t('FeaturedAll')} <span aria-hidden="true">→</span>
+              </span>
             </Link>
           </div>
         </header>
@@ -56,6 +58,11 @@ const FeaturedProjects = () => {
             </li>
           ))}
         </ul>
+        <Link className="featured__all featured__all--foot" href={href} prefetch={false}>
+          <span className="featured__all-text">
+            {t('FeaturedAll')} <span aria-hidden="true">→</span>
+          </span>
+        </Link>
       </div>
     </section>
   )

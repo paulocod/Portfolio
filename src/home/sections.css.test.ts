@@ -39,12 +39,21 @@ describe('faixa de palavras', () => {
   })
 })
 
+describe('fundo do tema', () => {
+  it.each(['.home-marquee', '.home-section'])('%s pinta o fundo e o texto do tema', (selector) => {
+    const body = bodyOf(selector)
+    expect(body).toContain('background: var(--bg)')
+    expect(body).toContain('color: var(--text)')
+  })
+})
+
 describe('O que eu faço', () => {
   it('a seção tem borda de 2 px e o título sobe de 44 para 72 px com entrelinha 0,9', () => {
     expect(bodyOf('.home-section')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
     const title = bodyOf('.specialties__title')
     expect(title).toContain('line-height: 0.9')
-    expect(title).toContain('letter-spacing: -0.04em')
+    expect(title).toContain('letter-spacing: -0.045em')
+    expect(bodyOf('.specialties__title', DESKTOP)).toContain('letter-spacing: -0.04em')
     expect(title).toMatch(/clamp\(2\.75rem,[^;]*4\.5rem\)/)
   })
 
@@ -57,13 +66,17 @@ describe('O que eu faço', () => {
     expect(bodyOf('.specialty__tags')).toContain('display: none')
     expect(bodyOf('.specialty__name')).toContain('font-size: 1.5rem')
     expect(bodyOf('.specialty__text')).toContain('font-size: 0.875rem')
+    expect(bodyOf('.specialty__text')).toContain('font-family: var(--font-body)')
   })
 
-  it('no desktop são quatro colunas 72 / 380 / 1fr / 260, 24 px de intervalo e 76 px de altura', () => {
+  it('no desktop largo são quatro colunas 72 / 380 / 1fr / 260, 24 px de intervalo e 76 px de altura, e de 1024 a 1279 a coluna do nome encolhe', () => {
     const row = bodyOf('.specialty', DESKTOP)
-    expect(row).toContain('grid-template-columns: 72px 380px minmax(0, 1fr) 260px')
+    const wide = bodyOf('.specialty', '@media (min-width: 1280px)')
+    expect(wide).toContain('grid-template-columns: 72px 380px minmax(0, 1fr) 260px')
+    expect(row).toContain('grid-template-columns: 72px 260px minmax(0, 1fr) auto')
     expect(row).toContain('column-gap: 24px')
-    expect(row).toContain('height: 76px')
+    expect(row).toContain('min-height: 76px')
+    expect(row).not.toMatch(/(^|\s)height:/)
     expect(bodyOf('.specialty__name', DESKTOP)).toContain('font-size: 1.875rem')
     expect(bodyOf('.specialty__text', DESKTOP)).toContain('font-size: 0.9375rem')
     expect(bodyOf('.specialty__tags', DESKTOP)).toContain('display: flex')
@@ -93,6 +106,7 @@ describe('Projetos em destaque', () => {
   it('no mobile a linha tem a coluna de texto e a de seta de 44 px, com borda de 2 px', () => {
     const row = bodyOf('.featured__row')
     expect(row).toContain('grid-template-columns: auto minmax(0, 1fr) 44px')
+    expect(bodyOf('.featured__arrow')).toContain('margin-left: 12px')
     expect(row).toContain('padding-block: 16px')
     expect(row).toMatch(/border-top:\s*2px solid var\(--text\)/)
     expect(bodyOf('.featured__name')).toContain('font-size: 1.875rem')
@@ -112,24 +126,49 @@ describe('Projetos em destaque', () => {
     expect(row).toContain('grid-template-columns: 96px minmax(0, 1fr) 300px 64px')
     expect(row).toContain('column-gap: 24px')
     expect(row).toContain('height: 110px')
-    expect(bodyOf('.featured__name', DESKTOP)).toContain('font-size: 3.25rem')
+    expect(bodyOf('.featured__arrow', DESKTOP)).toContain('margin-left: 0')
+    expect(bodyOf('.featured__name', DESKTOP)).toMatch(
+      /font-size:\s*clamp\(2\.5rem,[^;]*3\.25rem\)/,
+    )
     expect(bodyOf('.featured__name', DESKTOP)).toContain('letter-spacing: -0.035em')
     expect(bodyOf('.featured__arrow', DESKTOP)).toContain('width: 48px')
   })
 
-  it('no hover e no foco a linha vira laranja de ponta a ponta e a seta fica escura', () => {
-    const hover = bodyOf('.featured__row:hover, .featured__row:focus-visible')
-    const rule = css.split('.featured__row:hover')[1] ?? ''
-    expect(rule).toContain('background: var(--accent)')
-    expect(rule).toContain('color: var(--on-accent)')
-    expect(rule).toContain('box-shadow: 0 0 0 100vmax var(--accent)')
-    expect(rule).toContain('clip-path: inset(0 -100vmax)')
-    expect(hover).toBe('')
+  it('no hover e no foco a linha vira laranja de ponta a ponta, com borda e seta escuras', () => {
+    const block =
+      /\.featured__row:hover,\s*\.featured__row:focus-visible\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(block).toContain('background: var(--accent)')
+    expect(block).toContain('color: var(--on-accent)')
+    expect(block).toContain('border-top-color: var(--on-accent)')
+    expect(block).toContain('box-shadow: 0 0 0 100vmax var(--accent)')
+    expect(block).toContain('clip-path: inset(0 -100vmax)')
+    expect(bodyOf('.featured__row')).toContain('box-shadow: 0 0 0 0 transparent')
+    expect(bodyOf('.featured__row')).toMatch(/transition:[^;]*box-shadow 160ms/)
   })
 
-  it('o link "Ver todos" tem sublinhado laranja de 2 px', () => {
-    expect(bodyOf('.featured__all')).toMatch(/border-bottom:\s*2px solid var\(--accent\)/)
+  it('o anel de foco da linha fica por dentro, para o recorte da cor não cortar', () => {
+    const ring = bodyOf('.featured__row:focus-visible')
+    expect(ring).toMatch(/outline:\s*3px solid var\(--on-accent\)/)
+    expect(ring).toMatch(/outline-offset:\s*-6px/)
+  })
+
+  it('o link "Ver todos" tem 44 px e o sublinhado laranja de 2 px colado ao texto', () => {
     expect(bodyOf('.featured__all')).toContain('min-height: 44px')
+    const text = bodyOf('.featured__all-text')
+    expect(text).toMatch(/border-bottom:\s*2px solid var\(--accent\)/)
+    expect(text).toContain('padding-bottom: 2px')
+  })
+
+  it('há dois "Ver todos": o do cabeçalho só no desktop e o de baixo da lista só abaixo disso', () => {
+    expect(bodyOf('.featured__all--head')).toContain('display: none')
+    expect(bodyOf('.featured__all--head', DESKTOP)).toContain('display: inline-flex')
+    expect(bodyOf('.featured__all')).toContain('display: inline-flex')
+    expect(bodyOf('.featured__all--foot', DESKTOP)).toContain('display: none')
+  })
+
+  it('o cabeçalho tem altura mínima, para o título de duas linhas caber sem passar da borda', () => {
+    expect(bodyOf('.featured__head', DESKTOP)).toContain('min-height: 180px')
+    expect(bodyOf('.specialties__head', DESKTOP)).toContain('min-height: 140px')
   })
 })
 
@@ -145,6 +184,27 @@ describe('Vamos conversar?', () => {
     expect(title).toContain('line-height: 0.86')
     expect(title).toContain('letter-spacing: -0.055em')
     expect(title).toMatch(/clamp\(4\.5rem,[^;]*9\.375rem\)/)
+  })
+
+  it('o texto secundário mistura fundo e texto do tema, e por isso inverte junto com o bloco', () => {
+    expect(bodyOf('.contact-cta__eyebrow')).toContain(
+      'color: color-mix(in srgb, var(--bg) 72%, var(--text))',
+    )
+    expect(bodyOf('.contact-cta__note')).toContain(
+      'color: color-mix(in srgb, var(--bg) 72%, var(--text))',
+    )
+  })
+
+  it('o anel de foco do botão contrasta com o fundo do bloco', () => {
+    expect(bodyOf('.contact-cta__button:focus-visible')).toContain('outline-color: var(--bg)')
+  })
+
+  it('o sol sai da coluna da ação: -130 px em cima e -10 px à direita, só no desktop', () => {
+    const sun = bodyOf('.contact-cta__sun', DESKTOP)
+    expect(sun).toContain('top: -130px')
+    expect(sun).toContain('right: -10px')
+    expect(sun).toContain('display: block')
+    expect(bodyOf('.contact-cta__action')).toContain('position: relative')
   })
 
   it('o botão tem 56 px no mobile e 60 px no desktop, sombra laranja de 5 e 6 px', () => {

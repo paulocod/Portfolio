@@ -75,9 +75,14 @@ describe('seções da Home em português', () => {
     const links = anchors(html)
     const rows = links.filter((item) => item.attributes.includes('class="featured__row"'))
     for (const row of rows) expect(row.href).toBe('/pt/projetos')
-    const all = links.find((item) => item.attributes.includes('featured__all'))
-    expect(all?.href).toBe('/pt/projetos')
-    expect(all?.text).toBe('Ver todos →')
+    const all = links.filter((item) => item.attributes.includes('featured__all'))
+    expect(all).toHaveLength(2)
+    for (const link of all) {
+      expect(link.href).toBe('/pt/projetos')
+      expect(link.text).toBe('Ver todos →')
+    }
+    expect(all[0].attributes).toContain('featured__all--head')
+    expect(all[1].attributes).toContain('featured__all--foot')
   })
 
   it('o bloco de contato tem um só botão, que leva ao contato, e o e-mail como texto', () => {
@@ -95,8 +100,28 @@ describe('seções da Home em português', () => {
     expect(html.match(/<svg[^>]*aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('o conteúdo de exemplo está marcado e só a faixa de contato tem dois nomes de e-mail', () => {
+  it('o conteúdo de exemplo está marcado com [AAAA] nas quatro linhas', () => {
     expect(html.match(/\[AAAA\]/g)).toHaveLength(4)
+  })
+
+  it('o e-mail aparece uma vez, como texto na nota, sem virar link', () => {
+    expect(html.match(/paulo\.campos\.dev@gmail\.com/g)).toHaveLength(1)
+    expect(html).not.toContain('mailto:')
+  })
+
+  it('o sol do contato fica dentro da coluna da ação', () => {
+    expect(html).toMatch(/<div class="contact-cta__action"><svg class="contact-cta__sun"/)
+  })
+
+  it('o contador de especialidades segue o tamanho da lista', () => {
+    expect(visibleText(html)).toContain('Especialidades · 5')
+    const three = { ...pt, Home: { ...pt.Home, Specialties: pt.Home.Specialties.slice(0, 3) } }
+    const short = renderToString(
+      <NextIntlClientProvider locale="pt" messages={three}>
+        <HomeSections />
+      </NextIntlClientProvider>,
+    )
+    expect(visibleText(short)).toContain('Especialidades · 3')
   })
 })
 

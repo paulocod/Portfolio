@@ -72,7 +72,7 @@
     "HeroStatus": "Aberto a conversas",
     "MarqueeWords": ["Backend", "Serviços", "Nuvem", "Dispositivos"],
     "SpecialtiesTitle": "O que eu faço",
-    "SpecialtiesMeta": "Especialidades · 5",
+    "SpecialtiesMeta": "Especialidades · {count}",
     "Specialties": [
       {
         "name": "Backend e APIs",
