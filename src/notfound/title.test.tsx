@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -13,8 +14,16 @@ const render = (locale: 'en' | 'pt') =>
   )
 
 describe('título da 404', () => {
-  it('o título da aba diz que a página não foi encontrada, no idioma da página', () => {
-    expect(render('pt')).toContain('<title>Página não encontrada · Paulo Campos</title>')
-    expect(render('en')).toContain('<title>Page not found · Paulo Campos</title>')
+  const route = readFileSync('src/app/[locale]/not-found.tsx', 'utf8')
+
+  it('a rota declara o título pelo generateMetadata, no idioma da requisição', () => {
+    expect(route).toContain('export const generateMetadata')
+    expect(route).toContain("from 'next-intl/server'")
+    expect(route).toContain("pageTitle(locale, 'notFound')")
+  })
+
+  it('a página não repete o título dentro do corpo', () => {
+    expect(render('pt')).not.toContain('<title>')
+    expect(render('en')).not.toContain('<title>')
   })
 })
