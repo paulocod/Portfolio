@@ -144,3 +144,43 @@ describe('só tokens', () => {
     expect(css).not.toMatch(/font-family\s*:(?!\s*var\()/)
   })
 })
+
+describe('botão de voltar ao topo', () => {
+  const body = bodiesOf('.scroll-top')
+
+  it('segue o CTA: fundo accent, texto on-accent, borda e sombra do sistema', () => {
+    expect(body).toContain('background: var(--accent)')
+    expect(body).toContain('color: var(--on-accent)')
+    expect(body).toMatch(/border:\s*2px solid var\(--bg\)/)
+    expect(body).toMatch(/box-shadow:\s*4px 4px 0 var\(--text\)/)
+  })
+
+  it('tem alvo de pelo menos 44 px e fica fixo no canto', () => {
+    expect(body).toMatch(/min-width:\s*44px/)
+    expect(body).toMatch(/min-height:\s*44px/)
+    expect(body).toContain('position: fixed')
+  })
+
+  it('escondido não é focável nem clicável', () => {
+    const hidden = bodiesOf('.scroll-top[data-visible="false"]')
+    expect(hidden).toContain('visibility: hidden')
+    expect(hidden).toContain('opacity: 0')
+    expect(hidden).toContain('pointer-events: none')
+  })
+
+  it('o rodapé reserva espaço na base para o botão não cobrir a faixa final', () => {
+    const footer = bodiesOf('.site-footer__bottom')
+    const reserved = /padding-bottom:\s*var\(--space-(\d+)\)/.exec(footer)
+    const bottom = /bottom:\s*var\(--space-(\d+)\)/.exec(body)
+    expect(reserved).not.toBeNull()
+    const { base } = readTokens()
+    const px = (token: string | undefined) => Number.parseInt(base[`space-${token}`] ?? '0', 10)
+    expect(px(reserved?.[1])).toBeGreaterThanOrEqual(px(bottom?.[1]) + 44)
+  })
+
+  it('tem foco visível pelo token e respeita reduzir movimento', () => {
+    expect(css).toMatch(/\.scroll-top:focus-visible[^{]*\{[^}]*3px solid var\(--focus\)/)
+    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+    expect(reduced).toContain('.scroll-top')
+  })
+})
