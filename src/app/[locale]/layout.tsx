@@ -7,6 +7,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/goog
 import { NextIntlClientProvider } from 'next-intl'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
 import { requireLocale } from '@/i18n/requireLocale'
+import { siteUrl } from '@/utils/siteUrl'
 
 const jetBrains = JetBrains_Mono({
   subsets: ['latin'],
@@ -36,8 +37,6 @@ const inter = Inter({
   preload: false,
   variable: '--font-inter',
 })
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export const metadata: Metadata = {
   title: 'Paulo Campos',
