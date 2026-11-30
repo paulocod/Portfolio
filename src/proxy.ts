@@ -1,11 +1,8 @@
 import createMiddleware from 'next-intl/middleware'
+import { routing } from './i18n/routing'
 
-export default createMiddleware({
-  locales: ['en', 'pt'],
-  defaultLocale: 'en',
-  localePrefix: 'always',
-})
+export default createMiddleware(routing)
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  matcher: ['/', '/(en|pt)/:path*'],
 }

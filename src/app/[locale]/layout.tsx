@@ -6,6 +6,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
+import { requireLocale } from '@/i18n/requireLocale'
+import { siteUrl } from '@/utils/siteUrl'
 
 const jetBrains = JetBrains_Mono({
   subsets: ['latin'],
@@ -35,8 +37,6 @@ const inter = Inter({
   preload: false,
   variable: '--font-inter',
 })
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export const metadata: Metadata = {
   title: 'Paulo Campos',
@@ -69,9 +69,6 @@ export const metadata: Metadata = {
   },
 }
 
-import enMessages from '@/messages/en.json'
-import ptMessages from '@/messages/pt.json'
-
 export default async function RootLayout({
   children,
   params,
@@ -79,8 +76,7 @@ export default async function RootLayout({
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
-  const messages = locale === 'pt' ? ptMessages : enMessages
+  const locale = requireLocale((await params).locale)
 
   return (
     <html
@@ -95,7 +91,7 @@ export default async function RootLayout({
         >
           Pular para o conteúdo principal
         </a>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider>
           {children}
           <Analytics />
           <SpeedInsights />
