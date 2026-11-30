@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupIntoLines } from './lines'
+import { groupIntoLines, lineText } from './lines'
 
 describe('groupIntoLines', () => {
   it('agrupa palavras com o mesmo topo na mesma linha', () => {
@@ -38,5 +38,21 @@ describe('groupIntoLines', () => {
   it('cada índice aparece uma única vez e em ordem', () => {
     const lines = groupIntoLines([0, 0, 30, 30, 30, 60])
     expect(lines.flat()).toEqual([0, 1, 2, 3, 4, 5])
+  })
+})
+
+describe('lineText', () => {
+  it('junta as palavras da linha com um espaço', () => {
+    expect(lineText(['Ficha', 'técnica', 'de', 'projeto'], [1, 2])).toBe('técnica de')
+  })
+
+  it('uma linha com uma palavra devolve só a palavra', () => {
+    expect(lineText(['Ficha', 'técnica'], [0])).toBe('Ficha')
+  })
+
+  it('juntar todas as linhas reconstrói o texto original', () => {
+    const words = ['Um', 'título', 'em', 'três', 'linhas']
+    const lines = groupIntoLines([0, 0, 40, 40, 80])
+    expect(lines.map((line) => lineText(words, line)).join(' ')).toBe(words.join(' '))
   })
 })

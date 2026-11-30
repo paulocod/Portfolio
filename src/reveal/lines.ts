@@ -11,3 +11,6 @@ export const groupIntoLines = (tops: number[], tolerance = 4): number[][] => {
   })
   return lines
 }
+
+export const lineText = (words: string[], line: number[]): string =>
+  line.map((index) => words[index]).join(' ')
