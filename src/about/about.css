@@ -218,7 +218,7 @@
 }
 
 .about-rule__text {
-  max-width: 66ch;
+  max-width: 54ch;
   margin: 0;
   padding-top: 4px;
   color: var(--text-2);
@@ -295,7 +295,7 @@
 
 .about-step__text {
   grid-column: 2;
-  max-width: 66ch;
+  max-width: 54ch;
   margin: 0;
   padding-top: 2px;
   color: var(--text-2);
