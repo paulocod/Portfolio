@@ -18,6 +18,10 @@ describe('roteamento', () => {
     expect(routing.localePrefix).toBe('always')
   })
 
+  it('os hreflang ficam só no head, sem os links do middleware', () => {
+    expect(routing.alternateLinks).toBe(false)
+  })
+
   it.each([
     ['en', true],
     ['pt', true],
