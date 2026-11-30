@@ -52,7 +52,9 @@ const AboutPage = () => {
           <ol className="about-rules">
             {rules.map((rule, index) => (
               <li key={rule.title} className="about-rule">
-                <span className="about-rule__number">{number(index)}</span>
+                <span className="about-rule__number" aria-hidden="true">
+                  {number(index)}
+                </span>
                 <div>
                   <h3 className="about-rule__title">{rule.title}</h3>
                   <p className="about-rule__text">{rule.text}</p>
@@ -73,7 +75,10 @@ const AboutPage = () => {
           </div>
           <ul className="about-chips">
             {interests.map((label, index) => (
-              <li key={label} className={`about-chip about-chip--${CHIP_VARIANTS[index]}`}>
+              <li
+                key={label}
+                className={`about-chip about-chip--${CHIP_VARIANTS[index] ?? 'outline'}`}
+              >
                 {label}
               </li>
             ))}
@@ -89,7 +94,9 @@ const AboutPage = () => {
           <ol className="about-steps">
             {steps.map((step, index) => (
               <li key={step.title} className="about-step">
-                <span className="about-step__number">{number(index)}</span>
+                <span className="about-step__number" aria-hidden="true">
+                  {number(index)}
+                </span>
                 <h3 className="about-step__title">{step.title}</h3>
                 <p className="about-step__text">{step.text}</p>
               </li>

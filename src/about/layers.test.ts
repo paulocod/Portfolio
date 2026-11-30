@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalizePointer, scrollProgress } from './layers'
+import { layerShiftY, normalizePointer, scrollProgress } from './layers'
 
 describe('normalizePointer', () => {
   it('vai de -1 na borda de cima ou da esquerda a 1 na de baixo ou da direita, com 0 no centro', () => {
@@ -30,5 +30,18 @@ describe('scrollProgress', () => {
 
   it('sem altura não desloca', () => {
     expect(scrollProgress(100, 0)).toBe(0)
+  })
+})
+
+describe('layerShiftY', () => {
+  it('soma o ponteiro e o scroll', () => {
+    expect(layerShiftY(0.25, 0.5)).toBe(0.75)
+    expect(layerShiftY(-0.5, 0.25)).toBe(-0.25)
+  })
+
+  it('nunca passa de 1 nem de -1, para os planos não irem além do alcance', () => {
+    expect(layerShiftY(1, 1)).toBe(1)
+    expect(layerShiftY(0.8, 0.9)).toBe(1)
+    expect(layerShiftY(-1, 0)).toBe(-1)
   })
 })

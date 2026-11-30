@@ -5,3 +5,5 @@ export const normalizePointer = (position: number, size: number) =>
 
 export const scrollProgress = (scrollY: number, range: number) =>
   range > 0 ? clamp(scrollY / range, 0, 1) : 0
+
+export const layerShiftY = (pointerY: number, progress: number) => clamp(pointerY + progress, -1, 1)

@@ -71,6 +71,28 @@ describe('página Sobre em português', () => {
     expect(visibleText(html)).toContain('Quatro regras · texto de exemplo')
   })
 
+  it('o número de cada regra e de cada passo é decorativo, porque a lista ordenada já numera', () => {
+    expect(html.match(/<span class="about-rule__number" aria-hidden="true">/g)).toHaveLength(4)
+    expect(html.match(/<span class="about-step__number" aria-hidden="true">/g)).toHaveLength(4)
+  })
+
+  it('uma lista com mais interesses que variações cai no contorno, sem classe indefinida', () => {
+    const more = {
+      ...pt,
+      About: {
+        ...pt.About,
+        Interests: { ...pt.About.Interests, Items: [...pt.About.Interests.Items, 'Oitavo'] },
+      },
+    }
+    const extra = renderToString(
+      <NextIntlClientProvider locale="pt" messages={more}>
+        <AboutPage />
+      </NextIntlClientProvider>,
+    )
+    expect(extra).toContain('<li class="about-chip about-chip--outline">Oitavo</li>')
+    expect(extra).not.toContain('undefined')
+  })
+
   it('os interesses são sete chips, e o último é o tracejado', () => {
     const chips = [
       ...html.matchAll(/<li class="about-chip about-chip--([a-z]+)">([^<]*)<\/li>/g),

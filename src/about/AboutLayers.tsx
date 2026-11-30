@@ -3,11 +3,11 @@
 import { type CSSProperties, useEffect, useRef } from 'react'
 import { useMedia, useReducedMotion } from '../motion/hooks'
 import { isStageVisible } from '../scene/orbit'
-import { normalizePointer, scrollProgress } from './layers'
+import { layerShiftY, normalizePointer, scrollProgress } from './layers'
 
 const factor = (value: number): CSSProperties => ({ '--plane-factor': value }) as CSSProperties
 
-const VARIABLES = ['--layer-x', '--layer-y', '--layer-scroll'] as const
+const VARIABLES = ['--layer-x', '--layer-y'] as const
 
 const AboutLayers = () => {
   const ref = useRef<HTMLDivElement>(null)
@@ -27,8 +27,10 @@ const AboutLayers = () => {
       if (!isStageVisible(element.getBoundingClientRect(), window.innerHeight)) return
       const range = hero?.getBoundingClientRect().height ?? 0
       element.style.setProperty('--layer-x', String(x))
-      element.style.setProperty('--layer-y', String(y))
-      element.style.setProperty('--layer-scroll', String(scrollProgress(window.scrollY, range)))
+      element.style.setProperty(
+        '--layer-y',
+        String(layerShiftY(y, scrollProgress(window.scrollY, range))),
+      )
     }
     const schedule = () => {
       if (frame === 0) frame = requestAnimationFrame(update)
@@ -58,7 +60,7 @@ const AboutLayers = () => {
       <div className="about-layer about-layer--grid" style={factor(0.1)} />
       <div className="about-layer about-layer--shapes" style={factor(0.25)} />
       <div className="about-layer about-layer--art" style={factor(0.4)}>
-        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false" tabIndex={-1}>
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <circle cx="100" cy="100" r="70" className="about-layer__ring" />
           <circle cx="100" cy="100" r="40" className="about-layer__core" />
         </svg>

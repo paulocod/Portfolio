@@ -5,6 +5,7 @@ const css = readFileSync('src/about/about.css', 'utf8')
 
 const TABLET = '@media (min-width: 768px)'
 const DESKTOP = '@media (min-width: 1024px)'
+const WIDE = '@media (min-width: 1366px)'
 const MOTION = '@media (prefers-reduced-motion: no-preference)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
@@ -45,7 +46,8 @@ describe('cabeçalho', () => {
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
     expect(bodyOf('.about-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
-    expect(bodyOf('.about-hero', DESKTOP)).toContain('min-height: 520px')
+    expect(bodyOf('.about-hero', DESKTOP)).toContain('min-height: 518px')
+    expect(bodyOf('.about-hero__inner', DESKTOP)).toContain('min-height: 518px')
     const inner = bodyOf('.about-hero__inner', DESKTOP)
     expect(inner).toContain('grid-template-columns: minmax(0, 7fr) minmax(0, 5fr)')
     expect(inner).toContain('column-gap: 48px')
@@ -55,16 +57,16 @@ describe('cabeçalho', () => {
     const title = bodyOf('.about-hero__title')
     expect(title).toContain('letter-spacing: -0.055em')
     expect(title).toContain('line-height: 0.86')
-    expect(title).toMatch(/font-size:\s*min\(clamp\(5\.25rem,[^;]*8\.5rem\),\s*21vw\)/)
+    expect(title).toMatch(/font-size:\s*min\(clamp\(5\.25rem,[^;]*8\.5rem\),\s*21\.5vw\)/)
     expect(bodyOf('.about-hero__outline')).toContain('-webkit-text-stroke: 2px var(--text)')
     expect(bodyOf('.about-hero__outline', DESKTOP)).toContain(
       '-webkit-text-stroke: 3px var(--text)',
     )
   })
 
-  it('o apoio tem 16 px no mobile e 19 px no desktop e no máximo 66 caracteres por linha', () => {
+  it('o apoio tem 16 px no mobile e 19 px no desktop e no máximo 58ch, que dá de 60 a 68 caracteres por linha', () => {
     const lead = bodyOf('.about-hero__lead')
-    expect(lead).toContain('max-width: 66ch')
+    expect(lead).toContain('max-width: 58ch')
     expect(lead).toContain('font-size: 1rem')
     expect(bodyOf('.about-hero__lead', DESKTOP)).toContain('font-size: 1.1875rem')
   })
@@ -82,29 +84,38 @@ describe('planos 2.5D', () => {
     expect(bodyOf('.about-layers')).toContain('--plane-range: 100px')
     const layer = bodyOf('.about-layer', MOTION)
     expect(layer).toContain('calc(var(--layer-x, 0) * var(--plane-range) * var(--plane-factor))')
-    expect(layer).toContain(
-      'calc((var(--layer-y, 0) + var(--layer-scroll, 0)) * var(--plane-range) * var(--plane-factor))',
-    )
+    expect(layer).toContain('calc(var(--layer-y, 0) * var(--plane-range) * var(--plane-factor))')
+    expect(css).not.toContain('--layer-scroll')
   })
 
   it('a suavização é de 120 ms', () => {
     expect(bodyOf('.about-layer', MOTION)).toMatch(/transition:\s*transform 120ms ease-out/)
   })
 
-  it('com reduzir movimento os planos ficam fixos, sem transformação', () => {
-    const reduce = mediaBody(REDUCED)
-    expect(reduce).toContain('.about-layer')
-    expect(reduce).toContain('transform: none')
+  it('os planos só se movem dentro de no-preference: fora dele, e com reduzir movimento, não há transformação', () => {
+    const start = css.indexOf(`${MOTION} {`)
+    const inner = mediaBody(MOTION)
+    const outside = css.slice(0, start) + css.slice(css.indexOf('{', start) + inner.length + 2)
+    expect(outside).not.toMatch(/(?<!text-)transform:/)
+    expect(outside).not.toMatch(/transition:/)
+    expect(css.includes(REDUCED)).toBe(false)
   })
 
-  it('as posições e os tamanhos seguem o artboard: 380x340, 380x320 e 340x300 no desktop', () => {
-    const wide = (selector: string) => bodyOf(selector, DESKTOP)
+  it('as posições e os tamanhos seguem o artboard a partir de 1366 px, onde a coluna comporta o palco: 380x340, 380x320 e 340x300', () => {
+    const wide = (selector: string) => bodyOf(selector, WIDE)
     expect(wide('.about-layer--grid')).toContain('width: 380px')
     expect(wide('.about-layer--grid')).toContain('height: 340px')
     expect(wide('.about-layer--shapes')).toContain('left: 60px')
     expect(wide('.about-layer--art')).toContain('width: 340px')
     expect(wide('.about-layer--art')).toContain('box-shadow: 8px 8px 0 var(--text)')
     expect(wide('.about-layers')).toContain('height: 420px')
+    expect(bodyOf('.about-layer--grid', DESKTOP)).toBe('')
+    expect(bodyOf('.about-layers', DESKTOP)).not.toContain('height: 420px')
+  })
+
+  it('o desenho do plano 3 tem 120 px até 1365 px e 190 px na composição larga', () => {
+    expect(bodyOf('.about-layer--art svg')).toContain('width: 120px')
+    expect(bodyOf('.about-layer--art svg', WIDE)).toContain('width: 190px')
   })
 
   it('no mobile são 250x220, 250x210 e 240x200 numa caixa de 300 px', () => {
@@ -125,13 +136,13 @@ describe('filosofia', () => {
   it('é uma lista de linhas com número de 36 px em contorno no mobile e quatro colunas com número de 96 px no desktop', () => {
     expect(bodyOf('.about-rule')).toContain('grid-template-columns: 48px minmax(0, 1fr)')
     expect(bodyOf('.about-rule__number')).toContain('font-size: 2.25rem')
-    expect(bodyOf('.about-rule__number')).toContain('-webkit-text-stroke: 1.5px var(--accent)')
+    expect(bodyOf('.about-rule__number')).toContain('-webkit-text-stroke: 1.5px var(--accent-text)')
     expect(bodyOf('.about-rules', DESKTOP)).toContain(
       'grid-template-columns: repeat(4, minmax(0, 1fr))',
     )
     expect(bodyOf('.about-rule__number', DESKTOP)).toContain('font-size: 6rem')
     expect(bodyOf('.about-rule__number', DESKTOP)).toContain(
-      '-webkit-text-stroke: 2px var(--accent)',
+      '-webkit-text-stroke: 2px var(--accent-text)',
     )
   })
 
@@ -139,6 +150,18 @@ describe('filosofia', () => {
     expect(bodyOf('.about-rule__text')).toContain('font-size: 0.875rem')
     expect(bodyOf('.about-rule__text', DESKTOP)).toContain('font-size: 0.9375rem')
     expect(bodyOf('.about-rule__text', DESKTOP)).toContain('line-height: 1.55')
+  })
+})
+
+describe('mobile enxuto', () => {
+  it('as linhas de meta da filosofia e dos interesses só aparecem no desktop, como no artboard mobile', () => {
+    expect(bodyOf('.about-block__meta')).toContain('display: none')
+    expect(bodyOf('.about-block__meta', DESKTOP)).toContain('display: block')
+  })
+
+  it('a filosofia ocupa os 520 px do artboard no desktop, com as regras preenchendo o resto', () => {
+    expect(bodyOf('.about-philosophy .page-container', DESKTOP)).toContain('min-height: 518px')
+    expect(bodyOf('.about-rules', DESKTOP)).toContain('flex: 1')
   })
 })
 
@@ -152,6 +175,21 @@ describe('títulos de seção', () => {
   })
 })
 
+describe('planos no tema claro', () => {
+  it('as bordas dos planos de formas e de ilustração são escuras nos dois temas', () => {
+    expect(bodyOf('.about-layer--shapes')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
+    expect(bodyOf('.about-layer--art')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
+  })
+
+  it('o círculo central continua claro no tema claro', () => {
+    expect(bodyOf('.about-layer__core')).toContain('fill: var(--text)')
+    expect(css).toMatch(
+      /:root\[data-theme="light"\] \.about-layer__core\s*\{[^}]*fill:\s*var\(--bg\)/,
+    )
+    expect(bodyOf('.about-layer__ring')).toContain('fill: var(--on-accent)')
+  })
+})
+
 describe('interesses', () => {
   it('os chips têm 12 px e 9 px por 12 px no mobile, e 15 px e 12 px por 18 px no desktop', () => {
     const chip = bodyOf('.about-chip')
@@ -161,13 +199,20 @@ describe('interesses', () => {
     expect(bodyOf('.about-chip', DESKTOP)).toContain('padding: 12px 18px')
   })
 
+  it('todos os chips têm 2 px de borda, para terem a mesma altura', () => {
+    expect(bodyOf('.about-chip')).toMatch(/border:\s*2px solid transparent/)
+    expect(bodyOf('.about-chip--accent')).toMatch(/border-color:\s*var\(--bg\)/)
+    expect(bodyOf('.about-chip--light')).toMatch(/border-color:\s*var\(--text\)/)
+  })
+
   it('as quatro variações: contorno, laranja cheio, claro cheio e tracejado laranja', () => {
-    expect(bodyOf('.about-chip--outline')).toMatch(/border:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.about-chip--outline')).toMatch(/border-color:\s*var\(--text\)/)
     expect(bodyOf('.about-chip--accent')).toContain('background: var(--accent)')
     expect(bodyOf('.about-chip--accent')).toContain('color: var(--on-accent)')
     expect(bodyOf('.about-chip--light')).toContain('background: var(--text)')
     expect(bodyOf('.about-chip--light')).toContain('color: var(--bg)')
-    expect(bodyOf('.about-chip--dashed')).toMatch(/border:\s*2px dashed var\(--accent\)/)
+    expect(bodyOf('.about-chip--dashed')).toContain('border-style: dashed')
+    expect(bodyOf('.about-chip--dashed')).toMatch(/border-color:\s*var\(--accent\)/)
     expect(bodyOf('.about-chip--dashed')).toContain('color: var(--accent-text)')
   })
 })
@@ -193,9 +238,9 @@ describe('método', () => {
     expect(bodyOf('.about-step:last-child')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
   })
 
-  it('o texto de apoio nunca passa de 66 caracteres por linha', () => {
-    expect(bodyOf('.about-step__text')).toContain('max-width: 66ch')
-    expect(bodyOf('.about-rule__text')).toContain('max-width: 66ch')
+  it('o texto de apoio nunca passa de 58ch, que mede de 60 a 68 caracteres por linha', () => {
+    expect(bodyOf('.about-step__text')).toContain('max-width: 58ch')
+    expect(bodyOf('.about-rule__text')).toContain('max-width: 58ch')
   })
 })
 

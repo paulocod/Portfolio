@@ -24,19 +24,20 @@ describe('AboutLayers', () => {
     expect(source).toContain('cancelAnimationFrame(frame)')
   })
 
-  it('grava as três variáveis dos planos e as remove ao sair, voltando aos planos fixos', () => {
-    for (const name of ['--layer-x', '--layer-y', '--layer-scroll']) {
-      expect(source).toContain(`style.setProperty('${name}'`)
+  it('grava as duas variáveis dos planos, com o vertical já somado e limitado, e as remove ao sair', () => {
+    for (const name of ['--layer-x', '--layer-y']) {
+      expect(source).toMatch(new RegExp(`style\\.setProperty\\(\\s*'${name}'`))
       expect(source).toContain(`'${name}'`)
     }
+    expect(source).not.toContain('--layer-scroll')
+    expect(source).toContain('layerShiftY(y, scrollProgress(')
     expect(source).toContain('for (const name of VARIABLES) element.style.removeProperty(name)')
-    expect(source).toContain(
-      "const VARIABLES = ['--layer-x', '--layer-y', '--layer-scroll'] as const",
-    )
+    expect(source).toContain("const VARIABLES = ['--layer-x', '--layer-y'] as const")
   })
 
   it('só trabalha enquanto o cabeçalho está na janela', () => {
     expect(source).toContain('isStageVisible(')
+    expect(source).not.toContain('tabIndex')
   })
 })
 
