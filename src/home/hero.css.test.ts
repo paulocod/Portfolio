@@ -79,12 +79,17 @@ describe('cena', () => {
     expect(bodyOf('.hero__scene')).toContain('margin-block: 4px')
   })
 
-  it('no desktop é absoluta, a 40 px da direita e do topo, com 600 px de largura', () => {
+  it('no desktop é absoluta, a 40 px do topo, com 600 px de largura', () => {
     const body = bodyOf('.hero__scene', DESKTOP)
     expect(body).toContain('position: absolute')
-    expect(body).toContain('right: 40px')
     expect(body).toContain('top: 40px')
     expect(body).toMatch(/width:\s*min\(600px,/)
+  })
+
+  it('a 40 px da direita do contêiner de 1440, e não da janela: acima de 1440 o conteúdo fica parado', () => {
+    const body = bodyOf('.hero__scene', DESKTOP)
+    expect(body).toContain('right: max(40px, calc((100% - 1440px) / 2 + 40px))')
+    expect(body).not.toMatch(/(^|\s)right:\s*40px/)
   })
 
   it('a cena fica atrás do texto: tudo que não é a cena tem z-index acima', () => {
