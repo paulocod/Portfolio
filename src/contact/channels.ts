@@ -20,10 +20,13 @@ export const otherNetworks = [
   { name: 'TabNews', href: contactLinks.tabnews },
 ] as const
 
+const isDomain = (hostname: string, domain: string) =>
+  hostname === domain || hostname.endsWith(`.${domain}`)
+
 export const displayFor = (href: string): string => {
   if (href.startsWith('mailto:')) return href.slice('mailto:'.length)
   const url = new URL(href)
   const path = url.pathname.replace(/\/+$/, '')
-  if (url.hostname.includes('linkedin.com')) return path
+  if (isDomain(url.hostname, 'linkedin.com')) return path
   return `${url.hostname.replace(/^www\./, '')}${path}`
 }

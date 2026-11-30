@@ -33,6 +33,13 @@ describe('displayFor', () => {
     expect(displayFor('mailto:a@b.dev')).toBe('a@b.dev')
   })
 
+  it('só trata como LinkedIn o domínio linkedin.com e os seus subdomínios, não um host parecido', () => {
+    expect(displayFor('https://linkedin.com/in/a')).toBe('/in/a')
+    expect(displayFor('https://br.linkedin.com/in/a')).toBe('/in/a')
+    expect(displayFor('https://evil-linkedin.com/in/a')).toBe('evil-linkedin.com/in/a')
+    expect(displayFor('https://linkedin.com.evil.dev/in/a')).toBe('linkedin.com.evil.dev/in/a')
+  })
+
   it('mostra o LinkedIn pelo caminho e o GitHub pelo domínio e o caminho, sem barra no fim', () => {
     expect(displayFor('https://www.linkedin.com/in/fulano/')).toBe('/in/fulano')
     expect(displayFor('https://github.com/fulano')).toBe('github.com/fulano')

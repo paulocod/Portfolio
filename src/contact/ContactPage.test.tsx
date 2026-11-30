@@ -57,8 +57,14 @@ describe('página de contato em português', () => {
 
   it('LinkedIn e GitHub abrem em nova aba com rel seguro e avisam quem usa leitor de tela', () => {
     const links = anchors(html)
-    const linkedin = links.find((item) => item.href.includes('linkedin.com'))
-    const github = links.find((item) => item.href.includes('github.com'))
+    const linkedin = links.find(
+      (item) => item.attributes.includes('contact-row__link') && item.text.startsWith('LinkedIn'),
+    )
+    const github = links.find(
+      (item) => item.attributes.includes('contact-row__link') && item.text.startsWith('GitHub'),
+    )
+    expect(new URL(linkedin?.href ?? '').hostname).toBe('www.linkedin.com')
+    expect(new URL(github?.href ?? '').hostname).toBe('github.com')
     expect(linkedin?.text).toBe('LinkedIn /in/paulovcampos (abre em nova aba)')
     expect(github?.text).toBe('GitHub github.com/paulocod (abre em nova aba)')
     for (const link of [linkedin, github]) {
