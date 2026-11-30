@@ -1,0 +1,88 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { useReducedMotion } from '../motion/hooks'
+import {
+  advanceAngle,
+  edgesPath,
+  HOVER_DEG_PER_S,
+  IDLE_DEG_PER_S,
+  STATIC_ANGLE,
+  stepSpeed,
+} from './wireframe'
+
+const MAX_FRAME_S = 0.1
+
+const Wireframe = () => {
+  const svgRef = useRef<SVGSVGElement>(null)
+  const pathRef = useRef<SVGPathElement>(null)
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const svg = svgRef.current
+    const path = pathRef.current
+    if (reducedMotion || !svg || !path) return
+    const card = svg.closest('.project-card') ?? svg
+    let angle = STATIC_ANGLE
+    let speed = IDLE_DEG_PER_S
+    let target = IDLE_DEG_PER_S
+    let last = 0
+    let frame = 0
+
+    const tick = (now: number) => {
+      const seconds = last === 0 ? 0 : Math.min((now - last) / 1000, MAX_FRAME_S)
+      last = now
+      speed = stepSpeed(speed, target, seconds)
+      angle = advanceAngle(angle, speed, seconds)
+      path.setAttribute('d', edgesPath(angle))
+      frame = requestAnimationFrame(tick)
+    }
+    const start = () => {
+      if (frame === 0) frame = requestAnimationFrame(tick)
+    }
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      last = 0
+    }
+    const fast = () => {
+      target = HOVER_DEG_PER_S
+    }
+    const slow = () => {
+      target = IDLE_DEG_PER_S
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) start()
+      else stop()
+    })
+    observer.observe(svg)
+    card.addEventListener('pointerenter', fast)
+    card.addEventListener('pointerleave', slow)
+    card.addEventListener('focusin', fast)
+    card.addEventListener('focusout', slow)
+
+    return () => {
+      observer.disconnect()
+      stop()
+      card.removeEventListener('pointerenter', fast)
+      card.removeEventListener('pointerleave', slow)
+      card.removeEventListener('focusin', fast)
+      card.removeEventListener('focusout', slow)
+    }
+  }, [reducedMotion])
+
+  return (
+    <svg
+      ref={svgRef}
+      className="wireframe"
+      viewBox="0 0 96 96"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path ref={pathRef} d={edgesPath(STATIC_ANGLE)} />
+    </svg>
+  )
+}
+
+export default Wireframe
