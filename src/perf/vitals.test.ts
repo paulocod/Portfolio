@@ -54,6 +54,27 @@ describe('clsOf', () => {
     expect(clsOf(shifts)).toBeCloseTo(0.06, 6)
   })
 
+  it('na borda de 1 s sem deslocamento já abre outra janela, como o web-vitals', () => {
+    const shifts = [
+      { startTime: 0, value: 0.04, hadRecentInput: false },
+      { startTime: 1000, value: 0.03, hadRecentInput: false },
+    ]
+    expect(clsOf(shifts)).toBeCloseTo(0.04, 6)
+  })
+
+  it('na borda de 5 s de duração também abre outra janela', () => {
+    const shifts = [
+      { startTime: 0, value: 0.01, hadRecentInput: false },
+      { startTime: 900, value: 0.01, hadRecentInput: false },
+      { startTime: 1800, value: 0.01, hadRecentInput: false },
+      { startTime: 2700, value: 0.01, hadRecentInput: false },
+      { startTime: 3600, value: 0.01, hadRecentInput: false },
+      { startTime: 4500, value: 0.01, hadRecentInput: false },
+      { startTime: 5000, value: 0.5, hadRecentInput: false },
+    ]
+    expect(clsOf(shifts)).toBeCloseTo(0.5, 6)
+  })
+
   it('uma janela não passa de 5 s', () => {
     const shifts = Array.from({ length: 12 }, (_, index) => ({
       startTime: index * 800,

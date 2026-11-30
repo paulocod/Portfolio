@@ -58,8 +58,8 @@ export const clsOf = (shifts: readonly ShiftEntry[]): number => {
   for (const shift of counted) {
     const startsNew =
       current === 0 ||
-      shift.startTime - previous > SESSION_GAP_MS ||
-      shift.startTime - windowStart > SESSION_MAX_MS
+      shift.startTime - previous >= SESSION_GAP_MS ||
+      shift.startTime - windowStart >= SESSION_MAX_MS
     if (startsNew) {
       current = shift.value
       windowStart = shift.startTime
