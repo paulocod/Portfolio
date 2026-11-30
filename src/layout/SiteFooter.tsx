@@ -75,6 +75,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
             <li>
               <a
                 className="site-footer__link"
+                lang="pt"
                 href={`/files/${getResumePath('pt')}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -86,6 +87,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
             <li>
               <a
                 className="site-footer__link"
+                lang="en"
                 href={`/files/${getResumePath('en')}`}
                 target="_blank"
                 rel="noopener noreferrer"

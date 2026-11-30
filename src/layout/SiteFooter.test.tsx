@@ -98,6 +98,18 @@ describe('currículo', () => {
     }
   })
 
+  it('cada PDF declara o idioma do arquivo, qualquer que seja o idioma da página', () => {
+    for (const locale of ['pt', 'en'] as const) {
+      const items = anchors(render(locale))
+      expect(items.find((item) => item.href === '/files/desenvolvedor.pdf')?.attributes).toContain(
+        'lang="pt"',
+      )
+      expect(
+        items.find((item) => item.href === '/files/software-engineer.pdf')?.attributes,
+      ).toContain('lang="en"')
+    }
+  })
+
   it('os arquivos existem em public/files', () => {
     for (const file of ['desenvolvedor.pdf', 'software-engineer.pdf']) {
       expect(readFileSync(`public/files/${file}`).length).toBeGreaterThan(0)
