@@ -38,7 +38,7 @@ describe('trecho preso do hero', () => {
 
   it('o título sobe com a variável de scroll e só no trecho preso', () => {
     expect(bodyOf('.hero-story .hero__title', pinned)).toMatch(
-      /transform:\s*translateY\(calc\(var\(--story,\s*0\)\s*\*\s*-\d+px\)\)/,
+      /transform:\s*translateY\(calc\(var\(--story,\s*0\)\s*\*\s*-120px\)\)/,
     )
     expect(bodyOf('.hero-story .hero__title', base)).toBe('')
   })

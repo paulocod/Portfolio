@@ -19,7 +19,7 @@
   }
 
   .hero-story .hero__title {
-    transform: translateY(calc(var(--story, 0) * -160px));
+    transform: translateY(calc(var(--story, 0) * -120px));
     will-change: transform;
   }
 }
