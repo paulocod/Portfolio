@@ -24,4 +24,29 @@ describe('câmera do canvas', () => {
     expect(source).toContain("from './intro'")
     expect(source).not.toMatch(/gsap|framer-motion/)
   })
+
+  it('quando o contexto WebGL se perde o SVG volta, e quando volta a cena redesenha', () => {
+    expect(source).toMatch(/addEventListener\('webglcontextlost',\s*\w+\)/)
+    expect(source).toMatch(/removeEventListener\('webglcontextlost',\s*\w+\)/)
+    expect(source).toMatch(/addEventListener\('webglcontextrestored',\s*\w+\)/)
+    expect(source).toMatch(/removeEventListener\('webglcontextrestored',\s*\w+\)/)
+    const lost = /const lost = \(event: Event\) => \{([\s\S]*?)\n\s*\}/.exec(source)?.[1] ?? ''
+    expect(lost).toContain('event.preventDefault()')
+    expect(lost).toContain('appearRef.current(0)')
+    const restored = /const restored = \(\) => \{([\s\S]*?)\n\s*\}/.exec(source)?.[1] ?? ''
+    expect(restored).toContain('lastAppear.current = -1')
+    expect(restored).toContain('invalidate()')
+  })
+
+  it('a entrada começa no primeiro quadro, segue pedindo quadros até 800 ms e avisa o appear', () => {
+    expect(source).toContain('startedAt.current ??= now')
+    expect(source).toMatch(/if \(intro && elapsed < INTRO_MS\) invalidate\(\)/)
+    expect(source).toMatch(/appearRef\.current\(progress\.appear\)/)
+    expect(source).toContain('introAt(elapsed)')
+  })
+
+  it('o ponteiro só mexe na cena quando ela está na janela', () => {
+    expect(source).toContain('isStageVisible(')
+    expect(source).toMatch(/if \(!isStageVisible\(rect, window\.innerHeight\)\) return/)
+  })
 })

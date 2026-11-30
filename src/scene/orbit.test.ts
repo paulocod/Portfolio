@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   isSettled,
+  isStageVisible,
   MAX_LIFT_PX,
   MAX_ORBIT_DEG,
   ORBIT_EASE,
@@ -89,5 +90,25 @@ describe('elevação da câmera', () => {
   it('só assenta quando a elevação também chegou', () => {
     expect(isSettled({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 0, pitch: 0, lift: 0 })).toBe(true)
     expect(isSettled({ yaw: 0, pitch: 0, lift: 0 }, { yaw: 0, pitch: 0, lift: 5 })).toBe(false)
+  })
+})
+
+describe('isStageVisible', () => {
+  const rect = (top: number, bottom: number) => ({ top, bottom })
+
+  it('é visível quando alguma parte do palco está na janela', () => {
+    expect(isStageVisible(rect(100, 500), 900)).toBe(true)
+    expect(isStageVisible(rect(-200, 100), 900)).toBe(true)
+    expect(isStageVisible(rect(800, 1300), 900)).toBe(true)
+  })
+
+  it('não é visível quando o palco está todo acima ou todo abaixo da janela', () => {
+    expect(isStageVisible(rect(-500, -1), 900)).toBe(false)
+    expect(isStageVisible(rect(901, 1400), 900)).toBe(false)
+  })
+
+  it('o limite é inclusivo: encostar na borda ainda conta como visível', () => {
+    expect(isStageVisible(rect(-300, 0), 900)).toBe(true)
+    expect(isStageVisible(rect(900, 1400), 900)).toBe(true)
   })
 })

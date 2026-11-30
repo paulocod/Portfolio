@@ -22,7 +22,7 @@ import {
   toWorld,
   type Vec3,
 } from './isoGeometry'
-import { isSettled, type Orbit, pointerToOrbit, stepOrbit } from './orbit'
+import { isSettled, isStageVisible, type Orbit, pointerToOrbit, stepOrbit } from './orbit'
 import { type FaceTones, readSceneColors, type SceneColors } from './sceneColors'
 import { SUN_RADIUS, sunScreen } from './sun'
 import type { LivePlan, SceneStats } from './types'
@@ -179,6 +179,25 @@ const Contents = ({
   const startedAt = useRef<number | null>(null)
   const lastAppear = useRef(-1)
   const setDpr = useThree((state) => state.setDpr)
+  const glElement = useThree((state) => state.gl.domElement)
+
+  useEffect(() => {
+    const lost = (event: Event) => {
+      event.preventDefault()
+      lastAppear.current = 0
+      appearRef.current(0)
+    }
+    const restored = () => {
+      lastAppear.current = -1
+      invalidate()
+    }
+    glElement.addEventListener('webglcontextlost', lost)
+    glElement.addEventListener('webglcontextrestored', restored)
+    return () => {
+      glElement.removeEventListener('webglcontextlost', lost)
+      glElement.removeEventListener('webglcontextrestored', restored)
+    }
+  }, [glElement, appearRef])
   const governor = useMemo(() => createQualityGovernor(), [])
   const sampler = useMemo(() => createFrameSampler(), [])
   const levelRef = useRef<QualityLevel>(governor.level())
@@ -321,6 +340,7 @@ const OrbitPointer = ({ target }: { target: RefObject<Orbit> }) => {
     }
     const onMove = (event: PointerEvent) => {
       const rect = element.getBoundingClientRect()
+      if (!isStageVisible(rect, window.innerHeight)) return
       const x = ((event.clientX - rect.left) / rect.width) * 2 - 1
       const y = ((event.clientY - rect.top) / rect.height) * 2 - 1
       target.current = pointerToOrbit(x, y)

@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PlanOverride } from '../motion/capabilities'
 import { useScenePlan } from '../motion/hooks'
 import IsoFallback from './IsoFallback'
@@ -36,6 +36,10 @@ const IsoScene = ({
   const setAppear = useCallback((value: number) => {
     stageRef.current?.style.setProperty('--iso-appear', String(value))
   }, [])
+
+  useEffect(() => {
+    if (resolved === 'static') setAppear(0)
+  }, [resolved, setAppear])
 
   return (
     <div ref={stageRef} className="iso-stage" data-plan={resolved}>

@@ -28,6 +28,9 @@ export const stepOrbit = (current: Orbit, target: Orbit, ease = ORBIT_EASE): Orb
   lift: current.lift + (target.lift - current.lift) * ease,
 })
 
+export const isStageVisible = (rect: { top: number; bottom: number }, viewportHeight: number) =>
+  rect.bottom >= 0 && rect.top <= viewportHeight
+
 export const isSettled = (current: Orbit, target: Orbit) =>
   Math.abs(target.yaw - current.yaw) < SETTLE_EPSILON &&
   Math.abs(target.pitch - current.pitch) < SETTLE_EPSILON &&

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import IsoScene from './IsoScene'
@@ -53,14 +53,19 @@ describe('carregamento sob demanda', () => {
     expect(source).toMatch(/ssr:\s*false/)
   })
 
-  it('só o IsoCanvas importa three e react-three: o resto da cena fica leve', () => {
-    const files = readdirSync('src/scene').filter(
-      (name) => /\.tsx?$/.test(name) && !/\.test\./.test(name),
+  it('só o IsoCanvas importa three e react-three, em todo o src: o resto do site fica leve', () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((entry) => {
+        const path = `${dir}/${entry}`
+        return statSync(path).isDirectory() ? walk(path) : [path]
+      })
+    const heavy = walk('src').filter(
+      (path) =>
+        /\.tsx?$/.test(path) &&
+        !/\.test\./.test(path) &&
+        /from 'three'|from '@react-three\/|import 'three'/.test(readFileSync(path, 'utf8')),
     )
-    const heavy = files.filter((name) =>
-      /from 'three'|from '@react-three/.test(readFileSync(`src/scene/${name}`, 'utf8')),
-    )
-    expect(heavy).toEqual(['IsoCanvas.tsx'])
+    expect(heavy).toEqual(['src/scene/IsoCanvas.tsx'])
   })
 
   it('o palco é de cliente, ouve o plano da cena e não usa GSAP', () => {
@@ -76,6 +81,12 @@ describe('carregamento sob demanda', () => {
 
   it('o valor appear vai para o palco por propriedade CSS, que faz a troca cruzada', () => {
     expect(source).toContain("setProperty('--iso-appear'")
+  })
+
+  it('se o plano vira static com a página aberta, o appear volta a zero e o SVG reaparece', () => {
+    expect(source).toMatch(
+      /useEffect\(\(\)\s*=>\s*\{\s*if \(resolved === 'static'\) setAppear\(0\)/,
+    )
   })
 
   it('uma falha do canvas devolve o SVG: o appear volta a zero', () => {

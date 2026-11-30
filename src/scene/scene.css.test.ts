@@ -101,6 +101,10 @@ describe('palco e troca entre o SVG e o canvas', () => {
     expect(bodyOf('.iso-stage__canvas')).toContain('var(--iso-appear, 0)')
   })
 
+  it('com o plano static o SVG fica opaco, mesmo que sobre um appear velho no estilo em linha', () => {
+    expect(bodyOf('.iso-stage[data-plan="static"] .iso-stage__fallback')).toContain('opacity: 1')
+  })
+
   it('o canvas não captura o ponteiro nem tapa o SVG nos cliques', () => {
     expect(bodyOf('.iso-stage__canvas')).toContain('pointer-events: none')
   })

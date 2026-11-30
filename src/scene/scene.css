@@ -10,6 +10,10 @@
   opacity: calc(1 - var(--iso-appear, 0));
 }
 
+.iso-stage[data-plan="static"] .iso-stage__fallback {
+  opacity: 1;
+}
+
 .iso-stage__canvas {
   position: absolute;
   inset: 0;
