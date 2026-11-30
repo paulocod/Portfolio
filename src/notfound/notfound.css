@@ -174,7 +174,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .notfound__sun {
     top: 130px;
     right: max(120px, calc((100% - 1440px) / 2 + 120px));
