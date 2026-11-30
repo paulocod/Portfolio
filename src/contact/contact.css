@@ -120,11 +120,13 @@
   font-size: 1.125rem;
   font-weight: 500;
   overflow-wrap: anywhere;
+  transition: color 160ms ease-out;
 }
 
 .contact-row__icon {
   width: 20px;
   height: 20px;
+  transition: color 160ms ease-out;
 }
 
 .contact-row--multi {
@@ -166,7 +168,8 @@
 }
 
 @media (hover: hover) {
-  .contact-row__link:hover .contact-row__value {
+  .contact-row__link:hover .contact-row__value,
+  .contact-row__link:hover .contact-row__icon {
     color: var(--accent-text);
   }
 
@@ -195,7 +198,7 @@
     row-gap: 28px;
     align-content: center;
     align-items: center;
-    min-height: 828px;
+    min-height: 826px;
     padding-block: 80px;
   }
 
@@ -261,6 +264,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .contact-row__value,
+  .contact-row__icon,
   .contact-row__chip,
   .contact-row__download {
     transition: none;

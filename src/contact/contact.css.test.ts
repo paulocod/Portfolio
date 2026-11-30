@@ -43,6 +43,7 @@ describe('seção', () => {
     )
     expect(bodyOf('.contact-hero__dots')).toContain('opacity: 0.35')
     expect(bodyOf('.contact-hero', DESKTOP)).toContain('min-height: 828px')
+    expect(bodyOf('.contact-hero__inner', DESKTOP)).toContain('min-height: 826px')
   })
 
   it('o sol laranja tem 140 px no mobile e 260 px no desktop, saindo pelo canto', () => {
@@ -144,6 +145,12 @@ describe('lista de canais', () => {
     expect(bodyOf('.contact-row__value')).toContain('font-weight: 500')
   })
 
+  it('o valor e a seta trocam de cor em 160 ms', () => {
+    expect(bodyOf('.contact-row__value')).toMatch(/transition:\s*color 160ms ease-out/)
+    expect(bodyOf('.contact-row__icon')).toMatch(/transition:\s*color 160ms ease-out/)
+    expect(css).toMatch(/\.contact-row__link:hover \.contact-row__icon/)
+  })
+
   it('o valor quebra no meio quando não cabe, para não vazar', () => {
     expect(bodyOf('.contact-row__value')).toContain('overflow-wrap: anywhere')
   })
@@ -178,7 +185,10 @@ describe('lista de canais', () => {
 
 describe('movimento e tokens', () => {
   it('reduzir movimento desliga transições', () => {
-    expect(mediaBody('@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+    const reduce = mediaBody('@media (prefers-reduced-motion: reduce)')
+    expect(reduce).toContain('transition: none')
+    expect(reduce).toContain('.contact-row__value')
+    expect(reduce).toContain('.contact-row__icon')
   })
 
   it('só usa cores dos tokens', () => {
