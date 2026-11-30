@@ -2,24 +2,38 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-full);
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0;
+  border: 2px solid var(--border);
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
   cursor: pointer;
-  transition: background-color 160ms ease-out;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
 }
 
 .theme-toggle:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--text);
+  color: var(--bg);
 }
 
 .theme-toggle:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

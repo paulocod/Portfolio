@@ -36,6 +36,54 @@ const cascade = (selector: string, property: string, width: number): string | un
   return value
 }
 
+const mediaBlocks = (): { query: string; text: string }[] => {
+  const blocks: { query: string; text: string }[] = []
+  for (const match of css.matchAll(/@media ([^{]+)\{/g)) {
+    const start = match.index ?? 0
+    let depth = 0
+    for (let index = css.indexOf('{', start); index < css.length; index += 1) {
+      if (css[index] === '{') depth += 1
+      if (css[index] === '}') depth -= 1
+      if (depth === 0) {
+        blocks.push({ query: match[1].trim(), text: css.slice(start, index + 1) })
+        break
+      }
+    }
+  }
+  return blocks
+}
+
+const rulesIn = (source: string, selector: string): string =>
+  [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
+    .filter(([, raw]) =>
+      raw
+        .split(',')
+        .map((part) => part.replace(/\s+/g, ' ').trim())
+        .includes(selector),
+    )
+    .map(([, , body]) => body)
+    .join('\n')
+
+const inMedia = (query: string, selector: string): string =>
+  mediaBlocks()
+    .filter((block) => block.query === query)
+    .map((block) => rulesIn(block.text.slice(block.text.indexOf('{') + 1), selector))
+    .join('\n')
+
+const withoutMedia = (): string => {
+  let result = css
+  for (const block of mediaBlocks()) result = result.replace(block.text, '')
+  return result
+}
+
+const baseOf = (selector: string): string => rulesIn(withoutMedia(), selector)
+
+const COARSE = '(pointer: coarse)'
+
+const FOOTER_WIDE = '(min-width: 1024px)'
+
+const FOOTER_TABLET = '(min-width: 768px)'
+
 describe('container e grade', () => {
   it('o conteúdo tem no máximo 1280 px e fica centralizado', () => {
     const body = bodiesOf('.page-container')
@@ -94,20 +142,121 @@ describe('fonte do corpo', () => {
   )
 })
 
-describe('alvos de toque de pelo menos 44 px', () => {
-  it.each([
-    '.site-logo',
-    '.site-nav__link',
-    '.site-cta',
-    '.lang-switch__link',
-    '.site-footer__link',
-    '.site-skip-link',
-  ])('%s', (selector) => {
+describe('alvos de toque', () => {
+  it.each(['.site-cta', '.site-skip-link'])('%s tem 44 px sempre', (selector) => {
     expect(bodiesOf(selector)).toMatch(/min-height:\s*44px/)
   })
 
-  it('a barra superior comporta os alvos de 44 px', () => {
-    expect(bodiesOf('.site-header__top-inner')).toMatch(/min-height:\s*48px/)
+  it.each(['.site-logo', '.site-nav__link', '.lang-switch__link', '.site-footer__link'])(
+    '%s tem 44 px em tela de toque',
+    (selector) => {
+      expect(inMedia(COARSE, selector)).toMatch(/min-height:\s*44px/)
+    },
+  )
+
+  it('a barra superior sobe de 40 para 48 px em tela de toque', () => {
+    expect(inMedia(COARSE, '.site-header__top-inner')).toMatch(/min-height:\s*48px/)
+  })
+})
+
+describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
+  it('a barra superior tem 40 px e texto de 11 px', () => {
+    const body = baseOf('.site-header__top-inner')
+    expect(body).toMatch(/min-height:\s*39px/)
+    expect(body).toContain('font-size: 0.6875rem')
+  })
+
+  it('a barra principal tem 72 px com a borda de 2 px do cabeçalho', () => {
+    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*70px/)
+  })
+
+  it('o logo tem 20 px', () => {
+    expect(baseOf('.site-logo')).toContain('font-size: 1.25rem')
+    expect(baseOf('.site-logo')).not.toMatch(/min-height:\s*44px/)
+  })
+
+  it('os links do menu têm 6 px em cima e embaixo, sem altura mínima de 44', () => {
+    const body = baseOf('.site-nav__link')
+    expect(body).toMatch(/padding:\s*6px 0/)
+    expect(body).not.toMatch(/min-height:\s*44px/)
+  })
+
+  it('o seletor de idioma tem 3 px por 10 px de respiro em cada link', () => {
+    const body = baseOf('.lang-switch__link')
+    expect(body).toMatch(/padding:\s*3px 10px/)
+    expect(body).not.toMatch(/min-height:\s*44px/)
+  })
+
+  it('o botão de aviso do CTA usa a borda escura da marca, também no tema claro', () => {
+    expect(baseOf('.site-cta')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
+  })
+})
+
+describe('rodapé nas medidas do design', () => {
+  it('não tem margem em cima: o espaço entre a página e o rodapé é da página', () => {
+    expect(baseOf('.site-footer')).not.toContain('margin-top')
+  })
+
+  it('a faixa dupla de 6 px continua separando o rodapé', () => {
+    expect(baseOf('.site-footer__rule')).toMatch(/height:\s*6px/)
+  })
+
+  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1 com 32 px de intervalo e 40 px em cima', () => {
+    const body = inMedia(FOOTER_WIDE, '.site-footer__main')
+    expect(body).toContain('grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr))')
+    expect(body).toContain('column-gap: 32px')
+    expect(body).toContain('padding-top: 40px')
+    expect(body).toMatch(/min-height:\s*298px/)
+  })
+
+  it('no mobile são duas colunas com 28 px e 16 px de intervalo e a marca ocupa a linha toda', () => {
+    const body = baseOf('.site-footer__main')
+    expect(body).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(body).toContain('gap: 28px 16px')
+    expect(baseOf('.site-footer__brand')).toContain('grid-column: 1 / -1')
+  })
+
+  it('a marca tem 24 px, o texto 14 px com 1,5 de entrelinha e as colunas têm 10 px entre os links', () => {
+    expect(baseOf('.site-footer__name')).toContain('font-size: 1.5rem')
+    const tagline = baseOf('.site-footer__tagline')
+    expect(tagline).toContain('font-size: 0.875rem')
+    expect(tagline).toContain('line-height: 1.5')
+    expect(baseOf('.site-footer__list')).toMatch(/gap:\s*10px/)
+  })
+
+  it('os títulos e a ficha têm 11 px e os links 13 px, sem altura mínima de 44', () => {
+    expect(baseOf('.site-footer__heading')).toContain('font-size: 0.6875rem')
+    const link = baseOf('.site-footer__link')
+    expect(link).toContain('font-size: 0.8125rem')
+    expect(link).not.toMatch(/min-height:\s*44px/)
+  })
+
+  it('no mobile só ficam a marca, as colunas e a faixa final: tagline, ficha e marca japonesa somem', () => {
+    for (const selector of ['.site-footer__tagline', '.site-footer__meta', '.site-footer__mark']) {
+      expect(baseOf(selector), selector).toContain('display: none')
+      expect(inMedia(FOOTER_TABLET, selector), selector).toMatch(/display:\s*(block|flex)/)
+    }
+  })
+
+  it('a faixa final vai de uma borda a outra e o conteúdo fica no contêiner', () => {
+    const bar = baseOf('.site-footer__bottom')
+    expect(bar).toContain('border-top: 1px solid var(--divider)')
+    expect(bar).not.toContain('min-height')
+    const inner = baseOf('.site-footer__bottom-inner')
+    expect(inner).toMatch(/min-height:\s*55px/)
+    expect(inner).toContain('justify-content: space-between')
+  })
+
+  it('a faixa final tem 11 px em mono, maiúsculas e 0,06em', () => {
+    const inner = baseOf('.site-footer__bottom-inner')
+    expect(inner).toContain('font-size: var(--fs-caption)')
+    expect(inner).toContain('letter-spacing: 0.06em')
+    expect(inner).toContain('text-transform: uppercase')
+  })
+
+  it('o texto do tema some no mobile, que mostra só os direitos e os idiomas', () => {
+    expect(baseOf('.site-footer__note')).toContain('display: none')
+    expect(inMedia(FOOTER_TABLET, '.site-footer__note')).toMatch(/display:\s*inline/)
   })
 })
 
@@ -168,14 +317,12 @@ describe('botão de voltar ao topo', () => {
     expect(hidden).toContain('pointer-events: none')
   })
 
-  it('o rodapé reserva espaço na base para o botão não cobrir a faixa final', () => {
-    const footer = bodiesOf('.site-footer__bottom')
-    const reserved = /padding-bottom:\s*var\(--space-(\d+)\)/.exec(footer)
-    const bottom = /bottom:\s*var\(--space-(\d+)\)/.exec(body)
+  it('fica a 16 px da base, dentro da faixa final do rodapé, que dá 60 px de folga ao texto do canto', () => {
+    expect(body).toMatch(/bottom:\s*var\(--space-3\)/)
+    const inner = bodiesOf('.site-footer__bottom-inner')
+    const reserved = /padding-inline-end:\s*(\d+)px/.exec(inner)
     expect(reserved).not.toBeNull()
-    const { base } = readTokens()
-    const px = (token: string | undefined) => Number.parseInt(base[`space-${token}`] ?? '0', 10)
-    expect(px(reserved?.[1])).toBeGreaterThanOrEqual(px(bottom?.[1]) + 44)
+    expect(Number(reserved?.[1])).toBeGreaterThanOrEqual(44 + 16)
   })
 
   it('tem foco visível pelo token e respeita reduzir movimento', () => {
