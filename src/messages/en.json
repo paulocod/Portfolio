@@ -1,9 +1,5 @@
 {
   "InfoText": {
-    "ResumeButton": "Resume",
-    "NavbarButtonsText1": "About",
-    "NavbarButtonsText2": "Projects",
-    "NavbarButtonsText3": "Contact me",
     "HomeSectionText1": "Hello.",
     "HomeSectionText2": "I\"m ",
     "HomeSectionText3": "Paulo, ",
@@ -38,5 +34,36 @@
   },
   "Theme": {
     "Label": "Dark theme"
+  },
+  "Layout": {
+    "SkipLink": "Skip to main content",
+    "Role": "Backend / Software Engineer · Tech lead",
+    "NavLabel": "Primary",
+    "Home": "Paulo Campos",
+    "Language": "Language",
+    "LanguagePt": "Português (PT)",
+    "LanguageEn": "English (EN)",
+    "Nav": {
+      "about": "About",
+      "projects": "Projects",
+      "experience": "Experience",
+      "lab": "Writing & Lab",
+      "contact": "Contact"
+    },
+    "Footer": {
+      "Label": "Footer",
+      "Tagline": "Backend software engineer and tech lead. Distributed systems, cloud and devices.",
+      "Sheet": "Sheet no. 001 · Rev. 01",
+      "Navigate": "Navigate",
+      "Home": "Home",
+      "Elsewhere": "Elsewhere",
+      "Resume": "Resume",
+      "ResumePt": "PDF in Portuguese",
+      "ResumeEn": "PDF in English",
+      "Rights": "© 2026 Paulo Campos",
+      "Bilingual": "Bilingual · PT / EN",
+      "ThemeNote": "Dark · light theme"
+    },
+    "NewTab": "(opens in a new tab)"
   }
 }

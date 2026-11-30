@@ -46,7 +46,7 @@ describe('switchLocalePath', () => {
 })
 
 describe('componente', () => {
-  const source = readFileSync('src/components/LanguageSwitcher.tsx', 'utf8')
+  const source = readFileSync('src/layout/LanguageSwitch.tsx', 'utf8')
 
   it('usa a função de troca, com query e hash da página', () => {
     expect(source).toContain('switchLocalePath(')

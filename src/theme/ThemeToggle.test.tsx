@@ -60,12 +60,10 @@ describe('estilo do botão', () => {
 })
 
 describe('onde o botão aparece', () => {
-  it.each(['src/components/Header.tsx', 'src/components/MobileHeader.tsx'])(
-    '%s mostra o botão ao lado do seletor de idioma',
-    (path) => {
-      const source = readFileSync(path, 'utf8')
-      expect(source).toContain('<ThemeToggle />')
-      expect(source.indexOf('<Switcher />')).toBeGreaterThan(-1)
-    },
-  )
+  it('o cabeçalho mostra o botão ao lado do seletor de idioma', () => {
+    const source = readFileSync('src/layout/SiteHeaderView.tsx', 'utf8')
+    expect(source).toContain('<ThemeToggle />')
+    expect(source.indexOf('<LanguageSwitch')).toBeGreaterThan(-1)
+    expect(source.indexOf('<LanguageSwitch')).toBeLessThan(source.indexOf('<ThemeToggle />'))
+  })
 })

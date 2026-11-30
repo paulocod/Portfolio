@@ -8,11 +8,6 @@ const LEGACY = [
   'src/app/[locale]/globals.css',
   'src/app/[locale]/layout.tsx',
   'src/app/[locale]/not-found.tsx',
-  'src/components/Footer.tsx',
-  'src/components/Header.tsx',
-  'src/components/LanguageSwitcher.tsx',
-  'src/components/MobileHeader.tsx',
-  'src/components/Navbar.tsx',
   'src/components/ProjectCard.tsx',
   'src/components/Projects.tsx',
   'src/components/ScrollToTopButton.tsx',
@@ -60,9 +55,9 @@ const LITERALS: [string, RegExp][] = [
       `\\b(?:color|background|backgroundColor|borderColor|fill|stroke)\\s*[:=]\\s*['"](?:${NAMED})['"]`,
     ),
   ],
-  ['família de fonte', /\bfont-family\s*:|\bfontFamily\b\s*[:=]/],
+  ['família de fonte', /\bfont-family\s*:(?!\s*var\()|\bfontFamily\b\s*[:=]/],
   ['fonte abreviada', /(?<![\w-])font\s*:\s*[^;{}]*\d(?:px|r?em|pt)\b/],
-  ['fonte do Tailwind', /\bfont-(?:sans|serif|mono)\b/],
+  ['fonte do Tailwind', /(?<![-\w])font-(?:sans|serif|mono)\b/],
 ]
 
 const matches = (path: string): string[] => {

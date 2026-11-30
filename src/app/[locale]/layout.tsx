@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import '../../styles/tokens.css'
+import '../../layout/layout.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
 import { requireLocale } from '@/i18n/requireLocale'
+import SiteFooter from '@/layout/SiteFooter'
+import SiteHeader from '@/layout/SiteHeader'
 import { themeBootScript } from '@/theme/theme'
 import { siteUrl } from '@/utils/siteUrl'
 
@@ -78,6 +82,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>
 }) {
   const locale = requireLocale((await params).locale)
+  const t = await getTranslations({ locale, namespace: 'Layout' })
 
   return (
     <html
@@ -92,14 +97,15 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="bg-zinc-900 text-zinc-50">
-        <a
-          href="#main-content"
-          className="skip-link absolute left-2 top-2 z-50 bg-orange-500 text-white px-4 py-2 rounded transition-transform -translate-y-16 focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2"
-        >
-          Pular para o conteúdo principal
+        <a className="site-skip-link" href="#main-content">
+          {t('SkipLink')}
         </a>
         <NextIntlClientProvider>
-          {children}
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter locale={locale} />
           <Analytics />
           <SpeedInsights />
           <ScrollToTopClient />
