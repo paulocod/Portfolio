@@ -49,7 +49,7 @@ const Wireframe = () => {
       target = HOVER_DEG_PER_S
     }
     const slow = () => {
-      target = IDLE_DEG_PER_S
+      if (!card.matches(':hover, :focus-visible')) target = IDLE_DEG_PER_S
     }
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -65,6 +65,7 @@ const Wireframe = () => {
     return () => {
       observer.disconnect()
       stop()
+      path.setAttribute('d', edgesPath(STATIC_ANGLE))
       card.removeEventListener('pointerenter', fast)
       card.removeEventListener('pointerleave', slow)
       card.removeEventListener('focusin', fast)

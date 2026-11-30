@@ -7,6 +7,10 @@ const TABLET = '@media (min-width: 768px)'
 const DESKTOP = '@media (min-width: 1024px)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
+const HOVER = '@media (hover: hover)'
+
+const REDUCED_WIDE = '@media (prefers-reduced-motion: reduce) and (min-width: 1024px)'
+
 const bodyOf = (selector: string, media?: string): string => {
   const source = media ? (css.split(media)[1] ?? '') : (css.split('@media')[0] ?? '')
   return [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
@@ -33,8 +37,12 @@ describe('grade de cards', () => {
     expect(bodyOf('.projects__grid', DESKTOP)).toContain('gap: 32px')
   })
 
-  it('a lista não tem marcador', () => {
-    expect(bodyOf('.projects__grid')).toContain('list-style: none')
+  it('a lista não tem marcador nem recuo, e ocupa o contêiner inteiro', () => {
+    const grid = bodyOf('.projects__grid')
+    expect(grid).toContain('list-style: none')
+    expect(grid).toContain('padding: 0')
+    expect(grid).not.toMatch(/padding:\s*0 6px/)
+    expect(bodyOf('.projects__grid', DESKTOP)).not.toContain('padding')
   })
 })
 
@@ -51,10 +59,18 @@ describe('card', () => {
   })
 
   it('no hover e no foco sobe 4 px e a sombra de 10 px vira laranja', () => {
-    const block =
-      /\.project-card:hover,\s*\.project-card:focus-visible\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(block).toContain('transform: translate(-4px, -4px)')
-    expect(block).toContain('box-shadow: 10px 10px 0 var(--accent)')
+    const focus = bodyOf('.project-card:focus-visible')
+    expect(focus).toContain('transform: translate(-4px, -4px)')
+    expect(focus).toContain('box-shadow: 10px 10px 0 var(--accent)')
+    const hover = bodyOf('.project-card:hover', HOVER)
+    expect(hover).toContain('transform: translate(-4px, -4px)')
+    expect(hover).toContain('box-shadow: 10px 10px 0 var(--accent)')
+  })
+
+  it('o hover só vale em aparelho com hover, para não ficar preso no toque', () => {
+    expect(css).toContain(HOVER)
+    expect(css.split(HOVER)[0]).not.toMatch(/\.project-card:hover/)
+    expect(css.split(HOVER)[0]).not.toMatch(/\.projects-cta__button:hover/)
   })
 
   it('o foco por teclado tem anel de 3 px na cor de foco', () => {
@@ -65,8 +81,11 @@ describe('card', () => {
 
   it('a transição é de 160 ms e o texto de chamada vira laranja no hover', () => {
     expect(bodyOf('.project-card')).toMatch(/transition:[^;]*160ms ease-out/)
-    expect(css).toMatch(
-      /\.project-card:hover \.project-card__cta[\s\S]*?color: var\(--accent-text\)/,
+    expect(bodyOf('.project-card:hover .project-card__cta', HOVER)).toContain(
+      'color: var(--accent-text)',
+    )
+    expect(bodyOf('.project-card:focus-visible .project-card__cta')).toContain(
+      'color: var(--accent-text)',
     )
   })
 
@@ -79,10 +98,11 @@ describe('card', () => {
     expect(bodyOf('.project-card__text')).toContain('font-family: var(--font-body)')
   })
 
-  it('o card de open source tem borda tracejada, sem sombra, e selo azul', () => {
+  it('o card de open source tem borda tracejada, sem sombra em nenhuma largura, e selo azul', () => {
     const open = bodyOf('.project-card--open')
     expect(open).toMatch(/border:\s*2px dashed var\(--divider\)/)
     expect(open).toContain('box-shadow: none')
+    expect(bodyOf('.project-card--open', DESKTOP)).toContain('box-shadow: none')
     expect(bodyOf('.project-card__badge')).toContain('background: var(--secondary)')
   })
 
@@ -106,7 +126,8 @@ describe('wireframe', () => {
   it('tem 44 px no mobile, 56 px no desktop e fica laranja no hover e no foco do card', () => {
     expect(bodyOf('.wireframe')).toContain('width: 44px')
     expect(bodyOf('.wireframe', DESKTOP)).toContain('width: 56px')
-    expect(css).toMatch(/\.project-card:hover \.wireframe[\s\S]*?color: var\(--accent\)/)
+    expect(bodyOf('.project-card:hover .wireframe', HOVER)).toContain('color: var(--accent)')
+    expect(bodyOf('.project-card:focus-visible .wireframe')).toContain('color: var(--accent)')
   })
 })
 
@@ -157,6 +178,12 @@ describe('movimento e tokens', () => {
     const reduce = css.split(REDUCED)[1] ?? ''
     expect(reduce).toContain('transition: none')
     expect(reduce).toContain('transform: none')
+  })
+
+  it('reduzir movimento mantém a sombra do tamanho de repouso e só troca a cor', () => {
+    const reduce = (css.split(`${REDUCED} {`)[1] ?? '').split('@media')[0]
+    expect(reduce).toContain('box-shadow: 5px 5px 0 var(--accent)')
+    expect(css.split(`${REDUCED_WIDE} {`)[1] ?? '').toContain('box-shadow: 6px 6px 0 var(--accent)')
   })
 
   it('só usa cores dos tokens', () => {

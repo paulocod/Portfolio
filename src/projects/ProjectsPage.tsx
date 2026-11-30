@@ -25,7 +25,12 @@ const ProjectsPage = () => {
       </section>
       <section className="projects">
         <div className="page-container">
-          <p className="projects__count">{t('Count', { count: projects.length })}</p>
+          <p className="projects__count">
+            {t('Count', {
+              count: projects.length,
+              padded: String(projects.length).padStart(2, '0'),
+            })}
+          </p>
           <ul className="projects__grid" aria-label={t('ListLabel')}>
             {projects.map((project, index) => (
               <ProjectCard key={project.slug} project={project} position={index + 1} />

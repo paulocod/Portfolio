@@ -58,7 +58,7 @@ describe('página de projetos em português', () => {
   })
 
   it('mostra o contador pelo tamanho da lista', () => {
-    expect(visibleText(html)).toContain('6 projetos · mais recentes primeiro')
+    expect(visibleText(html)).toContain('06 projetos · mais recentes primeiro')
   })
 
   it('cada estudo de caso é um link para a sua página, nomeado pelo título e descrito pelo texto', () => {
@@ -72,7 +72,7 @@ describe('página de projetos em português', () => {
       '/pt/projetos/pipelines-de-entrega',
     ])
     for (const link of cases) {
-      expect(link.attributes).toMatch(/aria-labelledby="project-[a-z-]+-title"/)
+      expect(link.attributes).toMatch(/aria-labelledby="project-([a-z-]+)-title project-\1-cta"/)
       expect(link.attributes).toMatch(/aria-describedby="project-[a-z-]+-text"/)
     }
     expect(cases[0].text).toBe(
@@ -85,11 +85,30 @@ describe('página de projetos em português', () => {
     expect(open?.href).toBe('https://github.com/paulocod')
     expect(open?.attributes).toContain('target="_blank"')
     expect(open?.attributes).toContain('rel="noopener noreferrer"')
-    expect(open?.attributes).toContain('aria-labelledby="project-projeto-pessoal-title"')
+    expect(open?.attributes).toContain(
+      'aria-labelledby="project-projeto-pessoal-title project-projeto-pessoal-cta"',
+    )
     expect(open?.attributes).toContain('aria-describedby="project-projeto-pessoal-text"')
     expect(open?.text).toContain('Open source')
     expect(open?.text).toContain('Ver código ↗')
     expect(open?.text).toContain('(abre em nova aba)')
+  })
+
+  it('o aviso de nova aba faz parte do nome acessível do link externo', () => {
+    expect(html).toMatch(
+      /<span id="project-projeto-pessoal-cta" class="project-card__cta">[\s\S]*?\(abre em nova aba\)/,
+    )
+  })
+
+  it('o cursor VER aparece sobre todos os cards', () => {
+    const cards = anchors(html).filter((item) => item.attributes.includes('project-card'))
+    expect(cards).toHaveLength(6)
+    for (const card of cards) expect(card.attributes).toContain('data-cursor="view"')
+  })
+
+  it('cada título de card é um h2, sem pular nível depois do h1', () => {
+    expect(html.match(/<h2 id="project-[a-z-]+-title"/g)).toHaveLength(6)
+    expect(html).not.toContain('<h3')
   })
 
   it('o desenho animado só aparece nos cinco estudos de caso, decorativo', () => {
@@ -115,7 +134,7 @@ describe('página de projetos em inglês', () => {
   it('traduz e usa rotas em /en', () => {
     const text = visibleText(html)
     expect(text).toContain('Projects')
-    expect(text).toContain('6 projects · newest first')
+    expect(text).toContain('06 projects · newest first')
     expect(text).toContain('Read case study →')
     expect(text).toContain('Have a similar problem?')
     for (const item of anchors(html).filter((link) => !link.href.startsWith('https://'))) {

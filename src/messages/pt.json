@@ -136,7 +136,7 @@
     "Title": "Projetos",
     "Eyebrow": "03 — Projetos ·",
     "Lead": "Estudos de caso com o problema, a arquitetura, as decisões e o que ficou de fora.",
-    "Count": "{count, plural, one {# projeto} other {# projetos}} · mais recentes primeiro",
+    "Count": "{count, plural, one {{padded} projeto} other {{padded} projetos}} · mais recentes primeiro",
     "ListLabel": "Lista de projetos",
     "Code": "[AAAA]",
     "ReadCase": "Ler estudo de caso",

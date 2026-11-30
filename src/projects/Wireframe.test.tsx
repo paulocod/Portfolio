@@ -48,6 +48,16 @@ describe('animação', () => {
     expect(source).not.toContain('useState')
   })
 
+  it('ao parar, o cubo volta ao desenho fixo, também quando reduzir movimento liga com a página aberta', () => {
+    expect(source).toMatch(/setAttribute\('d', edgesPath\(STATIC_ANGLE\)\)/)
+    const cleanup = source.slice(source.indexOf('return () => {'))
+    expect(cleanup).toContain("path.setAttribute('d', edgesPath(STATIC_ANGLE))")
+  })
+
+  it('só desacelera quando o card não tem mais ponteiro nem foco', () => {
+    expect(source).toContain("card.matches(':hover, :focus-visible')")
+  })
+
   it('limita o tempo de um quadro, para voltar de uma aba parada sem salto', () => {
     expect(source).toContain('const MAX_FRAME_S = 0.1')
     expect(source).toMatch(/Math\.min\(\(now - last\) \/ 1000, MAX_FRAME_S\)/)

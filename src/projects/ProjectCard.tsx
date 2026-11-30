@@ -16,6 +16,7 @@ const ProjectCard = ({ project, position }: Props) => {
   const base = `Items.${project.slug}`
   const titleId = `project-${project.slug}-title`
   const textId = `project-${project.slug}-text`
+  const ctaId = `project-${project.slug}-cta`
   const number = String(position).padStart(2, '0')
   const tags = t.raw(`${base}.tags`) as string[]
   const body = (
@@ -30,9 +31,9 @@ const ProjectCard = ({ project, position }: Props) => {
           <Wireframe />
         )}
       </span>
-      <h3 id={titleId} className="project-card__title">
+      <h2 id={titleId} className="project-card__title">
         {t(`${base}.title`)}
-      </h3>
+      </h2>
       <p id={textId} className="project-card__text">
         {t(`${base}.text`)}
       </p>
@@ -54,11 +55,12 @@ const ProjectCard = ({ project, position }: Props) => {
           href={OPEN_SOURCE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-labelledby={titleId}
+          data-cursor="view"
+          aria-labelledby={`${titleId} ${ctaId}`}
           aria-describedby={textId}
         >
           {body}
-          <span className="project-card__cta">
+          <span id={ctaId} className="project-card__cta">
             {t('ViewCode')} <span aria-hidden="true">↗</span>
             <span className="visually-hidden"> {layout('NewTab')}</span>
           </span>
@@ -73,11 +75,12 @@ const ProjectCard = ({ project, position }: Props) => {
         className="project-card"
         href={localizedHref(locale, `/projetos/${project.slug}`)}
         prefetch={false}
-        aria-labelledby={titleId}
+        data-cursor="view"
+        aria-labelledby={`${titleId} ${ctaId}`}
         aria-describedby={textId}
       >
         {body}
-        <span className="project-card__cta">
+        <span id={ctaId} className="project-card__cta">
           {t('ReadCase')} <span aria-hidden="true">→</span>
         </span>
       </Link>

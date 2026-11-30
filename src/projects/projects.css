@@ -70,7 +70,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin: 0;
-  padding: 0 6px 6px 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -94,13 +94,9 @@
     box-shadow 160ms ease-out;
 }
 
-.project-card:hover,
 .project-card:focus-visible {
   transform: translate(-4px, -4px);
   box-shadow: 10px 10px 0 var(--accent);
-}
-
-.project-card:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -170,7 +166,6 @@
   text-transform: uppercase;
 }
 
-.project-card:hover .project-card__cta,
 .project-card:focus-visible .project-card__cta {
   color: var(--accent-text);
 }
@@ -190,7 +185,6 @@
   vector-effect: non-scaling-stroke;
 }
 
-.project-card:hover .wireframe,
 .project-card:focus-visible .wireframe {
   color: var(--accent);
 }
@@ -240,15 +234,30 @@
     box-shadow 160ms ease-out;
 }
 
-.projects-cta__button:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 8px 8px 0 var(--accent);
-}
-
 .projects-cta__button:focus-visible {
   outline: 3px solid var(--focus);
   outline-color: var(--bg);
   outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+
+  .project-card:hover .project-card__cta {
+    color: var(--accent-text);
+  }
+
+  .project-card:hover .wireframe {
+    color: var(--accent);
+  }
+
+  .projects-cta__button:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--accent);
+  }
 }
 
 @media (min-width: 768px) {
@@ -306,7 +315,6 @@
   .projects__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
-    padding: 0 6px 6px 0;
   }
 
   .project-card {
@@ -314,6 +322,10 @@
     padding: 24px;
     min-height: 440px;
     box-shadow: 6px 6px 0 var(--divider);
+  }
+
+  .project-card--open {
+    box-shadow: none;
   }
 
   .project-card__top {
@@ -349,8 +361,19 @@
   }
 
   .project-card:hover,
-  .project-card:focus-visible,
+  .project-card:focus-visible {
+    transform: none;
+    box-shadow: 5px 5px 0 var(--accent);
+  }
+
   .projects-cta__button:hover {
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+  .project-card:hover,
+  .project-card:focus-visible {
+    box-shadow: 6px 6px 0 var(--accent);
   }
 }

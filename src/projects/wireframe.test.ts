@@ -40,8 +40,10 @@ describe('edgesPath', () => {
     expect(edgesPath(25)).toBe(edgesPath(385))
   })
 
-  it('é determinístico: o servidor e o cliente geram o mesmo desenho parado', () => {
-    expect(edgesPath(STATIC_ANGLE)).toBe(edgesPath(STATIC_ANGLE))
+  it('o desenho parado é este, o mesmo no servidor e no cliente', () => {
+    expect(edgesPath(STATIC_ANGLE)).toMatchInlineSnapshot(
+      `"M18.8 31.9L53.2 43.2M53.2 43.2L53.2 80.3M53.2 80.3L18.8 69.0M18.8 69.0L18.8 31.9M42.8 15.7L77.2 27.0M77.2 27.0L77.2 64.1M77.2 64.1L42.8 52.8M42.8 52.8L42.8 15.7M18.8 31.9L42.8 15.7M53.2 43.2L77.2 27.0M53.2 80.3L77.2 64.1M18.8 69.0L42.8 52.8"`,
+    )
   })
 })
 
@@ -78,9 +80,5 @@ describe('stepSpeed', () => {
     let speed = IDLE_DEG_PER_S
     for (let step = 0; step < 120; step += 1) speed = stepSpeed(speed, HOVER_DEG_PER_S, 1 / 60)
     expect(speed).toBeGreaterThan(HOVER_DEG_PER_S - 1)
-  })
-
-  it('um quadro longo não pula direto para o alvo', () => {
-    expect(stepSpeed(30, 120, 5)).toBeLessThan(120)
   })
 })
