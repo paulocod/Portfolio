@@ -17,11 +17,17 @@ describe('Disclosure', () => {
     expect(source).toContain('useState(true)')
   })
 
-  it('abre sozinho quando o hash do índice aponta para ele, na carga e depois', () => {
+  it('usa as regras puras para alternar e para abrir pelo hash, na carga e depois', () => {
+    expect(source).toContain('setOpen(toggled)')
     expect(source).toContain("addEventListener('hashchange'")
     expect(source).toContain("removeEventListener('hashchange'")
-    expect(source).toContain('window.location.hash')
-    expect(source).toMatch(/if \(window\.location\.hash === `#\$\{id\}`\) setOpen\(true\)/)
+    expect(source).toContain('opensForHash(window.location.hash, id)')
+  })
+
+  it('abre também ao clicar no item do índice que já está no hash, quando o hashchange não dispara', () => {
+    expect(source).toContain("document.addEventListener('click', onClick)")
+    expect(source).toContain("document.removeEventListener('click', onClick)")
+    expect(source).toContain('closest(`a[href="#${id}"]`)')
   })
 
   it('o ícone é decorativo e o nome do botão é o rótulo da parte', () => {
@@ -32,10 +38,21 @@ describe('Disclosure', () => {
 describe('CaseNav', () => {
   const source = read('src/case/CaseNav.tsx')
 
-  it('marca a parte visível com aria-current e para de observar ao sair', () => {
-    expect(source).toContain('new IntersectionObserver(')
+  it('marca a parte da leitura com aria-current e limpa os ouvintes ao sair', () => {
     expect(source).toContain("aria-current={active === item.id ? 'location' : undefined}")
-    expect(source).toContain('observer.disconnect()')
+    expect(source).toContain('activeSection(')
+    expect(source).toContain('document.documentElement.scrollHeight - BOTTOM_TOLERANCE_PX')
+    expect(source).toMatch(/addEventListener\('scroll',\s*schedule,\s*\{\s*passive:\s*true\s*\}\)/)
+    expect(source).toContain("removeEventListener('scroll', schedule)")
+    expect(source).toContain("removeEventListener('resize', schedule)")
+    expect(source).toContain('cancelAnimationFrame(frame)')
+    expect(source).not.toContain('IntersectionObserver')
+  })
+
+  it('lê o topo de cada parte e se a página chegou ao fim', () => {
+    expect(source).toContain('getBoundingClientRect().top')
+    expect(source).toContain('window.innerHeight')
+    expect(source).toContain('document.documentElement.scrollHeight')
   })
 })
 

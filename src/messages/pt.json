@@ -286,10 +286,6 @@
       "Label": "Links",
       "Demo": "Ver demonstração",
       "Code": "Ver código"
-    },
-    "Toggle": {
-      "Collapse": "Recolher",
-      "Expand": "Expandir"
     }
   }
 }

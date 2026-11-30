@@ -45,10 +45,11 @@
   margin: 0;
   color: var(--text);
   font-family: var(--font-display);
-  font-size: clamp(3.75rem, calc(3.75rem + 72 * ((100vw - 390px) / 1050)), 8.25rem);
+  font-size: min(clamp(3.75rem, calc(3.75rem + 72 * ((100vw - 390px) / 1050)), 8.25rem), 15vw);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.88;
+  overflow-wrap: anywhere;
   text-shadow:
     1px 1px 0 var(--accent),
     2px 2px 0 var(--accent),
@@ -70,6 +71,9 @@
 
 .case-meta > div {
   padding: 12px var(--page-margin);
+}
+
+.case-meta > div:nth-child(-n + 2) {
   border-bottom: 1px solid var(--divider);
 }
 
@@ -94,6 +98,12 @@
 
 .case-body {
   display: block;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.case-nav {
+  border-bottom: 2px solid var(--text);
 }
 
 .case-nav__title {
@@ -510,6 +520,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.case-pager__link:first-child {
+  border-right: 1px solid var(--divider);
+}
+
 .case-pager__link {
   display: flex;
   flex-direction: column;
@@ -544,6 +558,12 @@
   color: var(--accent-text);
 }
 
+.case-hero__back:focus-visible,
+.case-nav__link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .case-pager__link:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
@@ -575,6 +595,11 @@
 
   .case-hero__top {
     font-size: 0.75rem;
+  }
+
+  .case-hero__back {
+    min-height: 0;
+    border-bottom: 2px solid var(--accent);
   }
 
   .case-hero__title {
@@ -624,6 +649,7 @@
     position: sticky;
     top: 24px;
     padding-top: 40px;
+    border-bottom: 0;
   }
 
   .case-nav__title {
@@ -673,6 +699,10 @@
 
   .case-context__text {
     font-size: 1rem;
+  }
+
+  .case-stack__item {
+    font-size: 0.75rem;
   }
 
   .case-decisions {
@@ -740,11 +770,15 @@
 
   .case-pager__inner {
     align-items: center;
-    min-height: 160px;
+    min-height: 156px;
   }
 
   .case-pager__link {
     padding: 0;
+  }
+
+  .case-pager__link:first-child {
+    border-right: 0;
   }
 
   .case-pager__label {

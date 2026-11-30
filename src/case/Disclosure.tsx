@@ -1,6 +1,7 @@
 'use client'
 
 import { type ReactNode, useEffect, useState } from 'react'
+import { opensForHash, toggled } from './disclosure'
 
 type Props = {
   id: string
@@ -15,11 +16,19 @@ const Disclosure = ({ id, heading, children }: Props) => {
 
   useEffect(() => {
     const sync = () => {
-      if (window.location.hash === `#${id}`) setOpen(true)
+      if (opensForHash(window.location.hash, id)) setOpen(true)
+    }
+    const onClick = (event: MouseEvent) => {
+      const target = event.target
+      if (target instanceof Element && target.closest(`a[href="#${id}"]`)) setOpen(true)
     }
     sync()
     window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('hashchange', sync)
+      document.removeEventListener('click', onClick)
+    }
   }, [id])
 
   return (
@@ -30,7 +39,7 @@ const Disclosure = ({ id, heading, children }: Props) => {
           className="case-block__toggle"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setOpen(toggled)}
         >
           <span>{heading}</span>
           <span className="case-block__icon" aria-hidden="true">

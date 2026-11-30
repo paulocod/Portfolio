@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { activeSection } from './spy'
 
 type Item = { id: string; label: string }
 
@@ -9,23 +10,36 @@ type Props = {
   title: string
 }
 
+const BOTTOM_TOLERANCE_PX = 2
+
 const CaseNav = ({ items, title }: Props) => {
   const [active, setActive] = useState(items[0]?.id)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        }
-      },
-      { rootMargin: '-30% 0px -60% 0px' },
-    )
-    for (const item of items) {
-      const section = document.getElementById(item.id)
-      if (section) observer.observe(section)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const tops = items.map(
+        (item) =>
+          document.getElementById(item.id)?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY,
+      )
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - BOTTOM_TOLERANCE_PX
+      const index = activeSection(tops, window.innerHeight, atBottom)
+      if (index >= 0) setActive(items[index].id)
     }
-    return () => observer.disconnect()
+    const schedule = () => {
+      if (frame === 0) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      if (frame !== 0) cancelAnimationFrame(frame)
+    }
   }, [items])
 
   return (

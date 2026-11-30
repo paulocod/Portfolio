@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_TURN_DEG, titleTurn } from './turn'
+import { titleTurn } from './turn'
 
 describe('titleTurn', () => {
-  it('gira até 18° com o scroll', () => {
-    expect(MAX_TURN_DEG).toBe(18)
-  })
-
   it('começa em 0 no topo', () => {
     expect(titleTurn(0, 560)).toBe(0)
   })

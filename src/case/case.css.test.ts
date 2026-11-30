@@ -9,8 +9,21 @@ const WIDE = '@media (min-width: 1280px)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 const MOTION = '@media (prefers-reduced-motion: no-preference)'
 
+const mediaBody = (media: string): string => {
+  const start = css.indexOf(`${media} {`)
+  if (start === -1) return ''
+  const open = css.indexOf('{', start)
+  let depth = 0
+  for (let index = open; index < css.length; index += 1) {
+    if (css[index] === '{') depth += 1
+    if (css[index] === '}') depth -= 1
+    if (depth === 0) return css.slice(open + 1, index)
+  }
+  return ''
+}
+
 const bodyOf = (selector: string, media?: string): string => {
-  const source = media ? (css.split(media)[1] ?? '') : (css.split('@media')[0] ?? '')
+  const source = media ? mediaBody(media) : (css.split('@media')[0] ?? '')
   return [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
     .filter((match) =>
       match[1].split(',').some((part) => part.replace(/\s+/g, ' ').trim() === selector),
@@ -18,6 +31,14 @@ const bodyOf = (selector: string, media?: string): string => {
     .map((match) => match[2])
     .join('\n')
 }
+
+describe('fundo do tema', () => {
+  it.each(['.case-body', '.case-pager'])('%s pinta o fundo e o texto do tema', (selector) => {
+    const body = bodyOf(selector)
+    expect(body).toContain('background: var(--bg)')
+    expect(body).toContain('color: var(--text)')
+  })
+})
 
 describe('cabeçalho do caso', () => {
   it('tem fundo pontilhado e borda de 2 px, e pinta o fundo do tema', () => {
@@ -34,7 +55,8 @@ describe('cabeçalho do caso', () => {
     const title = bodyOf('.case-hero__title')
     expect(title).toContain('letter-spacing: -0.055em')
     expect(title).toContain('line-height: 0.88')
-    expect(title).toMatch(/font-size:\s*clamp\(3\.75rem,[^;]*8\.25rem\)/)
+    expect(title).toMatch(/font-size:\s*min\(clamp\(3\.75rem,[^;]*8\.25rem\),\s*15vw\)/)
+    expect(title).toContain('overflow-wrap: anywhere')
     expect(bodyOf('.case-hero__title', DESKTOP)).toContain('line-height: 0.86')
   })
 
@@ -112,6 +134,32 @@ describe('corpo', () => {
   })
 })
 
+describe('mobile e foco', () => {
+  it('a ficha só tem linha embaixo na primeira fileira, e o índice fecha com borda de 2 px', () => {
+    expect(bodyOf('.case-meta > div:nth-child(-n + 2)')).toMatch(
+      /border-bottom:\s*1px solid var\(--divider\)/,
+    )
+    expect(bodyOf('.case-meta > div')).not.toContain('border-bottom')
+    expect(bodyOf('.case-nav')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+  })
+
+  it('o pager tem divisória de 1 px entre anterior e próximo no mobile', () => {
+    expect(bodyOf('.case-pager__link:first-child')).toMatch(
+      /border-right:\s*1px solid var\(--divider\)/,
+    )
+    expect(bodyOf('.case-pager__link:first-child', DESKTOP)).toContain('border-right: 0')
+  })
+
+  it('o link de voltar e os itens do índice têm foco pelo token, e o voltar tem sublinhado laranja no desktop', () => {
+    for (const selector of ['.case-hero__back:focus-visible', '.case-nav__link:focus-visible']) {
+      expect(bodyOf(selector), selector).toMatch(/outline:\s*3px solid var\(--focus\)/)
+    }
+    expect(bodyOf('.case-hero__back', DESKTOP)).toMatch(
+      /border-bottom:\s*2px solid var\(--accent\)/,
+    )
+  })
+})
+
 describe('blocos', () => {
   it('têm 32 px de respiro e linha de 1 px embaixo', () => {
     const block = bodyOf('.case-block')
@@ -158,6 +206,13 @@ describe('blocos', () => {
   })
 })
 
+describe('stack', () => {
+  it('os chips têm 11 px no mobile e 12 px no desktop', () => {
+    expect(bodyOf('.case-stack__item')).toContain('font-size: 0.6875rem')
+    expect(bodyOf('.case-stack__item', DESKTOP)).toContain('font-size: 0.75rem')
+  })
+})
+
 describe('diagrama', () => {
   it('a versão em linha só aparece em tela larga, onde cabe, e a vertical no resto', () => {
     expect(bodyOf('.case-diagram__row')).toContain('display: none')
@@ -183,13 +238,13 @@ describe('links e navegação', () => {
 
   it('anterior e próximo têm borda dupla e 160 px no desktop', () => {
     expect(bodyOf('.case-pager')).toMatch(/border-block:\s*2px solid var\(--text\)/)
-    expect(bodyOf('.case-pager__inner', DESKTOP)).toContain('min-height: 160px')
+    expect(bodyOf('.case-pager__inner', DESKTOP)).toContain('min-height: 156px')
   })
 })
 
 describe('movimento e tokens', () => {
   it('reduzir movimento desliga transições e deslocamentos', () => {
-    const reduce = css.split(REDUCED)[1] ?? ''
+    const reduce = mediaBody(REDUCED)
     expect(reduce).toContain('transition: none')
   })
 
