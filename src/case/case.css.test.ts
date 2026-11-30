@@ -33,7 +33,7 @@ const bodyOf = (selector: string, media?: string): string => {
 }
 
 describe('fundo do tema', () => {
-  it.each(['.case-body', '.case-pager'])('%s pinta o fundo e o texto do tema', (selector) => {
+  it.each(['.case-shell', '.case-pager'])('%s pinta o fundo e o texto do tema', (selector) => {
     const body = bodyOf(selector)
     expect(body).toContain('background: var(--bg)')
     expect(body).toContain('color: var(--text)')
@@ -57,6 +57,7 @@ describe('cabeçalho do caso', () => {
     expect(title).toContain('line-height: 0.88')
     expect(title).toMatch(/font-size:\s*min\(clamp\(3\.75rem,[^;]*8\.25rem\),\s*15vw\)/)
     expect(title).toContain('overflow-wrap: anywhere')
+    expect(title).toContain('hyphens: auto')
     expect(bodyOf('.case-hero__title', DESKTOP)).toContain('line-height: 0.86')
   })
 

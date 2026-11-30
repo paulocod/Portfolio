@@ -50,6 +50,7 @@
   letter-spacing: -0.055em;
   line-height: 0.88;
   overflow-wrap: anywhere;
+  hyphens: auto;
   text-shadow:
     1px 1px 0 var(--accent),
     2px 2px 0 var(--accent),
@@ -96,10 +97,13 @@
   font-size: 0.875rem;
 }
 
-.case-body {
-  display: block;
+.case-shell {
   background: var(--bg);
   color: var(--text);
+}
+
+.case-body {
+  display: block;
 }
 
 .case-nav {

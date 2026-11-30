@@ -37,6 +37,10 @@ describe('estudo de caso em português', () => {
     )
   })
 
+  it('o corpo fica num invólucro de largura total, que pinta o fundo do tema, com o contêiner dentro', () => {
+    expect(html).toMatch(/<div class="case-shell"><div class="page-container case-body">/)
+  })
+
   it('o índice lateral lista as oito partes com âncoras', () => {
     const nav = /<nav class="case-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? ''
     const links = [...nav.matchAll(/<a[^>]*href="#([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g)]

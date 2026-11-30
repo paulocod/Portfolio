@@ -156,30 +156,32 @@ const CasePage = ({ slug }: { slug: string }) => {
           </dl>
         </div>
       </section>
-      <div className="page-container case-body">
-        <CaseNav items={navItems} title={t('NavTitle')} />
-        <div className="case-content">
-          {SECTIONS.map((section, index) =>
-            section.collapsible ? (
-              <Disclosure key={section.id} id={section.id} heading={heading(index)}>
-                {bodies[section.id]}
-              </Disclosure>
-            ) : (
-              <section
-                key={section.id}
-                id={section.id}
-                className="case-block"
-                aria-labelledby={`${section.id}-title`}
-              >
-                <h2 id={`${section.id}-title`} className="case-block__heading">
-                  <span className="case-block__toggle case-block__toggle--static">
-                    {heading(index)}
-                  </span>
-                </h2>
-                <div className="case-block__panel">{bodies[section.id]}</div>
-              </section>
-            ),
-          )}
+      <div className="case-shell">
+        <div className="page-container case-body">
+          <CaseNav items={navItems} title={t('NavTitle')} />
+          <div className="case-content">
+            {SECTIONS.map((section, index) =>
+              section.collapsible ? (
+                <Disclosure key={section.id} id={section.id} heading={heading(index)}>
+                  {bodies[section.id]}
+                </Disclosure>
+              ) : (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="case-block"
+                  aria-labelledby={`${section.id}-title`}
+                >
+                  <h2 id={`${section.id}-title`} className="case-block__heading">
+                    <span className="case-block__toggle case-block__toggle--static">
+                      {heading(index)}
+                    </span>
+                  </h2>
+                  <div className="case-block__panel">{bodies[section.id]}</div>
+                </section>
+              ),
+            )}
+          </div>
         </div>
       </div>
       <nav className="case-pager" aria-label={t('PagerLabel')}>
