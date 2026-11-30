@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import en from '../messages/en.json'
 import pt from '../messages/pt.json'
 import { SiteHeaderView } from './SiteHeaderView'
+import { visibleText } from './testHtml'
 
 const render = (locale: 'en' | 'pt', pathname: string) =>
   renderToString(
@@ -18,11 +19,7 @@ const links = (html: string, container: RegExp): { href: string; text: string; t
   return [...inner.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
     tag: attributes,
     href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
-    text: content
-      .replace(/<[^>]*>/g, '')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ')
-      .trim(),
+    text: visibleText(content),
   }))
 }
 

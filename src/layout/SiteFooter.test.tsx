@@ -6,6 +6,7 @@ import en from '../messages/en.json'
 import pt from '../messages/pt.json'
 import { footerLinks } from './footerLinks'
 import SiteFooter from './SiteFooter'
+import { visibleText } from './testHtml'
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -18,11 +19,7 @@ const anchors = (html: string) =>
   [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
     attributes,
     href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
-    text: content
-      .replace(/<[^>]*>/g, '')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ')
-      .trim(),
+    text: visibleText(content),
   }))
 
 describe('landmark do rodapé', () => {
