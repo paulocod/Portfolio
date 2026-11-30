@@ -64,9 +64,9 @@ describe('cabeçalho', () => {
     )
   })
 
-  it('o apoio tem 16 px no mobile e 19 px no desktop e no máximo 58ch, que dá de 60 a 68 caracteres por linha', () => {
+  it('o apoio tem 16 px no mobile e 19 px no desktop e no máximo 54ch, que dá de 60 a 68 caracteres por linha', () => {
     const lead = bodyOf('.about-hero__lead')
-    expect(lead).toContain('max-width: 58ch')
+    expect(lead).toContain('max-width: 54ch')
     expect(lead).toContain('font-size: 1rem')
     expect(bodyOf('.about-hero__lead', DESKTOP)).toContain('font-size: 1.1875rem')
   })
@@ -238,9 +238,9 @@ describe('método', () => {
     expect(bodyOf('.about-step:last-child')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
   })
 
-  it('o texto de apoio nunca passa de 58ch, que mede de 60 a 68 caracteres por linha', () => {
-    expect(bodyOf('.about-step__text')).toContain('max-width: 58ch')
-    expect(bodyOf('.about-rule__text')).toContain('max-width: 58ch')
+  it('o texto de apoio nunca passa de 54ch, que mede de 60 a 68 caracteres por linha', () => {
+    expect(bodyOf('.about-step__text')).toContain('max-width: 54ch')
+    expect(bodyOf('.about-rule__text')).toContain('max-width: 54ch')
   })
 })
 
