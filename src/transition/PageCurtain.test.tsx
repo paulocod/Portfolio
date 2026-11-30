@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: () => {} }),
+  usePathname: () => '/pt',
+}))
+
+const { default: PageCurtain } = await import('./PageCurtain')
+
+describe('cortina no servidor', () => {
+  const html = renderToString(<PageCurtain />)
+
+  it('renderiza só o painel, decorativo e escondido', () => {
+    expect(html).toContain('class="page-curtain"')
+    expect(html).toContain('aria-hidden="true"')
+  })
+
+  it('não vem visível nem captura o ponteiro antes de uma transição', () => {
+    expect(html).not.toMatch(/style=/)
+  })
+})
+
+describe('módulo', () => {
+  const source = readFileSync('src/transition/PageCurtain.tsx', 'utf8')
+
+  it('é de cliente e não usa biblioteca de animação nem classes de paleta', () => {
+    expect(source.startsWith("'use client'")).toBe(true)
+    expect(source).not.toMatch(/gsap|framer-motion/)
+    expect(source).not.toMatch(/\b(?:bg|text)-(?:orange|zinc)/)
+  })
+
+  it('escuta o clique no documento, em captura, para vir antes do Link do Next', () => {
+    expect(source).toMatch(/document\.addEventListener\('click',\s*\w+,\s*true\)/)
+    expect(source).toMatch(/document\.removeEventListener\('click',\s*\w+,\s*true\)/)
+  })
+
+  it('devolve o foco ao main do layout e volta ao topo', () => {
+    expect(source).toContain("getElementById('main-content')")
+    expect(source).toMatch(/focus\(\{\s*preventScroll:\s*true\s*\}\)/)
+    expect(source).toContain('scrollTo(0, 0)')
+  })
+})

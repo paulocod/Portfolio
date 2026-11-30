@@ -423,6 +423,15 @@
   visibility: hidden;
 }
 
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: var(--accent);
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .cursor {
   position: fixed;
   top: 0;
