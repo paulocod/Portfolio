@@ -47,6 +47,10 @@
   }
 }
 
+body {
+  font-family: var(--font-body);
+}
+
 .site-skip-link {
   position: absolute;
   top: var(--space-3);
