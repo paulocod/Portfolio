@@ -57,6 +57,11 @@ describe('ci.yml: o que roda', () => {
 })
 
 describe('ci.yml: Node e cache', () => {
+  it('usa Node 22 ou superior', () => {
+    const major = Number.parseInt(ci.env?.NODE_VERSION ?? '0', 10)
+    expect(major).toBeGreaterThanOrEqual(22)
+  })
+
   it('todo setup-node usa a versão do env e cache de npm', () => {
     const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
     expect(setups.length).toBeGreaterThan(0)
