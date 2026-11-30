@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Hero from '@/home/Hero'
+import HomeSections from '@/home/HomeSections'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
-import HomeClient from '../../components/HomeClient'
 
 export const generateMetadata = ({
   params,
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <HomeClient />
+      <HomeSections />
     </>
   )
 }
