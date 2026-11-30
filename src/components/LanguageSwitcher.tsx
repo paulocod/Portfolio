@@ -1,11 +1,10 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { localeFromPathname, switchLocalePath } from '@/i18n/switchLocale'
 
 const Switcher: React.FC = () => {
-  const router = useRouter()
   const pathname = usePathname()
 
   const current = localeFromPathname(pathname) ?? routing.defaultLocale
@@ -13,8 +12,13 @@ const Switcher: React.FC = () => {
   const nextLocale = isPt ? 'en' : 'pt'
 
   const handleSwitch = () => {
-    router.push(
-      switchLocalePath(pathname, nextLocale, window.location.search, window.location.hash),
+    window.location.assign(
+      switchLocalePath(
+        window.location.pathname,
+        nextLocale,
+        window.location.search,
+        window.location.hash,
+      ),
     )
   }
 

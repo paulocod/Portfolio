@@ -54,6 +54,16 @@ describe('componente', () => {
     expect(source).toContain('window.location.hash')
   })
 
+  it('troca por navegação completa, porque o roteador do Next duplica o hash na segunda navegação', () => {
+    expect(source).toContain('window.location.assign(')
+    expect(source).not.toContain('router.push')
+    expect(source).not.toContain('useRouter')
+  })
+
+  it('monta o destino a partir da URL real do navegador', () => {
+    expect(source).toContain('window.location.pathname')
+  })
+
   it("não decide o idioma por startsWith('/pt')", () => {
     expect(source).not.toContain("startsWith('/pt')")
   })
