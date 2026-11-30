@@ -38,6 +38,6 @@ export const transitionPath = (anchor: AnchorInfo, here: Here): string | null =>
   if (anchor.target !== '' && anchor.target !== '_self') return null
   const url = parse(anchor.href)
   if (!url || url.origin !== here.origin) return null
-  if (url.pathname === here.pathname && url.search === here.search) return null
+  if (url.pathname === here.pathname) return null
   return `${url.pathname}${url.search}${url.hash}`
 }

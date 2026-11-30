@@ -81,10 +81,14 @@ describe('transitionPath', () => {
     expect(transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt' }), here)).toBeNull()
   })
 
-  it('a mesma rota com outra query conta como outra página', () => {
-    expect(transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt?aba=2' }), here)).toBe(
-      '/pt?aba=2',
-    )
+  it('a mesma rota com outra query não é troca de página: o Next cuida', () => {
+    expect(transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt?aba=2' }), here)).toBeNull()
+    expect(
+      transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt?aba=2#x' }), {
+        ...here,
+        search: '?aba=1',
+      }),
+    ).toBeNull()
   })
 
   it('o link marcado com data-transition=off fica de fora', () => {
