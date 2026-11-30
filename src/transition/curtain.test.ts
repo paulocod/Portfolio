@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { CURTAIN_MS, curtainEnter, curtainExit, curtainPlan, FADE_STEP_MS } from './curtain'
+import {
+  CURTAIN_MS,
+  CURTAIN_SAMPLES,
+  curtainEnter,
+  curtainExit,
+  curtainPlan,
+  FADE_STEP_MS,
+} from './curtain'
 
 describe('curtainEnter', () => {
   it('começa sem cobrir nada', () => {
@@ -35,30 +42,50 @@ describe('curtainExit', () => {
 })
 
 describe('curtainPlan', () => {
-  it('a cortina leva 360 ms entrando e 360 ms saindo, em ease-in-out', () => {
+  it('a cortina leva 360 ms entrando e 360 ms saindo', () => {
     const plan = curtainPlan(false)
     expect(CURTAIN_MS).toBe(360)
     expect(plan.enter.duration).toBe(360)
     expect(plan.exit.duration).toBe(360)
-    expect(plan.enter.easing).toBe('ease-in-out')
-    expect(plan.exit.easing).toBe('ease-in-out')
   })
 
-  it('entra de vazio a cheio e sai de cheio a vazio, pelo lado oposto', () => {
+  it('entra acelerando e sai desacelerando, como o power2.in e o power2.out do lab', () => {
     const plan = curtainPlan(false)
-    expect(plan.enter.keyframes).toEqual([
-      { clipPath: curtainEnter(0) },
-      { clipPath: curtainEnter(1) },
-    ])
-    expect(plan.exit.keyframes).toEqual([
-      { clipPath: curtainExit(0) },
-      { clipPath: curtainExit(1) },
-    ])
+    expect(plan.enter.easing).toBe('cubic-bezier(0.11, 0, 0.5, 0)')
+    expect(plan.exit.easing).toBe('cubic-bezier(0.5, 1, 0.89, 1)')
+  })
+
+  it('amostra a cortina em vários quadros-chave, para a borda inclinada não virar um corte reto', () => {
+    const plan = curtainPlan(false)
+    expect(CURTAIN_SAMPLES).toBeGreaterThanOrEqual(8)
+    expect(plan.enter.keyframes).toHaveLength(CURTAIN_SAMPLES + 1)
+    expect(plan.exit.keyframes).toHaveLength(CURTAIN_SAMPLES + 1)
+    plan.enter.keyframes.forEach((frame, index) => {
+      expect(frame.clipPath).toBe(curtainEnter(index / CURTAIN_SAMPLES))
+    })
+    plan.exit.keyframes.forEach((frame, index) => {
+      expect(frame.clipPath).toBe(curtainExit(index / CURTAIN_SAMPLES))
+    })
+  })
+
+  it('no meio do caminho a borda é a diagonal do lab, e não uma linha vertical', () => {
+    const middle = curtainPlan(false).enter.keyframes[CURTAIN_SAMPLES / 2].clipPath
+    expect(middle).toBe('polygon(0% 0%, 65% 0%, 35% 100%, 0% 100%)')
+  })
+
+  it('começa vazia, termina cobrindo tudo e todos os quadros têm quatro pontos', () => {
+    const { enter, exit } = curtainPlan(false)
+    expect(enter.keyframes[0].clipPath).toBe(curtainEnter(0))
+    expect(enter.keyframes.at(-1)?.clipPath).toBe(curtainEnter(1))
+    expect(exit.keyframes.at(-1)?.clipPath).toBe(curtainExit(1))
+    for (const frame of [...enter.keyframes, ...exit.keyframes]) {
+      expect(frame.clipPath.match(/%\s+\d+%/g)).toHaveLength(4)
+    }
   })
 
   it('a saída começa onde a entrada terminou: tela inteira coberta', () => {
     const plan = curtainPlan(false)
-    expect(plan.exit.keyframes[0].clipPath).toBe(plan.enter.keyframes[1].clipPath)
+    expect(plan.exit.keyframes[0].clipPath).toBe(plan.enter.keyframes.at(-1)?.clipPath)
   })
 
   it('com reduzir movimento vira fade, sem recorte e sem deslocamento', () => {

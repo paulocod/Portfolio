@@ -4,6 +4,12 @@ export const CURTAIN_MS = 360
 
 export const FADE_STEP_MS = 60
 
+export const CURTAIN_SAMPLES = 16
+
+const EASE_IN = 'cubic-bezier(0.11, 0, 0.5, 0)'
+
+const EASE_OUT = 'cubic-bezier(0.5, 1, 0.89, 1)'
+
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
 
 const pct = (value: number) => `${+clamp(value, 0, 100).toFixed(2)}%`
@@ -28,10 +34,15 @@ export type CurtainKeyframe = { clipPath: string; opacity?: number }
 export type CurtainStep = {
   duration: number
   easing: string
-  keyframes: [CurtainKeyframe, CurtainKeyframe]
+  keyframes: CurtainKeyframe[]
 }
 
 export type CurtainPlan = { enter: CurtainStep; exit: CurtainStep }
+
+const sampled = (shape: (progress: number) => string): CurtainKeyframe[] =>
+  Array.from({ length: CURTAIN_SAMPLES + 1 }, (_, index) => ({
+    clipPath: shape(index / CURTAIN_SAMPLES),
+  }))
 
 export const curtainPlan = (reducedMotion: boolean): CurtainPlan => {
   if (reducedMotion) {
@@ -57,13 +68,13 @@ export const curtainPlan = (reducedMotion: boolean): CurtainPlan => {
   return {
     enter: {
       duration: CURTAIN_MS,
-      easing: 'ease-in-out',
-      keyframes: [{ clipPath: curtainEnter(0) }, { clipPath: curtainEnter(1) }],
+      easing: EASE_IN,
+      keyframes: sampled(curtainEnter),
     },
     exit: {
       duration: CURTAIN_MS,
-      easing: 'ease-in-out',
-      keyframes: [{ clipPath: curtainExit(0) }, { clipPath: curtainExit(1) }],
+      easing: EASE_OUT,
+      keyframes: sampled(curtainExit),
     },
   }
 }
