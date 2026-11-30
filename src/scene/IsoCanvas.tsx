@@ -22,7 +22,14 @@ import {
   toWorld,
   type Vec3,
 } from './isoGeometry'
-import { isSettled, isStageVisible, type Orbit, pointerToOrbit, stepOrbit } from './orbit'
+import {
+  isSettled,
+  isStageVisible,
+  type Orbit,
+  pointerToOrbit,
+  stepOrbit,
+  withScroll,
+} from './orbit'
 import { type FaceTones, readSceneColors, type SceneColors } from './sceneColors'
 import { SUN_RADIUS, sunScreen } from './sun'
 import type { LivePlan, SceneStats } from './types'
@@ -33,11 +40,12 @@ export type IsoCanvasProps = {
   intro: boolean
   zoom: number
   sun: number
+  scroll: number
   onAppear: (appear: number) => void
   onStats?: (stats: SceneStats) => void
 }
 
-type LiveProps = { zoom: number; sun: number }
+type LiveProps = { zoom: number; sun: number; scroll: number }
 
 const BASE_AZIMUTH = Math.PI / 4
 const BASE_ELEVATION = Math.atan(1 / Math.SQRT2)
@@ -238,7 +246,7 @@ const Contents = ({
       appearRef.current(progress.appear)
     }
 
-    const target = orbitTargetRef.current
+    const target = withScroll(orbitTargetRef.current, liveRef.current.scroll)
     if (!isSettled(orbitRef.current, target)) {
       orbitRef.current = stepOrbit(orbitRef.current, target)
       invalidate()
@@ -361,8 +369,8 @@ const OrbitPointer = ({ target }: { target: RefObject<Orbit> }) => {
   return null
 }
 
-const IsoCanvas = ({ plan, intro, zoom, sun, onAppear, onStats }: IsoCanvasProps) => {
-  const liveRef = useRef<LiveProps>({ zoom, sun })
+const IsoCanvas = ({ plan, intro, zoom, sun, scroll, onAppear, onStats }: IsoCanvasProps) => {
+  const liveRef = useRef<LiveProps>({ zoom, sun, scroll })
   const orbitTargetRef = useRef<Orbit>({ ...REST })
   const appearRef = useRef(onAppear)
   const statsRef = useRef(onStats)
@@ -375,9 +383,9 @@ const IsoCanvas = ({ plan, intro, zoom, sun, onAppear, onStats }: IsoCanvasProps
   }, [onAppear, onStats])
 
   useEffect(() => {
-    liveRef.current = { zoom, sun }
+    liveRef.current = { zoom, sun, scroll }
     invalidate()
-  }, [zoom, sun])
+  }, [zoom, sun, scroll])
 
   const initialDpr = useMemo(() => dprFor(plan, 'high', window.devicePixelRatio), [plan])
 

@@ -28,6 +28,14 @@ export const stepOrbit = (current: Orbit, target: Orbit, ease = ORBIT_EASE): Orb
   lift: current.lift + (target.lift - current.lift) * ease,
 })
 
+export const withScroll = (target: Orbit, scroll: number): Orbit => ({
+  ...target,
+  lift: Math.min(
+    MAX_LIFT_PX,
+    Math.max(-MAX_LIFT_PX, target.lift + Math.min(1, Math.max(0, scroll)) * MAX_LIFT_PX),
+  ),
+})
+
 export const isStageVisible = (rect: { top: number; bottom: number }, viewportHeight: number) =>
   rect.bottom >= 0 && rect.top <= viewportHeight
 
