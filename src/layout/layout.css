@@ -235,15 +235,6 @@
   color: var(--bg);
 }
 
-.site-logo:focus-visible,
-.site-nav__link:focus-visible,
-.site-cta:focus-visible,
-.lang-switch__link:focus-visible,
-.site-footer__link:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-
 .site-footer {
   margin-top: var(--space-9);
   background: var(--bg);
@@ -388,6 +379,15 @@
   font-size: var(--fs-caption);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.site-logo:focus-visible,
+.site-nav__link:focus-visible,
+.site-cta:focus-visible,
+.lang-switch__link:focus-visible,
+.site-footer__link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
