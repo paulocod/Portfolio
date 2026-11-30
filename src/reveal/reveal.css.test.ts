@@ -58,6 +58,14 @@ describe('máscara do título', () => {
   })
 })
 
+describe('seleção e cópia do título', () => {
+  it('o texto que só o leitor de tela lê fica fora da seleção, para a cópia não vir duplicada', () => {
+    const body = bodyOf('.reveal-title .visually-hidden')
+    expect(body).toMatch(/(?<!-)user-select:\s*none/)
+    expect(body).toMatch(/-webkit-user-select:\s*none/)
+  })
+})
+
 describe('cabeçalho de seção', () => {
   it('a linha tem 2 px, cresce da esquerda e usa o token de texto', () => {
     const body = bodyOf('.section-head__line')

@@ -14,6 +14,11 @@
   display: block;
 }
 
+.reveal-title .visually-hidden {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .js .reveal-title[data-state="pending"] {
   visibility: hidden;
   animation: reveal-failsafe-title 0s 3s forwards;
