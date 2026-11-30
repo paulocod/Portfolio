@@ -453,5 +453,76 @@
         "tech": ["[Stack]"]
       }
     ]
+  },
+  "Lab": {
+    "Eyebrow": "05 — Writing and Lab ·",
+    "TitleA": "Writing",
+    "TitleB": "Lab",
+    "Featured": {
+      "Label": "New",
+      "Meta": "[DATE] · [N] min",
+      "Title": "[Latest article title, up to two lines]",
+      "Summary": "A short summary of what the text answers and why it is worth reading.",
+      "Cta": "Read article",
+      "Outline": ["[First section]", "[Second section]", "[Third section]", "[Fourth section]"],
+      "SectionLabel": "Featured article"
+    },
+    "Articles": {
+      "Label": "Articles",
+      "All": "All",
+      "ListLabel": "Recent articles",
+      "Empty": "No articles published yet. Check back soon or follow on LinkedIn.",
+      "EmptyAction": "See on LinkedIn",
+      "Tags": {
+        "arquitetura": "architecture",
+        "infra": "infra",
+        "ia": "ai",
+        "carreira": "career",
+        "dados": "data"
+      },
+      "Item": {
+        "title": "[Article title]",
+        "date": "[DD mmm YYYY]"
+      }
+    },
+    "Aside": {
+      "SubjectsLabel": "Subjects",
+      "SubjectAll": "all",
+      "Feed": "New posts arrive by RSS and on LinkedIn.",
+      "FeedTags": ["rss", "linkedin"]
+    },
+    "Fronts": {
+      "Label": "Lab · experiments and open projects",
+      "Count": "{count, plural, one {# front} other {# fronts}}",
+      "ListLabel": "Lab fronts",
+      "Items": "[N] items",
+      "Empty": "No open fronts for now.",
+      "Cards": {
+        "pessoais": {
+          "title": "Personal projects",
+          "text": "Things I built out of curiosity."
+        },
+        "open-source": {
+          "title": "Open source",
+          "text": "Open contributions and tools."
+        },
+        "ia": {
+          "title": "AI experiments",
+          "text": "Agents, flows and what worked."
+        },
+        "self-hosting": {
+          "title": "Self-hosting",
+          "text": "Servers and services running at home."
+        },
+        "estudos": {
+          "title": "Studies and prototypes",
+          "text": "Study notes and proofs of concept."
+        }
+      },
+      "Placeholder": {
+        "title": "[New front]",
+        "text": "Reserved space."
+      }
+    }
   }
 }
