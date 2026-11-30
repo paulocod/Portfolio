@@ -84,6 +84,8 @@ Medido em 2026-11-30, no build de produção, com os mesmos perfis e as mesmas 9
 
 ### Inspeção da rede, `/pt` no mobile
 
+Medida com um script avulso do Playwright, não versionado, que lista as respostas de fonte e as faces de `document.fonts` com status "loaded" em cada página. No navegador, a aba Rede filtrada por "Font" e `[...document.fonts].filter(f => f.status === 'loaded')` dão o mesmo resultado.
+
 |                       | Antes                        | Depois                      |
 | --------------------- | ---------------------------- | --------------------------- |
 | Arquivos de fonte     | 5                            | 4                           |
@@ -102,13 +104,14 @@ Faces que cada página carrega de fato: Inter 400 (todas; 600 só na página de 
 | **Só a Space Grotesk pré-carregada (escolhida)**  | **576 ms**          | **164 ms**           | **0,0000**                   | **0,0023**                               |
 | As três pré-carregadas                            | 748 ms              | 236 ms               | 0,0000                       | 0,0000                                   |
 
-A escolhida zera o CLS do `/pt/contato` e deixa o FCP 8% abaixo da linha de base no mobile. Pré-carregar as três zerava o CLS do mesmo jeito, mas custava 19% de FCP. Sem nenhuma pré-carregada o FCP é o menor, mas o salto de 0,0558 continua: a causa era a troca da Space Grotesk dos títulos, e não a falta de pré-carregamento das outras. O CLS da 404 não muda (0,0016 no mobile, 0,0044 no desktop). Os dois são "bom" em todas as páginas; a escolha mede o custo de cada opção.
+A escolhida zera o CLS do `/pt/contato` e deixa o FCP 8% abaixo da linha de base no mobile. Pré-carregar as três zerava o CLS do mesmo jeito, mas custava 19% de FCP sobre a linha de base e 30% sobre a escolhida. Sem nenhuma pré-carregada o FCP é o menor, mas o salto de 0,0558 continua: a causa era a troca da Space Grotesk dos títulos, e não a falta de pré-carregamento das outras. O CLS da 404 não muda (0,0016 no mobile, 0,0044 no desktop). Os dois são "bom" em todas as páginas; a escolha mede o custo de cada opção.
 
 ### Imagens e SVGs
 
 - As páginas novas não renderizam nenhuma imagem: nem `next/image` nem `<img>`. Não há `sizes`, `priority`, AVIF ou WebP a configurar.
 - Os arquivos que sobram em `public/` pertencem ao site antigo e só são usados por componentes antigos: `icons/` (21 SVGs, 592 KB), `profile-pic-lg.jpeg`, `profile-pic-sm.jpeg` e `grid-footer.svg`. Não entram no bundle do JavaScript, mas vão no deploy. A #74 remove os componentes e deve remover estes arquivos junto.
 - `imgs/grid-home.svg` é a única imagem em uso: aparece nos metadados de compartilhamento do layout e no `manifest.json`. Fica para a #71.
+- SVGs em uso: `src/app/icon.svg` (ícone da aba) já é mínimo, com um círculo e um retângulo; `grid-home.svg` e `grid-footer.svg` são exportações de editor sem metadados, só linhas e traços. Os 11 arquivos novos com SVG usam desenhos inline pequenos, com `aria-hidden`. Nada para otimizar sem trocar o desenho.
 - A Rubik Glitch da 404 pesa 73 KB (72 992 B) para renderizar só o numeral "404". Não foi alterada aqui.
 
 ## Speed Insights

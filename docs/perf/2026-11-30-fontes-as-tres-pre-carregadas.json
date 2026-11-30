@@ -1,6 +1,6 @@
 {
   "comando": "npm run medir:vitals -- --base http://localhost:3901 --runs 5 (variante com as três fontes pré-carregadas)",
-  "commit": "ba86fff",
+  "commit": "d8319d8 sem o preload: false da Space Mono e da Inter",
   "data": "2026-11-30T19:09:11.727Z",
   "raw": [
     {
