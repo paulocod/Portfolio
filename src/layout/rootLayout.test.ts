@@ -1,0 +1,84 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+
+const files = (dir: string): string[] =>
+  readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry)
+    return statSync(path).isDirectory() ? files(path) : [path]
+  })
+
+const sources = files('src').filter((path) => /\.tsx$/.test(path) && !/\.test\./.test(path))
+
+const count = (tag: string): number =>
+  sources.reduce(
+    (total, path) =>
+      total + (readFileSync(path, 'utf8').match(new RegExp(`<${tag}[\\s>]`, 'g')) ?? []).length,
+    0,
+  )
+
+describe('ordem do layout raiz', () => {
+  const order = ['site-skip-link', '<SiteHeader', '<main', '<SiteFooter'].map((marker) =>
+    layout.indexOf(marker),
+  )
+
+  it('o skip link é o primeiro elemento focável, depois vêm header, main e footer', () => {
+    for (const position of order) expect(position).toBeGreaterThan(-1)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+  })
+
+  it('o skip link leva ao main, que recebe foco programático', () => {
+    expect(layout).toMatch(/className="site-skip-link"\s+href="#main-content"/)
+    expect(layout).toMatch(/<main\s+id="main-content"\s+tabIndex=\{-1\}/)
+  })
+
+  it('o texto do skip link é traduzido', () => {
+    expect(layout).toContain("getTranslations({ locale, namespace: 'Layout' })")
+    expect(layout).not.toContain('Pular para o conteúdo principal')
+  })
+
+  it('carrega os estilos do layout', () => {
+    expect(layout).toMatch(/import ['"][^'"]*layout\/layout\.css['"]/)
+  })
+})
+
+describe('landmarks únicos', () => {
+  it.each([
+    ['main', 1],
+    ['footer', 1],
+  ])('há exatamente um <%s> no código', (tag, expected) => {
+    expect(count(tag)).toBe(expected)
+  })
+
+  it('o único header de banner vem do layout', () => {
+    const inLayout = sources
+      .filter((path) => path.startsWith('src/layout/'))
+      .reduce(
+        (total, path) => total + (readFileSync(path, 'utf8').match(/<header[\s>]/g) ?? []).length,
+        0,
+      )
+    expect(inLayout).toBe(1)
+  })
+
+  it('a página inicial não declara landmarks próprios', () => {
+    const home = readFileSync('src/components/HomeClient.tsx', 'utf8')
+    for (const tag of ['main', 'header', 'footer', 'nav']) expect(home).not.toContain(`<${tag}`)
+  })
+})
+
+describe('componentes antigos substituídos', () => {
+  it.each(['Header', 'MobileHeader', 'Navbar', 'Footer', 'LanguageSwitcher'])(
+    '%s foi removido',
+    (name) => {
+      expect(existsSync(`src/components/${name}.tsx`)).toBe(false)
+    },
+  )
+
+  it('nada importa os componentes removidos', () => {
+    const removed =
+      /components\/(Header|MobileHeader|Navbar|Footer|LanguageSwitcher)['"]|\.\/(MobileHeader|LanguageSwitcher|Navbar)['"]/
+    for (const path of sources) expect(readFileSync(path, 'utf8'), path).not.toMatch(removed)
+  })
+})
