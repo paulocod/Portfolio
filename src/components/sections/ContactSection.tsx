@@ -1,15 +1,14 @@
-'use client';
+'use client'
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import { contactIcons, ContactButton } from '@/data/contactButtons';
-import contactButtons from '@/data/contactButtons';
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import type React from 'react'
+import type { ContactButton } from '@/data/contactButtons'
 
 type Props = {
-  t: any;
-  contactButtons: ContactButton[];
-};
+  t: any
+  contactButtons: ContactButton[]
+}
 
 const ContactSection: React.FC<Props> = ({ t, contactButtons }) => (
   <motion.section
@@ -25,9 +24,7 @@ const ContactSection: React.FC<Props> = ({ t, contactButtons }) => (
         {t('FooterSectionText1')}
         <strong className="text-orange-500">{t('FooterSectionText2')}</strong>?
       </h1>
-      <p className="text-base mb-4 xl:text-xl xl:w-2/3">
-        {t('FooterSectionText3')}
-      </p>
+      <p className="text-base mb-4 xl:text-xl xl:w-2/3">{t('FooterSectionText3')}</p>
     </div>
     <div className="relative w-96 h-96">
       <Image
@@ -40,6 +37,6 @@ const ContactSection: React.FC<Props> = ({ t, contactButtons }) => (
       />
     </div>
   </motion.section>
-);
+)
 
-export default ContactSection;
+export default ContactSection

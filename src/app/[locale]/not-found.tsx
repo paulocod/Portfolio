@@ -1,11 +1,11 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 const NotFound = () => {
-  const t = useTranslations('NotFound');
+  const t = useTranslations('NotFound')
   return (
     <motion.div
       className="flex flex-col items-center justify-center h-screen bg-zinc-900 text-zinc-50 px-8"
@@ -46,7 +46,7 @@ const NotFound = () => {
         </Link>
       </motion.div>
     </motion.div>
-  );
-};
+  )
+}
 
-export default NotFound;
+export default NotFound

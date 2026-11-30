@@ -1,26 +1,19 @@
-'use client';
+'use client'
 
-import Image from 'next/image';
-import React from 'react';
-import { useScrollToSection } from '@/hooks/useScrollToSection';
+import Image from 'next/image'
+import type React from 'react'
 
 type Props = {
-  t: any;
-};
+  t: any
+}
 
 const HomeSection: React.FC<Props> = ({ t }) => {
-  const scrollToSection = useScrollToSection();
   return (
     <section
       id="home"
       className="h-screen flex items-center justify-center mt-12 mb-20 relative z-10 overflow-hidden"
     >
-      <Image
-        src="/imgs/grid-home.svg"
-        alt="background image"
-        fill
-        className="object-cover"
-      />
+      <Image src="/imgs/grid-home.svg" alt="background image" fill className="object-cover" />
       <div className="h-1/2 text-center flex flex-col items-center">
         <h1 className="text-xl mb-4 xl:text-6xl">
           {t('HomeSectionText1')}
@@ -35,7 +28,7 @@ const HomeSection: React.FC<Props> = ({ t }) => {
         </p>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default HomeSection;
+export default HomeSection

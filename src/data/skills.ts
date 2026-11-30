@@ -1,8 +1,8 @@
 export interface Skill {
-  name: string;
-  image: string;
-  width: number;
-  height: number;
+  name: string
+  image: string
+  width: number
+  height: number
 }
 
 export const skills: Skill[] = [
@@ -32,4 +32,4 @@ export const skills: Skill[] = [
   { name: 'Linux', image: '/icons/linux.svg', width: 100, height: 80 },
   { name: 'Docker', image: '/icons/docker.svg', width: 100, height: 80 },
   { name: 'Git', image: '/icons/git.svg', width: 100, height: 80 },
-];
+]

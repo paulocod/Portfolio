@@ -4,18 +4,13 @@ import {
   LinkedinLogo,
   MediumLogo,
   TerminalWindow,
-} from '@phosphor-icons/react';
+} from '@phosphor-icons/react'
 
 export type ContactButton = {
-  icon:
-    | 'LinkedinLogo'
-    | 'EnvelopeOpen'
-    | 'MediumLogo'
-    | 'DevToLogo'
-    | 'TerminalWindow';
-  link: string;
-  name: string;
-};
+  icon: 'LinkedinLogo' | 'EnvelopeOpen' | 'MediumLogo' | 'DevToLogo' | 'TerminalWindow'
+  link: string
+  name: string
+}
 
 const contactButtons: ContactButton[] = [
   {
@@ -43,7 +38,7 @@ const contactButtons: ContactButton[] = [
     link: 'https://www.tabnews.com.br/PauloCod',
     name: 'TabNews',
   },
-];
+]
 
 export const contactIcons = {
   LinkedinLogo,
@@ -51,6 +46,6 @@ export const contactIcons = {
   MediumLogo,
   DevToLogo,
   TerminalWindow,
-};
+}
 
-export default contactButtons;
+export default contactButtons

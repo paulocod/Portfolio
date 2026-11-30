@@ -1,12 +1,12 @@
-'use client';
+'use client'
 
-import { projects } from '@/data/projects';
-import ProjectCard from './ProjectCard';
-import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
+import { projects } from '@/data/projects'
+import ProjectCard from './ProjectCard'
 
 const Projects: React.FC = () => {
-  const t = useTranslations('InfoText');
+  const t = useTranslations('InfoText')
 
   return (
     <motion.section
@@ -18,22 +18,15 @@ const Projects: React.FC = () => {
       transition={{ duration: 0.6 }}
     >
       <header className="text-start">
-        <h1
-          id="projects-heading"
-          className="text-2xl mb-4 md:text-3xl xl:text-4xl"
-        >
+        <h1 id="projects-heading" className="text-2xl mb-4 md:text-3xl xl:text-4xl">
           {t('ProjectsSectionText1')}
         </h1>
       </header>
 
-      <div
-        className="grid grid-cols-1 gap-8"
-        role="list"
-        aria-labelledby="projects-heading"
-      >
-        {projects.length > 0 ? (
-          projects.map((project) => (
-            <motion.div
+      {projects.length > 0 ? (
+        <ul className="grid grid-cols-1 gap-8" aria-labelledby="projects-heading">
+          {projects.map((project) => (
+            <motion.li
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -42,19 +35,16 @@ const Projects: React.FC = () => {
                 duration: 0.6,
                 delay: 0.2 * projects.indexOf(project),
               }}
-              role="listitem"
             >
               <ProjectCard project={project} />
-            </motion.div>
-          ))
-        ) : (
-          <p className="text-center text-gray-400">
-            {t('NoProjectsAvailable')}
-          </p>
-        )}
-      </div>
+            </motion.li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-center text-gray-400">{t('NoProjectsAvailable')}</p>
+      )}
     </motion.section>
-  );
-};
+  )
+}
 
-export default Projects;
+export default Projects

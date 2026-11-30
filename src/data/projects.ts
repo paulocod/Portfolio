@@ -1,14 +1,14 @@
 export interface Technology {
-  name: string;
+  name: string
 }
 
 export interface Project {
-  id: string;
-  image: string;
-  title: string;
-  descriptionKey: string;
-  githubLink: string;
-  technologies: Technology[];
+  id: string
+  image: string
+  title: string
+  descriptionKey: string
+  githubLink: string
+  technologies: Technology[]
 }
 
 export const projects: Project[] = [
@@ -83,4 +83,4 @@ export const projects: Project[] = [
     githubLink:
       'https://www.cps.sp.gov.br/projeto-devmenthors-e-concluido-com-apresentacao-para-pais-e-empresas-em-marilia/',
   },
-];
+]

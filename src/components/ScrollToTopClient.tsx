@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import ScrollToTopButton from './ScrollToTopButton';
+import ScrollToTopButton from './ScrollToTopButton'
 
 export default function ScrollToTopClient() {
-  return <ScrollToTopButton />;
+  return <ScrollToTopButton />
 }

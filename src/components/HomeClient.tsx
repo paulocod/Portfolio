@@ -1,21 +1,21 @@
-'use client';
+'use client'
 
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
-import Projects from '@/components/Projects';
-import { useTranslations } from 'next-intl';
-import MobileMenu from '@/components/MobileHeader';
-import { useScrollToSection } from '@/hooks/useScrollToSection';
-import Navbar from '@/components/Navbar';
-import HomeSection from '../components/sections/HomeSection';
-import AboutSection from '../components/sections/AboutSection';
-import SkillsSection from '../components/sections/SkillsSection';
-import ContactSection from '../components/sections/ContactSection';
-import contactButtons from '../data/contactButtons';
+import { useTranslations } from 'next-intl'
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
+import MobileMenu from '@/components/MobileHeader'
+import Navbar from '@/components/Navbar'
+import Projects from '@/components/Projects'
+import { useScrollToSection } from '@/hooks/useScrollToSection'
+import AboutSection from '../components/sections/AboutSection'
+import ContactSection from '../components/sections/ContactSection'
+import HomeSection from '../components/sections/HomeSection'
+import SkillsSection from '../components/sections/SkillsSection'
+import contactButtons from '../data/contactButtons'
 
 export default function HomeClient() {
-  const t = useTranslations('InfoText');
-  const scrollToSection = useScrollToSection();
+  const t = useTranslations('InfoText')
+  const scrollToSection = useScrollToSection()
 
   return (
     <main id="main-content" className="px-8 md:px-16 lg:px-32 xl:px-48">
@@ -39,5 +39,5 @@ export default function HomeClient() {
         <Navbar buttons={contactButtons} />
       </div>
     </main>
-  );
+  )
 }

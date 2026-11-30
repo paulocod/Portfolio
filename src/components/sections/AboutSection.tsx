@@ -1,20 +1,20 @@
-'use client';
+'use client'
 
-import { motion } from 'framer-motion';
-import React from 'react';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { getResumePath } from '@/utils/helpers';
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import type React from 'react'
+import { getResumePath } from '@/utils/helpers'
 
 type Props = {
-  t: any;
-};
+  t: any
+}
 
 const AboutSection: React.FC<Props> = ({ t }) => {
-  const pathname = usePathname();
-  const isPt = pathname.startsWith('/pt');
-  const locale = isPt ? 'pt' : 'en';
-  const resumePath = getResumePath(locale);
+  const pathname = usePathname()
+  const isPt = pathname.startsWith('/pt')
+  const locale = isPt ? 'pt' : 'en'
+  const resumePath = getResumePath(locale)
 
   return (
     <motion.section
@@ -76,7 +76,7 @@ const AboutSection: React.FC<Props> = ({ t }) => {
         </div>
       </div>
     </motion.section>
-  );
-};
+  )
+}
 
-export default AboutSection;
+export default AboutSection
