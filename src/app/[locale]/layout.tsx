@@ -7,6 +7,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk, Space_Mono } from 'next/font/goog
 import { NextIntlClientProvider } from 'next-intl'
 import ScrollToTopClient from '@/components/ScrollToTopClient'
 import { requireLocale } from '@/i18n/requireLocale'
+import { themeBootScript } from '@/theme/theme'
 import { siteUrl } from '@/utils/siteUrl'
 
 const jetBrains = JetBrains_Mono({
@@ -83,7 +84,13 @@ export default async function RootLayout({
       className={`${jetBrains.className} ${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}
       lang={locale}
       dir="ltr"
+      data-theme="dark"
+      suppressHydrationWarning
     >
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="bg-zinc-900 text-zinc-50">
         <a
           href="#main-content"

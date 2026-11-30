@@ -3,6 +3,7 @@
 import { DownloadSimple } from '@phosphor-icons/react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import ThemeToggle from '@/theme/ThemeToggle'
 import Switcher from './LanguageSwitcher'
 
 const getResumePath = (locale: string): string =>
@@ -26,6 +27,7 @@ const MobileHeader: React.FC = () => {
 
       <div className="mt-4 sm:mt-0 flex items-center justify-center sm:justify-end space-x-4">
         <Switcher />
+        <ThemeToggle />
         <a
           href={`/files/${resumePath}`}
           target="_blank"

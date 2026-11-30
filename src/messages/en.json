@@ -35,5 +35,8 @@
     "Title": "404",
     "Description": "The page you are looking for was not found.",
     "Button": "Back to home page"
+  },
+  "Theme": {
+    "Label": "Dark theme"
   }
 }

@@ -4,6 +4,7 @@ import { DownloadSimple, HouseSimple } from '@phosphor-icons/react/dist/ssr'
 import { motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import ThemeToggle from '@/theme/ThemeToggle'
 import { getResumePath } from '@/utils/helpers'
 import Switcher from './LanguageSwitcher'
 import Navbar from './Navbar'
@@ -54,6 +55,7 @@ const Header: React.FC<HeaderProps> = ({ onButtonClick }) => {
 
         <div className="flex items-center justify-end space-x-4">
           <Switcher />
+          <ThemeToggle />
           <motion.a
             href={`/files/${resumePath}`}
             target="_blank"
