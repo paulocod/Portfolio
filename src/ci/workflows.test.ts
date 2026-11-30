@@ -126,6 +126,12 @@ describe('ci.yml: permissões', () => {
   })
 })
 
+describe('ci.yml: jobs independentes', () => {
+  it('lint, build e audit rodam em paralelo, sem needs', () => {
+    for (const [name, job] of Object.entries(ci.jobs)) expect(job, name).not.toHaveProperty('needs')
+  })
+})
+
 describe('ci.yml: push', () => {
   it('roda em push na main e na dev', () => {
     expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))
