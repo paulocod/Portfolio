@@ -1,13 +1,7 @@
-import contactButtons from '../data/contactButtons'
-
-const linkOf = (name: string): string => {
-  const found = contactButtons.find((button) => button.name === name)
-  if (!found) throw new Error(`link de contato ausente: ${name}`)
-  return found.link
-}
+import { contactLinks } from '../data/contactLinks'
 
 export const footerLinks = {
-  email: linkOf('Email'),
-  linkedin: linkOf('LinkedIn'),
+  email: contactLinks.email,
+  linkedin: contactLinks.linkedin,
   github: 'https://github.com/paulocod',
 }

@@ -5,6 +5,7 @@ import {
   MediumLogo,
   TerminalWindow,
 } from '@phosphor-icons/react'
+import { contactLinks } from './contactLinks'
 
 export type ContactButton = {
   icon: 'LinkedinLogo' | 'EnvelopeOpen' | 'MediumLogo' | 'DevToLogo' | 'TerminalWindow'
@@ -15,27 +16,27 @@ export type ContactButton = {
 const contactButtons: ContactButton[] = [
   {
     icon: 'LinkedinLogo',
-    link: 'https://www.linkedin.com/in/paulovcampos/',
+    link: contactLinks.linkedin,
     name: 'LinkedIn',
   },
   {
     icon: 'EnvelopeOpen',
-    link: 'mailto:paulo.campos.dev@gmail.com',
+    link: contactLinks.email,
     name: 'Email',
   },
   {
     icon: 'MediumLogo',
-    link: 'https://medium.com/@paulo.campos.dev',
+    link: contactLinks.medium,
     name: 'Medium',
   },
   {
     icon: 'DevToLogo',
-    link: 'https://dev.to/paulocod',
+    link: contactLinks.devto,
     name: 'Dev.to',
   },
   {
     icon: 'TerminalWindow',
-    link: 'https://www.tabnews.com.br/PauloCod',
+    link: contactLinks.tabnews,
     name: 'TabNews',
   },
 ]
