@@ -12,7 +12,7 @@ const bodiesOf = (selector: string): string =>
 
 describe('container e grade', () => {
   it('o conteúdo tem no máximo 1280 px e fica centralizado', () => {
-    const body = bodiesOf('.container')
+    const body = bodiesOf('.page-container')
     expect(body).toContain('1280px')
     expect(body).toMatch(/margin-inline:\s*auto/)
   })
@@ -43,6 +43,12 @@ describe('container e grade', () => {
     const used = [...css.matchAll(/\(min-width:\s*(\d+)px\)/g)].map((match) => Number(match[1]))
     expect(used.length).toBeGreaterThan(0)
     for (const width of used) expect(allowed.has(width), `${width}px`).toBe(true)
+  })
+})
+
+describe('nomes de classe', () => {
+  it('não reaproveita o nome container, que é utilidade do Tailwind e define o próprio max-width', () => {
+    expect(css).not.toMatch(/\.container(?![-\w])/)
   })
 })
 

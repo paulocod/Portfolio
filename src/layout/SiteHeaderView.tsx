@@ -18,7 +18,7 @@ export const SiteHeaderView = ({ locale, pathname }: SiteHeaderViewProps) => {
   return (
     <header className="site-header">
       <div className="site-header__top">
-        <div className="container site-header__top-inner">
+        <div className="page-container site-header__top-inner">
           <span>{t('Role')}</span>
           <div className="site-header__tools">
             <LanguageSwitch locale={locale} pathname={pathname} />
@@ -26,7 +26,7 @@ export const SiteHeaderView = ({ locale, pathname }: SiteHeaderViewProps) => {
           </div>
         </div>
       </div>
-      <div className="container site-header__bar">
+      <div className="page-container site-header__bar">
         <Link className="site-logo" href={`/${locale}`} aria-current={onHome ? 'page' : undefined}>
           <span className="site-logo__mark" aria-hidden="true" />
           {t('Home')}

@@ -12,7 +12,7 @@ export default function HomeClient() {
   const t = useTranslations('InfoText')
 
   return (
-    <div className="container">
+    <div className="page-container">
       <HomeSection t={t} />
       <AboutSection t={t} />
       <SkillsSection t={t} />

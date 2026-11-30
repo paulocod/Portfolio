@@ -68,6 +68,14 @@ describe('landmarks únicos', () => {
   })
 })
 
+describe('colisão com o Tailwind', () => {
+  it('nenhum componente usa a classe container do Tailwind', () => {
+    for (const path of sources) {
+      expect(readFileSync(path, 'utf8'), path).not.toMatch(/className="[^"]*(?<![-\w])container\b/)
+    }
+  })
+})
+
 describe('componentes antigos substituídos', () => {
   it.each(['Header', 'MobileHeader', 'Navbar', 'Footer', 'LanguageSwitcher'])(
     '%s foi removido',

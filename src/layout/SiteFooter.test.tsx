@@ -35,7 +35,7 @@ describe('landmark do rodapé', () => {
   })
 
   it('usa o container e a grade de 12 colunas', () => {
-    expect(html).toMatch(/class="container grid-12 site-footer__main"/)
+    expect(html).toMatch(/class="page-container grid-12 site-footer__main"/)
   })
 })
 
