@@ -13,6 +13,10 @@ describe('wireframe no servidor', () => {
     expect(html).toContain(`d="${edgesPath(STATIC_ANGLE)}"`)
   })
 
+  it('não entra na ordem de Tab: o svg tem tabindex -1', () => {
+    expect(html).toMatch(/<svg[^>]*tabindex="-1"/i)
+  })
+
   it('é decorativo para leitores de tela', () => {
     expect(html).toMatch(/<svg[^>]*aria-hidden="true"/)
     expect(html).toContain('focusable="false"')

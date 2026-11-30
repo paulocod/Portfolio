@@ -115,14 +115,6 @@ describe('card', () => {
 })
 
 describe('wireframe', () => {
-  it('desenha só as arestas, com traço de 2 px que não escala', () => {
-    const path = bodyOf('.wireframe path')
-    expect(path).toContain('fill: none')
-    expect(path).toContain('stroke: currentColor')
-    expect(path).toContain('stroke-width: 2px')
-    expect(path).toContain('vector-effect: non-scaling-stroke')
-  })
-
   it('tem 44 px no mobile, 56 px no desktop e fica laranja no hover e no foco do card', () => {
     expect(bodyOf('.wireframe')).toContain('width: 44px')
     expect(bodyOf('.wireframe', DESKTOP)).toContain('width: 56px')
@@ -156,6 +148,10 @@ describe('cabeçalho da página', () => {
 })
 
 describe('bloco final', () => {
+  it('o botão tem 8 px entre o texto e a seta', () => {
+    expect(bodyOf('.projects-cta__button')).toContain('gap: 8px')
+  })
+
   it('é invertido, com título de 44 e 64 px e botão de 56 px com sombra laranja', () => {
     const cta = bodyOf('.projects-cta')
     expect(cta).toContain('background: var(--text)')

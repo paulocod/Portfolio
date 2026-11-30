@@ -22,9 +22,13 @@
     "ProjectCardButtonSeeProject": "Ver projeto"
   },
   "NotFound": {
-    "Title": "404",
-    "Description": "A página que você procura não foi encontrada.",
-    "Button": "Voltar para a página inicial"
+    "Eyebrow": "Erro 404 · página não encontrada /",
+    "EyebrowAlt": "page not found",
+    "Numeral": "404",
+    "Heading": "Essa página saiu do mapa.",
+    "Description": "O endereço não existe ou mudou de lugar. Volte para o começo ou veja os projetos.",
+    "Home": "Voltar à Home",
+    "Projects": "Ver projetos"
   },
   "Theme": {
     "Label": "Tema escuro"

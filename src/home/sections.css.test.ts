@@ -173,6 +173,10 @@ describe('Projetos em destaque', () => {
 })
 
 describe('Vamos conversar?', () => {
+  it('o botão tem 8 px entre o texto e a seta', () => {
+    expect(bodyOf('.contact-cta__button')).toContain('gap: 8px')
+  })
+
   it('é um bloco invertido: fundo na cor do texto e texto na cor do fundo', () => {
     const block = bodyOf('.contact-cta')
     expect(block).toContain('background: var(--text)')

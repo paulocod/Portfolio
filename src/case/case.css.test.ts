@@ -230,6 +230,10 @@ describe('diagrama', () => {
 })
 
 describe('links e navegação', () => {
+  it('os botões de link têm 8 px entre o texto e a seta', () => {
+    expect(bodyOf('.case-link')).toContain('gap: 8px')
+  })
+
   it('os botões têm 52 px no mobile e 48 px no desktop, o de demonstração em laranja', () => {
     expect(bodyOf('.case-link')).toContain('min-height: 52px')
     expect(bodyOf('.case-link', DESKTOP)).toContain('min-height: 48px')
