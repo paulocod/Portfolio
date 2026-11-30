@@ -267,7 +267,7 @@
 @media (min-width: 1024px) {
   .experience-hero {
     display: flex;
-    min-height: 318px;
+    min-height: 320px;
   }
 
   .experience-hero__inner {
@@ -305,7 +305,7 @@
   .experience-job {
     display: flex;
     align-items: center;
-    min-height: 398px;
+    min-height: 400px;
     border-bottom: 2px solid var(--text);
   }
 

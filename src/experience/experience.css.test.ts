@@ -45,7 +45,7 @@ describe('cabeçalho', () => {
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
     expect(bodyOf('.experience-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
-    expect(bodyOf('.experience-hero', DESKTOP)).toContain('min-height: 318px')
+    expect(bodyOf('.experience-hero', DESKTOP)).toContain('min-height: 320px')
   })
 
   it('o título sobe de 56 para 150 px, com entrelinha 0,86 e depois 0,82 e -0,06em', () => {
@@ -104,7 +104,7 @@ describe('cargo', () => {
     expect(wide).not.toContain('flex: 1')
     expect(wide).toContain('width: min(100% - 2 * var(--page-margin), 1280px)')
     expect(bodyOf('.experience-job')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
-    expect(bodyOf('.experience-job', DESKTOP)).toContain('min-height: 398px')
+    expect(bodyOf('.experience-job', DESKTOP)).toContain('min-height: 400px')
   })
 
   it('o ano é contorno de 44 px no mobile e 56 px no desktop: laranja no cargo atual e claro nos outros', () => {
