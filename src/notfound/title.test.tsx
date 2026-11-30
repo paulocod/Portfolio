@@ -1,14 +1,32 @@
+import { NextIntlClientProvider } from 'next-intl'
+import { renderToString } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import en from '../messages/en.json'
+import pt from '../messages/pt.json'
 
 const getLocale = vi.fn<() => Promise<string>>()
 
 vi.mock('next-intl/server', () => ({ getLocale: () => getLocale() }))
 vi.mock('./rubik', () => ({ rubikGlitch: { className: 'rubik' } }))
-vi.mock('./NotFoundPage', () => ({ default: () => null }))
 
 const { generateMetadata } = await import('../app/[locale]/not-found')
+const { default: NotFoundPage } = await import('./NotFoundPage')
 const { routing } = await import('../i18n/routing')
 const { pageTitle } = await import('../i18n/titles')
+
+const render = (locale: 'en' | 'pt') =>
+  renderToString(
+    <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
+      <NotFoundPage />
+    </NextIntlClientProvider>,
+  )
+
+describe('título da 404 dentro da página', () => {
+  it('a página leva o próprio título, que o React mantém no head depois da hidratação', () => {
+    expect(render('pt')).toContain('<title>Página não encontrada · Paulo Campos</title>')
+    expect(render('en')).toContain('<title>Page not found · Paulo Campos</title>')
+  })
+})
 
 describe('título da 404', () => {
   beforeEach(() => getLocale.mockReset())
