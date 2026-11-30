@@ -6,6 +6,7 @@ import type { PlanOverride } from '../motion/capabilities'
 import { useScenePlan } from '../motion/hooks'
 import IsoFallback from './IsoFallback'
 import SceneBoundary from './SceneBoundary'
+import './scene.css'
 import { DEFAULT_SUN } from './sun'
 import type { SceneStats } from './types'
 
