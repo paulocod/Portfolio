@@ -78,6 +78,15 @@ describe('cursor', () => {
   })
 })
 
+describe('cortina de página', () => {
+  it('o layout monta a cortina fora do main, junto do cursor', () => {
+    expect(layout).toContain("from '@/transition/PageCurtain'")
+    const curtain = layout.indexOf('<PageCurtain />')
+    expect(curtain).toBeGreaterThan(layout.indexOf('</main>'))
+    expect(curtain).toBeGreaterThan(layout.indexOf('<SiteFooter'))
+  })
+})
+
 describe('colisão com o Tailwind', () => {
   it('nenhum componente usa a classe container do Tailwind', () => {
     for (const path of sources) {

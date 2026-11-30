@@ -13,6 +13,7 @@ import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
 import { themeBootScript } from '@/theme/theme'
+import PageCurtain from '@/transition/PageCurtain'
 import { siteUrl } from '@/utils/siteUrl'
 
 const jetBrains = JetBrains_Mono({
@@ -108,6 +109,7 @@ export default async function RootLayout({
           <SpeedInsights />
           <ScrollToTop />
           <Cursor />
+          <PageCurtain />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -122,6 +122,12 @@ describe('idioma', () => {
     expect(items[1].tag).not.toContain('aria-current')
   })
 
+  it('ficam fora da cortina de página, porque trocar de idioma recarrega a página', () => {
+    const items = links(render('pt', '/pt'), group)
+    expect(items).toHaveLength(2)
+    for (const item of items) expect(item.tag).toContain('data-transition="off"')
+  })
+
   it('o nome acessível de cada link contém o texto visível', () => {
     const items = links(render('pt', '/pt'), group)
     for (const item of items) {

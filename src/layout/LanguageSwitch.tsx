@@ -42,6 +42,7 @@ export const LanguageSwitch = ({ locale, pathname }: LanguageSwitchProps) => {
           className="lang-switch__link"
           lang={target}
           hrefLang={target}
+          data-transition="off"
           href={switchLocalePath(pathname, target)}
           aria-current={target === locale ? 'true' : undefined}
           aria-label={t(LABEL_KEY[target])}

@@ -225,3 +225,23 @@ describe('cursor', () => {
     expect(bodiesOf('.cursor[data-mode="view"] .cursor__label')).toContain('opacity: 1')
   })
 })
+
+describe('cortina de página', () => {
+  const curtain = bodiesOf('.page-curtain')
+
+  it('cobre a tela inteira com o laranja do token, acima do conteúdo e abaixo do cursor', () => {
+    expect(curtain).toContain('position: fixed')
+    expect(curtain).toContain('inset: 0')
+    expect(curtain).toContain('background: var(--accent)')
+    const z = Number(/z-index:\s*(\d+)/.exec(curtain)?.[1])
+    const scrollTop = Number(/z-index:\s*(\d+)/.exec(bodiesOf('.scroll-top'))?.[1])
+    const cursor = Number(/z-index:\s*(\d+)/.exec(bodiesOf('.cursor'))?.[1])
+    expect(z).toBeGreaterThan(scrollTop)
+    expect(z).toBeLessThan(cursor)
+  })
+
+  it('começa escondida e sem capturar o ponteiro', () => {
+    expect(curtain).toContain('visibility: hidden')
+    expect(curtain).toContain('pointer-events: none')
+  })
+})
