@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync('src/notfound/notfound.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
+const WIDE = '@media (min-width: 1280px)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -44,8 +45,8 @@ describe('seção', () => {
     expect(dots).toContain('opacity: 0.4')
   })
 
-  it('o sol tem 420 px no desktop, ancorado ao contêiner de 1440, e atrás do texto', () => {
-    const sun = bodyOf('.notfound__sun', DESKTOP)
+  it('o sol tem 420 px a partir de 1280 px, ancorado ao contêiner de 1440, e atrás do texto', () => {
+    const sun = bodyOf('.notfound__sun', WIDE)
     expect(sun).toContain('width: 420px')
     expect(sun).toContain('top: 130px')
     expect(sun).toContain('right: max(120px, calc((100% - 1440px) / 2 + 120px))')
@@ -55,13 +56,28 @@ describe('seção', () => {
     expect(bodyOf('.notfound__inner')).toContain('z-index: 1')
   })
 
-  it('o wireframe tem 288 px no desktop, à direita do texto, e 140 px no mobile', () => {
-    const wire = bodyOf('.notfound__wireframe', DESKTOP)
+  it('o wireframe tem 288 px a partir de 1280 px, à direita do texto, e 120 px antes disso', () => {
+    const wire = bodyOf('.notfound__wireframe', WIDE)
     expect(wire).toContain('width: 288px')
     expect(wire).toContain('top: 196px')
     expect(wire).toContain('right: max(150px, calc((100% - 1440px) / 2 + 150px))')
-    expect(bodyOf('.notfound__wireframe')).toContain('width: 140px')
+    expect(bodyOf('.notfound__wireframe')).toContain('width: 120px')
     expect(bodyOf('.notfound__wireframe .wireframe')).toContain('width: 100%')
+  })
+})
+
+describe('sem sobreposição antes de 1280 px', () => {
+  it('o sol e o wireframe ficam no canto de cima e o texto começa abaixo deles', () => {
+    const sun = bodyOf('.notfound__sun')
+    expect(sun).toContain('top: -50px')
+    expect(sun).toContain('width: 180px')
+    expect(bodyOf('.notfound__wireframe')).toContain('top: 20px')
+    expect(bodyOf('.notfound__inner')).toContain('padding-block: 152px 64px')
+  })
+
+  it('a composição do desktop não vale entre 1024 e 1279 px', () => {
+    expect(bodyOf('.notfound__sun', DESKTOP)).toBe('')
+    expect(bodyOf('.notfound__wireframe', DESKTOP)).toBe('')
   })
 })
 
@@ -99,6 +115,10 @@ describe('texto', () => {
 })
 
 describe('botões', () => {
+  it('têm 8 px entre o texto e a seta, porque o espaço colapsa dentro de um flex', () => {
+    expect(bodyOf('.notfound__button')).toContain('gap: 8px')
+  })
+
   it('têm 52 px, borda de 2 px e sombra dura de 5 px; o principal é laranja e o secundário contornado', () => {
     const button = bodyOf('.notfound__button')
     expect(button).toContain('min-height: 52px')

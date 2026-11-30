@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 describe('not-found do idioma', () => {
@@ -22,8 +22,9 @@ describe('not-found do idioma', () => {
     expect(layout).not.toContain('Rubik')
   })
 
-  it('o catch-all responde 404 de verdade', () => {
+  it('o catch-all chama notFound() de forma síncrona, sem loading.tsx acima', () => {
     const rest = readFileSync('src/app/[locale]/[...rest]/page.tsx', 'utf8')
     expect(rest).toContain('notFound()')
+    expect(existsSync('src/app/[locale]/loading.tsx')).toBe(false)
   })
 })

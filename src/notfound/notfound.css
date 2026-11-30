@@ -15,20 +15,20 @@
 
 .notfound__sun {
   position: absolute;
-  top: -60px;
-  right: -70px;
-  width: 220px;
-  height: 220px;
+  top: -50px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
   fill: var(--accent);
   pointer-events: none;
 }
 
 .notfound__wireframe {
   position: absolute;
-  top: 24px;
+  top: 20px;
   right: 16px;
-  width: 140px;
-  height: 140px;
+  width: 120px;
+  height: 120px;
   pointer-events: none;
 }
 
@@ -44,7 +44,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 18px;
-  padding-block: 120px 64px;
+  padding-block: 152px 64px;
 }
 
 .notfound__eyebrow {
@@ -93,6 +93,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 52px;
   padding-inline: 28px;
   border: 2px solid var(--text);
@@ -136,20 +137,6 @@
     min-height: 788px;
   }
 
-  .notfound__sun {
-    top: 130px;
-    right: max(120px, calc((100% - 1440px) / 2 + 120px));
-    width: 420px;
-    height: 420px;
-  }
-
-  .notfound__wireframe {
-    top: 196px;
-    right: max(150px, calc((100% - 1440px) / 2 + 150px));
-    width: 288px;
-    height: 288px;
-  }
-
   .notfound__inner {
     min-height: 788px;
     gap: 22px;
@@ -184,6 +171,22 @@
   .notfound__actions {
     flex-direction: row;
     gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .notfound__sun {
+    top: 130px;
+    right: max(120px, calc((100% - 1440px) / 2 + 120px));
+    width: 420px;
+    height: 420px;
+  }
+
+  .notfound__wireframe {
+    top: 196px;
+    right: max(150px, calc((100% - 1440px) / 2 + 150px));
+    width: 288px;
+    height: 288px;
   }
 }
 
