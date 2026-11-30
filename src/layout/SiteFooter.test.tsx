@@ -129,7 +129,7 @@ describe('dados dos links', () => {
   it('são endereços completos e sem marcador de conteúdo pendente', () => {
     expect(footerLinks.email).toMatch(/^mailto:[^@\s]+@[^@\s]+$/)
     expect(footerLinks.linkedin).toMatch(/^https:\/\//)
-    expect(footerLinks.github).toMatch(/^https:\/\/github\.com\//)
+    expect(footerLinks.github).toBe('https://github.com/paulocod')
     for (const value of Object.values(footerLinks)) expect(value).not.toContain('PLACEHOLDER')
   })
 })
