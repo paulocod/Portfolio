@@ -200,8 +200,11 @@ describe('Vamos conversar?', () => {
     expect(bodyOf('.contact-cta__button:focus-visible')).toContain('outline-color: var(--bg)')
   })
 
-  it('o sol fica inteiro dentro do bloco, a 2 px do topo e 10 px além da borda direita do contêiner, só no desktop', () => {
-    const sun = bodyOf('.contact-cta__sun', DESKTOP)
+  it('o sol fica inteiro dentro do bloco, a 2 px do topo e 10 px além da borda direita do contêiner, só a partir de 1280 px, atrás do conteúdo', () => {
+    const sun = bodyOf('.contact-cta__sun', '@media (min-width: 1280px)')
+    expect(bodyOf('.contact-cta__sun')).toContain('z-index: 0')
+    expect(bodyOf('.contact-cta__inner')).toContain('position: relative')
+    expect(bodyOf('.contact-cta__inner')).toContain('z-index: 1')
     expect(sun).toContain('top: 2px')
     expect(sun).toContain(
       'right: calc((100% - min(100% - 2 * var(--page-margin), 1280px)) / 2 - 10px)',
