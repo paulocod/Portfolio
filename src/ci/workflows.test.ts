@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { parse } from 'yaml'
+
+interface Step {
+  name?: string
+  uses?: string
+  run?: string
+  with?: Record<string, unknown>
+  'continue-on-error'?: boolean
+}
+
+interface Job {
+  steps: Step[]
+  'continue-on-error'?: boolean
+}
+
+interface Workflow {
+  on: { push?: { branches?: string[] }; pull_request?: { branches?: string[] } | null }
+  env?: Record<string, string>
+  concurrency?: { group?: string; 'cancel-in-progress'?: boolean }
+  jobs: Record<string, Job>
+}
+
+const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/${file}`, 'utf8'))
+
+const ci = load('ci.yml')
+
+const stepsOf = (workflow: Workflow): Step[] =>
+  Object.values(workflow.jobs).flatMap((job) => job.steps)
+const commands = (workflow: Workflow): string[] =>
+  stepsOf(workflow)
+    .map((step) => step.run)
+    .filter((run): run is string => Boolean(run))
+
+describe('ci.yml: o que roda', () => {
+  it.each([['npm run lint'], ['npm run type-check'], ['npm test'], ['npm run build']])(
+    'executa %s',
+    (command) => {
+      expect(commands(ci)).toContain(command)
+    },
+  )
+
+  it('o lint do pacote é o biome', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+    expect(pkg.scripts.lint).toMatch(/^biome check/)
+    expect(pkg.scripts['type-check']).toMatch(/tsc --noEmit/)
+    expect(pkg.scripts.build).toBe('next build')
+  })
+
+  it('nenhum passo ou job ignora falha', () => {
+    for (const job of Object.values(ci.jobs)) {
+      expect(job['continue-on-error']).not.toBe(true)
+      for (const step of job.steps) expect(step['continue-on-error']).not.toBe(true)
+    }
+  })
+})
+
+describe('ci.yml: Node e cache', () => {
+  it('todo setup-node usa a versão do env e cache de npm', () => {
+    const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
+    expect(setups.length).toBeGreaterThan(0)
+    for (const step of setups) {
+      expect(String(step.with?.['node-version'])).toMatch(/\benv\.NODE_VERSION\b/)
+      expect(step.with?.cache).toBe('npm')
+    }
+  })
+})
+
+describe('ci.yml: build como na Vercel', () => {
+  it('os jobs de lint e de segurança instalam tudo', () => {
+    const installs = Object.entries(ci.jobs)
+      .filter(([name]) => name !== 'build-test')
+      .flatMap(([, job]) => job.steps.filter((step) => step.run?.startsWith('npm ci')))
+    expect(installs.length).toBeGreaterThan(0)
+    for (const step of installs) expect(step.run).toBe('npm ci')
+  })
+})
+
+describe('ci.yml: push', () => {
+  it('roda em push na main e na dev', () => {
+    expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))
+  })
+})
