@@ -87,16 +87,36 @@ describe('página de contato em português', () => {
     ])
   })
 
-  it('o currículo tem os dois PDFs para baixar, cada um no idioma do arquivo', () => {
+  it('o currículo tem os dois PDFs para baixar; o idioma do arquivo vai em hreflang e o do texto em lang', () => {
     const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
     expect(resumes.map((item) => item.href)).toEqual([
       '/files/desenvolvedor.pdf',
       '/files/software-engineer.pdf',
     ])
-    expect(resumes[0].attributes).toContain('lang="pt"')
-    expect(resumes[1].attributes).toContain('lang="en"')
+    expect(resumes[0].attributes).toMatch(/hreflang="pt"/i)
+    expect(resumes[0].attributes).not.toMatch(/\slang=/)
+    expect(resumes[1].attributes).toMatch(/hreflang="en"/i)
+    expect(resumes[1].attributes).toMatch(/\slang="en"/)
     for (const resume of resumes) expect(resume.attributes).toContain('download=""')
-    expect(resumes.map((item) => item.text)).toEqual(['PDF em português ↓', 'PDF in English ↓'])
+  })
+
+  it('o nome de cada PDF diz de que documento ele é, com "Currículo" escondido na frente', () => {
+    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
+    expect(resumes.map((item) => item.text)).toEqual([
+      'Currículo: PDF em português ↓',
+      'Currículo: PDF in English ↓',
+    ])
+  })
+
+  it('o rótulo de cada canal vem da mensagem do próprio canal', () => {
+    const rows = [...html.matchAll(/<a class="contact-row__link"[^>]*>([\s\S]*?)<\/a>/g)].map(
+      (m) => visibleText(m[1].replace(/></g, '> <')).split(' ')[0],
+    )
+    expect(rows).toEqual(['E-mail', 'LinkedIn', 'GitHub'])
+  })
+
+  it('a lista fica dentro do bloco de canais, depois do texto', () => {
+    expect(html.indexOf('contact-hero__copy')).toBeLessThan(html.indexOf('contact-hero__channels'))
   })
 
   it('os rótulos das linhas são texto, na ordem do design', () => {
@@ -122,6 +142,15 @@ describe('página de contato em inglês', () => {
     expect(text).toContain('Resume')
     expect(text).toContain('PDF in Portuguese ↓')
     expect(html).toMatch(/<ul class="contact-list" aria-label="Contact channels">/)
+  })
+
+  it('em inglês o PDF em português não leva lang="pt" no texto, só hreflang no arquivo', () => {
+    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
+    expect(resumes[0].attributes).toMatch(/hreflang="pt"/i)
+    expect(resumes[0].attributes).not.toMatch(/\slang=/)
+    expect(resumes[0].text).toBe('Resume: PDF in Portuguese ↓')
+    expect(resumes[1].attributes).toMatch(/\slang="en"/)
+    expect(resumes[1].text).toBe('Resume: PDF in English ↓')
   })
 })
 

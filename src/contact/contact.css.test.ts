@@ -70,7 +70,14 @@ describe('título', () => {
     expect(title).toContain('letter-spacing: -0.06em')
     expect(title).toContain('line-height: 0.84')
     expect(title).toMatch(/font-size:\s*min\(clamp\(4\.25rem,[^;]*7rem\),\s*17vw\)/)
+    expect(title).toContain('calc(4.25rem + 44 * ((100vw - 390px) / 1050))')
     expect(title).toContain('overflow-wrap: anywhere')
+  })
+
+  it('no desktop o título é limitado pela coluna de 6 partes, para "conversar" caber inteira', () => {
+    expect(bodyOf('.contact-hero__title', DESKTOP)).toContain(
+      'font-size: min(7rem, calc((min(100vw - 2 * var(--page-margin), 1280px) - 64px) * 6 / 11 / 5.2))',
+    )
   })
 
   it('a segunda palavra é só contorno: 2 px no mobile e 3 px no desktop', () => {
@@ -92,6 +99,8 @@ describe('título', () => {
 describe('layout', () => {
   it('no desktop o conteúdo ocupa 6 de 11 partes, com 64 px até a coluna vazia', () => {
     const inner = bodyOf('.contact-hero__inner', DESKTOP)
+    expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('grid-column: 1')
+    expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('grid-column: 1')
     expect(inner).toContain('grid-template-columns: minmax(0, 6fr) minmax(0, 5fr)')
     expect(inner).toContain('column-gap: 64px')
     expect(inner).toContain('align-items: center')
@@ -108,7 +117,7 @@ describe('lista de canais', () => {
     const list = bodyOf('.contact-hero__channels')
     expect(list).toContain('background: var(--bg)')
     expect(list).toMatch(/border-top:\s*2px solid var\(--text\)/)
-    expect(list).toContain('margin: 24px calc(-1 * var(--page-margin)) 0')
+    expect(list).toContain('margin: 0 calc(-1 * var(--page-margin))')
   })
 
   it('no desktop volta ao fluxo da coluna, com borda de 2 px em cima e fundo transparente', () => {
@@ -124,8 +133,11 @@ describe('lista de canais', () => {
     expect(bodyOf('.contact-row', DESKTOP)).toContain('min-height: 60px')
   })
 
-  it('a última linha fecha com 2 px', () => {
-    expect(bodyOf('.contact-row:last-child')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+  it('no mobile a última linha mantém 1 px, porque a seção já fecha com 2 px; no desktop fecha com 2 px', () => {
+    expect(bodyOf('.contact-row:last-child')).not.toMatch(/border-bottom:\s*2px/)
+    expect(bodyOf('.contact-row:last-child', DESKTOP)).toMatch(
+      /border-bottom:\s*2px solid var\(--text\)/,
+    )
   })
 
   it('as colunas são 96 / 1fr / 24 no mobile e 120 / 1fr / 28 no desktop', () => {
@@ -155,7 +167,7 @@ describe('lista de canais', () => {
     expect(bodyOf('.contact-row__value')).toContain('overflow-wrap: anywhere')
   })
 
-  it('o hover e o foco deixam o valor laranja, com anel de foco de 3 px', () => {
+  it('o hover deixa o valor laranja e o foco mostra um anel de 3 px', () => {
     expect(bodyOf('.contact-row__link:focus-visible')).toMatch(
       /outline:\s*3px solid var\(--focus\)/,
     )

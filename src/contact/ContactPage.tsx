@@ -48,15 +48,7 @@ const ContactPage = () => {
                   href={channel.href}
                   {...(channel.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
-                  <span className="contact-row__label">
-                    {t(
-                      channel.key === 'email'
-                        ? 'Email'
-                        : channel.key === 'linkedin'
-                          ? 'Linkedin'
-                          : 'Github',
-                    )}
-                  </span>
+                  <span className="contact-row__label">{t(channel.label)}</span>
                   <span className="contact-row__value">{displayFor(channel.href)}</span>
                   <ArrowUpRight />
                   {channel.newTab ? newTab : null}
@@ -87,10 +79,12 @@ const ContactPage = () => {
                   <a
                     key={language}
                     className="contact-row__download"
-                    lang={language}
+                    hrefLang={language}
+                    {...(language === 'en' ? { lang: 'en' } : {})}
                     href={`/files/${getResumePath(language)}`}
                     download
                   >
+                    <span className="visually-hidden">{t('Resume')}: </span>
                     {t(language === 'pt' ? 'ResumePt' : 'ResumeEn')}{' '}
                     <span aria-hidden="true">↓</span>
                   </a>
