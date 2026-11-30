@@ -4,9 +4,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useReducedMotion } from '../motion/hooks'
 import { createArrivalGate } from './arrival'
-import { type CurtainStep, curtainPlan } from './curtain'
-import { shouldInterceptClick, transitionPath } from './intercept'
-import { createTransitionRunner } from './runner'
+import { createClickHandler, createCurtain } from './controller'
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
 
@@ -18,7 +16,6 @@ const PageCurtain = () => {
   const gateRef = useRef(createArrivalGate())
   const reducedRef = useRef(reducedMotion)
   const routerRef = useRef(router)
-  const targetRef = useRef('')
 
   useEffect(() => {
     reducedRef.current = reducedMotion
@@ -33,75 +30,54 @@ const PageCurtain = () => {
     const overlay = overlayRef.current
     if (!overlay) return
 
-    const play = async (step: CurtainStep) => {
-      if (typeof overlay.animate !== 'function') return
-      const animation = overlay.animate(step.keyframes, {
-        duration: step.duration,
-        easing: step.easing,
-        fill: 'forwards',
-      })
-      await animation.finished
-    }
+    const curtain = createCurtain({
+      overlay,
+      gate: { wait: (from) => gateRef.current.wait(from) },
+      router: {
+        push: (target) => routerRef.current.push(target),
+        prefetch: (target) => routerRef.current.prefetch(target),
+      },
+      page: {
+        pathname: () => window.location.pathname,
+        scrollToTop: () => window.scrollTo(0, 0),
+        focusMain: () => document.getElementById('main-content')?.focus({ preventScroll: true }),
+      },
+      reducedMotion: () => reducedRef.current,
+      nextFrame,
+    })
 
-    const runner = createTransitionRunner({
-      begin: () => routerRef.current.prefetch(targetRef.current),
-      enter: async () => {
-        overlay.style.visibility = 'visible'
-        overlay.style.willChange = 'clip-path'
-        overlay.style.pointerEvents = 'auto'
-        await play(curtainPlan(reducedRef.current).enter)
-      },
-      navigate: async () => {
-        const target = targetRef.current
-        const arrived = gateRef.current.wait(window.location.pathname)
-        routerRef.current.push(target)
-        await arrived
-        await nextFrame()
-      },
-      scrollToTop: () => {
-        if (!targetRef.current.includes('#')) window.scrollTo(0, 0)
-      },
-      exit: async () => {
-        try {
-          await play(curtainPlan(reducedRef.current).exit)
-        } finally {
-          for (const animation of overlay.getAnimations?.() ?? []) animation.cancel()
-          overlay.style.visibility = 'hidden'
-          overlay.style.willChange = ''
-          overlay.style.pointerEvents = 'none'
-        }
-      },
-      focusMain: () => {
-        document.getElementById('main-content')?.focus({ preventScroll: true })
-      },
+    const handleClick = createClickHandler({
+      curtain,
+      here: () => ({
+        origin: window.location.origin,
+        pathname: window.location.pathname,
+        search: window.location.search,
+      }),
     })
 
     const onClick = (event: MouseEvent) => {
-      if (!shouldInterceptClick(event)) return
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
-      if (!(anchor instanceof HTMLAnchorElement)) return
-      const target = transitionPath(
-        {
-          href: anchor.href,
-          target: anchor.target,
-          download: anchor.hasAttribute('download'),
-          transition: anchor.getAttribute('data-transition'),
-        },
-        {
-          origin: window.location.origin,
-          pathname: window.location.pathname,
-          search: window.location.search,
-        },
+      handleClick(
+        event,
+        anchor instanceof HTMLAnchorElement
+          ? {
+              href: anchor.href,
+              target: anchor.target,
+              download: anchor.hasAttribute('download'),
+              transition: anchor.getAttribute('data-transition'),
+            }
+          : null,
       )
-      if (target === null) return
-      event.preventDefault()
-      if (runner.isBusy()) return
-      targetRef.current = target
-      void runner.run()
     }
 
+    const onPopState = () => curtain.abort()
+
     document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
+    window.addEventListener('popstate', onPopState)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('popstate', onPopState)
+    }
   }, [])
 
   return <div ref={overlayRef} className="page-curtain" aria-hidden="true" />

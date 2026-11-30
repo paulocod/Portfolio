@@ -31,31 +31,33 @@ describe('módulo', () => {
     expect(source).not.toMatch(/\b(?:bg|text)-(?:orange|zinc)/)
   })
 
+  it('usa o controlador e o tratamento de clique testados, sem repetir a lógica', () => {
+    expect(source).toContain("from './controller'")
+    expect(source).toContain('createCurtain(')
+    expect(source).toContain('createClickHandler(')
+    expect(source).not.toMatch(/\.animate\(/)
+    expect(source).not.toContain('style.visibility')
+  })
+
   it('escuta o clique no documento, em captura, para vir antes do Link do Next', () => {
     expect(source).toMatch(/document\.addEventListener\('click',\s*\w+,\s*true\)/)
     expect(source).toMatch(/document\.removeEventListener\('click',\s*\w+,\s*true\)/)
   })
 
-  it('começa a buscar a página junto com a cortina, em vez de esperar ela cobrir', () => {
-    expect(source).toMatch(
-      /begin:\s*\(\)\s*=>\s*routerRef\.current\.prefetch\(targetRef\.current\)/,
-    )
+  it('o voltar do navegador cancela a navegação pendente, e o ouvinte é removido', () => {
+    expect(source).toMatch(/window\.addEventListener\('popstate',\s*\w+\)/)
+    expect(source).toMatch(/window\.removeEventListener\('popstate',\s*\w+\)/)
+    expect(source).toMatch(/curtain\.abort/)
   })
 
-  it('avisa a chegada da página no commit, antes da pintura, e espera um único quadro', () => {
+  it('avisa a chegada da página no commit, antes da pintura', () => {
     expect(source).toMatch(/useLayoutEffect\(\(\)\s*=>\s*\{\s*gateRef\.current\.notify\(pathname\)/)
     expect(source).not.toMatch(/useEffect\(\(\)\s*=>\s*\{\s*gateRef\.current\.notify/)
-    expect(source).toMatch(/await nextFrame\(\)\s*\n\s*\},\s*\n\s*scrollToTop/)
-    expect(source.match(/nextFrame\(\)/g)).toHaveLength(1)
   })
 
   it('espera a primeira troca de rota a partir da rota atual, e não o destino pedido', () => {
-    expect(source).toContain('gateRef.current.wait(window.location.pathname)')
-  })
-
-  it('promove a camada só enquanto anima e solta depois', () => {
-    expect(source).toContain("style.willChange = 'clip-path'")
-    expect(source).toContain("style.willChange = ''")
+    expect(source).toMatch(/pathname:\s*\(\)\s*=>\s*window\.location\.pathname/)
+    expect(source).toMatch(/wait:\s*\(from\)\s*=>\s*gateRef\.current\.wait\(from\)/)
   })
 
   it('devolve o foco ao main do layout e volta ao topo', () => {
