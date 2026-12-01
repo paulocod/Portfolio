@@ -311,9 +311,11 @@ describe('índice e seletor de seção', () => {
     )
   })
 
-  it('no desktop vira coluna lateral fixa ao lado do conteúdo', () => {
-    expect(bodyOf('.about-body', DESKTOP)).toContain('grid-template-columns: 200px minmax(0, 1fr)')
-    expect(bodyOf('.about-nav', DESKTOP)).toContain('top: var(--space-4)')
-    expect(bodyOf('.about-nav__list', DESKTOP)).toContain('flex-direction: column')
+  it('só vira coluna lateral a partir de 1366 px, para a filosofia e o método não apertarem entre 1024 e 1365', () => {
+    expect(bodyOf('.about-body', WIDE)).toContain('grid-template-columns: 200px minmax(0, 1fr)')
+    expect(bodyOf('.about-nav', WIDE)).toContain('top: var(--space-4)')
+    expect(bodyOf('.about-nav__list', WIDE)).toContain('flex-direction: column')
+    for (const selector of ['.about-body', '.about-nav', '.about-nav__list', '.about-nav__link'])
+      expect(bodyOf(selector, DESKTOP), selector).toBe('')
   })
 })
