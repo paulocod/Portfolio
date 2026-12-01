@@ -153,6 +153,10 @@ describe('componentes', () => {
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 
+  it('a variante do botão em cada estado vem da função pura do controlador', () => {
+    expect(client).toContain('variant={feedbackVariant(view.state)}')
+  })
+
   it('o texto de cada estado vem da função pura do controlador', () => {
     expect(client).toContain('feedbackText(view.state, labels, view.seq)')
     expect(client).not.toMatch(/idle:\s*labels\./)

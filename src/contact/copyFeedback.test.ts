@@ -4,6 +4,7 @@ import {
   createCopyFeedback,
   FEEDBACK_MS,
   feedbackText,
+  feedbackVariant,
   selectContents,
 } from './copyFeedback'
 
@@ -204,5 +205,13 @@ describe('feedbackText', () => {
       label: 'Selecionado',
       announce: 'Não deu para copiar.',
     })
+  })
+})
+
+describe('feedbackVariant', () => {
+  it('o botão é primário no repouso e fantasma enquanto mostra o aviso, como no desenho de estados', () => {
+    expect(feedbackVariant('idle')).toBe('primary')
+    expect(feedbackVariant('copied')).toBe('secondary')
+    expect(feedbackVariant('failed')).toBe('secondary')
   })
 })

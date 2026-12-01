@@ -8,6 +8,7 @@ import {
   createCopyFeedback,
   type FeedbackLabels,
   feedbackText,
+  feedbackVariant,
   selectContents,
 } from './copyFeedback'
 
@@ -38,7 +39,11 @@ const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
 
   return (
     <span className="contact-copy">
-      <Button className="contact-copy__button" onClick={() => feedback.current?.copy(email)}>
+      <Button
+        className="contact-copy__button"
+        variant={feedbackVariant(view.state)}
+        onClick={() => feedback.current?.copy(email)}
+      >
         {label}
       </Button>
       <output className="visually-hidden" aria-live="polite">
