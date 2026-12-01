@@ -152,7 +152,7 @@ describe('filtro por tema na URL, sem JavaScript', () => {
   it('é um formulário GET para a própria página, com um chip por tema e o Todos', () => {
     const form = filterForm(render('pt'))
     expect(form?.[1]).toContain('method="get"')
-    expect(form?.[1]).toContain('action="/pt/projetos"')
+    expect(form?.[1]).toContain('action="/pt/projetos#projetos-filtros"')
     const chips = tagsOf(form?.[2] ?? '', 'button')
     expect(chips).toHaveLength(5)
     for (const chip of chips) {
@@ -171,8 +171,17 @@ describe('filtro por tema na URL, sem JavaScript', () => {
 
   it('a faixa de filtros fica fora do contêiner da lista, para a linha ir de ponta a ponta', () => {
     expect(render('pt')).toMatch(
-      /<div class="projects__band"><div class="page-container projects__bar"><form class="projects__filters"/,
+      /<div id="projetos-filtros" class="projects__band"><div class="page-container projects__bar"><form class="projects__filters"/,
     )
+  })
+
+  it('os dois formulários voltam à faixa de filtros pelo fragmento, sem depender de script', () => {
+    const html = render('pt')
+    const actions = forms(html).map(([, attributes]) => /action="([^"]*)"/.exec(attributes)?.[1])
+    expect(actions).toEqual(['/pt/projetos#projetos-filtros', '/pt/projetos#projetos-filtros'])
+    expect(html.match(/id="projetos-filtros"/g)).toHaveLength(1)
+    const en = forms(render('en')).map(([, attributes]) => /action="([^"]*)"/.exec(attributes)?.[1])
+    expect(en).toEqual(['/en/projetos#projetos-filtros', '/en/projetos#projetos-filtros'])
   })
 
   it('os chips formam um grupo nomeado', () => {
@@ -222,7 +231,7 @@ describe('vista na URL, sem JavaScript', () => {
   it('é um formulário GET com o botão de vista, um submit por vista', () => {
     const form = viewForm(render('pt'))
     expect(form?.[1]).toContain('method="get"')
-    expect(form?.[1]).toContain('action="/pt/projetos"')
+    expect(form?.[1]).toContain('action="/pt/projetos#projetos-filtros"')
     expect(form?.[2]).toContain('<fieldset aria-label="Vista" class="ui-view-toggle">')
     const [grid, list] = tagsOf(form?.[2] ?? '', 'button')
     expect(grid).toContain('type="submit"')

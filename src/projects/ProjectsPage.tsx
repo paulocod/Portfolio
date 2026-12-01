@@ -7,6 +7,8 @@ import ProjectCard from './ProjectCard'
 import { filterProjects, PROJECT_THEMES, type ProjectsQuery } from './projectsQuery'
 import './projects.css'
 
+const FILTERS_ID = 'projetos-filtros'
+
 type Props = {
   query: ProjectsQuery
 }
@@ -14,7 +16,7 @@ type Props = {
 const ProjectsPage = ({ query }: Props) => {
   const t = useTranslations('Projects')
   const locale = useLocale()
-  const action = localizedHref(locale, '/projetos')
+  const action = `${localizedHref(locale, '/projetos')}#${FILTERS_ID}`
   const visible = filterProjects(query.theme)
   const isList = query.view === 'lista'
   const featured = isList ? undefined : visible.find(({ project }) => project.kind === 'case')
@@ -34,7 +36,7 @@ const ProjectsPage = ({ query }: Props) => {
         </div>
       </section>
       <section className="projects">
-        <div className="projects__band">
+        <div id={FILTERS_ID} className="projects__band">
           <div className="page-container projects__bar">
             <form className="projects__filters" method="get" action={action}>
               {query.view === 'lista' && <input type="hidden" name="vista" value="lista" />}
