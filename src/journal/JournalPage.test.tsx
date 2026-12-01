@@ -216,9 +216,8 @@ describe('rota', () => {
     expect(page).toContain('getPosts(')
   })
 
-  it('tem estado de carregando com esqueleto de lista', () => {
-    const path = 'src/app/[locale]/journal/loading.tsx'
-    expect(existsSync(path)).toBe(true)
-    expect(readFileSync(path, 'utf8')).toContain('JournalSkeleton')
+  it('sem loading.tsx: o streaming esconderia a lista de quem navega sem JavaScript', () => {
+    expect(existsSync('src/app/[locale]/journal/loading.tsx')).toBe(false)
+    expect(existsSync('src/app/[locale]/journal/[slug]/loading.tsx')).toBe(false)
   })
 })

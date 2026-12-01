@@ -12,10 +12,17 @@
   "ViewGrid": "Grid view",
   "ViewList": "List view",
   "TypeLabel": "Type",
-  "Types": { "all": "All", "artigo": "Articles", "video": "Videos" },
+  "Types": {
+    "all": "All",
+    "artigo": "Articles",
+    "video": "Videos"
+  },
   "SubjectLabel": "Subject",
   "SubjectAll": "All",
-  "Kinds": { "article": "article", "video": "video" },
+  "Kinds": {
+    "article": "article",
+    "video": "video"
+  },
   "Latest": "Latest",
   "VideoMark": "▶ video",
   "ReadingTime": "{minutes} min",
@@ -28,7 +35,6 @@
     "Clear": "Clear filters",
     "Recent": "Latest posts"
   },
-  "Loading": "Loading posts",
   "Feed": {
     "Title": "Journal · Paulo Campos",
     "Description": "Articles and videos on backend, architecture and infra."

@@ -12,10 +12,17 @@
   "ViewGrid": "Ver em grade",
   "ViewList": "Ver em lista",
   "TypeLabel": "Tipo",
-  "Types": { "all": "Tudo", "artigo": "Artigos", "video": "Vídeos" },
+  "Types": {
+    "all": "Tudo",
+    "artigo": "Artigos",
+    "video": "Vídeos"
+  },
   "SubjectLabel": "Assunto",
   "SubjectAll": "Todos",
-  "Kinds": { "article": "artigo", "video": "vídeo" },
+  "Kinds": {
+    "article": "artigo",
+    "video": "vídeo"
+  },
   "Latest": "Mais recente",
   "VideoMark": "▶ vídeo",
   "ReadingTime": "{minutes} min",
@@ -28,7 +35,6 @@
     "Clear": "Limpar filtros",
     "Recent": "Posts mais recentes"
   },
-  "Loading": "Carregando os posts",
   "Feed": {
     "Title": "Journal · Paulo Campos",
     "Description": "Artigos e vídeos sobre backend, arquitetura e infra."
