@@ -85,6 +85,10 @@
   min-width: calc(18ch + 18 * var(--ls-button) + 2 * var(--space-4));
 }
 
+.contact-copy__button.ui-button--primary {
+  border: var(--bw) solid transparent;
+}
+
 .contact-hero__status {
   display: flex;
   align-items: center;

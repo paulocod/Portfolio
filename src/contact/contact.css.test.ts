@@ -136,6 +136,12 @@ describe('botões', () => {
     expect(Number(match?.[1])).toBe(longest)
     expect(Number(match?.[2])).toBe(longest)
   })
+
+  it('no repouso tem borda transparente da mesma espessura da fantasma, para não crescer quando vira aviso', () => {
+    expect(bodyOf('.contact-copy__button.ui-button--primary')).toContain(
+      'border: var(--bw) solid transparent',
+    )
+  })
 })
 
 describe('status', () => {
