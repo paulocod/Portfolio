@@ -43,4 +43,14 @@ describe('vínculos da stack', () => {
   it.each(routing.locales)('em %s, id que não existe não tem vínculo', (locale) => {
     expect(getStackUsage(locale, 'cobol')).toEqual({ projects: [], roles: [] })
   })
+
+  it.each(routing.locales)('em %s, item solto de cargo não gera vínculo', (locale) => {
+    const custom = ROLE_CONTENT.flatMap((entry) =>
+      entry.stack.flatMap((item) => (typeof item === 'string' ? [] : [item.custom])),
+    )
+    expect(custom).toContain('Kotlin')
+    for (const name of custom)
+      for (const id of [name, name.toLowerCase()])
+        expect(getStackUsage(locale, id), id).toEqual({ projects: [], roles: [] })
+  })
 })

@@ -133,4 +133,15 @@ describe('modelo de cargo', () => {
     }>()
     expectTypeOf<Extract<RoleStackItem, { custom: false }>>().toExtend<StackItem>()
   })
+
+  it('o tech lead tem a stack do ExperienciaFinal, com Kotlin solto, igual em PT e EN', () => {
+    for (const locale of routing.locales) {
+      const stack = getRole(locale, 'tech-lead')?.stack ?? []
+      expect(
+        stack.map((item) => item.name),
+        locale,
+      ).toEqual(['Kotlin', 'Kafka', 'AWS'])
+      expect(stack[0], locale).toEqual({ name: 'Kotlin', custom: true })
+    }
+  })
 })

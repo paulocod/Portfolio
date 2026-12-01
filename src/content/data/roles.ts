@@ -23,7 +23,7 @@ export const ROLES_DATA: readonly RoleContent[] = [
   {
     slug: 'tech-lead',
     start: '[AAAA]',
-    stack: ['typescript', 'nestjs', 'kafka', 'aws', 'terraform'],
+    stack: [{ custom: 'Kotlin' }, 'kafka', 'aws'],
     text: {
       pt: {
         ...SAMPLE_ROLE.pt,
