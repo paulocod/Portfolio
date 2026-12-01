@@ -17,12 +17,10 @@ const HomeMarquee = () => {
           <span key={copy} className="home-marquee__text">
             {words.map((word) => (
               <Fragment key={word.text}>
-                {word.outline ? (
-                  <span className="home-marquee__outline">{word.text}</span>
-                ) : (
-                  word.text
-                )}{' '}
-                <span className="home-marquee__cross">×</span>{' '}
+                <span className={word.outline ? 'home-marquee__outline' : undefined}>
+                  {word.text}
+                </span>{' '}
+                <span className="home-marquee__cross">✕</span>{' '}
               </Fragment>
             ))}
           </span>

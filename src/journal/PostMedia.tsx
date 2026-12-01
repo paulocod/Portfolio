@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { PostSummary } from './posts'
+import './post-parts.css'
 
 type Props = {
   post: PostSummary

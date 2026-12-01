@@ -113,30 +113,54 @@
   gap: var(--space-3);
 }
 
-.hero__actions .magnetic,
-.hero__actions .magnetic__inner {
-  display: block;
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
 }
 
-.hero__actions .hero__cta {
-  width: 100%;
+.hero__buttons .hero__cta {
   min-height: 52px;
 }
 
-.hero__status {
+.hero__talk {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
+  min-height: 44px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: var(--ls-button);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero__talk-text {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--bw) solid var(--accent);
+}
+
+.hero__talk:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .hero__talk:hover .hero__talk-text {
+    border-bottom-color: var(--text);
+  }
+}
+
+.hero__status {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
   margin: 0;
-  padding: var(--space-2);
-  border: var(--bw) solid var(--success);
-  color: var(--success);
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-caption);
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
+  font-size: var(--fs-label);
 }
 
 .hero__status-dot {
@@ -172,6 +196,7 @@
 
   .hero__title {
     margin-left: calc(-1 * var(--space-2));
+    font-size: min(12.25rem, 13.6vw);
     line-height: 0.84;
   }
 
@@ -195,18 +220,10 @@
   }
 
   .hero__actions {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-4);
     padding-top: var(--space-2);
   }
 
-  .hero__actions .magnetic,
-  .hero__actions .magnetic__inner {
-    display: inline-block;
-  }
-
-  .hero__actions .hero__cta {
-    width: auto;
+  .hero__buttons {
+    gap: var(--space-4);
   }
 }

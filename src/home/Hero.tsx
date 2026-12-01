@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
 import MagneticButton from '../motion/MagneticButton'
@@ -9,6 +10,7 @@ import HomeMarquee from './HomeMarquee'
 
 const Hero = () => {
   const t = useTranslations('Home')
+  const contact = useTranslations('Contact')
   const locale = useLocale()
 
   return (
@@ -31,23 +33,32 @@ const Hero = () => {
           <h1 id="hero-title" className="hero__title">
             <span>Paulo</span> <span className="hero__title-outline">Campos</span>
           </h1>
-          <div className="hero__scene">
-            <HeroScene label={t('HeroSceneLabel')} />
-          </div>
           <div className="hero__intro">
             <p className="hero__lead">{t('HeroLead')}</p>
             <p className="hero__body">{t('HeroBody')}</p>
           </div>
           <div className="hero__actions">
-            <MagneticButton>
-              <ButtonLink className="hero__cta" href={localizedHref(locale, '/projetos')}>
-                {t('HeroCtaProjects')} <span aria-hidden="true">→</span>
-              </ButtonLink>
-            </MagneticButton>
+            <div className="hero__buttons">
+              <MagneticButton>
+                <ButtonLink className="hero__cta" href={localizedHref(locale, '/projetos')}>
+                  {t('HeroCtaProjects')} <span aria-hidden="true">→</span>
+                </ButtonLink>
+              </MagneticButton>
+              <Link
+                className="hero__talk"
+                href={localizedHref(locale, '/contato')}
+                prefetch={false}
+              >
+                <span className="hero__talk-text">{t('HeroCtaTalk')}</span>
+              </Link>
+            </div>
             <p className="hero__status">
               <span className="hero__status-dot" aria-hidden="true" />
-              {t('HeroStatus')}
+              {contact('Status')}
             </p>
+          </div>
+          <div className="hero__scene">
+            <HeroScene label={t('HeroSceneLabel')} />
           </div>
         </div>
       </section>

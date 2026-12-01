@@ -42,24 +42,47 @@ describe('ordem da Home', () => {
 
 describe('Vamos conversar?', () => {
   const html = render('pt', <ContactCta />)
+  const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0])
 
-  it('um só botão, o principal do componente base, que leva ao contato', () => {
-    const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
-    expect(links).toHaveLength(1)
-    expect(links[0]).toContain('href="/pt/contato"')
-    expect(links[0]).toContain('class="ui-button ui-button--primary contact-cta__button"')
-    expect(visibleText(links[0])).toBe('Escrever →')
+  it('é uma seção nomeada pelo h2, com a etiqueta 06 e o japonês marcado', () => {
+    expect(html).toMatch(/^<section class="contact-cta" aria-labelledby="contact-title">/)
+    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Vamos conversar?')
+    expect(visibleText(/<p class="contact-cta__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+      '06 — Contato · 連絡',
+    )
   })
 
-  it('o e-mail aparece como texto, a etiqueta 連絡 marcada e o sol decorativo', () => {
-    expect(html).not.toContain('mailto:')
-    expect(visibleText(html)).toContain('resposta em até 2 dias úteis')
-    expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
-    expect(html).toMatch(/<svg class="contact-cta__sun"[^>]*aria-hidden="true"/)
+  it('mostra o e-mail como link mailto, alvo do botão de copiar', () => {
+    expect(html).toMatch(
+      /<a class="contact-cta__email" href="mailto:[^"]+"><span id="home-contact-email">[^<]+@/,
+    )
   })
 
-  it('em inglês leva a /en/contato', () => {
-    expect(render('en', <ContactCta />)).toContain('href="/en/contato"')
+  it('o botão de copiar é o CopyEmail da página de Contato', () => {
+    expect(html).toContain('class="contact-copy"')
+    expect(visibleText(/<span class="contact-copy">[\s\S]*?<\/button>/.exec(html)?.[0] ?? '')).toBe(
+      'Copiar e-mail',
+    )
+  })
+
+  it('LinkedIn e GitHub abrem em nova aba, como botões secundários', () => {
+    const social = links.filter((link) => link.includes('target="_blank"'))
+    expect(social.map((link) => visibleText(link))).toEqual([
+      'LinkedIn (abre em nova aba)',
+      'GitHub (abre em nova aba)',
+    ])
+    for (const link of social) {
+      expect(link).toContain('ui-button ui-button--secondary')
+      expect(link).toContain('rel="noopener noreferrer"')
+    }
+  })
+
+  it('termina com o prazo de resposta e o ponto verde decorativo', () => {
+    expect(visibleText(/<p class="contact-cta__status">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+      'Resposta em até 2 dias úteis',
+    )
+    expect(html).toMatch(/class="contact-cta__dot" aria-hidden="true"/)
+    expect(render('en', <ContactCta />)).toContain('Reply within 2 business days')
   })
 })
 
@@ -68,38 +91,20 @@ describe('estilo do "Vamos conversar?"', () => {
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
 
-  it('é um bloco invertido, com o texto secundário misturado do tema', () => {
-    expect(body('.contact-cta')).toContain('background: var(--text)')
-    expect(body('.contact-cta')).toContain('color: var(--bg)')
-    expect(body('.contact-cta__note')).toContain('color-mix(in srgb, var(--bg) 72%, var(--text))')
+  it('fundo elevado com pontilhado, conteúdo centralizado', () => {
+    expect(body('.contact-cta')).toContain('background: var(--elevated)')
+    expect(body('.contact-cta__dots')).toContain(
+      'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
+    )
+    expect(body('.contact-cta__inner', '@media (min-width: 1024px)')).toContain(
+      'align-items: center',
+    )
   })
 
-  it('o botão só ganha altura e, no mobile, a largura toda', () => {
-    expect(body('.contact-cta .contact-cta__button')).toContain('min-height: 56px')
-    expect(body('.contact-cta .contact-cta__button')).toContain('width: 100%')
-  })
-
-  it('o sol fica na coluna da ação, atrás do botão, e só aparece a partir de 1280 px', () => {
-    const html = render('pt', <ContactCta />)
-    expect(html).toMatch(/<div class="contact-cta__action"><svg class="contact-cta__sun"/)
-    expect(body('.contact-cta__sun')).toContain('display: none')
-    expect(body('.contact-cta__action')).toContain('position: relative')
-    const sun = body('.contact-cta__sun', '@media (min-width: 1280px)')
-    expect(sun).toContain('display: block')
-    expect(sun).toContain('position: absolute')
-    expect(sun).toContain('z-index: 0')
-    expect(sun).toContain('right: calc(-1 * var(--space-2))')
-    expect(sun).toContain('top: calc(-1 * var(--space-9))')
-    expect(sun).toContain('fill: var(--accent)')
-  })
-
-  it('o botão fica sobre o sol com fundo e texto do tema, para não sumir laranja sobre laranja', () => {
-    const button = body('.contact-cta .contact-cta__button')
-    expect(button).toContain('position: relative')
-    expect(button).toContain('z-index: 1')
-    expect(button).not.toContain('border-color')
-    expect(button).toContain('background: var(--bg)')
-    expect(button).toContain('color: var(--text)')
+  it('o e-mail é mono, sublinhado em laranja de 3 px', () => {
+    const email = body('.contact-cta__email')
+    expect(email).toContain('font-family: var(--font-mono)')
+    expect(email).toContain('border-bottom: 3px solid var(--accent)')
   })
 
   it('só usa tokens e a escala de espaço', () => {

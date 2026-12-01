@@ -4,12 +4,8 @@
   "HeroEyebrow": "01 — Home",
   "HeroBody": "Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.",
   "HeroCtaProjects": "Ver projetos",
-  "HeroStatus": "Aberto a conversas",
+  "HeroCtaTalk": "ou fale comigo",
   "MarqueeWords": [
-    {
-      "text": "Backend",
-      "outline": false
-    },
     {
       "text": "Serviços",
       "outline": false
@@ -19,63 +15,43 @@
       "outline": true
     },
     {
-      "text": "Dispositivos",
+      "text": "Backend",
       "outline": false
     },
     {
       "text": "IoT",
       "outline": true
+    },
+    {
+      "text": "Liderança",
+      "outline": false
     }
   ],
-  "ContactEyebrow": "06 — Contato ·",
+  "ContactEyebrow": "06 — Contato",
   "ContactTitleA": "Vamos",
   "ContactTitleB": "conversar?",
-  "ContactCta": "Escrever",
-  "ContactNote": "resposta em até 2 dias úteis",
+  "ContactNote": "Resposta em até 2 dias úteis",
   "Trajectory": {
     "Title": "Trajetória",
-    "Eyebrow": "04 — Experiência ·",
-    "All": "Ver experiência",
-    "Now": "até hoje",
-    "Stops": [
-      {
-        "year": "[AAAA]",
-        "role": "[CARGO]",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Engenheiro de software",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Engenheiro de software sênior",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Tech lead",
-        "place": "[EMPRESA ATUAL]",
-        "current": true
-      }
-    ]
+    "Eyebrow": "04 — Experiência",
+    "All": "Ver detalhes",
+    "Now": "hoje"
   },
   "Featured": {
-    "TitleA": "Projetos em",
-    "TitleB": "destaque",
-    "Eyebrow": "03 — Projetos ·",
+    "Title": "Projeto em destaque",
+    "Eyebrow": "03 — Projetos",
     "All": "Ver todos",
-    "Label": "Em destaque"
+    "More": "Ver todos os projetos",
+    "Diagram": "diagrama do caso",
+    "Context": "Contexto",
+    "Decision": "Decisão",
+    "Result": "Resultado"
   },
   "Posts": {
     "Title": "Posts recentes",
-    "Eyebrow": "05 — Journal ·",
-    "All": "Ver todos",
-    "Read": "Ler",
-    "Empty": "Ainda não há posts publicados."
+    "Eyebrow": "05 — Journal",
+    "All": "Ver mais",
+    "Empty": "Ainda não há posts publicados.",
+    "More": "Ver o blog"
   }
 }

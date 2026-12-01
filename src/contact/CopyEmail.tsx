@@ -11,6 +11,7 @@ import {
   feedbackVariant,
   selectContents,
 } from './copyFeedback'
+import './copy-email.css'
 
 type CopyEmailProps = {
   email: string

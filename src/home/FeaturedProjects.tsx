@@ -1,90 +1,131 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { getFeaturedProjects, type Project } from '../content/projects'
+import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
-import { projects } from '../projects/projects'
+import Wireframe from '../projects/Wireframe'
+import { buttonClassName } from '../ui/Button'
+import ButtonLink from '../ui/ButtonLink'
 import Tag from '../ui/Tag'
-import { FEATURED_SLUGS, type FeaturedSlug } from './featured'
 import SectionHead from './SectionHead'
 import './home-featured.css'
 
-const ArrowUpRight = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="22"
-    height="22"
-    aria-hidden="true"
-    focusable="false"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="square"
-  >
-    <path d="M7 17L17 7M8 7h9v9" />
-  </svg>
-)
+const MAIN_TITLE = 'featured-main-title'
 
-const FeaturedProjects = () => {
+const Media = ({ project, placeholder }: { project: Project; placeholder: string }) => {
+  const { visual } = project
+  const wire = (
+    <span className="featured__wire" aria-hidden="true">
+      <Wireframe />
+    </span>
+  )
+  if (visual.kind === 'screenshot')
+    return (
+      <figure className="featured__media">
+        <Image
+          className="featured__art"
+          src={visual.src}
+          width={visual.width}
+          height={visual.height}
+          alt={visual.alt}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+        <figcaption className="featured__caption">{visual.caption}</figcaption>
+        {wire}
+      </figure>
+    )
+  return (
+    <div
+      className="featured__media"
+      {...(visual.kind === 'diagram' ? { role: 'img', 'aria-label': visual.alt } : {})}
+    >
+      <span className="featured__caption" aria-hidden="true">
+        {placeholder}
+      </span>
+      {wire}
+    </div>
+  )
+}
+
+const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
   const t = useTranslations('Home')
-  const locale = useLocale()
   const project = useTranslations('Projects')
-  const code = project('Code')
-  const items = FEATURED_SLUGS.filter((slug) =>
-    projects.some((entry) => entry.slug === slug && entry.kind === 'case'),
-  ).map((slug: FeaturedSlug) => ({
-    slug,
-    href: localizedHref(locale, `/projetos/${slug}`),
-    name: project(`Items.${slug}.title`),
-    text: project(`Items.${slug}.text`),
-    tags: project.raw(`Items.${slug}.tags`) as string[],
-  }))
-  const [main, ...rest] = items
+  const raw = useLocale()
+  const locale = isLocale(raw) ? raw : routing.defaultLocale
+  const [main, ...rest] = (projects ?? getFeaturedProjects(locale)).filter(
+    (item) => item.featured && item.kind === 'case',
+  )
+  const href = (slug: string) => localizedHref(locale, `/projetos/${slug}`)
 
   return (
     <section className="home-section featured" aria-labelledby="featured-title">
       <div className="page-container">
         <SectionHead
           id="featured-title"
-          title={
-            <>
-              <span>{t('Featured.TitleA')}</span> <span>{t('Featured.TitleB')}</span>
-            </>
-          }
+          title={t('Featured.Title')}
           eyebrow={t('Featured.Eyebrow')}
-          jp="作品"
           href={localizedHref(locale, '/projetos')}
           linkLabel={t('Featured.All')}
         />
-        <Link className="featured__card" href={main.href} prefetch={false}>
-          <span className="featured__label">
-            {t('Featured.Label')} · {code}
-          </span>
-          <span className="featured__card-name">{main.name}</span>
-          <span className="featured__summary">{main.text}</span>
-          <span className="featured__card-foot">
-            <span className="featured__tags-list">
-              {main.tags.map((tag) => (
-                <Tag key={tag}>{tag}</Tag>
-              ))}
-            </span>
-            <span className="featured__arrow">
-              <ArrowUpRight />
-            </span>
-          </span>
-        </Link>
-        <ul className="featured__list">
-          {rest.map((item) => (
-            <li key={item.slug}>
-              <Link className="featured__row" href={item.href} prefetch={false}>
-                <span className="featured__code">{code}</span>
-                <span className="featured__name">{item.name}</span>
-                <span className="featured__tags">{item.tags.join(' · ')}</span>
-                <span className="featured__arrow">
-                  <ArrowUpRight />
+        {main ? (
+          <>
+            <article className="featured__card" aria-labelledby={MAIN_TITLE}>
+              <Media project={main} placeholder={t('Featured.Diagram')} />
+              <div className="featured__body">
+                <p className="featured__label">
+                  {main.year} · {project('Kinds.case')}
+                </p>
+                <h3 id={MAIN_TITLE} className="featured__title">
+                  {main.title}
+                </h3>
+                <dl className="featured__facts">
+                  {(
+                    [
+                      ['Context', main.highlight.context],
+                      ['Decision', main.highlight.decision],
+                      ['Result', main.highlight.result],
+                    ] as const
+                  ).map(([key, value]) => (
+                    <div key={key} className="featured__fact">
+                      <dt>{t(`Featured.${key}`)}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <span className="featured__tags">
+                  {main.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
                 </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <ButtonLink className="featured__cta" href={href(main.slug)}>
+                  {project('ReadCase')} <span aria-hidden="true">→</span>
+                </ButtonLink>
+              </div>
+            </article>
+            <ul className="featured__list">
+              {rest.slice(0, 2).map((item) => (
+                <li key={item.slug}>
+                  <Link className="featured__row" href={href(item.slug)} prefetch={false}>
+                    <span className="featured__year">{item.year}</span>
+                    <span className="featured__name">{item.title}</span>
+                    <span className="featured__row-tags">{item.tags.join(' · ')}</span>
+                    <span className="featured__arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <Link
+          className={`${buttonClassName('secondary')} featured__more`}
+          href={localizedHref(locale, '/projetos')}
+          prefetch={false}
+        >
+          {t('Featured.More')}
+        </Link>
       </div>
     </section>
   )

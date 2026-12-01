@@ -4,12 +4,8 @@
   "HeroEyebrow": "01 — Home",
   "HeroBody": "I build services, cloud and devices that stay up when traffic doubles, and I explain the decisions calmly.",
   "HeroCtaProjects": "See projects",
-  "HeroStatus": "Open to conversations",
+  "HeroCtaTalk": "or talk to me",
   "MarqueeWords": [
-    {
-      "text": "Backend",
-      "outline": false
-    },
     {
       "text": "Services",
       "outline": false
@@ -19,63 +15,43 @@
       "outline": true
     },
     {
-      "text": "Devices",
+      "text": "Backend",
       "outline": false
     },
     {
       "text": "IoT",
       "outline": true
+    },
+    {
+      "text": "Leadership",
+      "outline": false
     }
   ],
-  "ContactEyebrow": "06 — Contact ·",
+  "ContactEyebrow": "06 — Contact",
   "ContactTitleA": "Let’s",
   "ContactTitleB": "talk?",
-  "ContactCta": "Write",
-  "ContactNote": "reply within 2 business days",
+  "ContactNote": "Reply within 2 business days",
   "Trajectory": {
     "Title": "Path",
-    "Eyebrow": "04 — Experience ·",
-    "All": "See experience",
-    "Now": "to date",
-    "Stops": [
-      {
-        "year": "[AAAA]",
-        "role": "[ROLE]",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Software engineer",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Senior software engineer",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Tech lead",
-        "place": "[CURRENT COMPANY]",
-        "current": true
-      }
-    ]
+    "Eyebrow": "04 — Experience",
+    "All": "See details",
+    "Now": "now"
   },
   "Featured": {
-    "TitleA": "Featured",
-    "TitleB": "projects",
-    "Eyebrow": "03 — Projects ·",
+    "Title": "Featured project",
+    "Eyebrow": "03 — Projects",
     "All": "See all",
-    "Label": "Featured"
+    "More": "See all projects",
+    "Diagram": "case diagram",
+    "Context": "Context",
+    "Decision": "Decision",
+    "Result": "Outcome"
   },
   "Posts": {
     "Title": "Recent posts",
-    "Eyebrow": "05 — Journal ·",
-    "All": "See all",
-    "Read": "Read",
-    "Empty": "No posts published yet."
+    "Eyebrow": "05 — Journal",
+    "All": "See more",
+    "Empty": "No posts published yet.",
+    "More": "See the blog"
   }
 }
