@@ -3,7 +3,7 @@ import { isLocale, routing } from './routing'
 
 export const NOT_FOUND_SEGMENT = 'nao-encontrada'
 
-const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'lab', 'contato'])
+const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'lab', 'journal', 'contato'])
 
 const exists = (rest: string[]): boolean => {
   if (rest.length === 0) return true

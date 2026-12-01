@@ -8,6 +8,7 @@ export const TITLE_KEYS = [
   'projects',
   'experience',
   'lab',
+  'journal',
   'contact',
   'notFound',
   'case',

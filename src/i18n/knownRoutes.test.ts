@@ -79,23 +79,10 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     }
   })
 
-  const PENDING_PAGES = ['journal']
-
-  it('cada item do menu tem a pasta correspondente, menos os que ainda não têm página', () => {
+  it('cada item do menu tem a pasta correspondente', () => {
     const folders = readdirSync(root)
-    for (const item of navItems) {
-      const folder = item.href.slice(1)
-      if (PENDING_PAGES.includes(folder)) continue
-      expect(folders, item.href).toContain(folder)
-    }
+    for (const item of navItems) expect(folders, item.href).toContain(item.href.slice(1))
   })
-
-  it.each(PENDING_PAGES)(
-    'a página %s ainda não existe; quando a #127 criar a pasta, tire-a da exceção do teste "cada item do menu tem a pasta correspondente"',
-    (folder) => {
-      expect(readdirSync(root)).not.toContain(folder)
-    },
-  )
 
   it('a tabela de rotas não depende do menu: /lab segue existindo fora dele', () => {
     expect(navItems.map((item) => item.href)).not.toContain('/lab')
