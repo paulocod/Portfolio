@@ -69,28 +69,7 @@
     "TitleB": "destaque",
     "Eyebrow": "03 — Projetos ·",
     "All": "Ver todos",
-    "Label": "Em destaque",
-    "Summary": "[Texto de exemplo: o problema, a decisão e o resultado, em até duas linhas.]",
-    "Items": [
-      {
-        "slug": "plataforma-de-servicos",
-        "code": "[AAAA]",
-        "name": "Plataforma de serviços",
-        "tags": ["Backend", "Eventos"]
-      },
-      {
-        "slug": "rede-de-maquinas",
-        "code": "[AAAA]",
-        "name": "Rede de máquinas",
-        "tags": ["IoT", "Nuvem"]
-      },
-      {
-        "slug": "pagamentos-e-cobranca",
-        "code": "[AAAA]",
-        "name": "Pagamentos e cobrança",
-        "tags": ["Backend", "Segurança"]
-      }
-    ]
+    "Label": "Em destaque"
   },
   "Posts": {
     "Title": "Posts recentes",

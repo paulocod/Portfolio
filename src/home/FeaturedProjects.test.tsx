@@ -4,8 +4,10 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
+import { projects } from '../projects/projects'
 import { cssBody } from '../ui/cssRules'
 import FeaturedProjects from './FeaturedProjects'
+import { FEATURED_SLUGS } from './featured'
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -38,7 +40,10 @@ describe('projetos em destaque', () => {
     expect(card).toHaveLength(1)
     expect(card[0].href).toBe('/pt/projetos/plataforma-de-servicos')
     expect(card[0].text).toContain('Plataforma de serviços')
-    expect(html.match(/<span class="ui-tag">/g)).toHaveLength(2)
+    expect(html.match(/<span class="ui-tag">/g)).toHaveLength(
+      pt.Projects.Items['plataforma-de-servicos'].tags.length,
+    )
+    expect(card[0].text).toContain(pt.Projects.Items['plataforma-de-servicos'].text)
   })
 
   it('mais dois em lista, cada um levando ao próprio caso', () => {
@@ -47,10 +52,12 @@ describe('projetos em destaque', () => {
       '/pt/projetos/rede-de-maquinas',
       '/pt/projetos/pagamentos-e-cobranca',
     ])
-    expect(rows.map((row) => row.text)).toEqual([
-      '[AAAA] Rede de máquinas IoT · Nuvem',
-      '[AAAA] Pagamentos e cobrança Backend · Segurança',
-    ])
+    expect(rows.map((row) => row.text)).toEqual(
+      (['rede-de-maquinas', 'pagamentos-e-cobranca'] as const).map(
+        (slug) =>
+          `${pt.Projects.Code} ${pt.Projects.Items[slug].title} ${pt.Projects.Items[slug].tags.join(' · ')}`,
+      ),
+    )
   })
 
   it('o "Ver todos" leva à lista de projetos e as setas são decorativas', () => {
@@ -63,6 +70,20 @@ describe('projetos em destaque', () => {
     const english = render('en')
     expect(visibleText(english)).toContain('Featured projects')
     for (const link of anchors(english)) expect(link.href).toMatch(/^\/en\/projetos/)
+  })
+})
+
+describe('fonte dos dados', () => {
+  it('cada projeto da Home é um caso que existe em projects', () => {
+    for (const slug of FEATURED_SLUGS)
+      expect(projects.find((entry) => entry.slug === slug)?.kind, slug).toBe('case')
+  })
+
+  it('a Home guarda só os rótulos da seção, sem copiar nome, resumo nem etiquetas', () => {
+    for (const messages of [pt, en]) {
+      expect(messages.Home.Featured).not.toHaveProperty('Items')
+      expect(messages.Home.Featured).not.toHaveProperty('Summary')
+    }
   })
 })
 

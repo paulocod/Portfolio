@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
+import { projects } from '../projects/projects'
 import Tag from '../ui/Tag'
+import { FEATURED_SLUGS, type FeaturedSlug } from './featured'
 import SectionHead from './SectionHead'
 import './home-featured.css'
-
-type Featured = { slug: string; code: string; name: string; tags: string[] }
 
 const ArrowUpRight = () => (
   <svg
@@ -26,8 +26,18 @@ const ArrowUpRight = () => (
 const FeaturedProjects = () => {
   const t = useTranslations('Home')
   const locale = useLocale()
-  const [main, ...rest] = t.raw('Featured.Items') as Featured[]
-  const caseHref = (slug: string) => localizedHref(locale, `/projetos/${slug}`)
+  const project = useTranslations('Projects')
+  const code = project('Code')
+  const items = FEATURED_SLUGS.filter((slug) =>
+    projects.some((entry) => entry.slug === slug && entry.kind === 'case'),
+  ).map((slug: FeaturedSlug) => ({
+    slug,
+    href: localizedHref(locale, `/projetos/${slug}`),
+    name: project(`Items.${slug}.title`),
+    text: project(`Items.${slug}.text`),
+    tags: project.raw(`Items.${slug}.tags`) as string[],
+  }))
+  const [main, ...rest] = items
 
   return (
     <section className="home-section featured" aria-labelledby="featured-title">
@@ -44,12 +54,12 @@ const FeaturedProjects = () => {
           href={localizedHref(locale, '/projetos')}
           linkLabel={t('Featured.All')}
         />
-        <Link className="featured__card" href={caseHref(main.slug)} prefetch={false}>
+        <Link className="featured__card" href={main.href} prefetch={false}>
           <span className="featured__label">
-            {t('Featured.Label')} · {main.code}
+            {t('Featured.Label')} · {code}
           </span>
           <span className="featured__card-name">{main.name}</span>
-          <span className="featured__summary">{t('Featured.Summary')}</span>
+          <span className="featured__summary">{main.text}</span>
           <span className="featured__card-foot">
             <span className="featured__tags-list">
               {main.tags.map((tag) => (
@@ -64,8 +74,8 @@ const FeaturedProjects = () => {
         <ul className="featured__list">
           {rest.map((item) => (
             <li key={item.slug}>
-              <Link className="featured__row" href={caseHref(item.slug)} prefetch={false}>
-                <span className="featured__code">{item.code}</span>
+              <Link className="featured__row" href={item.href} prefetch={false}>
+                <span className="featured__code">{code}</span>
                 <span className="featured__name">{item.name}</span>
                 <span className="featured__tags">{item.tags.join(' · ')}</span>
                 <span className="featured__arrow">
