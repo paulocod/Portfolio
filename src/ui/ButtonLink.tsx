@@ -6,6 +6,7 @@ type ButtonLinkProps = {
   href: LinkProps['href']
   variant?: ButtonVariant
   disabled?: boolean
+  prefetch?: LinkProps['prefetch']
   className?: string
   children: ReactNode
 }
@@ -14,6 +15,7 @@ const ButtonLink = ({
   href,
   variant = 'primary',
   disabled = false,
+  prefetch = false,
   className,
   children,
 }: ButtonLinkProps) =>
@@ -24,6 +26,7 @@ const ButtonLink = ({
   ) : (
     <Link
       href={href}
+      prefetch={prefetch}
       className={className ? `${buttonClassName(variant)} ${className}` : buttonClassName(variant)}
     >
       {children}
