@@ -363,22 +363,33 @@ describe('só tokens', () => {
   })
 })
 
-describe('botão de voltar ao topo', () => {
+describe('botão de voltar ao topo, do artboard Fab', () => {
   const body = bodiesOf('.scroll-top')
+  const button = bodiesOf('.scroll-top__button')
 
-  const button = bodiesOf('.scroll-top .ui-icon-button')
-
-  it('segue o IconButton, com fundo da página e a sombra dura do sistema, porque flutua sobre o conteúdo', () => {
-    expect(button).toContain('background: var(--bg)')
-    expect(button).toContain('box-shadow: var(--shadow-1)')
-    expect(button).not.toMatch(/border:/)
-    expect(css).not.toMatch(/\.scroll-top:hover/)
+  it('é laranja, com borda de 2 px na cor da página e sombra dura de 4 px na cor do texto', () => {
+    expect(button).toContain('background: var(--accent)')
+    expect(button).toContain('color: var(--on-accent)')
+    expect(button).toContain('border: var(--bw) solid var(--bg)')
+    expect(button).toContain('box-shadow: 4px 4px 0 var(--text)')
+    expect(button).toContain('font-family: var(--font-mono)')
   })
 
-  it('tem alvo de 44 px também com ponteiro fino e fica fixo no canto', () => {
+  it('no hover sobe 2 px na diagonal e a sombra vai a 6 px, só com mouse', () => {
+    const hover = inMedia('(hover: hover)', '.scroll-top__button:hover')
+    expect(hover).toContain('transform: translate(-2px, -2px)')
+    expect(hover).toContain('box-shadow: 6px 6px 0 var(--text)')
+  })
+
+  it('tem 44 px e fica fixo a 24 px do canto, 16 px no mobile', () => {
     expect(button).toMatch(/min-width:\s*44px/)
     expect(button).toMatch(/min-height:\s*44px/)
     expect(body).toContain('position: fixed')
+    expect(body).toContain('right: var(--space-4)')
+    expect(body).toContain('bottom: var(--space-4)')
+    const mobile = inMedia('(max-width: 767.98px)', '.scroll-top')
+    expect(mobile).toContain('right: var(--space-3)')
+    expect(mobile).toContain('bottom: var(--space-3)')
   })
 
   it('escondido não é focável nem clicável', () => {
@@ -388,20 +399,25 @@ describe('botão de voltar ao topo', () => {
     expect(hidden).toContain('pointer-events: none')
   })
 
-  it('fica a 16 px da base, dentro da faixa final do rodapé, que dá 60 px de folga ao texto do canto', () => {
-    expect(body).toMatch(/bottom:\s*var\(--space-3\)/)
+  it('a faixa final do rodapé reserva espaço para o botão no canto', () => {
     const inner = bodiesOf('.site-footer__bottom-inner')
     const reserved = /padding-inline-end:\s*(\d+)px/.exec(inner)
-    expect(reserved).not.toBeNull()
     expect(Number(reserved?.[1])).toBeGreaterThanOrEqual(44 + 16)
   })
 
-  it('tem foco visível pelo token e respeita reduzir movimento', () => {
-    const iconButton = readFileSync('src/ui/icon-button.css', 'utf8')
-    expect(iconButton).toMatch(/\.ui-icon-button:focus-visible\s*\{[^}]*3px solid var\(--focus\)/)
-    expect(css).not.toMatch(/\.scroll-top:focus-visible/)
-    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduced).toContain('.scroll-top')
+  it('tem foco visível pelo token', () => {
+    expect(bodiesOf('.scroll-top__button:focus-visible')).toContain('3px solid var(--focus)')
+  })
+
+  it('com movimento reduzido, pelo sistema ou pela pausa, não anima nem se desloca', () => {
+    const reduced = inMedia('(prefers-reduced-motion: reduce)', '.scroll-top__button')
+    expect(reduced).toContain('transition: none')
+    expect(inMedia('(prefers-reduced-motion: reduce)', '.scroll-top__button:hover')).toContain(
+      'transform: none',
+    )
+    expect(bodiesOf('html[data-motion="reduced"] .scroll-top__button:hover')).toContain(
+      'transform: none',
+    )
   })
 })
 
