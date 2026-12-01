@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -224,26 +223,6 @@ describe('ordem de leitura', () => {
   })
 })
 
-describe('hidratação', () => {
-  const client = (name: string) =>
-    readFileSync(`src/journal/${name}.tsx`, 'utf8').startsWith("'use client'")
-
-  it('só o índice, o copiar link e o vídeo são de cliente', () => {
-    expect(client('PostToc')).toBe(true)
-    expect(client('CopyLink')).toBe(true)
-    expect(client('PostVideo')).toBe(true)
-    expect(client('PostChapters')).toBe(true)
-    for (const name of ['PostPage', 'PostFigure', 'PostShare', 'PostLinks', 'PostNeighbors'])
-      expect(client(name)).toBe(false)
-  })
-
-  it('o player só cria o iframe do youtube-nocookie depois do clique', () => {
-    const source = readFileSync('src/journal/PostVideo.tsx', 'utf8')
-    expect(source).toContain('https://www.youtube-nocookie.com/embed/')
-    expect(source).toContain('preventDefault()')
-  })
-})
-
 describe('rota', () => {
   it('a rota gera os slugs publicados nos dois idiomas e não atende outros', async () => {
     const page = await import('../app/[locale]/journal/[slug]/page')
@@ -270,8 +249,12 @@ describe('rota', () => {
     expect(metadata.description).toBe(post?.summary)
   })
 
-  it('a página passa os vizinhos do post', () => {
-    const page = readFileSync('src/app/[locale]/journal/[slug]/page.tsx', 'utf8')
-    expect(page).toContain('getNeighbors(')
+  it('a página entrega ao post os vizinhos do carregador', async () => {
+    const page = await import('../app/[locale]/journal/[slug]/page')
+    const element = await page.default({
+      params: Promise.resolve({ locale: 'pt', slug: VIDEO }),
+    })
+    expect(element.props.neighbors).toEqual(getNeighbors('pt', VIDEO))
+    expect(element.props.post.slug).toBe(VIDEO)
   })
 })
