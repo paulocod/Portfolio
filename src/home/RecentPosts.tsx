@@ -6,6 +6,7 @@ import './home-posts.css'
 
 const RecentPosts = ({ posts = articles.slice(0, 3) }: { posts?: readonly Article[] }) => {
   const t = useTranslations('Home')
+  const labText = useTranslations('Lab')
   const layout = useTranslations('Layout')
   const locale = useLocale()
 
@@ -31,9 +32,9 @@ const RecentPosts = ({ posts = articles.slice(0, 3) }: { posts?: readonly Articl
                   rel="noopener noreferrer"
                 >
                   <span className="posts__meta">
-                    {t('Posts.Item.date')} · #{t(`Posts.Tags.${post.tag}`)}
+                    {labText('Articles.Item.date')} · #{labText(`Articles.Tags.${post.tag}`)}
                   </span>
-                  <span className="posts__title">{t('Posts.Item.title')}</span>
+                  <span className="posts__title">{labText('Articles.Item.title')}</span>
                   <span className="posts__cta">
                     {t('Posts.Read')} <span aria-hidden="true">↗</span>
                     <span className="visually-hidden"> {layout('NewTab')}</span>

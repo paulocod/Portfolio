@@ -35,6 +35,16 @@ describe('posts recentes', () => {
     expect(visibleText(first)).toContain('(abre em nova aba)')
   })
 
+  it('etiqueta, data e título vêm do Lab, sem cópia na Home', () => {
+    const first = /<li class="posts__item">([\s\S]*?)<\/li>/.exec(html)?.[1] ?? ''
+    expect(visibleText(first)).toContain(pt.Lab.Articles.Item.title)
+    expect(visibleText(first)).toContain(pt.Lab.Articles.Item.date)
+    for (const messages of [pt, en]) {
+      expect(messages.Home.Posts).not.toHaveProperty('Tags')
+      expect(messages.Home.Posts).not.toHaveProperty('Item')
+    }
+  })
+
   it('sem artigos mostra um estado vazio honesto, sem lista', () => {
     const empty = render('pt', [])
     expect(empty).not.toContain('posts__item')

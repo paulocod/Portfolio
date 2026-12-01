@@ -76,17 +76,6 @@
     "Eyebrow": "05 — Escrita e Lab ·",
     "All": "Ver todos",
     "Read": "Ler",
-    "Empty": "Ainda não há posts publicados.",
-    "Item": {
-      "title": "[Título do post]",
-      "date": "[DD mmm AAAA]"
-    },
-    "Tags": {
-      "arquitetura": "arquitetura",
-      "infra": "infra",
-      "ia": "ia",
-      "carreira": "carreira",
-      "dados": "dados"
-    }
+    "Empty": "Ainda não há posts publicados."
   }
 }
