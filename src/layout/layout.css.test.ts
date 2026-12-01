@@ -163,32 +163,61 @@ describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
   it('a barra superior tem 40 px e texto de 11 px', () => {
     const body = baseOf('.site-header__top-inner')
     expect(body).toMatch(/min-height:\s*39px/)
-    expect(body).toContain('font-size: 0.6875rem')
+    expect(body).toContain('font-size: var(--fs-caption)')
   })
 
   it('a barra principal tem 72 px com a borda de 2 px do cabeçalho', () => {
     expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*70px/)
   })
 
-  it('o logo tem 20 px', () => {
+  it('o logo tem 20 px e a bolinha fica a um passo da escala do texto', () => {
     expect(baseOf('.site-logo')).toContain('font-size: 1.25rem')
+    expect(baseOf('.site-logo')).toContain('gap: var(--space-3)')
     expect(baseOf('.site-logo')).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('os links do menu têm 6 px em cima e embaixo, sem altura mínima de 44', () => {
+  it('os links do menu têm um passo da escala em cima e embaixo, sem altura mínima de 44', () => {
     const body = baseOf('.site-nav__link')
-    expect(body).toMatch(/padding:\s*6px 0/)
+    expect(body).toMatch(/padding:\s*var\(--space-2\) 0/)
     expect(body).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('o seletor de idioma tem 3 px por 10 px de respiro em cada link', () => {
+  it('o número do item fica colado ao rótulo pelo espaço do texto, como no desenho', () => {
+    expect(baseOf('.site-nav__number')).not.toMatch(/margin/)
+  })
+
+  it('o seletor de idioma tem respiro da escala em cada link', () => {
     const body = baseOf('.lang-switch__link')
-    expect(body).toMatch(/padding:\s*3px 10px/)
+    expect(body).toMatch(/padding:\s*var\(--space-1\) var\(--space-2\)/)
     expect(body).not.toMatch(/min-height:\s*44px/)
   })
 
   it('o botão de aviso do CTA usa a borda escura da marca, também no tema claro', () => {
-    expect(baseOf('.site-cta')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
+    expect(baseOf('.site-cta')).toMatch(/border:\s*var\(--bw\) solid var\(--on-accent\)/)
+    expect(baseOf('.site-cta')).toMatch(/padding-inline:\s*var\(--space-4\)/)
+  })
+})
+
+const LOOSE_SPACING =
+  /(?<![\w-])(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z-]+)?\s*:[^;{}]*(?<![\d.])(?:(?:6|10|12|14|18|20|22)px|(?:0?\.(?:375|625|75|875)|1\.(?:125|25|375))rem)\b/
+
+const SHELL = ['.site-header', '.site-logo', '.site-nav', '.site-cta', '.lang-switch']
+
+describe('espaçamento do cabeçalho, do rodapé e do botão de topo', () => {
+  const rules = [...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].filter(([, raw]) =>
+    raw.split(',').some((part) => SHELL.some((prefix) => part.trim().startsWith(prefix))),
+  )
+
+  it('as regras dessas peças existem', () => {
+    expect(rules.length).toBeGreaterThan(0)
+  })
+
+  it.each(SHELL)('%s só usa a escala --space-*', (prefix) => {
+    const loose = rules
+      .filter(([raw]) => raw.split(',').some((part) => part.trim().startsWith(prefix)))
+      .filter(([, , body]) => LOOSE_SPACING.test(body))
+      .map(([raw]) => raw.trim())
+    expect(loose).toEqual([])
   })
 })
 
