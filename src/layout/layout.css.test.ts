@@ -208,6 +208,7 @@ const SHELL = [
   '.site-cta',
   '.lang-switch',
   '.site-footer',
+  '.scroll-top',
 ]
 
 describe('espaçamento do cabeçalho, do rodapé e do botão de topo', () => {
@@ -346,16 +347,18 @@ describe('só tokens', () => {
 describe('botão de voltar ao topo', () => {
   const body = bodiesOf('.scroll-top')
 
-  it('segue o CTA: fundo accent, texto on-accent, borda e sombra do sistema', () => {
-    expect(body).toContain('background: var(--accent)')
-    expect(body).toContain('color: var(--on-accent)')
-    expect(body).toMatch(/border:\s*2px solid var\(--bg\)/)
-    expect(body).toMatch(/box-shadow:\s*4px 4px 0 var\(--text\)/)
+  const button = bodiesOf('.scroll-top .ui-icon-button')
+
+  it('segue o IconButton, com fundo da página e a sombra dura do sistema, porque flutua sobre o conteúdo', () => {
+    expect(button).toContain('background: var(--bg)')
+    expect(button).toContain('box-shadow: var(--shadow-1)')
+    expect(button).not.toMatch(/border:/)
+    expect(css).not.toMatch(/\.scroll-top:hover/)
   })
 
-  it('tem alvo de pelo menos 44 px e fica fixo no canto', () => {
-    expect(body).toMatch(/min-width:\s*44px/)
-    expect(body).toMatch(/min-height:\s*44px/)
+  it('tem alvo de 44 px também com ponteiro fino e fica fixo no canto', () => {
+    expect(button).toMatch(/min-width:\s*44px/)
+    expect(button).toMatch(/min-height:\s*44px/)
     expect(body).toContain('position: fixed')
   })
 
@@ -375,7 +378,9 @@ describe('botão de voltar ao topo', () => {
   })
 
   it('tem foco visível pelo token e respeita reduzir movimento', () => {
-    expect(css).toMatch(/\.scroll-top:focus-visible[^{]*\{[^}]*3px solid var\(--focus\)/)
+    const iconButton = readFileSync('src/ui/icon-button.css', 'utf8')
+    expect(iconButton).toMatch(/\.ui-icon-button:focus-visible\s*\{[^}]*3px solid var\(--focus\)/)
+    expect(css).not.toMatch(/\.scroll-top:focus-visible/)
     const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
     expect(reduced).toContain('.scroll-top')
   })

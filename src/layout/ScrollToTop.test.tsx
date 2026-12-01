@@ -20,14 +20,22 @@ describe('botão de voltar ao topo', () => {
 
   it('começa escondido no servidor, fora da ordem de foco', () => {
     const html = render('pt')
-    expect(html).toContain('data-visible="false"')
-    expect(html).toContain('tabindex="-1"')
+    expect(html).toMatch(/^<div class="scroll-top" data-visible="false">/)
+    expect(html).toMatch(/<button[^>]*tabindex="-1"/)
   })
 
-  it('usa a classe do sistema e a seta é decorativa', () => {
+  it('o botão é o IconButton dos componentes base, dentro do suporte fixo', () => {
     const html = render('pt')
-    expect(html).toContain('class="scroll-top"')
-    expect(html).toMatch(/<span aria-hidden="true">↑<\/span>/)
+    expect(html).toMatch(/^<div class="scroll-top"[^>]*><button[^>]*class="ui-icon-button"/)
+    expect(readFileSync('src/layout/ScrollToTop.tsx', 'utf8')).toContain(
+      "import IconButton from '../ui/IconButton'",
+    )
+  })
+
+  it('a seta é um desenho decorativo, sem texto', () => {
+    const html = render('pt')
+    expect(html).toMatch(/<span class="ui-icon-button__icon" aria-hidden="true"><svg\b/)
+    expect(html).not.toContain('↑')
   })
 
   it('o módulo é de cliente e não usa classes de paleta nem biblioteca de ícones', () => {
