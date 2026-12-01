@@ -70,7 +70,10 @@
 }
 
 @media (hover: hover) {
-  .ui-search__box:hover:not(:has(.ui-search__input:disabled)) {
+  .ui-search__box:hover:not(
+    :focus-within,
+    :has(.ui-search__input:disabled, .ui-search__input[aria-invalid="true"])
+  ) {
     border-color: var(--text);
   }
 }

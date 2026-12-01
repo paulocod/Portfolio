@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody, cssOrder } from './cssRules'
+import { cssBody, cssOrder, rulesOf } from './cssRules'
 import SearchField from './SearchField'
 
 const body = cssBody('src/ui/search-field.css')
@@ -53,6 +53,12 @@ describe('SearchField renderizado no servidor', () => {
 
 describe('estilo do campo de busca', () => {
   const BOX = '.ui-search__box'
+  const hoverRule = rulesOf(readFileSync('src/ui/search-field.css', 'utf8')).find(
+    (rule) =>
+      rule.media === '@media (hover: hover)' &&
+      rule.selectors.some((selector) => selector.startsWith(`${BOX}:hover`)),
+  )
+  const HOVER = hoverRule?.selectors.join(', ') ?? ''
   const INPUT = '.ui-search__input'
 
   it('a caixa tem 46 px, a borda de controle e o fundo de superfície', () => {
@@ -74,9 +80,13 @@ describe('estilo do campo de busca', () => {
   })
 
   it('no hover a borda vai para a cor do texto', () => {
-    expect(body(`${BOX}:hover:not(:has(${INPUT}:disabled))`, '@media (hover: hover)')).toContain(
-      'border-color: var(--text)',
-    )
+    expect(hoverRule?.body).toContain('border-color: var(--text)')
+  })
+
+  it('o hover não vale em foco, em erro nem desabilitado, para não apagar esses sinais', () => {
+    expect(HOVER).toMatch(/:not\(\s*:focus-within,/)
+    expect(HOVER).toContain('[aria-invalid="true"]')
+    expect(HOVER).toContain(':disabled')
   })
 
   it('em foco a borda fica azul com um anel de 3 px, e o campo não desenha outro contorno', () => {
@@ -123,18 +133,6 @@ describe('ordem da cascata', () => {
     expect(order('.ui-search__box')).toBeGreaterThan(-1)
     expect(order('.ui-search__box', '@media (prefers-reduced-motion: reduce)')).toBeGreaterThan(
       order('.ui-search__box'),
-    )
-  })
-
-  it('foco e erro vêm depois do hover, para ganhar dele', () => {
-    const hover = order(
-      '.ui-search__box:hover:not(:has(.ui-search__input:disabled))',
-      '@media (hover: hover)',
-    )
-    expect(hover).toBeGreaterThan(-1)
-    expect(order('.ui-search__box:focus-within')).toBeGreaterThan(hover)
-    expect(order('.ui-search__box:has(.ui-search__input[aria-invalid="true"])')).toBeGreaterThan(
-      hover,
     )
   })
 })
