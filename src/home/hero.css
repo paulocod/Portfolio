@@ -208,8 +208,11 @@
   .hero__scene {
     position: absolute;
     z-index: 0;
-    top: var(--space-6);
-    right: max(var(--space-6), calc((100% - 1440px) / 2 + var(--space-6)));
+    top: calc(var(--space-5) + var(--space-1));
+    right: max(
+      calc(var(--space-5) + var(--space-2)),
+      calc((100% - 1440px) / 2 + var(--space-5) + var(--space-2))
+    );
     width: min(600px, 52vw);
     margin: 0;
   }
