@@ -59,6 +59,11 @@ describe('mensagens por namespace', () => {
 })
 
 describe('carregamento das mensagens', () => {
+  it('não há mais JSON de idioma inteiro na raiz de src/messages', () => {
+    const roots = readdirSync(DIR).filter((name) => name.endsWith('.json'))
+    expect(roots).toEqual([])
+  })
+
   it.each(['src/i18n/request.ts', 'src/i18n/titles.ts'])(
     '%s lê o objeto juntado, sem importar um JSON de idioma',
     (path) => {
