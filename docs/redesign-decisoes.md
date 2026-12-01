@@ -132,3 +132,12 @@ A página segue os artboards `SobreFinal` e `SobreM`, com a seção "Filosofia d
 - A stack vem do modelo de conteúdo (`src/content/stack.ts`): 24 itens em 4 categorias e 3 níveis. O nível aparece como ponto (cheio, metade, vazio) em `--accent-text`, para ter contraste nos dois temas, e o nome acessível de cada item diz o nível e o destino.
 - Não existe filtro por stack em /projetos. Até existir, `src/about/stackHref.ts` escolhe o destino: com um estudo de caso só, o caso; com vários projetos do mesmo tema, `/projetos?tema=<tema>`; com temas misturados (hoje AWS e CloudWatch), a lista inteira. Um teste garante que o destino mostra todos os projetos que usam o item. Um filtro `?stack=<id>` em /projetos deixaria o destino exato para todo item.
 - O invariante "o destino cita o item" ainda não vale: a página do caso lista uma stack fixa (`Case.Stack.Items`) e os cartões de /projetos mostram as tags de `Projects.json`. Ele só passa a valer quando a #125 (caso) e a #158 (projetos) lerem a stack de `getProject(...).stack`; o `it.todo` em `src/about/stackHref.test.ts` marca essa condição.
+
+## Projetos em grade e lista (#158)
+
+A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `ProjetosListaM` e lê os projetos de `src/content` (`getProjects`). A lista antiga em `src/projects/projects.ts` e o namespace `Projects.Items` continuam para a Home e o Caso.
+
+- Filtros: Todos, Backend, IoT e Infra, como no desenho. Sai o chip "Open source"; `?tema=open-source` cai em Todos. O projeto open source aparece em Todos, com borda tracejada e link externo.
+- Destaque da grade: o primeiro estudo de caso marcado com `featured` no filtro atual; sem nenhum marcado, o primeiro caso do filtro. Os demais viram cartões em 2 colunas.
+- A figura do destaque tem 380 px de altura mínima reservada, o texto alternativo e a legenda vêm de `visual`, e o wireframe animado fica no quadrado de 44 px do canto superior direito.
+- Abaixo de 768 px a vista é sempre lista e o botão de vista some: com `?vista=grade` a página entrega a grade e a lista compacta, e o CSS mostra só a lista no celular. O contador "N projetos" só aparece no celular, como no desenho.
