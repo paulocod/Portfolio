@@ -83,8 +83,8 @@
   flex-wrap: nowrap;
   gap: var(--space-2);
   min-inline-size: 0;
-  margin: calc(-1 * var(--space-1));
-  padding: var(--space-1);
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
   border: 0;
   overflow-x: auto;
 }
@@ -423,6 +423,11 @@ a.project-card:focus-visible {
 
   .projects__label {
     display: inline;
+  }
+
+  .projects__chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 
   .projects__count {

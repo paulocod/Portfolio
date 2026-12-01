@@ -47,6 +47,18 @@ describe('faixa de filtros', () => {
     expect(bodyOf('.projects__chips > .ui-chip')).toContain('flex: none')
   })
 
+  it('a faixa dos chips deixa 8 px de folga para o anel de foco não ser cortado', () => {
+    const chips = bodyOf('.projects__chips')
+    expect(chips).toContain('padding: var(--space-2)')
+    expect(chips).toContain('margin: calc(-1 * var(--space-2))')
+  })
+
+  it('a partir do tablet os chips não rolam, para o anel de foco não ser recortado', () => {
+    const chips = bodyOf('.projects__chips', TABLET)
+    expect(chips).toContain('overflow-x: visible')
+    expect(chips).toContain('flex-wrap: wrap')
+  })
+
   it('no celular não há botão de vista nem rótulo "Filtrar"; o contador aparece', () => {
     expect(bodyOf('.projects__view')).toContain('display: none')
     expect(bodyOf('.projects__label')).toContain('display: none')
