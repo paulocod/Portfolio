@@ -120,11 +120,12 @@ export const getAdjacentProjects = (
   locale: Locale,
   slug: string,
 ): { previous: Project; next: Project } | undefined => {
-  const index = PROJECT_CONTENT.findIndex((entry) => entry.slug === slug)
+  const cases = PROJECT_CONTENT.filter((entry) => entry.kind === 'case')
+  const index = cases.findIndex((entry) => entry.slug === slug)
   if (index < 0) return undefined
-  const count = PROJECT_CONTENT.length
+  const count = cases.length
   return {
-    previous: toProject(PROJECT_CONTENT[(index - 1 + count) % count], locale),
-    next: toProject(PROJECT_CONTENT[(index + 1) % count], locale),
+    previous: toProject(cases[(index - 1 + count) % count], locale),
+    next: toProject(cases[(index + 1) % count], locale),
   }
 }

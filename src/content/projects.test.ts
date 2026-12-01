@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { adjacentCases, CASE_SLUGS } from '../case/caseData'
 import { FEATURED_SLUGS } from '../home/featured'
 import { routing } from '../i18n/routing'
 import { projects as currentProjects } from '../projects/projects'
@@ -135,16 +136,31 @@ describe('leitura de projetos', () => {
     expect(getProjects('pt').filter((item) => item.featured)).toHaveLength(3)
   })
 
-  it('anterior e próximo seguem a lista e dão a volta nas pontas', () => {
-    const slugs = getProjectSlugs()
-    expect(slugs.length).toBeGreaterThanOrEqual(3)
-    const last = slugs.length - 1
-    const middle = getAdjacentProjects('pt', slugs[1])
-    expect(middle?.previous.slug).toBe(slugs[0])
-    expect(middle?.next.slug).toBe(slugs[2])
-    expect(getAdjacentProjects('pt', slugs[0])?.previous.slug).toBe(slugs[last])
-    expect(getAdjacentProjects('en', slugs[last])?.next.slug).toBe(slugs[0])
-    expect(getAdjacentProjects('en', slugs[0])?.next.title).toBe(getProject('en', slugs[1])?.title)
+  it('anterior e próximo ciclam só pelos casos, na ordem da lista, e dão a volta nas pontas', () => {
+    const cases = PROJECT_CONTENT.filter((entry) => entry.kind === 'case').map(
+      (entry) => entry.slug,
+    )
+    expect(cases.length).toBeGreaterThanOrEqual(3)
+    const last = cases.length - 1
+    const middle = getAdjacentProjects('pt', cases[1])
+    expect(middle?.previous.slug).toBe(cases[0])
+    expect(middle?.next.slug).toBe(cases[2])
+    expect(getAdjacentProjects('pt', cases[0])?.previous.slug).toBe(cases[last])
+    expect(getAdjacentProjects('en', cases[last])?.next.slug).toBe(cases[0])
+    expect(getAdjacentProjects('en', cases[0])?.next.title).toBe(getProject('en', cases[1])?.title)
     expect(getAdjacentProjects('pt', 'nao-existe')).toBeUndefined()
+  })
+
+  it('anterior e próximo batem com adjacentCases e nunca levam a projeto aberto', () => {
+    for (const slug of CASE_SLUGS)
+      for (const locale of routing.locales) {
+        const adjacent = getAdjacentProjects(locale, slug)
+        expect(
+          { previous: adjacent?.previous.slug, next: adjacent?.next.slug },
+          `${locale}/${slug}`,
+        ).toEqual(adjacentCases(slug))
+        expect(adjacent?.previous.kind, slug).toBe('case')
+        expect(adjacent?.next.kind, slug).toBe('case')
+      }
   })
 })
