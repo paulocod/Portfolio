@@ -175,12 +175,52 @@
   text-transform: uppercase;
 }
 
+.about-areas,
 .about-rules,
 .about-chips,
 .about-steps {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.about-area {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+
+.about-area:last-child {
+  border-bottom: 1px solid var(--divider);
+}
+
+.about-area__number {
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.about-area__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-h3);
+}
+
+.about-area__text {
+  grid-column: 2;
+  max-width: 54ch;
+  margin: 0;
+  padding-top: var(--space-1);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .about-rule {
@@ -368,6 +408,27 @@
   .about-block__meta {
     display: block;
     font-size: 0.75rem;
+  }
+
+  .about-areas-block .page-container {
+    padding-bottom: var(--space-7);
+  }
+
+  .about-area {
+    grid-template-columns: 56px minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+    padding-block: var(--space-4);
+  }
+
+  .about-area__number {
+    font-size: 0.9375rem;
+  }
+
+  .about-area__text {
+    grid-column: auto;
+    padding-top: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
 
   .about-philosophy .page-container {

@@ -15,6 +15,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
 const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) => {
   const t = useTranslations('About')
   const milestones = t.raw('Milestones') as Milestone[]
+  const areas = t.raw('Areas.Items') as Entry[]
   const rules = t.raw('Philosophy.Items') as Entry[]
   const interests = t.raw('Interests.Items') as string[]
   const steps = t.raw('Method.Items') as Entry[]
@@ -43,6 +44,27 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
           <AboutLayers>
             <AboutPhoto photo={photo} alt={t('Photo.Alt')} placeholder={t('Photo.Placeholder')} />
           </AboutLayers>
+        </div>
+      </section>
+
+      <section className="about-block about-areas-block" aria-labelledby="areas-title">
+        <div className="page-container">
+          <div className="about-block__head">
+            <h2 id="areas-title" className="about-block__title">
+              {t('Areas.Title')}
+            </h2>
+          </div>
+          <ol className="about-areas">
+            {areas.map((area, index) => (
+              <li key={area.title} className="about-area">
+                <span className="about-area__number" aria-hidden="true">
+                  {number(index)}
+                </span>
+                <h3 className="about-area__title">{area.title}</h3>
+                <p className="about-area__text">{area.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

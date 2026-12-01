@@ -79,12 +79,33 @@ describe('página Sobre em português', () => {
     expect(factors).toEqual(['0.1', '0.25', '0.4'])
   })
 
-  it('as quatro partes têm h2 e são seções nomeadas, fora o cabeçalho', () => {
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(3)
-    for (const id of ['philosophy-title', 'interests-title', 'method-title']) {
+  it('as partes têm h2 e são seções nomeadas, fora o cabeçalho', () => {
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(4)
+    for (const id of ['areas-title', 'philosophy-title', 'interests-title', 'method-title']) {
       expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
       expect(html).toContain(`id="${id}"`)
     }
+  })
+
+  it('"O que eu faço" vem logo depois do cabeçalho, com as cinco áreas numeradas em lista ordenada', () => {
+    const section =
+      /<section[^>]*aria-labelledby="areas-title"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+    expect(html.indexOf('areas-title')).toBeGreaterThan(html.indexOf('about-hero'))
+    expect(html.indexOf('areas-title')).toBeLessThan(html.indexOf('philosophy-title'))
+    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(section)?.[0] ?? '')).toBe('O que eu faço')
+    expect(section).toMatch(/<ol class="about-areas">/)
+    const areas = [...section.matchAll(/<li class="about-area">([\s\S]*?)<\/li>/g)].map((m) =>
+      spaced(m[1]),
+    )
+    expect(areas).toEqual([
+      '01 Backend e APIs Serviços com contratos claros e bancos bem modelados.',
+      '02 Arquitetura distribuída Fronteiras entre serviços, eventos e contratos que aguentam crescer.',
+      '03 Nuvem e infraestrutura Infra como código, pipelines e observabilidade.',
+      '04 IoT e dispositivos Do firmware ao backend: identidade, sincronização e atualização.',
+      '05 Liderança técnica Revisão, planejamento e mentoria para o time entregar bem.',
+    ])
+    expect(section.match(/<span class="about-area__number" aria-hidden="true">/g)).toHaveLength(5)
+    expect(section.match(/<h3 class="about-area__title">/g)).toHaveLength(5)
   })
 
   it('a filosofia tem quatro regras numeradas, em lista ordenada', () => {
@@ -160,6 +181,9 @@ describe('página Sobre em inglês', () => {
   it('traduz', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('About me')
     const text = visibleText(html)
+    expect(text).toContain('What I do')
+    expect(text).toContain('Distributed architecture')
+    expect(html.match(/<li class="about-area">/g)).toHaveLength(5)
     expect(text).toContain('Engineering philosophy')
     expect(text).toContain('Technical interests')
     expect(text).toContain('How I think and work')

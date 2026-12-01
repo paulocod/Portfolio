@@ -249,3 +249,23 @@ describe('tokens', () => {
     expect(css.includes(TABLET)).toBe(false)
   })
 })
+
+describe('o que eu faço', () => {
+  it('a linha tem número de 40 px no mobile e 56 / 5fr / 7fr no desktop, com espaço da escala', () => {
+    expect(bodyOf('.about-area')).toContain('grid-template-columns: 40px minmax(0, 1fr)')
+    expect(bodyOf('.about-area')).toContain('column-gap: var(--space-3)')
+    expect(bodyOf('.about-area')).toContain('padding-block: var(--space-3)')
+    expect(bodyOf('.about-area', DESKTOP)).toContain(
+      'grid-template-columns: 56px minmax(0, 5fr) minmax(0, 7fr)',
+    )
+  })
+
+  it('linhas separadas pela divisória, número laranja em mono e título em display', () => {
+    expect(bodyOf('.about-area')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-area:last-child')).toMatch(/border-bottom:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-area__number')).toContain('color: var(--accent-text)')
+    expect(bodyOf('.about-area__number')).toContain('font-family: var(--font-mono)')
+    expect(bodyOf('.about-area__title')).toContain('font-family: var(--font-display)')
+    expect(bodyOf('.about-area__text')).toContain('color: var(--text-2)')
+  })
+})

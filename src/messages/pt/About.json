@@ -22,6 +22,31 @@
     "Alt": "Retrato de Paulo Campos",
     "Placeholder": "[FOTO]"
   },
+  "Areas": {
+    "Title": "O que eu faço",
+    "Items": [
+      {
+        "title": "Backend e APIs",
+        "text": "Serviços com contratos claros e bancos bem modelados."
+      },
+      {
+        "title": "Arquitetura distribuída",
+        "text": "Fronteiras entre serviços, eventos e contratos que aguentam crescer."
+      },
+      {
+        "title": "Nuvem e infraestrutura",
+        "text": "Infra como código, pipelines e observabilidade."
+      },
+      {
+        "title": "IoT e dispositivos",
+        "text": "Do firmware ao backend: identidade, sincronização e atualização."
+      },
+      {
+        "title": "Liderança técnica",
+        "text": "Revisão, planejamento e mentoria para o time entregar bem."
+      }
+    ]
+  },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
     "Meta": "Quatro regras · texto de exemplo",
