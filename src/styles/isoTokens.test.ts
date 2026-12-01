@@ -49,14 +49,20 @@ describe('tokens da cena isométrica', () => {
     },
   )
 
-  it('o laranja e o sol da cena são o laranja da marca, igual ao accent dos dois temas', () => {
+  it('o laranja e o sol da cena são o accent do tema escuro, e a cena não muda no claro', () => {
     expect(base['iso-orange-top'].toLowerCase()).toBe(dark.accent.toLowerCase())
     expect(base['iso-sun'].toLowerCase()).toBe(dark.accent.toLowerCase())
-    expect(base['iso-sun'].toLowerCase()).toBe(light.accent.toLowerCase())
     expect(base['iso-screen-line-on'].toLowerCase()).toBe(dark.accent.toLowerCase())
   })
 
-  it('o traço da cena e a tela são a tinta escura da marca', () => {
+  it('nenhum par de faces da mesma cor tem o mesmo valor: o sombreado não se apaga', () => {
+    for (const tone of TONES) {
+      const faces = FACES.map((face) => base[`iso-${tone}-${face}`].toLowerCase())
+      expect(new Set(faces).size, tone).toBe(FACES.length)
+    }
+  })
+
+  it('o traço da cena e a tela são o fundo do tema escuro', () => {
     expect(base['iso-ink'].toLowerCase()).toBe(dark.bg.toLowerCase())
     expect(base['iso-screen'].toLowerCase()).toBe(dark.bg.toLowerCase())
     expect(base['iso-screen-line-off'].toLowerCase()).toBe(dark.bg.toLowerCase())

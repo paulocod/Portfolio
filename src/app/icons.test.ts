@@ -6,23 +6,18 @@ const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0
 
 describe('icon.svg', () => {
   const svg = existsSync('src/app/icon.svg') ? readFileSync('src/app/icon.svg', 'utf8') : ''
-  const { dark, light } = readTokens()
+  const { light } = readTokens()
 
   it('existe e é um SVG com viewBox quadrado', () => {
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 120 120"/)
   })
 
-  it('o disco usa o laranja do token accent', () => {
-    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${dark.accent}"`, 'i'))
+  it('o disco usa o laranja da marca, o accent do tema claro, porque o ícone não tem tema', () => {
+    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${light.accent}"`, 'i'))
   })
 
-  it('as cores não mudam entre os temas, porque o ícone não tem tema', () => {
-    expect(light.accent).toBe(dark.accent)
-    expect(light['on-accent']).toBe(dark['on-accent'])
-  })
-
-  it('o sublinhado é preto, o on-accent do token', () => {
-    expect(svg).toMatch(new RegExp(`<rect[^>]*fill="${dark['on-accent']}"`, 'i'))
+  it('o sublinhado é preto, o on-accent do tema claro', () => {
+    expect(svg).toMatch(new RegExp(`<rect[^>]*fill="${light['on-accent']}"`, 'i'))
   })
 
   it('o sublinhado fica dentro do disco', () => {

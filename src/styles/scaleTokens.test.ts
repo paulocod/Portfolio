@@ -41,9 +41,9 @@ describe('raio', () => {
 
 describe('elevação por sombra dura', () => {
   it.each([
-    ['shadow-1', '3px 3px 0 var(--accent)'],
-    ['shadow-2', '6px 6px 0 var(--accent)'],
-    ['shadow-3', '10px 10px 0 var(--accent)'],
+    ['shadow-1', '3px 3px 0 var(--shadow)'],
+    ['shadow-2', '6px 6px 0 var(--shadow)'],
+    ['shadow-3', '10px 10px 0 var(--shadow)'],
   ])('--%s é %s', (name, expected) => {
     expect(base[name]).toBe(expected)
   })
