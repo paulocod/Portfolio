@@ -1,6 +1,8 @@
-import { type ProjectEntry, type ProjectTheme, projects } from './projects'
+import type { ProjectKind, ProjectTheme } from './projects'
 
-export const PROJECT_THEMES: readonly ProjectTheme[] = ['backend', 'infra', 'iot', 'open-source']
+export const PROJECT_THEMES = ['backend', 'iot', 'infra'] as const satisfies readonly ProjectTheme[]
+
+export type ProjectsFilter = (typeof PROJECT_THEMES)[number]
 
 export const PROJECT_VIEWS = ['grade', 'lista'] as const
 
@@ -8,7 +10,7 @@ export type ProjectsView = (typeof PROJECT_VIEWS)[number]
 
 export type ProjectsQuery = {
   view: ProjectsView
-  theme: ProjectTheme | null
+  theme: ProjectsFilter | null
 }
 
 type SearchParams = Record<string, string | string[] | undefined>
@@ -21,12 +23,14 @@ export const parseProjectsQuery = (params: SearchParams): ProjectsQuery => ({
   theme: pick(params.tema, PROJECT_THEMES),
 })
 
-export type PositionedProject = {
-  project: ProjectEntry
-  position: number
-}
+export const filterProjects = <T extends { readonly theme: ProjectTheme }>(
+  items: readonly T[],
+  theme: ProjectsFilter | null,
+): T[] => items.filter((item) => theme === null || item.theme === theme)
 
-export const filterProjects = (theme: ProjectTheme | null): PositionedProject[] =>
-  projects
-    .map((project, index) => ({ project, position: index + 1 }))
-    .filter(({ project }) => theme === null || project.theme === theme)
+export const pickFeatured = <T extends { readonly kind: ProjectKind; readonly featured: boolean }>(
+  items: readonly T[],
+): T | undefined => {
+  const cases = items.filter((item) => item.kind === 'case')
+  return cases.find((item) => item.featured) ?? cases[0]
+}

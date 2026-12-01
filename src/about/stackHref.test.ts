@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { getProjects } from '../content/projects'
 import { STACK } from '../content/stack'
 import { getStackUsage } from '../content/usage'
-import type { ProjectTheme } from '../projects/projects'
-import { filterProjects, PROJECT_THEMES } from '../projects/projectsQuery'
+import { filterProjects, PROJECT_THEMES, type ProjectsFilter } from '../projects/projectsQuery'
 import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {
@@ -16,8 +16,8 @@ describe('link de cada item da stack', () => {
     expect(stackHref('pt', 'github-actions')).toBe('/pt/projetos?tema=infra')
   })
 
-  it('projeto que não é estudo de caso leva à lista filtrada pelo tema dele', () => {
-    expect(stackHref('pt', 'rust')).toBe('/pt/projetos?tema=open-source')
+  it('item só do projeto open source leva à lista inteira, porque Projetos não tem esse filtro', () => {
+    expect(stackHref('pt', 'rust')).toBe('/pt/projetos')
   })
 
   it('com projetos de temas diferentes, leva à lista inteira', () => {
@@ -39,7 +39,9 @@ describe('link de cada item da stack', () => {
       expect(url.pathname).toBe('/pt/projetos')
       const theme = url.searchParams.get('tema')
       if (theme !== null) expect(PROJECT_THEMES).toContain(theme)
-      return filterProjects(theme as ProjectTheme | null).map(({ project }) => project.slug)
+      return filterProjects(getProjects('pt'), theme as ProjectsFilter | null).map(
+        (project) => project.slug,
+      )
     }
     for (const item of STACK) {
       const destination = shown(stackHref('pt', item.id))
