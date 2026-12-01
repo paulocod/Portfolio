@@ -14,9 +14,12 @@ const ProjectRow = ({ project }: Props) => {
   const locale = useLocale()
   const titleId = `project-row-${project.slug}-title`
   const newTabId = `project-row-${project.slug}-newtab`
+  const metaId = `project-row-${project.slug}-meta`
+  const tagsId = `project-row-${project.slug}-tags`
+  const describedBy = `${metaId} ${tagsId}`
   const body = (
     <>
-      <span className="project-row__meta">
+      <span id={metaId} className="project-row__meta">
         <span className="project-row__year">{project.year}</span>
         <span className="project-row__sep" aria-hidden="true">
           {' · '}
@@ -26,7 +29,9 @@ const ProjectRow = ({ project }: Props) => {
       <h2 id={titleId} className="project-row__title">
         {project.title}
       </h2>
-      <span className="project-row__tags">{project.tags.join(' · ')}</span>
+      <span id={tagsId} className="project-row__tags">
+        {project.tags.join(' · ')}
+      </span>
       <span className="project-row__arrow" aria-hidden="true">
         ↗
       </span>
@@ -42,6 +47,7 @@ const ProjectRow = ({ project }: Props) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-labelledby={`${titleId} ${newTabId}`}
+          aria-describedby={describedBy}
         >
           {body}
           <span id={newTabId} className="visually-hidden">
@@ -54,6 +60,7 @@ const ProjectRow = ({ project }: Props) => {
           href={localizedHref(locale, `/projetos/${project.slug}`)}
           prefetch={false}
           aria-labelledby={titleId}
+          aria-describedby={describedBy}
         >
           {body}
         </Link>

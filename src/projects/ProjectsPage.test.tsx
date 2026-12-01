@@ -337,6 +337,21 @@ describe('vista em lista', () => {
     )
   })
 
+  it('ano, tipo e etiquetas descrevem o link de cada linha', () => {
+    for (const row of anchors(list)) {
+      const slug = /aria-labelledby="project-row-([a-z-]+)-title/.exec(row.attributes)?.[1]
+      expect(row.attributes).toContain(
+        `aria-describedby="project-row-${slug}-meta project-row-${slug}-tags"`,
+      )
+    }
+    expect(list).toMatch(
+      /<span id="project-row-plataforma-de-servicos-meta" class="project-row__meta">/,
+    )
+    expect(list).toMatch(
+      /<span id="project-row-plataforma-de-servicos-tags" class="project-row__tags">TypeScript · Eventos · Postgres<\/span>/,
+    )
+  })
+
   it('o open source abre em nova aba e avisa', () => {
     const open = anchors(list).find((item) => item.href.startsWith('https://'))
     expect(open?.attributes).toContain('target="_blank"')
