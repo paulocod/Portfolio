@@ -185,10 +185,6 @@
   margin-inline: 0;
 }
 
-.about-content > section {
-  scroll-margin-top: var(--space-8);
-}
-
 .about-nav {
   position: sticky;
   top: 0;
@@ -749,5 +745,11 @@
 @media (pointer: coarse) {
   .about-stack__link {
     min-height: 44px;
+  }
+}
+
+@media (max-width: 1365px) {
+  html:has(.about-nav) {
+    scroll-padding-top: var(--space-8);
   }
 }

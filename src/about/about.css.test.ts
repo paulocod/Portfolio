@@ -319,3 +319,13 @@ describe('índice e seletor de seção', () => {
       expect(bodyOf(selector, DESKTOP), selector).toBe('')
   })
 })
+
+describe('foco e âncora abaixo da faixa fixa', () => {
+  it('abaixo de 1366 px a página da Sobre reserva no topo a altura da faixa, para nada focado ficar atrás dela', () => {
+    expect(bodyOf('html:has(.about-nav)', '@media (max-width: 1365px)')).toContain(
+      'scroll-padding-top: var(--space-8)',
+    )
+    expect(bodyOf('html:has(.about-nav)')).toBe('')
+    expect(bodyOf('.about-content > section')).toBe('')
+  })
+})
