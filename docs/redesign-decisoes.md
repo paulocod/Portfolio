@@ -125,3 +125,12 @@ Os `--iso-*` passam para os valores do desenho como ponto de partida, com um aju
 ## Testes que acompanham
 
 Devem precisar de ajuste na #116 (hipótese pelo nome, não lidos): `colorTokens.test.ts`, `contrast.test.ts`, `isoTokens.test.ts`, `scaleTokens.test.ts`, `typographyTokens.test.ts` e `noLiterals.test.ts`. A auditoria de `docs/acessibilidade-wcag-2-2-aa.md` é refeita com as cores novas.
+
+## Contato sem formulário (#129)
+
+O artboard de Contato (Contato e ContatoM) tem um formulário "Escreva aqui" com nome, e-mail, assunto, mensagem e "Enviar". O site não tem backend de envio, então a #129 não pede formulário. No lugar dele fica uma ficha de contato com o mesmo cartão do desenho (borda de 2 px em `--rule` e sombra dura laranja de 10 px no desktop e 6 px no celular): o título "Escreva aqui", o e-mail em destaque como link `mailto:`, o botão "Copiar e-mail" e o prazo de resposta. O fundo do cartão é `--surface`; o `#121415` do desenho só existe em `--iso-platform-right`, que é da cena.
+
+- As linhas de canais saem de `src/contact/channels.ts`; canal sem endereço não vira linha (`withData`). Os placeholders do desenho (`[seu@email]`, `[rede]: @[usuário]`) não entram.
+- "Copiar e-mail" é o único componente de cliente da página (`CopyEmail.tsx`). Sem JavaScript ele não aparece: `.contact-copy` só ganha `display: block` com a classe `js` que o script de boot põe no `html` antes da pintura, então não há salto de layout. O e-mail continua legível e clicável pelo `mailto:`.
+- Depois do clique, o botão mostra "Copiado ✓" por 2 s e um `<output aria-live="polite">` escondido anuncia "E-mail copiado.". Se a Clipboard API falhar ou não existir, o e-mail fica selecionado na ficha, o botão mostra "E-mail selecionado" e a região anuncia que dá para copiar com a seleção. Clique repetido reinicia os 2 s; desmontar limpa o timer (`copyFeedback.ts`).
+- O rótulo "Ficha de contato" só aparece no desktop, como no desenho.
