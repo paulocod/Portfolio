@@ -170,6 +170,12 @@ describe('cargo com imagem', () => {
 })
 
 describe('mensagens', () => {
+  it('não sobram chaves da página antiga', () => {
+    for (const messages of [pt, en])
+      for (const key of ['ResumePt', 'ResumeEn', 'Results', 'Jobs', 'ResumeLabel'])
+        expect(Object.keys(messages.Experience)).not.toContain(key)
+  })
+
   it('pt e en têm as mesmas chaves', () => {
     const shape = (value: unknown): unknown =>
       Array.isArray(value)
