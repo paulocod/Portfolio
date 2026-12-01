@@ -5,7 +5,7 @@ Decisão da #140. Os textos ficam em um arquivo por namespace e por idioma, para
 ## Onde ficam
 
 - `src/messages/en/<Namespace>.json` e `src/messages/pt/<Namespace>.json`. O nome do arquivo é o namespace usado em `useTranslations` e `getTranslations` (por exemplo, `Home.json` vira `Home`).
-- `src/messages/index.ts` junta os arquivos em um objeto por idioma (`en`, `pt`) e exporta `messages` e o tipo `Messages`, tirado do inglês. O português é tipado com `Messages`, então uma chave que falte em um idioma quebra o typecheck.
+- `src/messages/index.ts` junta os arquivos em um objeto por idioma (`en`, `pt`) e exporta `messages` e o tipo `Messages`, tirado do inglês. O português é tipado com `Messages`, então uma chave que falte no português quebra o typecheck. A paridade completa entre os idiomas é garantida pelo teste em `src/messages/messages.test.ts`.
 - `src/i18n/request.ts` e `src/i18n/titles.ts` leem só esse objeto. Nenhum código nem teste importa um JSON de idioma direto: testes usam `import { en, pt } from '../messages'`.
 
 ## Página nova
