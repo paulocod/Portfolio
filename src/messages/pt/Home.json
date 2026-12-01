@@ -35,46 +35,20 @@
   "ContactNote": "resposta em até 2 dias úteis",
   "Trajectory": {
     "Title": "Trajetória",
-    "Eyebrow": "04 — Experiência ·",
-    "All": "Ver experiência",
-    "Now": "até hoje",
-    "Stops": [
-      {
-        "year": "[AAAA]",
-        "role": "[CARGO]",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Engenheiro de software",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Engenheiro de software sênior",
-        "place": "[EMPRESA]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Tech lead",
-        "place": "[EMPRESA ATUAL]",
-        "current": true
-      }
-    ]
+    "Eyebrow": "04 — Experiência",
+    "All": "Ver detalhes",
+    "Now": "hoje"
   },
   "Featured": {
     "TitleA": "Projetos em",
     "TitleB": "destaque",
-    "Eyebrow": "03 — Projetos ·",
+    "Eyebrow": "03 — Projetos",
     "All": "Ver todos",
     "Label": "Em destaque"
   },
   "Posts": {
     "Title": "Posts recentes",
-    "Eyebrow": "05 — Journal ·",
+    "Eyebrow": "05 — Journal",
     "All": "Ver todos",
     "Read": "Ler",
     "Empty": "Ainda não há posts publicados."

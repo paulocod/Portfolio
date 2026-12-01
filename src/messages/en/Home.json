@@ -35,46 +35,20 @@
   "ContactNote": "reply within 2 business days",
   "Trajectory": {
     "Title": "Path",
-    "Eyebrow": "04 — Experience ·",
-    "All": "See experience",
-    "Now": "to date",
-    "Stops": [
-      {
-        "year": "[AAAA]",
-        "role": "[ROLE]",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Software engineer",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Senior software engineer",
-        "place": "[COMPANY]",
-        "current": false
-      },
-      {
-        "year": "[AAAA]",
-        "role": "Tech lead",
-        "place": "[CURRENT COMPANY]",
-        "current": true
-      }
-    ]
+    "Eyebrow": "04 — Experience",
+    "All": "See details",
+    "Now": "now"
   },
   "Featured": {
     "TitleA": "Featured",
     "TitleB": "projects",
-    "Eyebrow": "03 — Projects ·",
+    "Eyebrow": "03 — Projects",
     "All": "See all",
     "Label": "Featured"
   },
   "Posts": {
     "Title": "Recent posts",
-    "Eyebrow": "05 — Journal ·",
+    "Eyebrow": "05 — Journal",
     "All": "See all",
     "Read": "Read",
     "Empty": "No posts published yet."

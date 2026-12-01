@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { getRoles } from '../content/roles'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
@@ -17,8 +18,13 @@ const render = (locale: 'en' | 'pt') =>
 const stops = (html: string) =>
   [...html.matchAll(/<li class="(trajectory__stop[^"]*)">([\s\S]*?)<\/li>/g)].map((match) => ({
     className: match[1],
-    text: visibleText(match[2].replace(/></g, '> <')),
+    html: match[2],
   }))
+
+const field = (html: string, name: string) =>
+  visibleText(
+    new RegExp(`<span class="trajectory__${name}">([\\s\\S]*?)</span>`).exec(html)?.[1] ?? '',
+  )
 
 describe('trajetória na Home', () => {
   const html = render('pt')
@@ -30,54 +36,113 @@ describe('trajetória na Home', () => {
     expect(html).toMatch(/<h2 id="trajectory-title"[^>]*>Trajetória<\/h2>/)
   })
 
-  it('tem quatro paradas em lista ordenada, da mais antiga à atual', () => {
-    expect(html).toContain('<ol class="trajectory__list">')
+  it('as quatro paradas vêm do modelo de conteúdo, na ordem dos cargos, com a atual primeiro', () => {
+    const roles = getRoles('pt').slice(0, 4)
     const list = stops(html)
     expect(list).toHaveLength(4)
-    expect(list.map((stop) => stop.className.includes('trajectory__stop--current'))).toEqual([
-      false,
-      false,
-      false,
-      true,
-    ])
-    expect(list[3].text).toBe('[AAAA] · até hoje Tech lead [EMPRESA ATUAL]')
+    list.forEach((stop, index) => {
+      const role = roles[index]
+      expect(field(stop.html, 'company')).toBe(role.company)
+      expect(field(stop.html, 'role')).toBe(role.shortTitle)
+      expect(field(stop.html, 'headline')).toBe(role.headline)
+      expect(stop.className.includes('trajectory__stop--current')).toBe(role.current)
+    })
+    expect(field(list[0].html, 'when')).toBe(`${roles[0].start} — hoje`)
+    expect(field(list[1].html, 'when')).toBe(`${roles[1].start} — ${roles[1].end}`)
   })
 
-  it('o ponto de cada parada é decorativo', () => {
+  it('em inglês, os cargos e o "hoje" vêm traduzidos', () => {
+    const roles = getRoles('en')
+    const list = stops(render('en'))
+    expect(field(list[0].html, 'company')).toBe(roles[0].company)
+    expect(field(list[0].html, 'when')).toBe(`${roles[0].start} — now`)
+  })
+
+  it('a linha e o preenchimento são decorativos e cada parada tem um ponto decorativo', () => {
+    expect(html).toContain(
+      '<span class="trajectory__line trajectory__rail" aria-hidden="true"></span>',
+    )
+    expect(html).toContain(
+      '<span class="trajectory__line trajectory__fill" aria-hidden="true"></span>',
+    )
     expect(html.match(/<span class="trajectory__dot" aria-hidden="true"><\/span>/g)).toHaveLength(4)
   })
 
-  it('a etiqueta leva o número da página de experiência e o japonês marcado com o idioma', () => {
-    expect(html).toMatch(/04 — Experiência ·(<!-- -->)? <span lang="ja">経歴<\/span>/)
+  it('a etiqueta leva o número da página de experiência', () => {
+    expect(visibleText(/<p class="home-head__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+      '04 — Experiência',
+    )
   })
 
   it('o link leva à página de experiência do idioma', () => {
-    expect(html).toMatch(/<a [^>]*href="\/pt\/experiencia"[^>]*>[\s\S]*?Ver experiência/)
-    const english = render('en')
-    expect(english).toMatch(/<a [^>]*href="\/en\/experiencia"[^>]*>[\s\S]*?See experience/)
-    expect(visibleText(english)).toContain('Path')
+    expect(html).toMatch(/<a [^>]*href="\/pt\/experiencia"[^>]*>[\s\S]*?Ver detalhes/)
+    expect(render('en')).toMatch(/<a [^>]*href="\/en\/experiencia"[^>]*>[\s\S]*?See details/)
+  })
+
+  it('não guarda mais as paradas nas mensagens', () => {
+    expect(JSON.stringify(pt.Home)).not.toContain('Stops')
+    expect(JSON.stringify(en.Home)).not.toContain('Stops')
   })
 })
 
 describe('estilo da trajetória', () => {
   const body = cssBody('src/home/home-trajectory.css')
   const css = readFileSync('src/home/home-trajectory.css', 'utf8')
+  const DESKTOP = '@media (min-width: 1024px)'
 
-  it('uma coluna no celular, duas a partir de 768 e quatro a partir de 1024', () => {
+  it('uma coluna no celular e quatro a partir de 1024', () => {
     expect(body('.trajectory__list')).toContain('grid-template-columns: minmax(0, 1fr)')
-    expect(body('.trajectory__list', '@media (min-width: 768px)')).toContain(
-      'grid-template-columns: repeat(2, minmax(0, 1fr))',
-    )
-    expect(body('.trajectory__list', '@media (min-width: 1024px)')).toContain(
+    expect(body('.trajectory__list', DESKTOP)).toContain(
       'grid-template-columns: repeat(4, minmax(0, 1fr))',
     )
   })
 
-  it('a parada atual tem o ponto laranja; as outras, só o contorno', () => {
-    expect(body('.trajectory__dot')).toMatch(/border:\s*var\(--bw\) solid var\(--text\)/)
-    expect(body('.trajectory__stop--current .trajectory__dot')).toContain(
-      'background: var(--accent)',
+  it('o ponto tem 22 px e o centro dele fica sobre a linha de 2 px', () => {
+    expect(body('.trajectory__track')).toContain('--dot: 22px')
+    const dot = body('.trajectory__dot')
+    expect(dot).toContain('width: var(--dot)')
+    expect(dot).toContain('height: var(--dot)')
+    const rail = body('.trajectory__line')
+    expect(rail).toContain('top: calc(var(--dot) / 2)')
+    expect(rail).toContain('left: calc(var(--dot) / 2 - var(--bw) / 2)')
+    expect(rail).toContain('width: var(--bw)')
+    const wide = body('.trajectory__line', DESKTOP)
+    expect(wide).toContain('top: calc(var(--dot) / 2 - var(--bw) / 2)')
+    expect(wide).toContain('left: calc(var(--dot) / 2)')
+    expect(wide).toContain('height: var(--bw)')
+  })
+
+  it('a linha para no centro do último ponto', () => {
+    expect(body('.trajectory__stop:last-child::after')).toContain('background: var(--bg)')
+  })
+
+  it('a parada atual tem o ponto laranja cheio com anel; as outras são vazadas', () => {
+    expect(body('.trajectory__dot')).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
+    expect(body('.trajectory__dot')).toContain('background: var(--bg)')
+    const current = body('.trajectory__stop--current .trajectory__dot')
+    expect(current).toContain('border-color: var(--accent)')
+    expect(current).toContain('background: var(--accent)')
+    expect(current).toMatch(/box-shadow:\s*0 0 0 4px var\(--bg\),\s*0 0 0 6px var\(--accent\)/)
+  })
+
+  it('o preenchimento laranja some em 75% e cresce em 1800 ms a partir do primeiro ponto', () => {
+    const fill = body('.trajectory__fill')
+    expect(fill).toContain('linear-gradient(180deg, var(--accent) 0%, var(--accent-clear) 75%)')
+    expect(fill).toContain(
+      'animation: trajectory-fill-y 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both',
     )
+    const wide = body('.trajectory__fill', DESKTOP)
+    expect(wide).toContain('linear-gradient(90deg, var(--accent) 0%, var(--accent-clear) 75%)')
+    expect(wide).toContain('animation-name: trajectory-fill-x')
+    expect(css).toMatch(/@keyframes trajectory-fill-x\s*\{\s*from\s*\{\s*transform:\s*scaleX\(0\)/)
+    expect(css).toMatch(/@keyframes trajectory-fill-y\s*\{\s*from\s*\{\s*transform:\s*scaleY\(0\)/)
+  })
+
+  it('para com reduzir movimento do sistema e com a pausa do site', () => {
+    expect(body('.trajectory__fill', '@media (prefers-reduced-motion: reduce)')).toContain(
+      'animation: none',
+    )
+    expect(body('html[data-motion="reduced"] .trajectory__fill')).toContain('animation: none')
   })
 
   it('só usa tokens, com espaço da escala', () => {
@@ -93,11 +158,16 @@ describe('cabeçalho de seção da Home', () => {
   it('título em display, maiúsculas, e no desktop o título à esquerda e a etiqueta à direita', () => {
     const title = body('.home-head__title')
     expect(title).toContain('font-family: var(--font-display)')
-    expect(title).toContain('font-size: min(var(--fs-display-l), 6rem)')
+    expect(title).toContain('font-size: var(--fs-h1)')
     expect(title).toContain('text-transform: uppercase')
     const wide = body('.home-head', '@media (min-width: 1024px)')
     expect(wide).toContain('flex-direction: row')
     expect(wide).toContain('justify-content: space-between')
+  })
+
+  it('no celular a etiqueta e o link do cabeçalho ficam escondidos, como no design', () => {
+    expect(body('.home-head__aside')).toContain('display: none')
+    expect(body('.home-head__aside', '@media (min-width: 1024px)')).toContain('display: flex')
   })
 
   it('o link tem 44 px de alvo e o sublinhado laranja', () => {

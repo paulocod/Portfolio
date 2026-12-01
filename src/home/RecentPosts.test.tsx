@@ -25,7 +25,7 @@ describe('posts recentes', () => {
     expect(html).toMatch(/<h2 id="posts-title"[^>]*>Posts recentes<\/h2>/)
     expect(html).toMatch(/<span lang="ja">記事<\/span>/)
     for (const messages of [pt, en]) {
-      expect(messages.Home.Posts.Eyebrow).toBe('05 — Journal ·')
+      expect(messages.Home.Posts.Eyebrow).toBe('05 — Journal')
       expect(messages.Home.Posts.Eyebrow).not.toMatch(/Lab/)
     }
   })

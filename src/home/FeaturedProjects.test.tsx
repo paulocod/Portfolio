@@ -27,12 +27,12 @@ describe('projetos em destaque', () => {
   const html = render('pt')
   const links = anchors(html)
 
-  it('é uma seção nomeada pelo h2, com a etiqueta 作品 marcada como japonês', () => {
+  it('é uma seção nomeada pelo h2, com a etiqueta da página de projetos', () => {
     expect(html).toMatch(
       /^<section class="home-section featured" aria-labelledby="featured-title">/,
     )
     expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Projetos em destaque')
-    expect(html).toMatch(/<span lang="ja">作品<\/span>/)
+    expect(html).toContain('<p class="home-head__eyebrow">03 — Projetos</p>')
   })
 
   it('um projeto em destaque, com resumo e etiquetas, que leva ao caso', () => {

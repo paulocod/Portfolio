@@ -50,7 +50,6 @@ const FeaturedProjects = () => {
             </>
           }
           eyebrow={t('Featured.Eyebrow')}
-          jp="作品"
           href={localizedHref(locale, '/projetos')}
           linkLabel={t('Featured.All')}
         />
