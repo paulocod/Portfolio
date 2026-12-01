@@ -6,16 +6,17 @@ A troca dos estilos soltos de cada página por estes componentes é feita na iss
 
 ## Componentes
 
-| Componente    | Import             | Elemento                                      | Props principais                                                                      |
-| ------------- | ------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `Button`      | `@/ui/Button`      | `button`                                      | `variant` (`primary`, padrão, ou `secondary`), `type`, `disabled`                     |
-| `FilterChip`  | `@/ui/FilterChip`  | `button` com `aria-pressed`                   | `pressed`, `onClick`, `disabled`                                                      |
-| `Tag`         | `@/ui/Tag`         | `span`                                        | `children`                                                                            |
-| `ViewToggle`  | `@/ui/ViewToggle`  | `fieldset` com dois `button` e `aria-pressed` | `value` (`grid` ou `list`), `onChange`, `label`, `gridLabel`, `listLabel`, `disabled` |
-| `SearchField` | `@/ui/SearchField` | `label` + `input type="search"`               | `label`, `hideLabel`, `id`, e os atributos de `input`                                 |
-| `IconButton`  | `@/ui/IconButton`  | `button` com `aria-label`                     | `label`, `icon`, `onClick`, `disabled`                                                |
+| Componente    | Import             | Elemento                                          | Props principais                                                                      |
+| ------------- | ------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Button`      | `@/ui/Button`      | `button`                                          | `variant` (`primary`, padrão, ou `secondary`), `type`, `disabled`                     |
+| `ButtonLink`  | `@/ui/ButtonLink`  | `Link` do Next; desabilitado, `button` sem `href` | `href`, `variant`, `disabled`, `className`                                            |
+| `FilterChip`  | `@/ui/FilterChip`  | `button` com `aria-pressed`                       | `pressed`, `onClick`, `disabled`                                                      |
+| `Tag`         | `@/ui/Tag`         | `span`                                            | `children`                                                                            |
+| `ViewToggle`  | `@/ui/ViewToggle`  | `fieldset` com dois `button` e `aria-pressed`     | `value` (`grid` ou `list`), `onChange`, `label`, `gridLabel`, `listLabel`, `disabled` |
+| `SearchField` | `@/ui/SearchField` | `label` + `input type="search"`                   | `label`, `hideLabel`, `id`, e os atributos de `input`                                 |
+| `IconButton`  | `@/ui/IconButton`  | `button` com `aria-label`                         | `label`, `icon`, `onClick`, `disabled`                                                |
 
-Link com cara de botão: `buttonClassName(variant)`, exportado de `@/ui/Button`, dá a classe para um `Link`. Para o link desabilitado, use `aria-disabled="true"`.
+Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Button` com `disabled` e sem `href`, então clique e Enter não navegam e o controle sai da ordem de tabulação. Não use `aria-disabled` num `Link` com `href`: o link continua navegando. `buttonClassName(variant)`, exportado de `@/ui/Button`, fica para o `ButtonLink` e para casos sem estado desabilitado.
 
 `FilterChip`, `ViewToggle` e `IconButton` recebem função por prop, então quem os usa é um componente cliente. `Tag`, `Button` sem `onClick` e `SearchField` sem `onChange` funcionam também no servidor. Os ícones vêm de `@phosphor-icons/react/ssr`, que roda nos dois lados.
 
