@@ -103,7 +103,9 @@ describe('botão e selo', () => {
     expect(html.match(/class="magnetic"/g)).toHaveLength(1)
   })
 
-  it('o selo de status traz o texto e o ponto decorativo', () => {
+  it('o selo de status traz o texto da página de Contato, sem cópia na Home, e o ponto decorativo', () => {
+    expect(pt.Home).not.toHaveProperty('HeroStatus')
+    expect(en.Home).not.toHaveProperty('HeroStatus')
     expect(textOf(html, /<p class="hero__status"[\s\S]*?<\/p>/)).toBe(
       'Aberto a conversas · resposta em até 2 dias úteis',
     )

@@ -10,6 +10,7 @@ import HomeMarquee from './HomeMarquee'
 
 const Hero = () => {
   const t = useTranslations('Home')
+  const contact = useTranslations('Contact')
   const locale = useLocale()
 
   return (
@@ -53,7 +54,7 @@ const Hero = () => {
             </div>
             <p className="hero__status">
               <span className="hero__status-dot" aria-hidden="true" />
-              {t('HeroStatus')}
+              {contact('Status')}
             </p>
           </div>
           <div className="hero__scene">
