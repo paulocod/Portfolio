@@ -8,10 +8,6 @@
   "HeroStatus": "Open to conversations · reply within 2 business days",
   "MarqueeWords": [
     {
-      "text": "Backend",
-      "outline": false
-    },
-    {
       "text": "Services",
       "outline": false
     },
@@ -20,12 +16,16 @@
       "outline": true
     },
     {
-      "text": "Devices",
+      "text": "Backend",
       "outline": false
     },
     {
       "text": "IoT",
       "outline": true
+    },
+    {
+      "text": "Leadership",
+      "outline": false
     }
   ],
   "ContactEyebrow": "06 — Contact ·",

@@ -31,12 +31,13 @@ describe('faixa de palavras', () => {
     expect(html).toMatch(/^<div class="home-marquee" aria-hidden="true">/)
   })
 
-  it('traz as áreas separadas por ×, com Nuvem e IoT só no contorno', () => {
+  it('traz as áreas separadas por ✕, com Nuvem e IoT só no contorno', () => {
     const outlined = [...html.matchAll(/<span class="home-marquee__outline">([^<]*)<\/span>/g)].map(
       (match) => match[1],
     )
     expect(outlined).toEqual(['Nuvem', 'IoT', 'Nuvem', 'IoT'])
-    expect(copies(html)[0]).toBe('Backend × Serviços × Nuvem × Dispositivos × IoT ×')
+    expect(copies(html)[0]).toBe('Serviços ✕ Nuvem ✕ Backend ✕ IoT ✕ Liderança ✕')
+    expect(html.match(/<span class="home-marquee__cross">✕<\/span>/g)).toHaveLength(10)
   })
 
   it('repete o texto uma vez, para a rolagem emendar sem vão', () => {
@@ -51,22 +52,31 @@ describe('faixa de palavras', () => {
       ...english.matchAll(/<span class="home-marquee__outline">([^<]*)<\/span>/g),
     ].map((match) => match[1])
     expect(outlined).toEqual(['Cloud', 'IoT', 'Cloud', 'IoT'])
+    expect(copies(english)[0]).toBe('Services ✕ Cloud ✕ Backend ✕ IoT ✕ Leadership ✕')
   })
 })
 
 describe('estilo da faixa', () => {
-  it('pinta o fundo e o texto do tema, com borda de baixo e sem quebrar linha', () => {
+  it('pinta o fundo elevado e o texto do tema, com borda de baixo e sem quebrar linha', () => {
     const band = body('.home-marquee')
-    expect(band).toContain('background: var(--bg)')
+    expect(band).toContain('background: var(--elevated)')
     expect(band).toContain('color: var(--text)')
     expect(band).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
     expect(band).toContain('overflow: hidden')
     expect(band).toContain('white-space: nowrap')
   })
 
-  it('a altura vai de 96 a 160 px pela escala de espaço', () => {
-    expect(body('.home-marquee')).toContain('height: var(--space-8)')
-    expect(body('.home-marquee', '@media (min-width: 1024px)')).toContain('height: var(--space-10)')
+  it('a altura vai de 64 a 96 px pela escala de espaço', () => {
+    expect(body('.home-marquee')).toContain('height: var(--space-7)')
+    expect(body('.home-marquee', '@media (min-width: 1024px)')).toContain('height: var(--space-8)')
+  })
+
+  it('as palavras ficam separadas por espaço da escala e o contorno tem 2 px', () => {
+    expect(body('.home-marquee__text')).toContain('gap: var(--space-4)')
+    expect(body('.home-marquee__text', '@media (min-width: 1024px)')).toContain(
+      'gap: var(--space-5)',
+    )
+    expect(body('.home-marquee__outline')).toContain('-webkit-text-stroke: var(--bw) var(--text)')
   })
 
   it('o contorno é transparente com traço na cor do texto, e o × usa o laranja legível', () => {
