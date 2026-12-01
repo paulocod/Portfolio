@@ -58,3 +58,15 @@ Acessibilidade: axe-core 4.10.2 com as regras `wcag2a`, `wcag2aa`, `wcag21a`, `w
 
 - Um `notFound()` chamado dentro de uma página que existe (por exemplo, o slug de um projeto removido depois da checagem do proxy) ainda cai no casco de erro. O proxy checa os slugs antes, então isso só acontece se a lista e a página divergirem.
 - O proxy agora roda em toda rota de página, não só na raiz e nas com idioma. O custo medido ficou dentro do ruído das outras páginas.
+
+## A página (#130)
+
+Conforme os artboards `Erro404` e `Erro404M` do design vigente.
+
+- O "404" é da Rubik Glitch, texto plano, sem extrusão: 150 px no mobile e `min(22.5rem, 25vw)` a partir de 1024 px (360 px em 1440). A fonte é declarada em `src/notfound/rubik.ts` pelo `next/font/google`, que a hospeda no próprio site, com `preload: false` e `display: 'swap'`. Só `src/app/[locale]/nao-encontrada/page.tsx` importa esse arquivo; `src/notfound/fontScope.test.ts` falha se outra rota ou um layout passar a importar a fonte, se outro CSS ler `--font-rubik-glitch` ou se surgir URL do Google Fonts.
+- O título é texto ("Essa página saiu do mapa."), no `h1`.
+- O círculo laranja e o wireframe ficam juntos em `.notfound__orbit`. A partir de 1024 px a órbita chega a 420 px, à direita do texto, e o wireframe dos projetos fica centrado no círculo, com 70% do diâmetro. Ele sai do servidor parado no ângulo fixo, gira no cliente e para com reduzir movimento do sistema ou com a pausa do site. No mobile, como no desenho, só o círculo aparece, saindo pela direita.
+- A etiqueta repete o erro no outro idioma (marcado com `lang`) só a partir de 1024 px; no mobile fica só no idioma da página.
+- Ações: "Ver projetos" é o `ButtonLink` principal de `src/ui`, como no hero da Home; "ou voltar à Home" é o link mono sublinhado pela borda laranja, como o "ou fale comigo" do hero. Ficam lado a lado e quebram linha quando não cabem.
+- A mesma página atende rota inexistente e projeto que não existe (página sem resultado), pelo proxy descrito acima.
+- Cores, fontes e espaços só por token; `notfound.css` saiu da lista de legados do `noLooseSpacing.test.ts`.
