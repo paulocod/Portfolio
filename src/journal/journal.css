@@ -536,9 +536,7 @@ a.journal-hero__channel:focus-visible {
 }
 
 html[data-motion="reduced"] .post-feature__link,
-html[data-motion="reduced"] .post-card__link,
-html[data-motion="paused"] .post-feature__link,
-html[data-motion="paused"] .post-card__link {
+html[data-motion="reduced"] .post-card__link {
   transition: none;
   transform: none;
 }

@@ -33,3 +33,10 @@ describe('partes do post', () => {
     expect(readFileSync('src/home/RecentPosts.tsx', 'utf8')).not.toContain('journal.css')
   })
 })
+
+describe('pausa do site no Journal', () => {
+  it('usa o valor que o site grava, reduced, e nunca paused', () => {
+    expect(journal).not.toContain('data-motion="paused"')
+    expect(journal).toMatch(/html\[data-motion="reduced"\] \.post-card__link/)
+  })
+})

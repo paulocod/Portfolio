@@ -47,8 +47,8 @@ describe('estilo do Journal', () => {
   it('sem movimento no hover com movimento reduzido ou pausado', () => {
     expect(body('.post-feature__link:hover', REDUCED)).toContain('transform: none')
     expect(body('.post-card__link', REDUCED)).toContain('transition: none')
-    for (const mode of ['reduced', 'paused'])
-      expect(body(`html[data-motion="${mode}"] .post-card__link`)).toContain('transform: none')
+    expect(body('html[data-motion="reduced"] .post-card__link')).toContain('transform: none')
+    expect(body('html[data-motion="reduced"] .post-feature__link')).toContain('transform: none')
   })
 
   it('a lista tem divisória estrutural embaixo', () => {
