@@ -616,8 +616,7 @@
   }
 }
 
-html[data-motion="reduced"] .post-video__play,
-html[data-motion="paused"] .post-video__play {
+html[data-motion="reduced"] .post-video__play {
   transition: none;
   transform: none;
 }

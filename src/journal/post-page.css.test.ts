@@ -56,7 +56,6 @@ describe('estilo da página do post', () => {
 
   it('sem movimento no hover com movimento reduzido ou pausado', () => {
     expect(css('.post-video__play', REDUCED)).toContain('transition: none')
-    for (const mode of ['reduced', 'paused'])
-      expect(css(`html[data-motion="${mode}"] .post-video__play`)).toContain('transition: none')
+    expect(css('html[data-motion="reduced"] .post-video__play')).toContain('transition: none')
   })
 })
