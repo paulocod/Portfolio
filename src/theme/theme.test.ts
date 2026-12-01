@@ -10,9 +10,13 @@ import {
   themeBootScript,
 } from './theme'
 
+const darkSystem = {
+  matchMedia: (query: string) => ({ matches: query !== SYSTEM_LIGHT_QUERY }),
+}
+
 const runBootScript = (storage: FakeStorage) => {
   const doc = createFakeDocument()
-  new Function('localStorage', 'document', themeBootScript)(storage, doc)
+  new Function('localStorage', 'document', 'window', themeBootScript)(storage, doc, darkSystem)
   return doc.documentElement.dataset.theme
 }
 
