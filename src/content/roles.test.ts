@@ -6,13 +6,19 @@ import { isStackId } from './stack'
 const [first, second] = routing.locales
 
 describe('modelo de cargo', () => {
-  it('são 4 cargos, a trajetória da Home, do mais recente ao mais antigo', () => {
-    expect(ROLE_CONTENT).toHaveLength(4)
+  it('são os 4 cargos da trajetória da HomeFinal, do atual ao mais antigo', () => {
     expect(ROLE_CONTENT.map((entry) => entry.end === undefined)).toEqual([
       true,
       false,
       false,
       false,
+    ])
+    const roles = getRoles('pt')
+    expect(roles.map((role) => role.shortTitle)).toEqual(['Tech lead', 'Sênior', 'Pleno', 'Júnior'])
+    expect(roles.slice(0, 3).map((role) => role.title)).toEqual([
+      'Tech lead',
+      'Engenheiro sênior',
+      'Engenheiro pleno',
     ])
   })
 
