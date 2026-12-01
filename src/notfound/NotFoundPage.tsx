@@ -4,6 +4,7 @@ import { isLocale, routing } from '../i18n/routing'
 import { pageTitle } from '../i18n/titles'
 import { localizedHref } from '../layout/nav'
 import Wireframe from '../projects/Wireframe'
+import ButtonLink from '../ui/ButtonLink'
 import './notfound.css'
 
 type Props = {
@@ -23,15 +24,21 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
     >
       <title>{pageTitle(titleLocale, { key: 'notFound' })}</title>
       <div className="notfound__dots" aria-hidden="true" />
-      <svg className="notfound__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        <circle cx="100" cy="100" r="96" />
-      </svg>
-      <div className="notfound__wireframe" aria-hidden="true">
-        <Wireframe />
+      <div className="notfound__orbit" aria-hidden="true">
+        <svg className="notfound__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle cx="100" cy="100" r="96" />
+        </svg>
+        <div className="notfound__wireframe">
+          <Wireframe />
+        </div>
       </div>
       <div className="page-container notfound__inner">
         <p className="notfound__eyebrow">
-          {t('Eyebrow')} <span lang={alternate}>{t('EyebrowAlt')}</span>
+          {t('Eyebrow')}
+          <span className="notfound__eyebrow-alt">
+            {' / '}
+            <span lang={alternate}>{t('EyebrowAlt')}</span>
+          </span>
         </p>
         <p className="notfound__numeral" aria-hidden="true">
           {t('Numeral')}
@@ -41,19 +48,11 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
         </h1>
         <p className="notfound__lead">{t('Description')}</p>
         <div className="notfound__actions">
-          <Link
-            className="notfound__button notfound__button--primary"
-            href={`/${locale}`}
-            prefetch={false}
-          >
-            {t('Home')} <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            className="notfound__button notfound__button--secondary"
-            href={localizedHref(locale, '/projetos')}
-            prefetch={false}
-          >
-            {t('Projects')}
+          <ButtonLink href={localizedHref(locale, '/projetos')}>
+            {t('Projects')} <span aria-hidden="true">→</span>
+          </ButtonLink>
+          <Link className="notfound__home" href={`/${locale}`} prefetch={false}>
+            {t('Home')}
           </Link>
         </div>
       </div>

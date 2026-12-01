@@ -1,9 +1,9 @@
 {
-  "Eyebrow": "Error 404 · page not found /",
+  "Eyebrow": "Error 404 · page not found",
   "EyebrowAlt": "página não encontrada",
   "Numeral": "404",
   "Heading": "That page fell off the map.",
   "Description": "The address does not exist or has moved. Go back to the start or see the projects.",
-  "Home": "Back to Home",
+  "Home": "or back to Home",
   "Projects": "See projects"
 }
