@@ -182,8 +182,9 @@ describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
     expect(body).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('o número do item fica colado ao rótulo pelo espaço do texto, como no desenho', () => {
+  it('o número fica separado do rótulo por um passo da escala, porque o espaço do texto colapsa no flex', () => {
     expect(baseOf('.site-nav__number')).not.toMatch(/margin/)
+    expect(baseOf('.site-nav__link')).toContain('gap: var(--space-2)')
   })
 
   it('o seletor de idioma tem respiro da escala em cada link', () => {
