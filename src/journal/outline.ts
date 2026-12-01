@@ -28,16 +28,28 @@ export const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'secao'
 
+const RESERVED_IDS = [
+  'main-content',
+  'menu-principal',
+  'post-title',
+  'post-links-title',
+  'post-links-title-inline',
+]
+
+const freeId = (base: string, used: Set<string>): string => {
+  let id = base
+  for (let suffix = 2; used.has(id); suffix += 1) id = `${base}-${suffix}`
+  used.add(id)
+  return id
+}
+
 export const remarkOutline = (headings: Heading[]) => () => (tree: Node) => {
-  const used = new Map<string, number>()
+  const used = new Set(RESERVED_IDS)
   let figures = 0
   walk(tree, (node) => {
     if (node.type === 'heading' && node.depth === 2) {
       const text = textOf(node).trim()
-      const base = slugify(text)
-      const count = (used.get(base) ?? 0) + 1
-      used.set(base, count)
-      const id = count === 1 ? base : `${base}-${count}`
+      const id = freeId(slugify(text), used)
       node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } }
       headings.push({ id, text })
     }
