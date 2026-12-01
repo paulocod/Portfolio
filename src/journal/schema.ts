@@ -1,3 +1,4 @@
+import { outsideOgCharset } from '../seo/ogCharset'
 import { isAuthor } from './authors'
 import { isSubject } from './subjects'
 
@@ -47,6 +48,18 @@ const text = (file: string, data: Data, field: string, prefix = ''): string => {
   const value = data[field]
   if (typeof value !== 'string' || value.trim() === '')
     return fail(file, `${prefix}${field}`, 'precisa ser um texto não vazio')
+  return value
+}
+
+const ogText = (file: string, data: Data, field: string): string => {
+  const value = text(file, data, field)
+  const outside = outsideOgCharset(value)
+  if (outside.length > 0)
+    return fail(
+      file,
+      field,
+      `tem caracteres fora do alfabeto latino das fontes da imagem de compartilhamento (${outside.join('')}); veja docs/seo-preview.md`,
+    )
   return value
 }
 
@@ -146,8 +159,8 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
     subject: data.subject,
     date: isoDate(file, data.date),
     author: data.author,
-    title: text(file, data, 'title'),
-    summary: text(file, data, 'summary'),
+    title: ogText(file, data, 'title'),
+    summary: ogText(file, data, 'summary'),
     cover: cover(file, data.cover),
     video: parsedVideo,
     links: parsedVideo ? parsedVideo.links : citedLinks(file, data.links, 'links'),

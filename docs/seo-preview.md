@@ -30,3 +30,7 @@ O WhatsApp não tem ferramenta pública de depuração; ele usa a mesma leitura 
 - Sem imagem: abra `<url>/opengraph-image` no navegador; precisa responder PNG de 1200×630.
 - Domínio errado na imagem ou na URL: confira `NEXT_PUBLIC_SITE_URL` no projeto da Vercel e faça um novo deploy.
 - Validação dos dados estruturados: https://search.google.com/test/rich-results com a URL da Home e de um post.
+
+## Título e resumo fora do alfabeto latino
+
+A imagem de compartilhamento usa só as fontes de `src/fonts/og`, cortadas para o alfabeto latino (U+0000–00FF, U+0131, U+0152–0153, U+02C6, U+02DA, U+02DC, U+2000–206F, U+20AC, U+2122, U+2190–2193, U+2212). Para um caractere fora disso, como 記事, o `next/og` buscaria uma fonte na rede durante o build. Por isso o Journal recusa título ou resumo com esses caracteres (`src/journal/schema.ts`, com a lista em `src/seo/ogCharset.ts`). Um post com japonês ou outro alfabeto no título ou no resumo precisa antes de uma fonte local com esses caracteres em `src/fonts/og`, carregada em `src/seo/ogFonts.ts`, e da faixa nova em `ogCharset.ts`.

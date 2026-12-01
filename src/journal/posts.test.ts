@@ -201,3 +201,22 @@ describe('cabeçalho executável', () => {
     expect(scope.__journalJs).toBeUndefined()
   })
 })
+
+describe('texto que a imagem de compartilhamento desenha', () => {
+  const base = { type: 'article', subject: 'infra', author: 'paulo', date: '2026-02-03' }
+
+  it('aceita português, inglês, aspas tipográficas, travessão e reticências', () => {
+    const text = 'Ação, “citação” — ‘resumo’… € ™ naïve ŒUVRE'
+    expect(parseFrontmatter('x.pt.mdx', { ...base, title: text, summary: text }).title).toBe(text)
+  })
+
+  it.each(['title', 'summary'])(
+    'recusa %s com caractere fora das fontes locais da imagem',
+    (field) => {
+      const data = { ...base, title: 'Título', summary: 'Resumo', [field]: 'Filas 記事' }
+      expect(() => parseFrontmatter('x.pt.mdx', data)).toThrow(
+        new RegExp(`x\\.pt\\.mdx.*"${field}".*fora do alfabeto latino.*記事`),
+      )
+    },
+  )
+})
