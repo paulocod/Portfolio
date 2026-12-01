@@ -200,15 +200,17 @@ describe('stack', () => {
     expect(bodyOf('.about-stack__item', '@media (pointer: coarse)')).toContain('min-height: 44px')
   })
 
-  it('o nível é um ponto: cheio para todo dia, metade para produção e vazio para estudando', () => {
+  it('o nível é um ponto em --accent-text, que tem contraste nos dois temas: cheio para todo dia, metade para produção e vazio para estudando', () => {
     expect(bodyOf('.about-stack__dot')).toContain('border-radius: var(--radius-full)')
     expect(css).toMatch(
-      /\.about-stack__item--daily \.about-stack__dot,\s*\.about-stack__level--daily \.about-stack__dot\s*\{[^}]*background: var\(--accent\)/,
+      /\.about-stack__item--daily \.about-stack__dot,\s*\.about-stack__level--daily \.about-stack__dot\s*\{[^}]*background: var\(--accent-text\)/,
     )
     expect(css).toMatch(
-      /--production \.about-stack__dot\s*\{[^}]*linear-gradient\(90deg, var\(--accent\) 50%, transparent 50%\)/,
+      /--production \.about-stack__dot\s*\{[^}]*linear-gradient\(90deg, var\(--accent-text\) 50%, transparent 50%\)/,
     )
     expect(css).toMatch(/--learning \.about-stack__dot\s*\{[^}]*background: transparent/)
+    expect(bodyOf('.about-stack__dot')).toContain('border: var(--bw) solid var(--accent-text)')
+    expect(css).not.toMatch(/about-stack__dot[^{]*\{[^}]*var\(--accent\)/)
   })
 
   it('a frase de que cada item leva aos projetos fica à direita da legenda, só no desktop', () => {

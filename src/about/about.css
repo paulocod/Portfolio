@@ -310,18 +310,18 @@
   box-sizing: border-box;
   width: 12px;
   height: 12px;
-  border: var(--bw) solid var(--accent);
+  border: var(--bw) solid var(--accent-text);
   border-radius: var(--radius-full);
 }
 
 .about-stack__item--daily .about-stack__dot,
 .about-stack__level--daily .about-stack__dot {
-  background: var(--accent);
+  background: var(--accent-text);
 }
 
 .about-stack__item--production .about-stack__dot,
 .about-stack__level--production .about-stack__dot {
-  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  background: linear-gradient(90deg, var(--accent-text) 50%, transparent 50%);
 }
 
 .about-stack__item--learning .about-stack__dot,
