@@ -1,14 +1,13 @@
 import ContactCta from './ContactCta'
 import FeaturedProjects from './FeaturedProjects'
-import HomeMarquee from './HomeMarquee'
-import Specialties from './Specialties'
-import './home-sections.css'
+import RecentPosts from './RecentPosts'
+import Trajectory from './Trajectory'
 
 const HomeSections = () => (
   <>
-    <HomeMarquee />
-    <Specialties />
+    <Trajectory />
     <FeaturedProjects />
+    <RecentPosts />
     <ContactCta />
   </>
 )

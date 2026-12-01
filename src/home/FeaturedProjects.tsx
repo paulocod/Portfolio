@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
-
-type Featured = { code: string; name: string; tags: string }
+import { projects } from '../projects/projects'
+import Tag from '../ui/Tag'
+import { FEATURED_SLUGS, type FeaturedSlug } from './featured'
+import SectionHead from './SectionHead'
+import './home-featured.css'
 
 const ArrowUpRight = () => (
   <svg
@@ -23,34 +26,58 @@ const ArrowUpRight = () => (
 const FeaturedProjects = () => {
   const t = useTranslations('Home')
   const locale = useLocale()
-  const href = localizedHref(locale, '/projetos')
-  const items = t.raw('FeaturedProjects') as Featured[]
+  const project = useTranslations('Projects')
+  const code = project('Code')
+  const items = FEATURED_SLUGS.filter((slug) =>
+    projects.some((entry) => entry.slug === slug && entry.kind === 'case'),
+  ).map((slug: FeaturedSlug) => ({
+    slug,
+    href: localizedHref(locale, `/projetos/${slug}`),
+    name: project(`Items.${slug}.title`),
+    text: project(`Items.${slug}.text`),
+    tags: project.raw(`Items.${slug}.tags`) as string[],
+  }))
+  const [main, ...rest] = items
 
   return (
     <section className="home-section featured" aria-labelledby="featured-title">
       <div className="page-container">
-        <header className="featured__head">
-          <h2 id="featured-title" className="featured__title">
-            <span>{t('FeaturedTitleA')}</span> <span>{t('FeaturedTitleB')}</span>
-          </h2>
-          <div className="featured__aside">
-            <p className="featured__eyebrow">
-              {t('FeaturedEyebrow')} <span lang="ja">作品</span>
-            </p>
-            <Link className="featured__all featured__all--head" href={href} prefetch={false}>
-              <span className="featured__all-text">
-                {t('FeaturedAll')} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          </div>
-        </header>
+        <SectionHead
+          id="featured-title"
+          title={
+            <>
+              <span>{t('Featured.TitleA')}</span> <span>{t('Featured.TitleB')}</span>
+            </>
+          }
+          eyebrow={t('Featured.Eyebrow')}
+          jp="作品"
+          href={localizedHref(locale, '/projetos')}
+          linkLabel={t('Featured.All')}
+        />
+        <Link className="featured__card" href={main.href} prefetch={false}>
+          <span className="featured__label">
+            {t('Featured.Label')} · {code}
+          </span>
+          <span className="featured__card-name">{main.name}</span>
+          <span className="featured__summary">{main.text}</span>
+          <span className="featured__card-foot">
+            <span className="featured__tags-list">
+              {main.tags.map((tag) => (
+                <Tag key={tag}>{tag}</Tag>
+              ))}
+            </span>
+            <span className="featured__arrow">
+              <ArrowUpRight />
+            </span>
+          </span>
+        </Link>
         <ul className="featured__list">
-          {items.map((item) => (
-            <li key={item.name}>
-              <Link className="featured__row" href={href} prefetch={false}>
-                <span className="featured__code">{item.code}</span>
+          {rest.map((item) => (
+            <li key={item.slug}>
+              <Link className="featured__row" href={item.href} prefetch={false}>
+                <span className="featured__code">{code}</span>
                 <span className="featured__name">{item.name}</span>
-                <span className="featured__tags">{item.tags}</span>
+                <span className="featured__tags">{item.tags.join(' · ')}</span>
                 <span className="featured__arrow">
                   <ArrowUpRight />
                 </span>
@@ -58,11 +85,6 @@ const FeaturedProjects = () => {
             </li>
           ))}
         </ul>
-        <Link className="featured__all featured__all--foot" href={href} prefetch={false}>
-          <span className="featured__all-text">
-            {t('FeaturedAll')} <span aria-hidden="true">→</span>
-          </span>
-        </Link>
       </div>
     </section>
   )

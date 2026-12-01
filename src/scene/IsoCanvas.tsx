@@ -40,12 +40,13 @@ export type IsoCanvasProps = {
   intro: boolean
   zoom: number
   sun: number
+  rise: number
   scroll: number
   onAppear: (appear: number) => void
   onStats?: (stats: SceneStats) => void
 }
 
-type LiveProps = { zoom: number; sun: number; scroll: number }
+type LiveProps = { zoom: number; sun: number; rise: number; scroll: number }
 
 const BASE_AZIMUTH = Math.PI / 4
 const BASE_ELEVATION = Math.atan(1 / Math.SQRT2)
@@ -268,7 +269,7 @@ const Contents = ({
     }
     const sun = sunRef.current
     if (sun) {
-      const [x, y] = sunScreen(liveRef.current.sun, progress.rise)
+      const [x, y] = sunScreen(liveRef.current.sun, progress.rise * liveRef.current.rise)
       svgToWorld(x, y, SUN_DEPTH, scratch.position)
       sun.position.copy(scratch.position)
       sun.lookAt(scratch.facing.copy(scratch.position).add(VIEW))
@@ -369,8 +370,8 @@ const OrbitPointer = ({ target }: { target: RefObject<Orbit> }) => {
   return null
 }
 
-const IsoCanvas = ({ plan, intro, zoom, sun, scroll, onAppear, onStats }: IsoCanvasProps) => {
-  const liveRef = useRef<LiveProps>({ zoom, sun, scroll })
+const IsoCanvas = ({ plan, intro, zoom, sun, rise, scroll, onAppear, onStats }: IsoCanvasProps) => {
+  const liveRef = useRef<LiveProps>({ zoom, sun, rise, scroll })
   const orbitTargetRef = useRef<Orbit>({ ...REST })
   const appearRef = useRef(onAppear)
   const statsRef = useRef(onStats)
@@ -383,9 +384,9 @@ const IsoCanvas = ({ plan, intro, zoom, sun, scroll, onAppear, onStats }: IsoCan
   }, [onAppear, onStats])
 
   useEffect(() => {
-    liveRef.current = { zoom, sun, scroll }
+    liveRef.current = { zoom, sun, rise, scroll }
     invalidate()
-  }, [zoom, sun, scroll])
+  }, [zoom, sun, rise, scroll])
 
   const initialDpr = useMemo(() => dprFor(plan, 'high', window.devicePixelRatio), [plan])
 

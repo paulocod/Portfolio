@@ -4,67 +4,78 @@
   "HeroEyebrow": "01 — Home",
   "HeroBody": "I build services, cloud and devices that stay up when traffic doubles, and I explain the decisions calmly.",
   "HeroCtaProjects": "See projects",
-  "HeroCtaContact": "Talk to me",
   "HeroStatus": "Open to conversations",
-  "MarqueeWords": ["Backend", "Services", "Cloud", "Devices"],
-  "SpecialtiesTitle": "What I do",
-  "SpecialtiesMeta": "Specialties · {count}",
-  "Specialties": [
+  "MarqueeWords": [
     {
-      "name": "Backend and APIs",
-      "text": "Services with clear contracts and well-modeled databases.",
-      "tags": ["TypeScript", "Postgres"]
+      "text": "Backend",
+      "outline": false
     },
     {
-      "name": "Distributed architecture",
-      "text": "Boundaries between services, events and contracts built to scale.",
-      "tags": ["Events", "Contracts"]
+      "text": "Services",
+      "outline": false
     },
     {
-      "name": "Cloud and infrastructure",
-      "text": "Infrastructure as code, pipelines and observability.",
-      "tags": ["AWS", "Terraform"]
+      "text": "Cloud",
+      "outline": true
     },
     {
-      "name": "IoT and devices",
-      "text": "From firmware to backend: identity, sync and updates.",
-      "tags": ["Edge", "Firmware"]
+      "text": "Devices",
+      "outline": false
     },
     {
-      "name": "Technical leadership",
-      "text": "Review, planning and mentoring so the team delivers well.",
-      "tags": ["Team", "Process"]
-    }
-  ],
-  "FeaturedTitleA": "Featured",
-  "FeaturedTitleB": "projects",
-  "FeaturedEyebrow": "03 — Projects ·",
-  "FeaturedAll": "See all",
-  "FeaturedProjects": [
-    {
-      "code": "[AAAA]",
-      "name": "Services platform",
-      "tags": "Backend · Events"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Machine network",
-      "tags": "IoT · Cloud"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Payments and billing",
-      "tags": "Backend · Security"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Infrastructure as code",
-      "tags": "AWS · Terraform"
+      "text": "IoT",
+      "outline": true
     }
   ],
   "ContactEyebrow": "06 — Contact ·",
   "ContactTitleA": "Let’s",
   "ContactTitleB": "talk?",
   "ContactCta": "Write",
-  "ContactNote": "reply within 2 business days"
+  "ContactNote": "reply within 2 business days",
+  "Trajectory": {
+    "Title": "Path",
+    "Eyebrow": "04 — Experience ·",
+    "All": "See experience",
+    "Now": "to date",
+    "Stops": [
+      {
+        "year": "[AAAA]",
+        "role": "[ROLE]",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Software engineer",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Senior software engineer",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Tech lead",
+        "place": "[CURRENT COMPANY]",
+        "current": true
+      }
+    ]
+  },
+  "Featured": {
+    "TitleA": "Featured",
+    "TitleB": "projects",
+    "Eyebrow": "03 — Projects ·",
+    "All": "See all",
+    "Label": "Featured"
+  },
+  "Posts": {
+    "Title": "Recent posts",
+    "Eyebrow": "05 — Writing and Lab ·",
+    "All": "See all",
+    "Read": "Read",
+    "Empty": "No posts published yet."
+  }
 }

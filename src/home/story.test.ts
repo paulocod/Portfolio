@@ -4,12 +4,12 @@ import { MAX_ZOOM } from '../scene/view'
 import { createStoryStore, STORY_QUERY, storyAt, storyProgress } from './story'
 
 describe('storyAt', () => {
-  it('começa no hero: zoom 1×, sol na posição de repouso e câmera sem elevação de scroll', () => {
-    expect(storyAt(0)).toEqual({ zoom: 1, sun: DEFAULT_SUN, scroll: 0 })
+  it('começa no hero: zoom 1×, sol alto na posição de repouso e câmera sem elevação de scroll', () => {
+    expect(storyAt(0)).toEqual({ zoom: 1, sun: DEFAULT_SUN, rise: 1, scroll: 0 })
   })
 
-  it('termina no card: zoom de 1,5× e sol no fim do arco', () => {
-    expect(storyAt(1)).toEqual({ zoom: MAX_ZOOM, sun: 1, scroll: 1 })
+  it('termina na faixa de palavras: zoom de 1,5× e sol posto, no fim do arco e na queda inteira', () => {
+    expect(storyAt(1)).toEqual({ zoom: MAX_ZOOM, sun: 1, rise: 0, scroll: 1 })
   })
 
   it('anda de forma linear com o scroll', () => {
@@ -17,6 +17,7 @@ describe('storyAt', () => {
     expect(half.zoom).toBeCloseTo(1.25)
     expect(half.sun).toBeCloseTo((DEFAULT_SUN + 1) / 2)
     expect(half.scroll).toBe(0.5)
+    expect(half.rise).toBe(0.5)
   })
 
   it('não passa dos limites', () => {

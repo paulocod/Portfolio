@@ -1,156 +1,117 @@
+import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import Home from '../app/[locale]/page'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
-import HomeSections from './HomeSections'
+import { cssBody } from '../ui/cssRules'
+import ContactCta from './ContactCta'
 
-const render = (locale: 'en' | 'pt') =>
+const render = (locale: 'en' | 'pt', node = <Home />) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <HomeSections />
+      {node}
     </NextIntlClientProvider>,
   )
 
-const anchors = (html: string) =>
-  [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
-    attributes,
-    href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
-    text: visibleText(content.replace(/></g, '> <')),
-  }))
-
-describe('seções da Home em português', () => {
+describe('ordem da Home', () => {
   const html = render('pt')
 
-  it('tem quatro blocos depois do hero, sem h1: cada seção é nomeada pelo seu h2', () => {
-    expect(html).not.toContain('<h1')
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(3)
-    for (const id of ['specialties-title', 'featured-title']) {
-      expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
-      expect(html).toContain(`id="${id}"`)
-    }
+  it('hero, faixa de palavras, trajetória, projetos, posts e "Vamos conversar?", nessa ordem', () => {
+    const order = [
+      'aria-labelledby="hero-title"',
+      'class="home-marquee"',
+      'aria-labelledby="trajectory-title"',
+      'aria-labelledby="featured-title"',
+      'aria-labelledby="posts-title"',
+      'aria-labelledby="contact-title"',
+    ]
+    const positions = order.map((marker) => html.indexOf(marker))
+    for (const position of positions) expect(position).toBeGreaterThan(-1)
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions)
   })
 
-  it('a faixa de palavras é decorativa para leitores de tela e traz as quatro áreas', () => {
-    const band =
-      /<div class="home-marquee"[^>]*>([\s\S]*?)<\/div><\/div>|<div class="home-marquee"[^>]*>[\s\S]*?<\/div>/.exec(
-        html,
-      )?.[0] ?? ''
-    expect(band).toContain('aria-hidden="true"')
-    expect(visibleText(band)).toBe('Backend × Serviços × Nuvem × Dispositivos ×')
-    expect(band).toContain('<span class="home-marquee__outline">Nuvem</span>')
+  it('um h1 no hero e um h2 por seção, sem "O que eu faço"', () => {
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(4)
+    expect(html).not.toContain('specialt')
+    expect(pt.Home).not.toHaveProperty('Specialties')
+  })
+})
+
+describe('Vamos conversar?', () => {
+  const html = render('pt', <ContactCta />)
+
+  it('um só botão, o principal do componente base, que leva ao contato', () => {
+    const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
+    expect(links).toHaveLength(1)
+    expect(links[0]).toContain('href="/pt/contato"')
+    expect(links[0]).toContain('class="ui-button ui-button--primary contact-cta__button"')
+    expect(visibleText(links[0])).toBe('Escrever →')
   })
 
-  it('lista as cinco especialidades numeradas, com nome, descrição e duas etiquetas', () => {
-    const rows = [...html.matchAll(/<li class="specialty">([\s\S]*?)<\/li>/g)].map((m) => m[1])
-    expect(rows).toHaveLength(5)
-    expect(visibleText(rows[0].replace(/></g, '> <'))).toBe(
-      '01 Backend e APIs Serviços com contratos claros e bancos bem modelados. TypeScript Postgres',
-    )
-    expect(rows.map((row) => /specialty__number">(\d\d)</.exec(row)?.[1])).toEqual([
-      '01',
-      '02',
-      '03',
-      '04',
-      '05',
-    ])
-    for (const row of rows) expect(row.match(/class="specialty__tag"/g)).toHaveLength(2)
-  })
-
-  it('mostra o título, o contador e os quatro projetos de exemplo marcados com [AAAA]', () => {
-    expect(html).toContain('Projetos em')
-    expect(html).toContain('destaque')
-    expect(visibleText(html)).toContain('Especialidades · 5')
-    const rows = anchors(html).filter((item) => item.attributes.includes('class="featured__row"'))
-    expect(rows.map((row) => row.text)).toEqual([
-      '[AAAA] Plataforma de serviços Backend · Eventos',
-      '[AAAA] Rede de máquinas IoT · Nuvem',
-      '[AAAA] Pagamentos e cobrança Backend · Segurança',
-      '[AAAA] Infra como código AWS · Terraform',
-    ])
-  })
-
-  it('as linhas e o "Ver todos" levam à lista de projetos, no idioma da página', () => {
-    const links = anchors(html)
-    const rows = links.filter((item) => item.attributes.includes('class="featured__row"'))
-    for (const row of rows) expect(row.href).toBe('/pt/projetos')
-    const all = links.filter((item) => item.attributes.includes('featured__all'))
-    expect(all).toHaveLength(2)
-    for (const link of all) {
-      expect(link.href).toBe('/pt/projetos')
-      expect(link.text).toBe('Ver todos →')
-    }
-    expect(all[0].attributes).toContain('featured__all--head')
-    expect(all[1].attributes).toContain('featured__all--foot')
-  })
-
-  it('o bloco de contato tem um só botão, que leva ao contato, e o e-mail como texto', () => {
-    const buttons = anchors(html).filter((item) => item.attributes.includes('contact-cta__button'))
-    expect(buttons).toHaveLength(1)
-    expect(buttons[0].href).toBe('/pt/contato')
-    expect(buttons[0].text).toBe('Escrever →')
-    expect(visibleText(html)).toContain('resposta em até 2 dias úteis')
-    expect(visibleText(html)).toContain('06 — Contato · 連絡')
-    expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
-    expect(html).toMatch(/<span lang="ja">作品<\/span>/)
-  })
-
-  it('as setas dos botões e das linhas são decorativas', () => {
-    expect(html.match(/<svg[^>]*aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(4)
-  })
-
-  it('o conteúdo de exemplo está marcado com [AAAA] nas quatro linhas', () => {
-    expect(html.match(/\[AAAA\]/g)).toHaveLength(4)
-  })
-
-  it('o e-mail aparece uma vez, como texto na nota, sem virar link', () => {
-    expect(html.match(/paulo\.campos\.dev@gmail\.com/g)).toHaveLength(1)
+  it('o e-mail aparece como texto, a etiqueta 連絡 marcada e o sol decorativo', () => {
     expect(html).not.toContain('mailto:')
+    expect(visibleText(html)).toContain('resposta em até 2 dias úteis')
+    expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
+    expect(html).toMatch(/<svg class="contact-cta__sun"[^>]*aria-hidden="true"/)
   })
 
-  it('o sol do contato é filho direto do bloco, antes do contêiner', () => {
-    expect(html).toMatch(
-      /<section class="contact-cta"[^>]*><svg class="contact-cta__sun"[^>]*>[\s\S]*?<\/svg><div class="page-container contact-cta__inner">/,
-    )
-  })
-
-  it('o contador de especialidades segue o tamanho da lista', () => {
-    expect(visibleText(html)).toContain('Especialidades · 5')
-    const three = { ...pt, Home: { ...pt.Home, Specialties: pt.Home.Specialties.slice(0, 3) } }
-    const short = renderToString(
-      <NextIntlClientProvider locale="pt" messages={three}>
-        <HomeSections />
-      </NextIntlClientProvider>,
-    )
-    expect(visibleText(short)).toContain('Especialidades · 3')
+  it('em inglês leva a /en/contato', () => {
+    expect(render('en', <ContactCta />)).toContain('href="/en/contato"')
   })
 })
 
-describe('seções da Home em inglês', () => {
-  const html = render('en')
+describe('estilo do "Vamos conversar?"', () => {
+  const PATH = 'src/home/home-contact.css'
+  const body = cssBody(PATH)
+  const css = readFileSync(PATH, 'utf8')
 
-  it('traduz textos e usa rotas em /en', () => {
-    const text = visibleText(html)
-    expect(text).toContain('What I do')
-    expect(text).toContain('Featured projects')
-    expect(text).toContain('Let’s talk?')
-    for (const item of anchors(html)) expect(item.href).toMatch(/^\/en\//)
+  it('é um bloco invertido, com o texto secundário misturado do tema', () => {
+    expect(body('.contact-cta')).toContain('background: var(--text)')
+    expect(body('.contact-cta')).toContain('color: var(--bg)')
+    expect(body('.contact-cta__note')).toContain('color-mix(in srgb, var(--bg) 72%, var(--text))')
   })
 
-  it('mantém cinco especialidades e quatro projetos', () => {
-    expect(html.match(/<li class="specialty">/g)).toHaveLength(5)
-    expect(html.match(/class="featured__row"/g)).toHaveLength(4)
+  it('o botão só ganha altura e, no mobile, a largura toda', () => {
+    expect(body('.contact-cta .contact-cta__button')).toContain('min-height: 56px')
+    expect(body('.contact-cta .contact-cta__button')).toContain('width: 100%')
+  })
+
+  it('o sol fica na coluna da ação, atrás do botão, e só aparece a partir de 1280 px', () => {
+    const html = render('pt', <ContactCta />)
+    expect(html).toMatch(/<div class="contact-cta__action"><svg class="contact-cta__sun"/)
+    expect(body('.contact-cta__sun')).toContain('display: none')
+    expect(body('.contact-cta__action')).toContain('position: relative')
+    const sun = body('.contact-cta__sun', '@media (min-width: 1280px)')
+    expect(sun).toContain('display: block')
+    expect(sun).toContain('position: absolute')
+    expect(sun).toContain('z-index: 0')
+    expect(sun).toContain('right: calc(-1 * var(--space-2))')
+    expect(sun).toContain('top: calc(-1 * var(--space-9))')
+    expect(sun).toContain('fill: var(--accent)')
+  })
+
+  it('o botão fica sobre o sol com fundo e texto do tema, para não sumir laranja sobre laranja', () => {
+    const button = body('.contact-cta .contact-cta__button')
+    expect(button).toContain('position: relative')
+    expect(button).toContain('z-index: 1')
+    expect(button).toContain('border-color: var(--bg)')
+    expect(button).toContain('background: var(--bg)')
+    expect(button).toContain('color: var(--text)')
+  })
+
+  it('só usa tokens e a escala de espaço', () => {
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+    const spacing = [...css.matchAll(/(?:padding|margin|gap)[\w-]*:\s*([^;]+);/g)].map((m) => m[1])
+    for (const value of spacing) expect(value).not.toMatch(/\d+(px|rem)/)
   })
 })
 
-describe('mensagens', () => {
-  it('pt e en têm as mesmas chaves e listas do mesmo tamanho', () => {
-    const shape = (value: unknown): unknown =>
-      Array.isArray(value)
-        ? value.map(shape)
-        : value && typeof value === 'object'
-          ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
-          : typeof value
-    expect(shape(pt.Home)).toEqual(shape(en.Home))
+describe('legado', () => {
+  it('o CSS antigo das seções saiu do repositório e das listas de legado', () => {
+    const loose = readFileSync('src/styles/noLooseSpacing.test.ts', 'utf8')
+    expect(loose).not.toContain('src/home/')
   })
 })

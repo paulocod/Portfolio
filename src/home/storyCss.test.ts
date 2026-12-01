@@ -49,6 +49,19 @@ describe('trecho preso do hero', () => {
     expect(bodyOf(`${GUARD}.hero-story .hero__title`, pinned)).toContain('will-change: transform')
   })
 
+  it('a história termina na faixa: ela passa por cima do hero preso, com fundo opaco', () => {
+    const band = bodyOf(`${GUARD}.hero-story .home-marquee`, pinned)
+    expect(band).toContain('position: relative')
+    expect(band).toMatch(/z-index:\s*1\b/)
+    expect(bodyOf('.home-marquee', base)).toBe('')
+  })
+
+  it('a cena preso fica no pé do hero, para o sol se pôr atrás da faixa', () => {
+    const scene = bodyOf(`${GUARD}.hero-story .hero__scene`, pinned)
+    expect(scene).toContain('top: auto')
+    expect(scene).toContain('bottom: 0')
+  })
+
   it('só usa tokens e variáveis, sem cor fixa', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
   })

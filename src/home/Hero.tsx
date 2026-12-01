@@ -1,17 +1,18 @@
-import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
 import MagneticButton from '../motion/MagneticButton'
+import ButtonLink from '../ui/ButtonLink'
 import './hero.css'
 import HeroScene from './HeroScene'
 import HeroStory from './HeroStory'
+import HomeMarquee from './HomeMarquee'
 
 const Hero = () => {
   const t = useTranslations('Home')
   const locale = useLocale()
 
   return (
-    <HeroStory>
+    <HeroStory band={<HomeMarquee />}>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__dots" aria-hidden="true" />
         <svg className="hero__noise" aria-hidden="true" focusable="false">
@@ -39,22 +40,9 @@ const Hero = () => {
           </div>
           <div className="hero__actions">
             <MagneticButton>
-              <Link
-                className="hero__cta hero__cta--primary"
-                href={localizedHref(locale, '/projetos')}
-                prefetch={false}
-              >
+              <ButtonLink className="hero__cta" href={localizedHref(locale, '/projetos')}>
                 {t('HeroCtaProjects')} <span aria-hidden="true">→</span>
-              </Link>
-            </MagneticButton>
-            <MagneticButton>
-              <Link
-                className="hero__cta hero__cta--secondary"
-                href={localizedHref(locale, '/contato')}
-                prefetch={false}
-              >
-                {t('HeroCtaContact')}
-              </Link>
+              </ButtonLink>
             </MagneticButton>
             <p className="hero__status">
               <span className="hero__status-dot" aria-hidden="true" />

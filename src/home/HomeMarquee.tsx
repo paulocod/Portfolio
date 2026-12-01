@@ -1,20 +1,31 @@
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
+import './home-marquee.css'
 
-const OUTLINE_INDEX = 2
+type MarqueeWord = { text: string; outline: boolean }
+
+const COPIES = ['a', 'b'] as const
 
 const HomeMarquee = () => {
   const t = useTranslations('Home')
-  const words = t.raw('MarqueeWords') as string[]
+  const words = t.raw('MarqueeWords') as MarqueeWord[]
 
   return (
     <div className="home-marquee" aria-hidden="true">
-      <div className="home-marquee__text">
-        {words.map((word, index) => (
-          <Fragment key={word}>
-            {index === OUTLINE_INDEX ? <span className="home-marquee__outline">{word}</span> : word}{' '}
-            <span className="home-marquee__cross">×</span>{' '}
-          </Fragment>
+      <div className="home-marquee__track">
+        {COPIES.map((copy) => (
+          <span key={copy} className="home-marquee__text">
+            {words.map((word) => (
+              <Fragment key={word.text}>
+                {word.outline ? (
+                  <span className="home-marquee__outline">{word.text}</span>
+                ) : (
+                  word.text
+                )}{' '}
+                <span className="home-marquee__cross">×</span>{' '}
+              </Fragment>
+            ))}
+          </span>
         ))}
       </div>
     </div>
