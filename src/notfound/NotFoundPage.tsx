@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { isLocale, routing } from '../i18n/routing'
+import { pageTitle } from '../i18n/titles'
 import { localizedHref } from '../layout/nav'
 import Wireframe from '../projects/Wireframe'
 import './notfound.css'
@@ -12,9 +14,11 @@ const NotFoundPage = ({ numeralClassName }: Props) => {
   const t = useTranslations('NotFound')
   const locale = useLocale()
   const alternate = locale === 'pt' ? 'en' : 'pt'
+  const titleLocale = isLocale(locale) ? locale : routing.defaultLocale
 
   return (
     <section className="notfound" aria-labelledby="notfound-title">
+      <title>{pageTitle(titleLocale, { key: 'notFound' })}</title>
       <div className="notfound__dots" aria-hidden="true" />
       <svg className="notfound__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
         <circle cx="100" cy="100" r="96" />

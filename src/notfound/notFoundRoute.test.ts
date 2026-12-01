@@ -13,10 +13,8 @@ describe('página de 404 do idioma', () => {
     expect(page).toContain('numeralClassName={rubikGlitch.className}')
   })
 
-  it('o título e o noindex vêm do generateMetadata, que lê o idioma da URL', () => {
-    expect(page).toContain('generateMetadata')
-    expect(page).toContain('await params')
-    expect(page).toContain('index: false')
+  it('o título é o da própria página, sem generateMetadata, porque a 404 reescrita não aplica os metadados da rota', () => {
+    expect(page).not.toContain('generateMetadata')
     expect(page).not.toContain('getLocale')
   })
 
