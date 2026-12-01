@@ -13,6 +13,8 @@ export function getStackUsage(locale: Locale, id: string): StackUsage
 export function getStackUsage(locale: Locale, id: string): StackUsage {
   return {
     projects: getProjects(locale).filter((project) => project.stack.some((item) => item.id === id)),
-    roles: getRoles(locale).filter((role) => role.stack.some((item) => item.id === id)),
+    roles: getRoles(locale).filter((role) =>
+      role.stack.some((item) => !item.custom && item.id === id),
+    ),
   }
 }

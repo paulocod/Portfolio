@@ -1,7 +1,15 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, expectTypeOf, it } from 'vitest'
 import { routing } from '../i18n/routing'
-import { getRole, getRoles, ROLE_CONTENT, type RoleContent, toRole } from './roles'
-import { isStackId } from './stack'
+import {
+  type CustomStackItem,
+  getRole,
+  getRoles,
+  ROLE_CONTENT,
+  type RoleContent,
+  type RoleStackItem,
+  toRole,
+} from './roles'
+import { isStackId, type StackId, type StackItem } from './stack'
 
 const [first, second] = routing.locales
 
@@ -56,7 +64,8 @@ describe('modelo de cargo', () => {
     const slugs = ROLE_CONTENT.map((entry) => entry.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
     for (const entry of ROLE_CONTENT)
-      for (const id of entry.stack) expect(isStackId(id), `${entry.slug} → ${id}`).toBe(true)
+      for (const id of entry.stack)
+        if (typeof id === 'string') expect(isStackId(id), `${entry.slug} → ${id}`).toBe(true)
   })
 
   it('a imagem é opcional e, quando existe, tem tamanho e texto alternativo nos dois idiomas', () => {
@@ -96,5 +105,32 @@ describe('modelo de cargo', () => {
     })
     expect(toRole(entry, 'pt').image?.alt).toBe('Foto do time')
     expect(toRole(ROLE_CONTENT[0], 'en')).not.toHaveProperty('image')
+  })
+
+  it('aceita item de stack solto, que vira nome sem nível nem categoria, igual em PT e EN', () => {
+    const entry: RoleContent = { ...ROLE_CONTENT[0], stack: [{ custom: 'Kotlin' }, 'kafka'] }
+    for (const locale of routing.locales) {
+      const [custom, known] = toRole(entry, locale).stack
+      expect(custom, locale).toEqual({ name: 'Kotlin', custom: true })
+      expect(known, locale).toMatchObject({ id: 'kafka', name: 'Kafka', level: 'production' })
+      expect(known.custom, locale).toBe(false)
+    }
+  })
+
+  it('StackId inválido no cargo continua lançando erro', () => {
+    const entry = { ...ROLE_CONTENT[0], stack: ['kotlin'] } as unknown as RoleContent
+    expect(() => toRole(entry, 'pt')).toThrow(/kotlin/)
+  })
+
+  it('a stack do cargo é uma união discriminada por custom', () => {
+    expectTypeOf<RoleContent['stack'][number]>().toEqualTypeOf<
+      StackId | { readonly custom: string }
+    >()
+    expectTypeOf<Extract<RoleStackItem, { custom: true }>>().toEqualTypeOf<CustomStackItem>()
+    expectTypeOf<CustomStackItem>().toEqualTypeOf<{
+      readonly name: string
+      readonly custom: true
+    }>()
+    expectTypeOf<Extract<RoleStackItem, { custom: false }>>().toExtend<StackItem>()
   })
 })
