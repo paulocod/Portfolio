@@ -5,13 +5,14 @@ import ButtonLink from '../ui/ButtonLink'
 import './hero.css'
 import HeroScene from './HeroScene'
 import HeroStory from './HeroStory'
+import HomeMarquee from './HomeMarquee'
 
 const Hero = () => {
   const t = useTranslations('Home')
   const locale = useLocale()
 
   return (
-    <HeroStory>
+    <HeroStory band={<HomeMarquee />}>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__dots" aria-hidden="true" />
         <svg className="hero__noise" aria-hidden="true" focusable="false">

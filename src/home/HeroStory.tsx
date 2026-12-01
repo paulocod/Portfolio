@@ -5,7 +5,7 @@ import { useMedia, useReducedMotion } from '../motion/hooks'
 import { STORY_QUERY, storyProgress, storyStore } from './story'
 import './hero-story.css'
 
-const HeroStory = ({ children }: { children: ReactNode }) => {
+const HeroStory = ({ children, band }: { children: ReactNode; band: ReactNode }) => {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const wide = useMedia(STORY_QUERY)
@@ -45,6 +45,7 @@ const HeroStory = ({ children }: { children: ReactNode }) => {
     <div ref={wrapperRef} className="hero-story">
       {children}
       <div ref={trackRef} className="hero-story__track" aria-hidden="true" />
+      {band}
     </div>
   )
 }

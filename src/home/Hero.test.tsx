@@ -28,11 +28,13 @@ describe('hero no HTML do servidor', () => {
     expect(html).toContain('id="hero-title"')
   })
 
-  it('o hero vem dentro do invólucro do scroll, com o trilho depois e escondido dos leitores de tela', () => {
+  it('o hero vem dentro do invólucro do scroll, com o trilho escondido e a faixa de palavras no fim', () => {
     expect(html).toMatch(/^<div class="hero-story"><section/)
     expect(html).toMatch(
-      /<\/section><div class="hero-story__track" aria-hidden="true"><\/div><\/div>$/,
+      /<\/section><div class="hero-story__track" aria-hidden="true"><\/div><div class="home-marquee" aria-hidden="true">/,
     )
+    expect(html).toMatch(/<\/div><\/div><\/div>$/)
+    expect(html.indexOf('home-marquee')).toBeGreaterThan(html.indexOf('hero-story__track'))
   })
 
   it('o conteúdo fica num container, que segue a margem e a grade do layout', () => {

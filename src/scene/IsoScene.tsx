@@ -17,6 +17,7 @@ type Props = {
   intro?: boolean
   zoom?: number
   sun?: number
+  rise?: number
   scroll?: number
   plan?: PlanOverride
   onStats?: (stats: SceneStats) => void
@@ -27,6 +28,7 @@ const IsoScene = ({
   intro = true,
   zoom = 1,
   sun = DEFAULT_SUN,
+  rise = 1,
   scroll = 0,
   plan = 'auto',
   onStats,
@@ -46,7 +48,7 @@ const IsoScene = ({
   return (
     <div ref={stageRef} className="iso-stage" data-plan={resolved}>
       <div className="iso-stage__fallback">
-        <IsoFallback label={label} zoom={zoom} sun={sun} />
+        <IsoFallback label={label} zoom={zoom} sun={sun} rise={rise} />
       </div>
       {resolved !== 'static' && !failed && (
         <div className="iso-stage__canvas" aria-hidden="true">
@@ -61,6 +63,7 @@ const IsoScene = ({
               intro={intro}
               zoom={zoom}
               sun={sun}
+              rise={rise}
               scroll={scroll}
               onAppear={setAppear}
               onStats={onStats}

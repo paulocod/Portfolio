@@ -26,16 +26,29 @@ describe('ligação do scroll com a cena', () => {
     expect(story).toContain('storyProgress(')
   })
 
-  it('a cena do hero recebe zoom, sol e scroll do mesmo quadro da história', () => {
+  it('a cena do hero recebe zoom, sol, pôr do sol e scroll do mesmo quadro da história', () => {
     const scene = read('src/home/HeroScene.tsx')
     expect(scene).toContain('useSyncExternalStore(storyStore.subscribe, storyStore.get, () => 0)')
-    expect(scene).toContain('const { zoom, sun, scroll } = storyAt(progress)')
-    expect(scene).toContain('<IsoScene label={label} zoom={zoom} sun={sun} scroll={scroll} />')
+    expect(scene).toContain('const { zoom, sun, rise, scroll } = storyAt(progress)')
+    expect(scene).toContain(
+      '<IsoScene label={label} zoom={zoom} sun={sun} rise={rise} scroll={scroll} />',
+    )
   })
 
   it('o canvas sobe a câmera com o scroll somando à elevação do ponteiro', () => {
     const canvas = read('src/scene/IsoCanvas.tsx')
     expect(canvas).toContain('withScroll(orbitTargetRef.current, liveRef.current.scroll)')
-    expect(canvas).toMatch(/liveRef\.current = \{ zoom, sun, scroll \}/)
+    expect(canvas).toMatch(/liveRef\.current = \{ zoom, sun, rise, scroll \}/)
+  })
+
+  it('no canvas o sol desce com o pôr do sol da história, depois de nascer na entrada', () => {
+    const canvas = read('src/scene/IsoCanvas.tsx')
+    expect(canvas).toContain('sunScreen(liveRef.current.sun, progress.rise * liveRef.current.rise)')
+  })
+
+  it('o palco repassa o pôr do sol ao SVG e ao canvas', () => {
+    const stage = read('src/scene/IsoScene.tsx')
+    expect(stage).toContain('<IsoFallback label={label} zoom={zoom} sun={sun} rise={rise} />')
+    expect(stage).toMatch(/<IsoCanvas[\s\S]*?rise=\{rise\}/)
   })
 })
