@@ -2,7 +2,7 @@
   position: relative;
   padding-block: var(--space-5);
   overflow: hidden;
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--divider);
   background: var(--bg);
   color: var(--text);
 }
@@ -58,7 +58,7 @@
 
 .projects__band {
   padding-block: var(--space-3);
-  border-bottom: var(--bw) solid var(--rule);
+  border-bottom: var(--bw) solid var(--divider);
 }
 
 .projects__bar {
@@ -247,7 +247,7 @@
 .projects-cta {
   margin-top: var(--space-4);
   padding-block: var(--space-6);
-  border-block: 2px solid var(--rule);
+  border-block: 2px solid var(--divider);
   background: var(--text);
   color: var(--bg);
 }

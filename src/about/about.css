@@ -7,7 +7,7 @@
 .about-hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--divider);
 }
 
 .about-hero__dots {
@@ -144,7 +144,7 @@
 
 .about-block {
   padding-block: var(--space-5);
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--divider);
 }
 
 .about-block__head {
@@ -189,7 +189,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  border-bottom: var(--bw) solid var(--rule);
+  border-bottom: var(--bw) solid var(--divider);
   background: var(--bg);
 }
 
@@ -302,7 +302,7 @@
 .about-stack__group-title {
   margin: 0;
   padding-bottom: var(--space-2);
-  border-bottom: var(--bw) solid var(--rule);
+  border-bottom: var(--bw) solid var(--divider);
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -441,11 +441,11 @@
 }
 
 .about-step:first-child {
-  border-top: 2px solid var(--rule);
+  border-top: 2px solid var(--divider);
 }
 
 .about-step:last-child {
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--divider);
 }
 
 .about-step__number {
@@ -583,7 +583,7 @@
     display: grid;
     flex: 1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 2px solid var(--rule);
+    border-top: 2px solid var(--divider);
   }
 
   .about-rule {

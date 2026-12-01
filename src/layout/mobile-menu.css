@@ -59,7 +59,7 @@
   height: 64px;
   flex-shrink: 0;
   padding-inline: var(--page-margin);
-  border-bottom: var(--bw) solid var(--rule);
+  border-bottom: var(--bw) solid var(--divider);
   background: var(--bg);
 }
 
@@ -145,7 +145,7 @@
 .mobile-menu__cta {
   margin-inline: calc(-1 * var(--page-margin));
   padding-inline: var(--page-margin);
-  border-bottom: var(--bw) solid var(--rule);
+  border-bottom: var(--bw) solid var(--divider);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -173,7 +173,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-3) var(--page-margin);
-  border-top: var(--bw) solid var(--rule);
+  border-top: var(--bw) solid var(--divider);
   background: var(--bg);
 }
 

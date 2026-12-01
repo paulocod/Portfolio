@@ -74,7 +74,7 @@ describe('tokens da cena isométrica', () => {
 
   it('a plataforma usa os tons de superfície do tema escuro', () => {
     expect(base['iso-platform-top'].toLowerCase()).toBe(dark.elevated.toLowerCase())
-    expect(base['iso-platform-left'].toLowerCase()).toBe(dark.surface.toLowerCase())
+    expect(base['iso-platform-right'].toLowerCase()).toBe(dark.surface.toLowerCase())
     expect(base['iso-platform-stroke'].toLowerCase()).toBe(dark.divider.toLowerCase())
   })
 })

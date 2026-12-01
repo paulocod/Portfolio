@@ -48,7 +48,7 @@ describe('grade de cards', () => {
 
 describe('faixa de filtros', () => {
   it('ocupa a largura toda, com a linha estrutural embaixo', () => {
-    expect(bodyOf('.projects__band')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(bodyOf('.projects__band')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
     expect(bodyOf('.projects__band', DESKTOP)).toContain('min-height: 88px')
   })
 
@@ -197,7 +197,7 @@ describe('cabeçalho da página', () => {
     expect(bodyOf('.projects-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.projects-hero')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
+    expect(bodyOf('.projects-hero')).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
     expect(bodyOf('.projects-hero', DESKTOP)).toContain('min-height: 360px')
   })
 
