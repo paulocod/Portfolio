@@ -548,3 +548,16 @@ describe('texto ampliado não abre rolagem horizontal', () => {
     expect(baseOf('body')).toContain('overflow-wrap: anywhere')
   })
 })
+
+describe('globals.css sem regra legada', () => {
+  const globals = readFileSync('src/app/[locale]/globals.css', 'utf8')
+
+  it('não define classes que nenhum componente usa', () => {
+    for (const selector of ['.skip-link', '.navbar-button', '.text-zinc-300'])
+      expect(globals).not.toContain(selector)
+  })
+
+  it('não tem cor literal', () => {
+    expect(globals).not.toMatch(/#[0-9a-f]{3,8}\b|\bwhite\b/i)
+  })
+})

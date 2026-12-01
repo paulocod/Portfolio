@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest'
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
 const LEGACY = [
-  'src/app/[locale]/globals.css',
   'src/components/sections/AboutSection.tsx',
   'src/components/sections/ContactSection.tsx',
   'src/components/sections/SkillsSection.tsx',
