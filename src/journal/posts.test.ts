@@ -6,6 +6,9 @@ import { createJournal, readingMinutes } from './posts'
 import { parseFrontmatter } from './schema'
 import { SUBJECTS, subjectLabel } from './subjects'
 
+const NumberedFigure = ({ number, caption }: { number: string; caption: string }) =>
+  createElement('figure', null, `${number}:${caption}`)
+
 const fixtures = (name: string) => `src/journal/fixtures/${name}`
 
 describe('carregador do Journal', () => {
@@ -66,6 +69,30 @@ describe('carregador do Journal', () => {
     expect(post?.title).toBe('Primeiro post')
     const html = renderToString(createElement(post?.Body ?? 'div'))
     expect(html).toContain('<strong>negrito</strong>')
+  })
+
+  it('getPost extrai os títulos h2 para o índice, com ids estáveis e únicos no HTML', async () => {
+    const post = await journal.getPost('pt', 'primeiro')
+    expect(post?.headings).toEqual([
+      { id: 'o-problema', text: 'O problema' },
+      { id: 'por-que-a-chave-importa', text: 'Por que a chave importa' },
+      { id: 'o-problema-2', text: 'O problema' },
+    ])
+    const html = renderToString(createElement(post?.Body ?? 'div'))
+    expect(html).toContain('<h2 id="o-problema">')
+    expect(html).toContain('<h2 id="por-que-a-chave-importa">')
+    expect(html).toContain('<h2 id="o-problema-2">')
+  })
+
+  it('getPost numera as figuras na ordem do texto', async () => {
+    const post = await journal.getPost('en', 'primeiro')
+    if (!post) throw new Error('post')
+    const html = renderToString(
+      createElement(post.Body, { components: { Figure: NumberedFigure } }),
+    )
+    expect(html).toContain('<figure>1:First figure</figure>')
+    expect(html).toContain('<figure>2:Second figure</figure>')
+    expect(post.headings).toEqual([])
   })
 
   it('getPost devolve null para slug inexistente ou rascunho', async () => {

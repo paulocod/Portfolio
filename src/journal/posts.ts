@@ -5,6 +5,7 @@ import matter from 'gray-matter'
 import type { MDXContent } from 'mdx/types'
 import * as runtime from 'react/jsx-runtime'
 import { type Locale, routing } from '../i18n/routing'
+import { type Heading, remarkOutline } from './outline'
 import { type Frontmatter, parseFrontmatter } from './schema'
 
 export type PostSummary = Omit<Frontmatter, 'draft'> & {
@@ -13,7 +14,7 @@ export type PostSummary = Omit<Frontmatter, 'draft'> & {
   readingMinutes: number
 }
 
-export type Post = PostSummary & { Body: MDXContent }
+export type Post = PostSummary & { Body: MDXContent; headings: Heading[] }
 
 export type Neighbors = { newer?: PostSummary; older?: PostSummary }
 
@@ -87,8 +88,13 @@ export const createJournal = (dir: string) => {
     if (!SLUG.test(slug)) return null
     const entry = read().find((item) => item.meta.slug === slug && item.meta.locale === locale)
     if (!entry) return null
-    const { default: Body } = await evaluate(entry.body, { ...runtime, development: false })
-    return { ...summary(entry), Body }
+    const headings: Heading[] = []
+    const { default: Body } = await evaluate(entry.body, {
+      ...runtime,
+      development: false,
+      remarkPlugins: [remarkOutline(headings)],
+    })
+    return { ...summary(entry), Body, headings }
   }
 
   const getNeighbors = (locale: Locale, slug: string): Neighbors => {

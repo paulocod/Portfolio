@@ -29,7 +29,7 @@ describe('página mínima do post', () => {
     expect(html).toContain(`<time dateTime="${post.date}">`)
     expect(visibleText(html)).toContain(`${post.readingMinutes} min`)
     expect(html).toContain('class="post-author"')
-    expect(html).toMatch(/<h2>[^<]+<\/h2>/)
+    expect(html).toMatch(/<h2 id="[a-z0-9-]+">[^<]+<\/h2>/)
     expect(html).toContain('href="/pt/journal"')
   })
 
