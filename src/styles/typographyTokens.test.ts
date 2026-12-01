@@ -118,3 +118,25 @@ describe('famílias de fonte', () => {
     expect(base[name]).toMatch(new RegExp(`^var\\(--font-${family}\\), `))
   })
 })
+
+describe('texto de botão e de campo', () => {
+  it('--fs-sm vale 14px, em rem', () => {
+    expect(base['fs-sm']).toBe('0.875rem')
+    expect(sizeAt(base['fs-sm'], MIN_VIEWPORT)).toBe(14)
+    expect(sizeAt(base['fs-sm'], MAX_VIEWPORT)).toBe(14)
+  })
+
+  it('--fs-button usa o --fs-sm', () => {
+    expect(base['fs-button']).toBe('var(--fs-sm)')
+  })
+
+  it('--ls-button vale 0,06em', () => {
+    expect(base['ls-button']).toBe('0.06em')
+  })
+})
+
+describe('fonte do numeral da 404', () => {
+  it('--font-glitch aponta para a variável da Rubik Glitch com fallback', () => {
+    expect(base['font-glitch']).toMatch(/^var\(--font-rubik-glitch\), /)
+  })
+})

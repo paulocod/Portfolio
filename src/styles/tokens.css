@@ -14,6 +14,9 @@
   --shadow-1: 3px 3px 0 var(--shadow);
   --shadow-2: 6px 6px 0 var(--shadow);
   --shadow-3: 10px 10px 0 var(--shadow);
+  --bw: 2px;
+  --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  --accent-clear: transparent;
   --bp-mobile: 390px;
   --bp-tablet: 768px;
   --bp-laptop: 1024px;
@@ -21,6 +24,7 @@
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
   --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-glitch: var(--font-rubik-glitch), system-ui, sans-serif;
   --fs-display-xl: clamp(5.25rem, calc(5.25rem + 112 * ((100vw - 390px) / 1050)), 12.25rem);
   --lh-display-xl: 0.86;
   --fw-display-xl: 700;
@@ -53,6 +57,9 @@
   --lh-label: 1.4;
   --fw-label: 700;
   --ls-label: 0.08em;
+  --fs-sm: 0.875rem;
+  --fs-button: var(--fs-sm);
+  --ls-button: 0.06em;
   --fs-caption: 0.6875rem;
   --lh-caption: 1.4;
   --fw-caption: 400;

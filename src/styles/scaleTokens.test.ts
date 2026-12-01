@@ -55,6 +55,17 @@ describe('elevação por sombra dura', () => {
   })
 })
 
+describe('borda e brilho do destaque', () => {
+  it('--bw é a borda de 2px', () => {
+    expect(base.bw).toBe('2px')
+  })
+
+  it('o brilho do destaque deriva do --accent e o apagado é transparente', () => {
+    expect(base['accent-glow']).toBe('color-mix(in srgb, var(--accent) 55%, transparent)')
+    expect(base['accent-clear']).toBe('transparent')
+  })
+})
+
 describe('breakpoints', () => {
   it.each([
     ['bp-mobile', 390],
