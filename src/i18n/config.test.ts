@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import en from '../messages/en.json'
-import pt from '../messages/pt.json'
+import { en, pt } from '../messages'
 import { isLocale, routing } from './routing'
 
 const keys = (value: Record<string, unknown>, prefix = ''): string[] =>
