@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { adjacentCases, CASE_SLUGS } from '../case/caseData'
 import { FEATURED_SLUGS } from '../home/featured'
 import { routing } from '../i18n/routing'
+import { en, pt } from '../messages'
 import { projects as currentProjects } from '../projects/projects'
 import {
   getAdjacentProjects,
@@ -112,6 +113,21 @@ describe('modelo de projeto', () => {
     const project = getProject(first, getProjectSlugs()[0])
     expect(project?.stack[0]).toMatchObject({ id: expect.any(String), name: expect.any(String) })
   })
+
+  it.each([
+    ['pt', pt],
+    ['en', en],
+  ] as const)(
+    'em %s, título e resumo batem com Projects.json até a migração',
+    (locale, messages) => {
+      const items = messages.Projects.Items as Record<string, { title: string; text: string }>
+      for (const project of getProjects(locale))
+        expect({ title: project.title, summary: project.summary }, project.slug).toEqual({
+          title: items[project.slug]?.title,
+          summary: items[project.slug]?.text,
+        })
+    },
+  )
 
   it('os dados de exemplo seguem os projetos que as páginas já usam', () => {
     expect(PROJECT_CONTENT.map(({ slug, kind, theme }) => ({ slug, kind, theme }))).toEqual(
