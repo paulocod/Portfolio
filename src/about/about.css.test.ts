@@ -269,3 +269,27 @@ describe('o que eu faço', () => {
     expect(bodyOf('.about-area__text')).toContain('color: var(--text-2)')
   })
 })
+
+describe('stack', () => {
+  it('os grupos ficam em uma coluna no mobile e em duas no desktop, com espaço da escala', () => {
+    expect(bodyOf('.about-stack__groups')).toContain('gap: var(--space-5)')
+    expect(bodyOf('.about-stack__groups', DESKTOP)).toContain(
+      'grid-template-columns: repeat(2, minmax(0, 1fr))',
+    )
+  })
+
+  it('cada item tem nome, nível e projetos, com linha divisória', () => {
+    expect(bodyOf('.about-stack__item')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-stack__item')).toContain('padding-block: var(--space-3)')
+    expect(bodyOf('.about-stack__name')).toContain('font-family: var(--font-display)')
+    expect(bodyOf('.about-stack__group-title')).toContain('font-family: var(--font-mono)')
+  })
+
+  it('o link do projeto tem foco visível e alvo de 44 px no toque', () => {
+    expect(bodyOf('.about-stack__link')).toContain('color: var(--accent-text)')
+    expect(css).toMatch(
+      /\.about-stack__link:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/,
+    )
+    expect(bodyOf('.about-stack__link', '@media (pointer: coarse)')).toContain('min-height: 44px')
+  })
+})

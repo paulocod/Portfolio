@@ -47,6 +47,32 @@
       }
     ]
   },
+  "Stack": {
+    "Title": "Stack",
+    "LevelsLabel": "Levels",
+    "Levels": {
+      "daily": "Use every day",
+      "production": "Shipped to production",
+      "familiar": "Familiar"
+    },
+    "ProjectsLabel": "Projects with {name}",
+    "Groups": {
+      "languages": "Languages",
+      "data": "Data and events",
+      "cloud": "Cloud and delivery",
+      "devices": "IoT and edge"
+    },
+    "Items": {
+      "typescript": "TypeScript",
+      "postgres": "Postgres",
+      "events": "Events",
+      "aws": "AWS",
+      "terraform": "Terraform",
+      "cicd": "CI/CD",
+      "iot": "IoT",
+      "edge": "Edge"
+    }
+  },
   "Philosophy": {
     "Title": "Engineering philosophy",
     "Meta": "Four rules · sample text",

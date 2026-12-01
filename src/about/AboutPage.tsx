@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image'
 import { useTranslations } from 'next-intl'
 import AboutLayers from './AboutLayers'
 import AboutPhoto from './AboutPhoto'
+import AboutStack from './AboutStack'
 import './about.css'
 import { ABOUT_PHOTO } from './photo'
 
@@ -67,6 +68,8 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
           </ol>
         </div>
       </section>
+
+      <AboutStack />
 
       <section className="about-block about-philosophy" aria-labelledby="philosophy-title">
         <div className="page-container">

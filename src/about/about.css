@@ -223,6 +223,82 @@
   line-height: 1.5;
 }
 
+.about-stack__levels,
+.about-stack__items,
+.about-stack__projects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-stack__levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about-stack__groups {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.about-stack__group-title {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--bw) solid var(--text);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.about-stack__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--divider);
+}
+
+.about-stack__group-title + .about-stack__items > .about-stack__item:first-child {
+  border-top: 0;
+}
+
+.about-stack__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: var(--lh-h3);
+}
+
+.about-stack__projects {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.about-stack__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-transform: uppercase;
+}
+
+.about-stack__link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
 .about-rule {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
@@ -431,6 +507,15 @@
     line-height: 1.55;
   }
 
+  .about-stack .page-container {
+    padding-bottom: var(--space-7);
+  }
+
+  .about-stack__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
   .about-philosophy .page-container {
     display: flex;
     flex-direction: column;
@@ -553,5 +638,17 @@
     width: 340px;
     height: 300px;
     box-shadow: 8px 8px 0 var(--text);
+  }
+}
+
+@media (hover: hover) {
+  .about-stack__link:hover {
+    color: var(--text);
+  }
+}
+
+@media (pointer: coarse) {
+  .about-stack__link {
+    min-height: 44px;
   }
 }

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import AboutPage from './AboutPage'
+import { STACK } from './stack'
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -13,6 +14,9 @@ const render = (locale: 'en' | 'pt') =>
   )
 
 const spaced = (html: string) => visibleText(html.replace(/></g, '> <'))
+
+const stackSection = (html: string) =>
+  /<section[^>]*aria-labelledby="stack-title"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
 
 describe('página Sobre em português', () => {
   const html = render('pt')
@@ -80,8 +84,14 @@ describe('página Sobre em português', () => {
   })
 
   it('as partes têm h2 e são seções nomeadas, fora o cabeçalho', () => {
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(4)
-    for (const id of ['areas-title', 'philosophy-title', 'interests-title', 'method-title']) {
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(5)
+    for (const id of [
+      'areas-title',
+      'stack-title',
+      'philosophy-title',
+      'interests-title',
+      'method-title',
+    ]) {
       expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
       expect(html).toContain(`id="${id}"`)
     }
@@ -106,6 +116,49 @@ describe('página Sobre em português', () => {
     ])
     expect(section.match(/<span class="about-area__number" aria-hidden="true">/g)).toHaveLength(5)
     expect(section.match(/<h3 class="about-area__title">/g)).toHaveLength(5)
+  })
+
+  it('a stack vem depois das áreas, em grupos por categoria com título h3', () => {
+    const section = stackSection(html)
+    expect(html.indexOf('stack-title')).toBeGreaterThan(html.indexOf('areas-title'))
+    expect(html.indexOf('stack-title')).toBeLessThan(html.indexOf('philosophy-title'))
+    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(section)?.[0] ?? '')).toBe('Stack')
+    const groups = [...section.matchAll(/<h3 class="about-stack__group-title">([^<]*)<\/h3>/g)].map(
+      (m) => m[1],
+    )
+    expect(groups).toEqual(
+      STACK.map((group) => (pt.About.Stack.Groups as Record<string, string>)[group.key]),
+    )
+  })
+
+  it('cada item da stack mostra o nível em palavra, sem nota, e liga os estudos de caso relacionados', () => {
+    const section = stackSection(html)
+    const items = [...section.matchAll(/<li class="about-stack__item">([\s\S]*?<\/ul>)<\/li>/g)]
+    expect(items).toHaveLength(STACK.flatMap((group) => group.items).length)
+    const levels = Object.values(pt.About.Stack.Levels)
+    for (const [, item] of items) {
+      const tag = /<span class="ui-tag">([^<]*)<\/span>/.exec(item)?.[1] ?? ''
+      expect(levels).toContain(tag)
+      expect(item).toMatch(/<a [^>]*href="\/pt\/projetos\/[a-z-]+"/)
+    }
+    expect(section).not.toMatch(/<(meter|progress)\b|\d\s*\/\s*\d|★|role="img"/)
+    const typescript = items.find(([, item]) => item.includes('>TypeScript<'))?.[1] ?? ''
+    expect(typescript).toMatch(
+      /<ul class="about-stack__projects" aria-label="Projetos com TypeScript">/,
+    )
+    expect(typescript).toMatch(
+      /<a class="about-stack__link" href="\/pt\/projetos\/plataforma-de-servicos">Plataforma de serviços<\/a>/,
+    )
+  })
+
+  it('a legenda da stack lista os três níveis', () => {
+    const legend =
+      /<ul class="about-stack__levels" aria-label="Níveis">([\s\S]*?)<\/ul>/.exec(
+        stackSection(html),
+      )?.[1] ?? ''
+    expect([...legend.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((m) => m[1])).toEqual(
+      Object.values(pt.About.Stack.Levels),
+    )
   })
 
   it('a filosofia tem quatro regras numeradas, em lista ordenada', () => {
@@ -184,6 +237,8 @@ describe('página Sobre em inglês', () => {
     expect(text).toContain('What I do')
     expect(text).toContain('Distributed architecture')
     expect(html.match(/<li class="about-area">/g)).toHaveLength(5)
+    expect(html).toContain('href="/en/projetos/plataforma-de-servicos">Services platform</a>')
+    expect(html).toContain('aria-label="Projects with TypeScript"')
     expect(text).toContain('Engineering philosophy')
     expect(text).toContain('Technical interests')
     expect(text).toContain('How I think and work')
