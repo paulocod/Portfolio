@@ -414,7 +414,9 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
   .case-nav__link:hover {
     color: var(--text);
   }
+}
 
+@media (min-width: 1024px) and (hover: hover) {
   .case-pager__link--next:hover {
     transform: translate(-4px, -4px);
   }

@@ -6,6 +6,7 @@ const css = readFileSync('src/case/case.css', 'utf8')
 const DESKTOP = '@media (min-width: 1024px)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 const HOVER = '@media (hover: hover)'
+const DESKTOP_HOVER = '@media (min-width: 1024px) and (hover: hover)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -112,9 +113,11 @@ describe('anterior e próximo', () => {
   })
 
   it('o botão só se desloca com movimento permitido', () => {
-    expect(bodyOf('.case-pager__link--next:hover', HOVER)).toContain(
+    expect(bodyOf('.case-pager__link--next:hover', HOVER)).toBe('')
+    expect(bodyOf('.case-pager__link--next:hover', DESKTOP_HOVER)).toContain(
       'transform: translate(-4px, -4px)',
     )
+    expect(mediaBody(DESKTOP_HOVER)).not.toBe('')
     expect(bodyOf('.case-pager__link--next', REDUCED)).toContain('transition: none')
     expect(bodyOf('.case-pager__link--next:hover', REDUCED)).toContain('transform: none')
     expect(bodyOf('html[data-motion="reduced"] .case-pager__link--next:hover')).toContain(
