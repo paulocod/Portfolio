@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -165,6 +166,55 @@ describe('ficha de contato', () => {
     expect(text).toContain('Write here')
     expect(text).toContain('Contact card')
     expect(text).toContain('Reply within 2 business days.')
+  })
+})
+
+describe('copiar e-mail', () => {
+  const html = render('pt')
+  const copy = /<span class="contact-copy">[\s\S]*?<\/output><\/span>/.exec(html)?.[0] ?? ''
+
+  it('é um botão do componente base, que não envia formulário, dentro da ficha', () => {
+    expect(html.indexOf('contact-card')).toBeLessThan(html.indexOf('contact-copy'))
+    expect(copy).toMatch(
+      /<button type="button" class="ui-button ui-button--primary contact-copy__button"/,
+    )
+    expect(visibleText(/<button[\s\S]*?<\/button>/.exec(copy)?.[0] ?? '')).toBe('Copiar e-mail')
+  })
+
+  it('tem uma região viva educada, vazia até a cópia', () => {
+    expect(copy).toMatch(/<output class="visually-hidden" aria-live="polite"><\/output>/)
+  })
+
+  it('o e-mail continua link mailto fora do botão, para funcionar sem JavaScript', () => {
+    expect(html).toContain('href="mailto:paulo.campos.dev@gmail.com"')
+    expect(copy).not.toContain('mailto:')
+  })
+
+  it('em inglês o rótulo é "Copy email"', () => {
+    expect(render('en')).toMatch(/<button[^>]*contact-copy__button[^>]*>Copy email<\/button>/)
+  })
+})
+
+describe('componentes', () => {
+  const page = readFileSync('src/contact/ContactPage.tsx', 'utf8')
+  const client = readFileSync('src/contact/CopyEmail.tsx', 'utf8')
+
+  it('a página fica no servidor; só o botão de copiar é de cliente', () => {
+    expect(page).not.toContain("'use client'")
+    expect(client.startsWith("'use client'")).toBe(true)
+  })
+
+  it('o botão usa o Button da base e limpa o timer ao desmontar', () => {
+    expect(client).toContain("from '../ui/Button'")
+    expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
+  })
+
+  it('os rótulos e avisos vêm das mensagens', () => {
+    for (const key of ['Copy', 'Copied', 'CopyFailed', 'CopiedAnnounce', 'CopyFailedAnnounce']) {
+      expect(page).toContain(`t('${key}')`)
+    }
+    expect(pt.Contact.Copied).toBe('Copiado ✓')
+    expect(en.Contact.Copied).toBe('Copied ✓')
   })
 })
 

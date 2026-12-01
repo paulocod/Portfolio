@@ -236,6 +236,14 @@
   padding-top: var(--space-2);
 }
 
+.contact-copy {
+  display: none;
+}
+
+.js .contact-copy {
+  display: block;
+}
+
 .contact-card__reply {
   margin: 0;
   color: var(--text-2);

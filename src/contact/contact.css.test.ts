@@ -240,3 +240,10 @@ describe('ficha de contato', () => {
     expect(bodyOf('.contact-card__reply')).toContain('color: var(--text-2)')
   })
 })
+
+describe('botão de copiar', () => {
+  it('sem JavaScript fica fora da tela e da árvore de acessibilidade; com JavaScript aparece', () => {
+    expect(bodyOf('.contact-copy')).toContain('display: none')
+    expect(bodyOf('.js .contact-copy')).toContain('display: block')
+  })
+})

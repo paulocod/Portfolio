@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { getResumePath } from '../utils/helpers'
+import CopyEmail from './CopyEmail'
 import { channels, displayFor, otherNetworks, withData } from './channels'
 import './contact.css'
 
@@ -114,6 +115,19 @@ const ContactPage = () => {
             </p>
           ) : null}
           <div className="contact-card__actions">
+            {email ? (
+              <CopyEmail
+                email={displayFor(email.href)}
+                targetId="contact-card-email"
+                labels={{
+                  copy: t('Copy'),
+                  copied: t('Copied'),
+                  failed: t('CopyFailed'),
+                  copiedAnnounce: t('CopiedAnnounce'),
+                  failedAnnounce: t('CopyFailedAnnounce'),
+                }}
+              />
+            ) : null}
             <p className="contact-card__reply">{t('Reply')}</p>
           </div>
         </div>

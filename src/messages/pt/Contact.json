@@ -13,5 +13,10 @@
   "ResumeEn": "PDF in English",
   "CardTitle": "Escreva aqui",
   "CardTag": "Ficha de contato",
-  "Reply": "Resposta em até 2 dias úteis."
+  "Reply": "Resposta em até 2 dias úteis.",
+  "Copy": "Copiar e-mail",
+  "Copied": "Copiado ✓",
+  "CopyFailed": "E-mail selecionado",
+  "CopiedAnnounce": "E-mail copiado.",
+  "CopyFailedAnnounce": "Não deu para copiar. O e-mail ficou selecionado para você copiar."
 }
