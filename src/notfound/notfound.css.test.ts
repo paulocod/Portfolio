@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync('src/notfound/notfound.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
+const TABLET = '@media (min-width: 600px) and (max-width: 1023px)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -96,7 +97,6 @@ describe('texto', () => {
     expect(title).toContain('letter-spacing: -0.04em')
     const wide = bodyOf('.notfound__title', DESKTOP)
     expect(wide).toContain('font-size: 2.75rem')
-    expect(wide).toContain('max-width: 640px')
   })
 
   it('o apoio tem 19 px, entrelinha 1,7 e até 520 px no desktop', () => {
@@ -104,12 +104,25 @@ describe('texto', () => {
     expect(lead).toContain('font-size: 1.1875rem')
     expect(lead).toContain('line-height: 1.7')
     expect(lead).toContain('color: var(--text-2)')
-    expect(bodyOf('.notfound__lead', DESKTOP)).toContain('max-width: 520px')
   })
 
   it('a repetição da etiqueta em outro idioma só aparece no desktop', () => {
     expect(bodyOf('.notfound__eyebrow-alt')).toContain('display: none')
     expect(bodyOf('.notfound__eyebrow-alt', DESKTOP)).toContain('display: inline')
+  })
+})
+
+describe('o texto não entra no círculo', () => {
+  it('entre 600 e 1023 px o título e o apoio param antes do círculo de 260 px que sai 70 px pela direita', () => {
+    const limit = 'max-width: calc(100% - 190px - var(--space-4))'
+    expect(bodyOf('.notfound__title', TABLET)).toContain(limit)
+    expect(bodyOf('.notfound__lead', TABLET)).toContain(limit)
+  })
+
+  it('a partir de 1024 px o título e o apoio param antes da órbita, sem passar de 640 e 520 px', () => {
+    const room = 'calc(100% - clamp(260px, 29.17vw, 420px) - var(--space-8))'
+    expect(bodyOf('.notfound__title', DESKTOP)).toContain(`max-width: min(640px, ${room})`)
+    expect(bodyOf('.notfound__lead', DESKTOP)).toContain(`max-width: min(520px, ${room})`)
   })
 })
 

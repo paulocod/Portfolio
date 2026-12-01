@@ -115,6 +115,13 @@
   outline-offset: 3px;
 }
 
+@media (min-width: 600px) and (max-width: 1023px) {
+  .notfound__title,
+  .notfound__lead {
+    max-width: calc(100% - 190px - var(--space-4));
+  }
+}
+
 @media (min-width: 1024px) {
   .notfound {
     min-height: 760px;
@@ -143,12 +150,12 @@
   }
 
   .notfound__title {
-    max-width: 640px;
+    max-width: min(640px, calc(100% - clamp(260px, 29.17vw, 420px) - var(--space-8)));
     font-size: 2.75rem;
     line-height: 1;
   }
 
   .notfound__lead {
-    max-width: 520px;
+    max-width: min(520px, calc(100% - clamp(260px, 29.17vw, 420px) - var(--space-8)));
   }
 }
