@@ -11,7 +11,7 @@
     "about": "Sobre",
     "projects": "Projetos",
     "experience": "Experiência",
-    "lab": "Escrita e Lab",
+    "journal": "Journal",
     "contact": "Contato"
   },
   "Footer": {
@@ -22,8 +22,7 @@
     "Home": "Home",
     "Elsewhere": "Fora daqui",
     "Resume": "Currículo",
-    "ResumePt": "PDF em português",
-    "ResumeEn": "PDF in English",
+    "ResumeFile": "PDF em português",
     "Rights": "© 2026 Paulo Campos",
     "Bilingual": "Bilíngue · PT / EN",
     "ThemeNote": "Tema escuro · claro"

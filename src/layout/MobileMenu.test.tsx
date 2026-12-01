@@ -59,7 +59,7 @@ describe('itens do menu', () => {
       '/pt/sobre',
       '/pt/projetos',
       '/pt/experiencia',
-      '/pt/lab',
+      '/pt/journal',
       '/pt/contato',
     ])
     expect(anchors(nav).map((item) => item.text)).toEqual([
@@ -67,7 +67,7 @@ describe('itens do menu', () => {
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
-      '05 Escrita e Lab',
+      '05 Journal',
       '06 Contato →',
     ])
   })

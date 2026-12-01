@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CASE_SLUGS } from '../case/caseData'
 import { navItems } from '../layout/nav'
@@ -79,11 +79,36 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     }
   })
 
-  it('cada item do menu tem a pasta correspondente', () => {
+  const PENDING_PAGES = ['journal']
+
+  it('cada item do menu tem a pasta correspondente, menos os que ainda não têm página', () => {
     const folders = readdirSync(root)
     for (const item of navItems) {
-      expect(folders).toContain(item.href.slice(1))
+      const folder = item.href.slice(1)
+      if (PENDING_PAGES.includes(folder)) continue
+      expect(folders, item.href).toContain(folder)
     }
+  })
+
+  it.each(PENDING_PAGES)(
+    'a página %s ainda não existe; quando a #127 criar a pasta, tire-a da exceção do teste "cada item do menu tem a pasta correspondente"',
+    (folder) => {
+      expect(readdirSync(root)).not.toContain(folder)
+    },
+  )
+
+  it('a tabela de rotas não depende do menu: /lab segue existindo fora dele', () => {
+    expect(navItems.map((item) => item.href)).not.toContain('/lab')
+    expect(notFoundTarget('/pt/lab')).toBeNull()
+  })
+
+  it('cada rota da tabela tem a pasta em app/[locale], inclusive as que ficam fora do menu', () => {
+    const source = readFileSync('src/i18n/knownRoutes.ts', 'utf8')
+    const list = /const topLevel = new Set\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? ''
+    const entries = [...list.matchAll(/'([^']+)'/g)].map(([, name]) => name)
+    expect(entries).toContain('lab')
+    const folders = readdirSync(root)
+    for (const entry of entries) expect(folders, entry).toContain(entry)
   })
 
   it('não existe catch-all: a 404 é decidida antes, no proxy', () => {

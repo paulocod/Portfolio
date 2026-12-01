@@ -75,25 +75,12 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
             <li>
               <a
                 className="site-footer__link"
-                hrefLang="pt"
-                href={`/files/${getResumePath('pt')}`}
+                hrefLang={locale}
+                href={`/files/${getResumePath(locale)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {f('ResumePt')} <span aria-hidden="true">↓</span>
-                <span className="visually-hidden"> {t('NewTab')}</span>
-              </a>
-            </li>
-            <li>
-              <a
-                className="site-footer__link"
-                hrefLang="en"
-                lang="en"
-                href={`/files/${getResumePath('en')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {f('ResumeEn')} <span aria-hidden="true">↓</span>
+                {f('ResumeFile')} <span aria-hidden="true">↓</span>
                 <span className="visually-hidden"> {t('NewTab')}</span>
               </a>
             </li>

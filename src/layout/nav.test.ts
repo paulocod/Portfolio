@@ -4,13 +4,22 @@ import { ctaItem, isActive, localizedHref, mainItems, navItems, pathWithoutLocal
 describe('itens de navegação', () => {
   it('são cinco: quatro no menu e o contato como CTA, na ordem do design', () => {
     expect(navItems).toHaveLength(5)
-    expect(mainItems.map((item) => item.key)).toEqual(['about', 'projects', 'experience', 'lab'])
+    expect(mainItems.map((item) => item.key)).toEqual([
+      'about',
+      'projects',
+      'experience',
+      'journal',
+    ])
     expect(ctaItem.key).toBe('contact')
     expect(navItems.at(-1)).toBe(ctaItem)
   })
 
   it('têm a numeração do design, de 02 a 06', () => {
     expect(navItems.map((item) => item.number)).toEqual(['02', '03', '04', '05', '06'])
+  })
+
+  it('o quinto item é o Journal, em /journal', () => {
+    expect(mainItems.at(-1)).toEqual({ key: 'journal', href: '/journal', number: '05' })
   })
 
   it('cada um tem um caminho próprio que começa com barra', () => {

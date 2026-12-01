@@ -56,7 +56,7 @@ describe('menu', () => {
       '/pt/sobre',
       '/pt/projetos',
       '/pt/experiencia',
-      '/pt/lab',
+      '/pt/journal',
       '/pt/contato',
     ])
     expect(items.at(-1)?.tag).toContain('site-cta')
@@ -68,14 +68,14 @@ describe('menu', () => {
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
-      '05 Escrita e Lab',
+      '05 Journal',
       '06 Contato →',
     ])
     expect(links(render('en', '/en'), NAV).map((item) => item.text)).toEqual([
       '02 About',
       '03 Projects',
       '04 Experience',
-      '05 Writing & Lab',
+      '05 Journal',
       '06 Contact →',
     ])
   })
@@ -119,7 +119,7 @@ describe('item ativo', () => {
 
   it('marca com aria-current=page só a página atual', () => {
     expect(activeOf('/pt/sobre')).toEqual(['/pt/sobre'])
-    expect(activeOf('/pt/lab')).toEqual(['/pt/lab'])
+    expect(activeOf('/pt/journal')).toEqual(['/pt/journal'])
   })
 
   it('uma página filha mantém o pai ativo', () => {

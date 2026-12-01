@@ -13,7 +13,6 @@ const LEGACY = [
   'src/home/home-sections.css',
   'src/lab/lab.css',
   'src/layout/layout.css',
-  'src/layout/mobile-menu.css',
   'src/notfound/notfound.css',
   'src/projects/projects.css',
 ]

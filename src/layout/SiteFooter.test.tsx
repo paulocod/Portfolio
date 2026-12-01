@@ -55,7 +55,7 @@ describe('navegação do rodapé', () => {
       '/pt/sobre',
       '/pt/projetos',
       '/pt/experiencia',
-      '/pt/lab',
+      '/pt/journal',
       '/pt/contato',
     ])
     expect(anchors(nav).map((item) => item.text)).toEqual([
@@ -63,7 +63,7 @@ describe('navegação do rodapé', () => {
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
-      '05 Escrita e Lab',
+      '05 Journal',
       '06 Contato',
     ])
   })
@@ -97,34 +97,28 @@ describe('links externos', () => {
 })
 
 describe('currículo', () => {
-  it('oferece os dois PDFs, qualquer que seja o idioma da página', () => {
+  const resumes = (locale: 'en' | 'pt') =>
+    anchors(render(locale)).filter((item) => item.href.startsWith('/files/'))
+
+  it('é um link só, para o PDF do idioma da página', () => {
+    expect(resumes('pt').map((item) => item.href)).toEqual(['/files/desenvolvedor.pdf'])
+    expect(resumes('en').map((item) => item.href)).toEqual(['/files/software-engineer.pdf'])
+  })
+
+  it('declara o idioma do arquivo em hreflang e não precisa de lang, porque o rótulo está no idioma da página', () => {
     for (const locale of ['pt', 'en'] as const) {
-      const hrefs = anchors(render(locale)).map((item) => item.href)
-      expect(hrefs).toContain('/files/desenvolvedor.pdf')
-      expect(hrefs).toContain('/files/software-engineer.pdf')
+      const [resume] = resumes(locale)
+      expect(resume.attributes).toMatch(new RegExp(`hreflang="${locale}"`, 'i'))
+      expect(resume.attributes).not.toMatch(/\slang=/)
     }
   })
 
-  it('cada PDF declara o idioma do arquivo em hreflang, qualquer que seja o idioma da página', () => {
-    for (const locale of ['pt', 'en'] as const) {
-      const items = anchors(render(locale))
-      expect(items.find((item) => item.href === '/files/desenvolvedor.pdf')?.attributes).toMatch(
-        /hreflang="pt"/i,
-      )
-      expect(
-        items.find((item) => item.href === '/files/software-engineer.pdf')?.attributes,
-      ).toMatch(/hreflang="en"/i)
-    }
-  })
-
-  it('lang só marca o texto que está em outro idioma: "PDF in English" em qualquer página', () => {
-    for (const locale of ['pt', 'en'] as const) {
-      const items = anchors(render(locale))
-      const portuguese = items.find((item) => item.href === '/files/desenvolvedor.pdf')
-      const english = items.find((item) => item.href === '/files/software-engineer.pdf')
-      expect(portuguese?.attributes).not.toMatch(/\slang=/)
-      expect(english?.attributes).toMatch(/\slang="en"/)
-    }
+  it('o rótulo diz o formato e o idioma, abre em nova aba e avisa o leitor de tela', () => {
+    const [portuguese] = resumes('pt')
+    expect(portuguese.text).toBe('PDF em português ↓ (abre em nova aba)')
+    expect(portuguese.attributes).toContain('target="_blank"')
+    expect(portuguese.attributes).toContain('rel="noopener noreferrer"')
+    expect(resumes('en')[0].text).toBe('PDF in English ↓ (opens in a new tab)')
   })
 
   it('os arquivos existem em public/files', () => {

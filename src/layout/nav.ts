@@ -1,6 +1,6 @@
 import { localeFromPathname } from '../i18n/switchLocale'
 
-export type NavKey = 'about' | 'projects' | 'experience' | 'lab' | 'contact'
+export type NavKey = 'about' | 'projects' | 'experience' | 'journal' | 'contact'
 
 export interface NavItem {
   key: NavKey
@@ -12,7 +12,7 @@ export const navItems: NavItem[] = [
   { key: 'about', href: '/sobre', number: '02' },
   { key: 'projects', href: '/projetos', number: '03' },
   { key: 'experience', href: '/experiencia', number: '04' },
-  { key: 'lab', href: '/lab', number: '05' },
+  { key: 'journal', href: '/journal', number: '05' },
   { key: 'contact', href: '/contato', number: '06' },
 ]
 
