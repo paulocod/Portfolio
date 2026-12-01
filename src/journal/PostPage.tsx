@@ -18,6 +18,7 @@ import type { Neighbors, Post } from './posts'
 import { subjectLabel } from './subjects'
 import { toSeconds } from './videoSeek'
 import './journal.css'
+import JsonLd, { postJsonLd } from '../seo/jsonLd'
 import './post-page.css'
 
 const components = { Figure: PostFigure }
@@ -42,6 +43,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
 
   return (
     <article className="post-page" aria-labelledby="post-title">
+      <JsonLd data={postJsonLd(locale, post)} />
       <div className="page-container post-page__inner">
         <header className="post-page__head">
           <Link

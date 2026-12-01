@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '@/home/Hero'
 import HomeSections from '@/home/HomeSections'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
+import PersonJsonLd from '@/seo/PersonJsonLd'
 
 export const generateMetadata = ({
   params,
@@ -12,6 +13,7 @@ export const generateMetadata = ({
 export default function Home() {
   return (
     <>
+      <PersonJsonLd />
       <Hero />
       <HomeSections />
     </>
