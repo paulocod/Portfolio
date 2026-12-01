@@ -115,11 +115,12 @@ Seguem os artboards Navbar, NavbarM, MenuM, Footer, FooterM e Fab do artifact vi
 
 Devem precisar de ajuste na #116 (hipótese pelo nome, não lidos): `colorTokens.test.ts`, `contrast.test.ts`, `isoTokens.test.ts`, `scaleTokens.test.ts`, `typographyTokens.test.ts` e `noLiterals.test.ts`. A auditoria de `docs/acessibilidade-wcag-2-2-aa.md` é refeita com as cores novas.
 
-## Contato sem formulário (#129)
+## Contato em tela única (#159)
 
-O artboard de Contato (Contato e ContatoM) tem um formulário "Escreva aqui" com nome, e-mail, assunto, mensagem e "Enviar". O site não tem backend de envio, então a #129 não pede formulário. No lugar dele fica uma ficha de contato com o mesmo cartão do desenho (borda de 2 px em `--divider` e sombra dura laranja de 10 px no desktop e 6 px no celular): o título "Escreva aqui", o e-mail em destaque como link `mailto:`, o botão "Copiar e-mail" e o prazo de resposta. O fundo do cartão é `--surface`; o `#121415` do desenho só existe em `--iso-platform-right`, que é da cena.
+A página segue os artboards `ContatoFinal` e `ContatoM` do design final: sobretítulo, "Vamos conversar?", o e-mail em destaque como link `mailto:`, a fileira "Copiar e-mail", LinkedIn e GitHub, e o status "Aberto a conversas · resposta em até 2 dias úteis". Não há formulário nem lista de canais; a ficha da #129, as outras redes (Medium, DEV, TabNews) e os PDFs do currículo saíram da página porque o desenho final não os tem. O currículo do idioma atual continua no rodapé; DEV e TabNews ficam sem link nas páginas novas.
 
-- As linhas de canais saem de `src/contact/channels.ts`; canal sem endereço não vira linha (`withData`). Os placeholders do desenho (`[seu@email]`, `[rede]: @[usuário]`) não entram.
+- Os canais saem de `src/contact/channels.ts`; canal sem endereço não aparece (`withData`). O placeholder `[seu@email]` do desenho não entra.
+- No celular o desenho usa 72 px no título, e "CONVERSAR?" não cabe em 390 px; o título usa `min(8.75rem, 16vw)`, que dá 140 px no desktop e cabe no celular.
 - "Copiar e-mail" é o único componente de cliente da página (`CopyEmail.tsx`). Sem JavaScript ele não aparece: `.contact-copy` só ganha `display: block` com a classe `js` que o script de boot põe no `html` antes da pintura, então não há salto de layout. O e-mail continua legível e clicável pelo `mailto:`.
-- Depois do clique, o botão mostra "Copiado ✓" por 2 s e um `<output aria-live="polite">` escondido anuncia "E-mail copiado.". Se a Clipboard API falhar ou não existir, o e-mail fica selecionado na ficha, o botão mostra "E-mail selecionado" e a região anuncia que dá para copiar com a seleção. Clique repetido reinicia os 2 s; desmontar limpa o timer (`copyFeedback.ts`).
-- O rótulo "Ficha de contato" só aparece no desktop, como no desenho.
+- Depois do clique, o botão mostra "Copiado ✓" por 2 s no estilo fantasma, como no artboard `EstadosPagina`, e um `<output aria-live="polite">` escondido anuncia "E-mail copiado.". Se a Clipboard API falhar ou não existir, o e-mail em destaque fica selecionado, o botão mostra "E-mail selecionado" e a região anuncia que dá para copiar com a seleção. Clique repetido reinicia os 2 s; desmontar limpa o timer (`copyFeedback.ts`).
+- O botão de copiar tem a largura do rótulo mais longo, para a fileira centrada não andar quando o rótulo muda; por isso fica um pouco mais largo que no desenho.
