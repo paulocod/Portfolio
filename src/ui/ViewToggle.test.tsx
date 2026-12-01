@@ -49,6 +49,47 @@ describe('ViewToggle renderizado no servidor', () => {
   })
 })
 
+describe('vista em formulário GET', () => {
+  const html = renderToString(
+    <ViewToggle
+      value="list"
+      name="vista"
+      values={{ grid: 'grade', list: 'lista' }}
+      label="Vista"
+      gridLabel="Grade"
+      listLabel="Lista"
+    />,
+  )
+
+  it('com name, os dois botões enviam o formulário com o nome e o valor de cada vista', () => {
+    const [grid, list] = buttons(html)
+    for (const button of [grid, list]) {
+      expect(button).toContain('type="submit"')
+      expect(button).toContain('name="vista"')
+    }
+    expect(grid).toContain('value="grade"')
+    expect(list).toContain('value="lista"')
+  })
+
+  it('continua informando a vista atual em aria-pressed', () => {
+    const [grid, list] = buttons(html)
+    expect(grid).toContain('aria-pressed="false"')
+    expect(list).toContain('aria-pressed="true"')
+  })
+
+  it('sem onChange, não liga clique, para poder ser usado no servidor', () => {
+    const group = ViewToggle({
+      value: 'grid',
+      name: 'vista',
+      label: 'Vista',
+      gridLabel: 'Grade',
+      listLabel: 'Lista',
+    }) as ReactElement<{ children: ReactElement<{ onClick?: unknown; value?: string }>[] }>
+    for (const button of group.props.children) expect(button.props.onClick).toBeUndefined()
+    expect(group.props.children.map((button) => button.props.value)).toEqual(['grid', 'list'])
+  })
+})
+
 describe('troca de vista', () => {
   it('o clique em cada botão chama onChange com a vista dele', () => {
     const chosen: string[] = []

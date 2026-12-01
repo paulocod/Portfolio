@@ -20,6 +20,18 @@ describe('FilterChip renderizado no servidor', () => {
     )
   })
 
+  it('envia formulário GET quando recebe type submit, com nome e valor', () => {
+    const html = renderToString(
+      <FilterChip pressed={false} type="submit" name="tema" value="iot">
+        IoT
+      </FilterChip>,
+    )
+    expect(html).toMatch(/^<button[^>]*type="submit"[^>]*>IoT<\/button>$/)
+    expect(html).toContain('name="tema"')
+    expect(html).toContain('value="iot"')
+    expect(html).not.toContain('type="button"')
+  })
+
   it('pode vir desabilitado', () => {
     expect(
       renderToString(
