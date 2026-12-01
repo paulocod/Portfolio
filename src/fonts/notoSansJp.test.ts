@@ -18,7 +18,7 @@ const missingFrom = (chars: string, subset: string) =>
 describe('subset da Noto Sans JP', () => {
   it('acha os rótulos em japonês do código', () => {
     const site = japaneseCharsOfSite()
-    for (const label of ['表紙', '作品', '作品集', '自己紹介', '連絡', '経歴', '実験']) {
+    for (const label of ['表紙', '作品', '作品集', '私', '連絡', '経歴', '実験']) {
       expect(missingFrom(label, site), label).toEqual([])
     }
   })

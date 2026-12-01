@@ -2,29 +2,22 @@
   "Eyebrow": "02 — Sobre ·",
   "TitleA": "Sobre",
   "TitleB": "mim",
-  "Lead": "Sou engenheiro de software com foco em backend e hoje lidero tecnicamente um time. Comecei [AAAA] em [ÁREA] e fui ficando com os problemas que ninguém queria pegar: o que quebra, o que escala e o que precisa ser explicado.",
-  "MilestonesLabel": "Marcos da carreira",
-  "Milestones": [
-    {
-      "value": "[AAAA]",
-      "label": "começo"
-    },
-    {
-      "value": "[AAAA]",
-      "label": "primeiro time"
-    },
-    {
-      "value": "[AAAA]",
-      "label": "tech lead"
-    }
-  ],
+  "Lead": "Engenheiro de software com foco em backend, hoje liderando tecnicamente um time.",
+  "LeadMore": "[Duas frases sobre de onde você vem e o que gosta de resolver.]",
   "Photo": {
     "Alt": "Retrato de Paulo Campos",
-    "Placeholder": "[FOTO]"
+    "Placeholder": "sua foto aqui"
   },
   "NavLabel": "Nesta página",
+  "Nav": {
+    "Areas": "O que eu faço",
+    "Stack": "Stack",
+    "Philosophy": "Filosofia",
+    "Method": "Como penso"
+  },
   "Areas": {
     "Title": "O que eu faço",
+    "Meta": "{count} áreas",
     "Items": [
       {
         "title": "Backend e APIs",
@@ -32,7 +25,7 @@
       },
       {
         "title": "Arquitetura distribuída",
-        "text": "Fronteiras entre serviços, eventos e contratos que aguentam crescer."
+        "text": "Fronteiras, eventos e contratos que aguentam crescer."
       },
       {
         "title": "Nuvem e infraestrutura",
@@ -50,33 +43,24 @@
   },
   "Stack": {
     "Title": "Stack",
+    "Meta": "{items} itens · {categories} categorias",
+    "Categories": {
+      "languages": "Linguagens",
+      "data": "Dados e mensageria",
+      "cloud": "Nuvem e infra",
+      "frameworks": "Frameworks e testes"
+    },
     "LevelsLabel": "Níveis",
     "Levels": {
       "daily": "Uso todo dia",
-      "production": "Já levei para produção",
-      "familiar": "Conheço"
+      "production": "Já usei em produção",
+      "learning": "Estudando"
     },
-    "ProjectsLabel": "Projetos com {name}",
-    "Groups": {
-      "languages": "Linguagens",
-      "data": "Dados e eventos",
-      "cloud": "Nuvem e entrega",
-      "devices": "IoT e borda"
-    },
-    "Items": {
-      "typescript": "TypeScript",
-      "postgres": "Postgres",
-      "events": "Eventos",
-      "aws": "AWS",
-      "terraform": "Terraform",
-      "cicd": "CI/CD",
-      "iot": "IoT",
-      "edge": "Edge"
-    }
+    "Usage": "Cada item leva aos projetos que o usam →"
   },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
-    "Meta": "Quatro regras · texto de exemplo",
+    "Meta": "Quatro regras",
     "Items": [
       {
         "title": "O simples primeiro",
@@ -96,38 +80,19 @@
       }
     ]
   },
-  "Interests": {
-    "Title": "Interesses técnicos",
-    "Meta": "Fora do expediente também",
-    "Items": [
-      "Sistemas distribuídos",
-      "Eventos e filas",
-      "Infra como código",
-      "Firmware e IoT",
-      "IA no fluxo de trabalho",
-      "Self-hosting",
-      "Hardware retrô"
-    ]
-  },
   "Method": {
     "Title": "Como penso e trabalho",
+    "Meta": "{count} princípios",
     "Items": [
-      {
-        "title": "Fecho o escopo",
-        "text": "Perguntas até o problema ficar pequeno e claro."
-      },
-      {
-        "title": "Plano curto",
-        "text": "Aprovado antes de escrever código."
-      },
-      {
-        "title": "Teste primeiro",
-        "text": "Um teste vermelho para cada critério de aceite."
-      },
-      {
-        "title": "Revisão de fora",
-        "text": "Quem escreveu não revisa. Verde só com a saída do comando."
-      }
+      "Escopo fechado primeiro",
+      "Teste antes do código",
+      "Decisão escrita",
+      "Revisão de fora"
     ]
+  },
+  "Cta": {
+    "Title": "Ver o que eu construí",
+    "Projects": "Projetos →",
+    "Contact": "Falar comigo"
   }
 }
