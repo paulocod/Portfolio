@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -84,6 +85,12 @@ describe('página 404 em inglês', () => {
 describe('mensagens', () => {
   it('pt e en têm as mesmas chaves', () => {
     expect(Object.keys(pt.NotFound).sort()).toEqual(Object.keys(en.NotFound).sort())
+  })
+
+  it('o separador da etiqueta vem das mensagens, nos dois idiomas', () => {
+    expect(pt.NotFound.EyebrowSeparator).toBe(' / ')
+    expect(en.NotFound.EyebrowSeparator).toBe(' / ')
+    expect(readFileSync('src/notfound/NotFoundPage.tsx', 'utf8')).not.toContain("' / '")
   })
 
   it('as chaves antigas do 404 saíram', () => {

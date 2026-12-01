@@ -36,7 +36,7 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
         <p className="notfound__eyebrow">
           {t('Eyebrow')}
           <span className="notfound__eyebrow-alt">
-            {' / '}
+            {t('EyebrowSeparator')}
             <span lang={alternate}>{t('EyebrowAlt')}</span>
           </span>
         </p>
