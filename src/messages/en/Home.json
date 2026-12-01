@@ -6,7 +6,28 @@
   "HeroCtaProjects": "See projects",
   "HeroCtaContact": "Talk to me",
   "HeroStatus": "Open to conversations",
-  "MarqueeWords": ["Backend", "Services", "Cloud", "Devices"],
+  "MarqueeWords": [
+    {
+      "text": "Backend",
+      "outline": false
+    },
+    {
+      "text": "Services",
+      "outline": false
+    },
+    {
+      "text": "Cloud",
+      "outline": true
+    },
+    {
+      "text": "Devices",
+      "outline": false
+    },
+    {
+      "text": "IoT",
+      "outline": true
+    }
+  ],
   "SpecialtiesTitle": "What I do",
   "SpecialtiesMeta": "Specialties · {count}",
   "Specialties": [

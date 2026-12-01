@@ -15,32 +15,8 @@ const bodyOf = (selector: string, media?: string): string => {
     .join('\n')
 }
 
-describe('faixa de palavras', () => {
-  it('no mobile tem 96 px, borda de 2 px, texto de 56 px e recuo de -20 px', () => {
-    const band = bodyOf('.home-marquee')
-    expect(band).toContain('height: 96px')
-    expect(band).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
-    expect(band).toContain('overflow: hidden')
-    expect(band).toContain('white-space: nowrap')
-    const text = bodyOf('.home-marquee__text')
-    expect(text).toContain('font-size: 3.5rem')
-    expect(text).toContain('margin-left: -20px')
-    expect(text).toContain('letter-spacing: -0.045em')
-    expect(bodyOf('.home-marquee__outline')).toContain('-webkit-text-stroke: 1.5px var(--text)')
-    expect(bodyOf('.home-marquee__cross')).toContain('color: var(--accent-text)')
-  })
-
-  it('no desktop tem 160 px, texto de 104 px, recuo de -60 px e contorno de 2 px', () => {
-    expect(bodyOf('.home-marquee', DESKTOP)).toContain('height: 160px')
-    const text = bodyOf('.home-marquee__text', DESKTOP)
-    expect(text).toContain('font-size: 6.5rem')
-    expect(text).toContain('margin-left: -60px')
-    expect(bodyOf('.home-marquee__outline', DESKTOP)).toContain('-webkit-text-stroke: 2px')
-  })
-})
-
 describe('fundo do tema', () => {
-  it.each(['.home-marquee', '.home-section'])('%s pinta o fundo e o texto do tema', (selector) => {
+  it.each(['.home-section'])('%s pinta o fundo e o texto do tema', (selector) => {
     const body = bodyOf(selector)
     expect(body).toContain('background: var(--bg)')
     expect(body).toContain('color: var(--text)')

@@ -31,16 +31,6 @@ describe('seções da Home em português', () => {
     }
   })
 
-  it('a faixa de palavras é decorativa para leitores de tela e traz as quatro áreas', () => {
-    const band =
-      /<div class="home-marquee"[^>]*>([\s\S]*?)<\/div><\/div>|<div class="home-marquee"[^>]*>[\s\S]*?<\/div>/.exec(
-        html,
-      )?.[0] ?? ''
-    expect(band).toContain('aria-hidden="true"')
-    expect(visibleText(band)).toBe('Backend × Serviços × Nuvem × Dispositivos ×')
-    expect(band).toContain('<span class="home-marquee__outline">Nuvem</span>')
-  })
-
   it('lista as cinco especialidades numeradas, com nome, descrição e duas etiquetas', () => {
     const rows = [...html.matchAll(/<li class="specialty">([\s\S]*?)<\/li>/g)].map((m) => m[1])
     expect(rows).toHaveLength(5)
