@@ -69,8 +69,32 @@ describe('localizedMetadata completa', () => {
     },
   )
 
-  it('não fixa imagem na metadata: a imagem vem do opengraph-image do segmento', async () => {
-    const metadata = await localizedMetadata(params('pt'), '/sobre', { key: 'about' })
+  it.each(['pt', 'en'] as const)(
+    'em %s, as páginas filhas herdam a imagem padrão do idioma, que o openGraph da página apagaria',
+    async (locale) => {
+      const metadata = await localizedMetadata(params(locale), '/sobre', { key: 'about' })
+      const image = {
+        url: `${base}/${locale}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: 'Paulo Campos',
+        type: 'image/png',
+      }
+      expect(metadata.openGraph).toHaveProperty('images', [image])
+      expect(metadata.twitter).toHaveProperty('images', [image])
+    },
+  )
+
+  it('o post não declara imagem: vale o opengraph-image do próprio segmento', async () => {
+    const metadata = await localizedMetadata(
+      params('pt'),
+      '/journal/x',
+      { key: 'post', title: 'x' },
+      {
+        description: 'x',
+        article: { publishedTime: '2026-01-01', authors: ['Paulo Campos'] },
+      },
+    )
     expect(metadata.openGraph).not.toHaveProperty('images')
     expect(metadata.twitter).not.toHaveProperty('images')
   })

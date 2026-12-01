@@ -38,13 +38,26 @@ export const localizedMetadata = async (
       .filter((item) => item !== locale)
       .map((item) => OG_LOCALE[item]),
   }
+  const images = options.article
+    ? {}
+    : {
+        images: [
+          {
+            url: localizedUrl(siteUrl, locale, '/opengraph-image'),
+            width: 1200,
+            height: 630,
+            alt: messages[locale].Seo.SiteName,
+            type: 'image/png',
+          },
+        ],
+      }
   return {
     title: text,
     description,
     alternates: { canonical, languages, types: { 'application/rss+xml': [feed] } },
     openGraph: options.article
       ? { ...shared, type: 'article', ...options.article }
-      : { ...shared, type: 'website' },
-    twitter: { card: 'summary_large_image', title: text, description },
+      : { ...shared, type: 'website', ...images },
+    twitter: { card: 'summary_large_image', title: text, description, ...images },
   }
 }
