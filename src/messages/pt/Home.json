@@ -86,5 +86,37 @@
   "ContactTitleA": "Vamos",
   "ContactTitleB": "conversar?",
   "ContactCta": "Escrever",
-  "ContactNote": "resposta em até 2 dias úteis"
+  "ContactNote": "resposta em até 2 dias úteis",
+  "Trajectory": {
+    "Title": "Trajetória",
+    "Eyebrow": "04 — Experiência ·",
+    "All": "Ver experiência",
+    "Now": "até hoje",
+    "Stops": [
+      {
+        "year": "[AAAA]",
+        "role": "[CARGO]",
+        "place": "[EMPRESA]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Engenheiro de software",
+        "place": "[EMPRESA]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Engenheiro de software sênior",
+        "place": "[EMPRESA]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Tech lead",
+        "place": "[EMPRESA ATUAL]",
+        "current": true
+      }
+    ]
+  }
 }

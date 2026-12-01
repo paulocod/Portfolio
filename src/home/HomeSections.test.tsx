@@ -24,7 +24,7 @@ describe('seções da Home em português', () => {
 
   it('tem quatro blocos depois do hero, sem h1: cada seção é nomeada pelo seu h2', () => {
     expect(html).not.toContain('<h1')
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(3)
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(4)
     for (const id of ['specialties-title', 'featured-title']) {
       expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
       expect(html).toContain(`id="${id}"`)
@@ -90,7 +90,7 @@ describe('seções da Home em português', () => {
   })
 
   it('o conteúdo de exemplo está marcado com [AAAA] nas quatro linhas', () => {
-    expect(html.match(/\[AAAA\]/g)).toHaveLength(4)
+    expect(html.match(/featured__code">\[AAAA\]/g)).toHaveLength(4)
   })
 
   it('o e-mail aparece uma vez, como texto na nota, sem virar link', () => {

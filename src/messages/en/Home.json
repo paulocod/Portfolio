@@ -86,5 +86,37 @@
   "ContactTitleA": "Let’s",
   "ContactTitleB": "talk?",
   "ContactCta": "Write",
-  "ContactNote": "reply within 2 business days"
+  "ContactNote": "reply within 2 business days",
+  "Trajectory": {
+    "Title": "Path",
+    "Eyebrow": "04 — Experience ·",
+    "All": "See experience",
+    "Now": "to date",
+    "Stops": [
+      {
+        "year": "[AAAA]",
+        "role": "[ROLE]",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Software engineer",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Senior software engineer",
+        "place": "[COMPANY]",
+        "current": false
+      },
+      {
+        "year": "[AAAA]",
+        "role": "Tech lead",
+        "place": "[CURRENT COMPANY]",
+        "current": true
+      }
+    ]
+  }
 }
