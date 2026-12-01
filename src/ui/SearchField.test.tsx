@@ -93,7 +93,13 @@ describe('estilo do campo de busca', () => {
     const focus = body(`${BOX}:focus-within`)
     expect(focus).toContain('border-color: var(--focus)')
     expect(focus).toContain('box-shadow: 0 0 0 3px var(--focus)')
-    expect(body(`${INPUT}:focus-visible`)).toContain('outline: none')
+    expect(body(`${INPUT}:focus-visible`)).toContain('outline: 2px solid transparent')
+  })
+
+  it('esconde o x nativo do campo de busca', () => {
+    const cancel = body(`${INPUT}::-webkit-search-cancel-button`)
+    expect(cancel).toContain('display: none')
+    expect(cancel).toContain('appearance: none')
   })
 
   it('com erro a borda fica no laranja', () => {

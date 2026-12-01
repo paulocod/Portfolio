@@ -60,8 +60,13 @@
   color: var(--text-2);
 }
 
+.ui-search__input::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+}
+
 .ui-search__input:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .ui-search__input:disabled {
