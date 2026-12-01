@@ -43,9 +43,10 @@ describe('comportamento', () => {
   })
 
   it('o ícone é de pausa com as animações rodando e de play quando estão paradas', () => {
-    expect(source).toContain("import { Pause, Play } from '@phosphor-icons/react'")
-    expect(source).toMatch(/state\.reduced \? \(\s*<Play/)
-    expect(source).toMatch(/\)\s*:\s*\(\s*<Pause/)
+    expect(source).toContain("import { Play } from '@phosphor-icons/react'")
+    expect(source).toContain("import { PauseIcon } from '../ui/icons'")
+    expect(source).toMatch(/state\.reduced \? \(?\s*<Play/)
+    expect(source).toMatch(/:\s*\(?\s*<PauseIcon/)
   })
 
   it('com o sistema pedindo menos movimento, o botão fica pressionado e avisa o motivo', () => {
