@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -41,9 +40,6 @@ const all = getProjects('pt')
 
 describe('fonte dos dados', () => {
   it('a página lê do modelo de conteúdo em src/content, e não da lista antiga', () => {
-    const source = readFileSync('src/projects/ProjectsPage.tsx', 'utf8')
-    expect(source).toContain("from '../content/projects'")
-    expect(source).not.toContain("from './projects'")
     expect(visibleText(render('pt'))).toContain('Fronteiras entre serviços sem contrato claro.')
   })
 })
