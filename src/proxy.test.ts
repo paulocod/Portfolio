@@ -1,12 +1,12 @@
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
-import { CASE_SLUGS } from './case/caseData'
+import { getCaseSlugs } from './content/projects'
 import proxy from './proxy'
 
 const call = async (path: string) => proxy(new NextRequest(`http://localhost${path}`))
 
 describe('proxy', () => {
-  it.each(['/pt/sobre', '/en/projetos', `/pt/projetos/${CASE_SLUGS[0]}`, '/en/lab'])(
+  it.each(['/pt/sobre', '/en/projetos', `/pt/projetos/${getCaseSlugs()[0]}`, '/en/lab'])(
     'deixa %s seguir para a página',
     async (path) => {
       const response = await call(path)

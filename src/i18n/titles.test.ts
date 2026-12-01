@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CASE_SLUGS } from '../case/caseData'
+import { getCaseSlugs } from '../content/projects'
 import { en, pt } from '../messages'
 import { localizedMetadata } from './localizedMetadata'
 import { pageTitle, TITLE_KEYS } from './titles'
@@ -11,7 +11,7 @@ describe('títulos por página', () => {
     'em %s, cada página tem um título próprio, com o nome no fim ou no começo',
     (locale) => {
       const titles = TITLE_KEYS.map((key) =>
-        pageTitle(locale, key === 'case' ? { key, slug: CASE_SLUGS[0] } : { key }),
+        pageTitle(locale, key === 'case' ? { key, slug: getCaseSlugs()[0] } : { key }),
       )
       expect(new Set(titles).size).toBe(titles.length)
       for (const title of titles) expect(title).toContain('Paulo Campos')
@@ -45,8 +45,8 @@ describe('títulos por página', () => {
     expect(pageTitle('en', { key: 'case', slug: 'rede-de-maquinas' })).toMatch(
       /^.+ · Projects · Paulo Campos$/,
     )
-    const titles = CASE_SLUGS.map((slug) => pageTitle('pt', { key: 'case', slug }))
-    expect(new Set(titles).size).toBe(CASE_SLUGS.length)
+    const titles = getCaseSlugs().map((slug) => pageTitle('pt', { key: 'case', slug }))
+    expect(new Set(titles).size).toBe(getCaseSlugs().length)
   })
 
   it('o mesmo conjunto de chaves nos dois idiomas', () => {

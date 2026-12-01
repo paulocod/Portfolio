@@ -1,4 +1,4 @@
-import { isCaseSlug } from '../case/caseData'
+import { isCaseSlug } from '../content/projects'
 import { getStackUsage } from '../content/usage'
 import type { Locale } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import CasePage from '@/case/CasePage'
-import { isCaseSlug } from '@/case/caseData'
+import { isCaseSlug } from '@/content/projects'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
 
 type Params = Promise<{ locale: string; slug: string }>
