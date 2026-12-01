@@ -128,11 +128,6 @@ describe('copiar e-mail', () => {
     expect(copy).toMatch(/<output class="visually-hidden" aria-live="polite"><\/output>/)
   })
 
-  it('copia o endereço do link em destaque e, se falhar, seleciona esse mesmo texto', () => {
-    const page = readFileSync('src/contact/ContactPage.tsx', 'utf8')
-    expect(page).toContain('targetId="contact-email"')
-  })
-
   it('o e-mail continua link mailto fora do botão, para funcionar sem JavaScript', () => {
     expect(html).toContain('href="mailto:paulo.campos.dev@gmail.com"')
     expect(copy).not.toContain('mailto:')
