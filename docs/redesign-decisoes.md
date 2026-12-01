@@ -93,11 +93,21 @@ Já iguais: `--page-margin` (16, 32, 48 e 80 px em 390, 768, 1024 e 1440), `--ra
 
 Os `--iso-*` passam para os valores do desenho como ponto de partida, com um ajuste: no desenho `--iso-graphite-top` e `--iso-graphite-left` ficaram iguais, e `--iso-platform-left` e `--iso-platform-right` também, o que apaga o sombreado entre as faces. Aplicado na #116: `--iso-graphite-top` ficou `#454C52`, para o topo ser mais claro que a face esquerda. No tema claro a cena mantém as mesmas cores.
 
+## Navbar, rodapé e botão de topo (#155)
+
+Seguem os artboards Navbar, NavbarM, MenuM, Footer, FooterM e Fab do artifact vigente.
+
+- Navbar: uma barra só, de 70px com a borda de 2px em `--divider`; sai a faixa de cima com o cargo. Links em mono 12px sem numeração e sem sublinhado; o ativo fica em `--accent-text`. Idioma em dois textos (o atual em laranja e bold), tema e pausa no `IconButton` de 40px e o CTA "Contato →" chapado, sem sombra e sem ímã.
+- O botão de tema guarda o estado em `aria-pressed`, mas não fica preenchido: o ícone já mostra o tema, e o artboard mostra o botão em repouso no tema escuro.
+- Mobile: barra de 64px com o `IconButton` de 44px e o ícone de três linhas. O menu aberto não traz mais o 作品集.
+- Rodapé: textos no namespace `Footer`; o e-mail aparece pelo endereço e o currículo como "Currículo (PDF)" / "Resume (PDF)", com o arquivo do idioma.
+- Botão de topo: laranja, borda de 2px em `--bg`, sombra dura de 4px em `--text`, a 24px do canto (16px abaixo de 768px).
+
 ## Tablet e laptop
 
 - Até 1024 px o menu vira o menu cheio do celular.
 - Grades de 3 colunas passam a 2 em 1024 e a 1 em 768.
-- Rodapé de 4 colunas passa a 2 e depois a 1.
+- Rodapé de 4 colunas passa a 2 abaixo de 1024 px, como o artboard FooterM: marca e sol na largura toda, "Navegar" e "Fora daqui" lado a lado.
 - Trajetória de 4 paradas passa a 2 colunas.
 - Sobre e Experiência: coluna única abaixo de 1024.
 
