@@ -64,8 +64,16 @@ const isoDate = (file: string, value: unknown): string => {
   return raw
 }
 
+const isHttps = (value: string): boolean => {
+  try {
+    return /^https:\/\//.test(value) && new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
 const url = (file: string, value: string, field: string): string => {
-  if (!/^https:\/\//.test(value)) return fail(file, field, 'precisa ser uma URL https')
+  if (!isHttps(value)) return fail(file, field, 'precisa ser uma URL https válida')
   return value
 }
 

@@ -160,6 +160,12 @@ describe('validação', () => {
       parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'RFC', url: 'http://x.com' }] }),
     ).toThrow(/links\[0\]\.url.*https/)
     expect(() => parseFrontmatter('x.pt.mdx', { ...base, links: 'x' })).toThrow(/links/)
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'R', url: 'https://' }] }),
+    ).toThrow(/x\.pt\.mdx.*links\[0\]\.url/)
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'R', url: 'https ://x.com' }] }),
+    ).toThrow(/links\[0\]\.url/)
     const video = { ...base, type: 'video', video: { id: 'dQw4w9WgXcQ', links } }
     expect(parseFrontmatter('x.pt.mdx', video).links).toEqual(links)
     expect(() => parseFrontmatter('x.pt.mdx', { ...video, links })).toThrow(/video\.links/)
