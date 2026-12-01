@@ -90,10 +90,14 @@ describe('página de contato em português', () => {
     }
   })
 
-  it('nenhum link tem href vazio nem "#"', () => {
+  it('todo link externo tem rel seguro, e nenhum link tem href vazio nem "#"', () => {
     for (const link of anchors(html)) {
       expect(link.href).not.toBe('')
       expect(link.href).not.toBe('#')
+      if (link.href.startsWith('https://')) {
+        expect(link.attributes).toContain('target="_blank"')
+        expect(link.attributes).toContain('rel="noopener noreferrer"')
+      }
     }
   })
 
