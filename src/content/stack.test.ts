@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
   getStackByCategory,
   getStackByLevel,
@@ -8,6 +8,7 @@ import {
   STACK,
   STACK_CATEGORIES,
   STACK_LEVELS,
+  type StackItem,
 } from './stack'
 
 describe('stack', () => {
@@ -84,5 +85,15 @@ describe('stack', () => {
   it('resolve ids de stack em itens, na ordem dada', () => {
     expect(resolveStack(['kafka', 'aws']).map((item) => item.name)).toEqual(['Kafka', 'AWS'])
     expect(resolveStack([])).toEqual([])
+  })
+
+  it('id de stack desconhecido lança erro em vez de sumir', () => {
+    const unknown = ['kafka', 'cobol'] as unknown as Parameters<typeof resolveStack>[0]
+    expect(() => resolveStack(unknown)).toThrow(/cobol/)
+  })
+
+  it('com StackId tipado, getStackItem devolve o item sem undefined', () => {
+    expectTypeOf(getStackItem('kafka')).toEqualTypeOf<StackItem>()
+    expectTypeOf(getStackItem('kafka' as string)).toEqualTypeOf<StackItem | undefined>()
   })
 })

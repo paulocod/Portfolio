@@ -46,12 +46,17 @@ const byId: ReadonlyMap<string, StackItem> = new Map(STACK.map((item) => [item.i
 
 export const isStackId = (value: string): value is StackId => byId.has(value)
 
-export const getStackItem = (id: string): StackItem | undefined => byId.get(id)
+export function getStackItem(id: StackId): StackItem
+export function getStackItem(id: string): StackItem | undefined
+export function getStackItem(id: string): StackItem | undefined {
+  return byId.get(id)
+}
 
 export const resolveStack = (ids: readonly StackId[]): readonly StackItem[] =>
-  ids.flatMap((id) => {
+  ids.map((id) => {
     const item = byId.get(id)
-    return item ? [item] : []
+    if (!item) throw new Error(`Item de stack desconhecido: ${id}`)
+    return item
   })
 
 export const getStackByCategory = (): readonly {
