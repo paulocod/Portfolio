@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { routing } from '../i18n/routing'
-import { getRole, getRoles, ROLE_CONTENT } from './roles'
+import { getRole, getRoles, ROLE_CONTENT, type RoleContent, toRole } from './roles'
 import { isStackId } from './stack'
 
 const [first, second] = routing.locales
@@ -73,5 +73,25 @@ describe('modelo de cargo', () => {
     expect(getRole('pt', slug)?.company).toBe('[Empresa atual]')
     expect(getRole('en', slug)?.company).toBe('[Current company]')
     expect(getRole('pt', 'nao-existe')).toBeUndefined()
+  })
+
+  it('monta a imagem do cargo no idioma pedido, com src e tamanho preservados', () => {
+    const entry: RoleContent = {
+      ...ROLE_CONTENT[0],
+      image: {
+        src: '/cargo.png',
+        width: 640,
+        height: 480,
+        alt: { pt: 'Foto do time', en: 'Team photo' },
+      },
+    }
+    expect(toRole(entry, 'en').image).toEqual({
+      src: '/cargo.png',
+      width: 640,
+      height: 480,
+      alt: 'Team photo',
+    })
+    expect(toRole(entry, 'pt').image?.alt).toBe('Foto do time')
+    expect(toRole(ROLE_CONTENT[0], 'en')).not.toHaveProperty('image')
   })
 })

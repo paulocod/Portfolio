@@ -12,6 +12,7 @@ import {
   PROJECT_CONTENT,
   PROJECT_SECTIONS,
   PROJECT_VISUALS,
+  resolveVisual,
 } from './projects'
 import { isStackId } from './stack'
 
@@ -29,6 +30,29 @@ describe('modelo de projeto', () => {
       'out-of-scope',
       'learnings',
     ])
+  })
+
+  it('monta a captura no idioma pedido, com src e tamanho preservados', () => {
+    const visual = {
+      kind: 'screenshot',
+      src: '/captura.png',
+      width: 1200,
+      height: 800,
+      text: {
+        pt: { alt: 'Tela do painel', caption: 'Figura 2 · painel' },
+        en: { alt: 'Dashboard screen', caption: 'Figure 2 · dashboard' },
+      },
+    } as const
+    expect(resolveVisual(visual, 'en')).toEqual({
+      kind: 'screenshot',
+      src: '/captura.png',
+      width: 1200,
+      height: 800,
+      alt: 'Dashboard screen',
+      caption: 'Figure 2 · dashboard',
+    })
+    expect(resolveVisual(visual, 'pt')).toMatchObject({ alt: 'Tela do painel' })
+    expect(resolveVisual({ kind: 'none' }, 'pt')).toEqual({ kind: 'none' })
   })
 
   it('o visual é diagrama, captura ou nenhum', () => {

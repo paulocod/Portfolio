@@ -87,7 +87,7 @@ const resolveStack = (ids: readonly StackId[]): readonly StackItem[] =>
     return item ? [item] : []
   })
 
-const resolveVisual = (visual: ProjectVisualContent, locale: Locale): ProjectVisual => {
+export const resolveVisual = (visual: ProjectVisualContent, locale: Locale): ProjectVisual => {
   if (visual.kind === 'none') return visual
   const { text, ...rest } = visual
   return { ...rest, ...text[locale] }

@@ -39,7 +39,7 @@ export type Role = Omit<RoleContent, 'stack' | 'image' | 'text'> &
 
 export const ROLE_CONTENT: readonly RoleContent[] = ROLES_DATA
 
-const toRole = (entry: RoleContent, locale: Locale): Role => {
+export const toRole = (entry: RoleContent, locale: Locale): Role => {
   const { stack, image, text, ...base } = entry
   return {
     ...base,
