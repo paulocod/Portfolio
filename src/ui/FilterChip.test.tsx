@@ -1,0 +1,78 @@
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { cssBody } from './cssRules'
+import FilterChip from './FilterChip'
+
+const body = cssBody('src/ui/filter-chip.css')
+
+describe('FilterChip renderizado no servidor', () => {
+  it('é um button que não envia formulário, com o texto das props', () => {
+    const html = renderToString(<FilterChip pressed={false}>Backend</FilterChip>)
+    expect(html).toMatch(/^<button[^>]*type="button"[^>]*>Backend<\/button>$/)
+    expect(html).toContain('class="ui-chip"')
+  })
+
+  it('informa o estado em aria-pressed', () => {
+    expect(renderToString(<FilterChip pressed>a</FilterChip>)).toContain('aria-pressed="true"')
+    expect(renderToString(<FilterChip pressed={false}>a</FilterChip>)).toContain(
+      'aria-pressed="false"',
+    )
+  })
+
+  it('pode vir desabilitado', () => {
+    expect(
+      renderToString(
+        <FilterChip pressed={false} disabled>
+          a
+        </FilterChip>,
+      ),
+    ).toContain('disabled=""')
+  })
+})
+
+describe('estilo do chip', () => {
+  it('usa a borda de controle e o texto do tema', () => {
+    const base = body('.ui-chip')
+    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
+    expect(base).toContain('color: var(--text)')
+    expect(base).toContain('padding: var(--space-2) var(--space-3)')
+  })
+
+  it('no hover a borda vai para a cor do texto', () => {
+    expect(
+      body('.ui-chip:hover:not(:disabled, [aria-pressed="true"])', '@media (hover: hover)'),
+    ).toContain('border-color: var(--text)')
+  })
+
+  it('ligado fica preenchido com o texto do tema', () => {
+    const pressed = body('.ui-chip[aria-pressed="true"]')
+    expect(pressed).toContain('background: var(--text)')
+    expect(pressed).toContain('color: var(--bg)')
+  })
+
+  it('pressionado com o ponteiro ganha a superfície', () => {
+    expect(body('.ui-chip:active:not(:disabled, [aria-pressed="true"])')).toContain(
+      'background: var(--surface)',
+    )
+  })
+
+  it('tem foco visível com a cor de foco do token', () => {
+    expect(body('.ui-chip:focus-visible')).toMatch(/outline:\s*3px solid var\(--focus\)/)
+  })
+
+  it('desabilitado tem contorno pontilhado', () => {
+    const disabled = body('.ui-chip:disabled')
+    expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('cursor: not-allowed')
+  })
+
+  it('tem alvo de 44 px em tela de toque', () => {
+    expect(body('.ui-chip', '@media (pointer: coarse)')).toMatch(/min-height:\s*44px/)
+  })
+
+  it('sem transição com movimento reduzido', () => {
+    expect(body('.ui-chip', '@media (prefers-reduced-motion: reduce)')).toContain(
+      'transition: none',
+    )
+  })
+})
