@@ -295,6 +295,18 @@ describe('vista em grade', () => {
     const infra = featuredOf(render('pt', { view: 'grade', theme: 'infra' }))
     expect(infra).toContain('aria-labelledby="project-infra-como-codigo-title"')
   })
+
+  it('destaque sem visual não tem figura vazia: a moldura é decorativa, com o aviso do diagrama', () => {
+    const infra = featuredOf(render('pt', { view: 'grade', theme: 'infra' }))
+    expect(infra).not.toContain('<figure')
+    expect(infra).not.toContain('role="img"')
+    expect(infra).toMatch(
+      /<div class="project-card__media" aria-hidden="true"><span class="project-card__caption">diagrama do caso em destaque<\/span><span class="project-card__wire"/,
+    )
+    expect(featuredOf(render('en', { view: 'grade', theme: 'infra' }))).toContain(
+      'featured case diagram',
+    )
+  })
 })
 
 describe('vista em lista', () => {

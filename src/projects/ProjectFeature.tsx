@@ -15,30 +15,37 @@ const ProjectFeature = ({ project }: Props) => {
   const locale = useLocale()
   const titleId = `project-${project.slug}-title`
   const { visual, highlight } = project
+  const wire = (
+    <span className="project-card__wire" aria-hidden="true">
+      <Wireframe />
+    </span>
+  )
 
   return (
     <article className="project-card project-card--featured" aria-labelledby={titleId}>
-      <figure className="project-card__media">
-        {visual.kind === 'diagram' && (
-          <span className="project-card__art" role="img" aria-label={visual.alt}></span>
-        )}
-        {visual.kind === 'screenshot' && (
-          <Image
-            className="project-card__art"
-            src={visual.src}
-            width={visual.width}
-            height={visual.height}
-            alt={visual.alt}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
-        )}
-        {visual.kind !== 'none' && (
+      {visual.kind === 'none' ? (
+        <div className="project-card__media" aria-hidden="true">
+          <span className="project-card__caption">{t('DiagramPlaceholder')}</span>
+          {wire}
+        </div>
+      ) : (
+        <figure className="project-card__media">
+          {visual.kind === 'diagram' ? (
+            <span className="project-card__art" role="img" aria-label={visual.alt}></span>
+          ) : (
+            <Image
+              className="project-card__art"
+              src={visual.src}
+              width={visual.width}
+              height={visual.height}
+              alt={visual.alt}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+            />
+          )}
           <figcaption className="project-card__caption">{visual.caption}</figcaption>
-        )}
-        <span className="project-card__wire" aria-hidden="true">
-          <Wireframe />
-        </span>
-      </figure>
+          {wire}
+        </figure>
+      )}
       <div className="project-card__body">
         <p className="project-card__label">
           {t('Featured')} · {project.year}

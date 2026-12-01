@@ -16,6 +16,7 @@
   "ViewList": "View as list",
   "Code": "[AAAA]",
   "Featured": "Featured",
+  "DiagramPlaceholder": "featured case diagram",
   "Kinds": {
     "case": "Case",
     "open": "Open source"
