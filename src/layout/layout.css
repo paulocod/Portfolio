@@ -92,8 +92,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-4);
-  height: 68px;
+  min-height: 68px;
 }
 
 .site-logo {

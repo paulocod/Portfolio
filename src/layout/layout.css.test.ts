@@ -159,7 +159,7 @@ describe('alvos de toque', () => {
 describe('cabeçalho nas medidas do artboard Navbar', () => {
   it('é uma barra só, de 70 px com a borda de 2 px em --divider, sem a faixa de cima', () => {
     expect(baseOf('.site-header')).toContain('border-bottom: var(--bw) solid var(--divider)')
-    expect(baseOf('.site-header__bar')).toMatch(/(?:^|[;\s])height:\s*68px/)
+    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*68px/)
     expect(css).not.toContain('.site-header__top')
   })
 
@@ -516,5 +516,14 @@ describe('cores do corpo da página seguem o tema', () => {
   it('o contorno de foco global de botão e link usa o token de foco', () => {
     const focus = globalRule('button:focus, a:focus')
     expect(focus).toContain('outline: 2px solid var(--focus)')
+  })
+})
+
+describe('layout: robustez a texto maior e a telas estreitas', () => {
+  it('a barra do topo cresce em vez de estourar quando falta espaço', () => {
+    const bar = bodiesOf('.site-header__bar')
+    expect(bar).toMatch(/min-height:\s*68px/)
+    expect(bar).toMatch(/flex-wrap:\s*wrap/)
+    expect(bar).not.toMatch(/(^|[;\s])height:/)
   })
 })

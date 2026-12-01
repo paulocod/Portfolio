@@ -204,7 +204,7 @@ html[data-menu-open="true"] {
   }
 
   .site-header .site-header__bar {
-    height: 62px;
+    min-height: 62px;
   }
 }
 
