@@ -18,14 +18,14 @@ type CopyEmailProps = {
 }
 
 const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
-  const [state, setState] = useState<CopyState>('idle')
+  const [view, setView] = useState<{ state: CopyState; seq: number }>({ state: 'idle', seq: 0 })
   const feedback = useRef<ReturnType<typeof createCopyFeedback> | null>(null)
 
   useEffect(() => {
     const controller = createCopyFeedback({
       write: clipboardWrite,
       select: () => selectContents(document, targetId),
-      onChange: setState,
+      onChange: (state, seq) => setView({ state, seq }),
     })
     feedback.current = controller
     return () => {
@@ -34,7 +34,7 @@ const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
     }
   }, [targetId])
 
-  const { label, announce } = feedbackText(state, labels)
+  const { label, announce } = feedbackText(view.state, labels, view.seq)
 
   return (
     <span className="contact-copy">

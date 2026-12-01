@@ -210,7 +210,7 @@ describe('componentes', () => {
   })
 
   it('o texto de cada estado vem da função pura do controlador', () => {
-    expect(client).toContain('feedbackText(')
+    expect(client).toContain('feedbackText(view.state, labels, view.seq)')
     expect(client).not.toMatch(/idle:\s*labels\./)
   })
 

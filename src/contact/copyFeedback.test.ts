@@ -32,11 +32,14 @@ describe('aviso de cópia', () => {
     const { feedback, onChange } = setup(write)
     await feedback.copy('a@b.dev')
     expect(write).toHaveBeenCalledWith('a@b.dev')
-    expect(onChange.mock.calls).toEqual([['copied']])
+    expect(onChange.mock.calls).toEqual([['copied', 1]])
     vi.advanceTimersByTime(FEEDBACK_MS - 1)
-    expect(onChange.mock.calls).toEqual([['copied']])
+    expect(onChange.mock.calls).toEqual([['copied', 1]])
     vi.advanceTimersByTime(1)
-    expect(onChange.mock.calls).toEqual([['copied'], ['idle']])
+    expect(onChange.mock.calls).toEqual([
+      ['copied', 1],
+      ['idle', 1],
+    ])
   })
 
   it('clique repetido reinicia a contagem, sem voltar antes da hora', async () => {
@@ -45,9 +48,16 @@ describe('aviso de cópia', () => {
     vi.advanceTimersByTime(1500)
     await feedback.copy('a@b.dev')
     vi.advanceTimersByTime(1500)
-    expect(onChange.mock.calls).toEqual([['copied'], ['copied']])
+    expect(onChange.mock.calls).toEqual([
+      ['copied', 1],
+      ['copied', 2],
+    ])
     vi.advanceTimersByTime(500)
-    expect(onChange.mock.calls).toEqual([['copied'], ['copied'], ['idle']])
+    expect(onChange.mock.calls).toEqual([
+      ['copied', 1],
+      ['copied', 2],
+      ['idle', 2],
+    ])
     expect(vi.getTimerCount()).toBe(0)
   })
 
@@ -55,9 +65,12 @@ describe('aviso de cópia', () => {
     const { feedback, onChange, select } = setup(vi.fn().mockRejectedValue(new Error('negado')))
     await expect(feedback.copy('a@b.dev')).resolves.toBeUndefined()
     expect(select).toHaveBeenCalledTimes(1)
-    expect(onChange.mock.calls).toEqual([['failed']])
+    expect(onChange.mock.calls).toEqual([['failed', 1]])
     vi.advanceTimersByTime(FEEDBACK_MS)
-    expect(onChange.mock.calls).toEqual([['failed'], ['idle']])
+    expect(onChange.mock.calls).toEqual([
+      ['failed', 1],
+      ['idle', 1],
+    ])
   })
 
   it('se a seleção também falha, ainda avisa sem lançar erro', async () => {
@@ -70,7 +83,7 @@ describe('aviso de cópia', () => {
       onChange,
     })
     await expect(feedback.copy('a@b.dev')).resolves.toBeUndefined()
-    expect(onChange.mock.calls).toEqual([['failed']])
+    expect(onChange.mock.calls).toEqual([['failed', 1]])
   })
 
   it('ao desmontar, limpa o timer e ignora a cópia que ainda estava em andamento', async () => {
@@ -95,7 +108,17 @@ describe('aviso de cópia', () => {
     feedback.dispose()
     expect(vi.getTimerCount()).toBe(0)
     vi.advanceTimersByTime(FEEDBACK_MS)
-    expect(onChange.mock.calls).toEqual([['copied']])
+    expect(onChange.mock.calls).toEqual([['copied', 1]])
+  })
+
+  it('cada clique ganha um número novo, também depois de uma falha', async () => {
+    const { feedback, onChange } = setup(vi.fn().mockRejectedValue(new Error('negado')))
+    await feedback.copy('a@b.dev')
+    await feedback.copy('a@b.dev')
+    expect(onChange.mock.calls).toEqual([
+      ['failed', 1],
+      ['failed', 2],
+    ])
   })
 })
 
@@ -163,6 +186,17 @@ describe('feedbackText', () => {
       label: 'Copiado',
       announce: 'E-mail copiado.',
     })
+  })
+
+  it('o mesmo estado em cliques seguidos muda o texto do aviso, para o leitor de tela anunciar de novo', () => {
+    for (const state of ['copied', 'failed'] as const) {
+      const first = feedbackText(state, labels, 1).announce
+      const second = feedbackText(state, labels, 2).announce
+      expect(first).not.toBe(second)
+      expect(first.trim()).toBe(second.trim())
+      expect(feedbackText(state, labels, 3).announce).toBe(first)
+    }
+    expect(feedbackText('idle', labels, 1).announce).toBe('')
   })
 
   it('falha mostra o rótulo e o aviso de falha', () => {

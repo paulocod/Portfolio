@@ -10,25 +10,33 @@ export type FeedbackLabels = {
   failedAnnounce: string
 }
 
+const NUDGE = '\u00a0'
+
+const nudged = (text: string, seq: number): string => (seq % 2 === 1 ? `${text}${NUDGE}` : text)
+
 export const feedbackText = (
   state: CopyState,
   labels: FeedbackLabels,
+  seq = 0,
 ): { label: string; announce: string } => {
-  if (state === 'copied') return { label: labels.copied, announce: labels.copiedAnnounce }
-  if (state === 'failed') return { label: labels.failed, announce: labels.failedAnnounce }
+  if (state === 'copied')
+    return { label: labels.copied, announce: nudged(labels.copiedAnnounce, seq) }
+  if (state === 'failed')
+    return { label: labels.failed, announce: nudged(labels.failedAnnounce, seq) }
   return { label: labels.copy, announce: '' }
 }
 
 type Options = {
   write: (text: string) => Promise<void>
   select: () => void
-  onChange: (state: CopyState) => void
+  onChange: (state: CopyState, seq: number) => void
   delay?: number
 }
 
 export const createCopyFeedback = ({ write, select, onChange, delay = FEEDBACK_MS }: Options) => {
   let timer: ReturnType<typeof setTimeout> | undefined
   let disposed = false
+  let seq = 0
 
   const clear = () => {
     if (timer !== undefined) clearTimeout(timer)
@@ -38,10 +46,12 @@ export const createCopyFeedback = ({ write, select, onChange, delay = FEEDBACK_M
   const show = (state: CopyState) => {
     if (disposed) return
     clear()
-    onChange(state)
+    seq += 1
+    const current = seq
+    onChange(state, current)
     timer = setTimeout(() => {
       timer = undefined
-      onChange('idle')
+      onChange('idle', current)
     }, delay)
   }
 
