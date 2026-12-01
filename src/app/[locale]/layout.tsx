@@ -9,7 +9,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
 import Cursor from '@/layout/Cursor'
 import ScrollToTop from '@/layout/ScrollToTop'
@@ -79,6 +79,7 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>
 }) {
   const locale = requireLocale((await params).locale)
+  setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'Layout' })
 
   return (
