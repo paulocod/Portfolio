@@ -3,6 +3,9 @@ export const SEEK_EVENT = 'journal:video-seek'
 export const watchUrl = (id: string, seconds?: number): string =>
   `https://www.youtube.com/watch?v=${id}${seconds === undefined ? '' : `&t=${seconds}`}`
 
+export const embedUrl = (id: string, start: number): string =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${start}`
+
 export const toSeconds = (time: string): number =>
   time
     .split(':')

@@ -1,7 +1,7 @@
 'use client'
 
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import { prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
+import { embedUrl, prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Props = {
   id: string
@@ -53,7 +53,7 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
           key={playback.take}
           ref={player}
           className="post-video__frame"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${playback.start}`}
+          src={embedUrl(id, playback.start)}
           title={frameTitle}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
