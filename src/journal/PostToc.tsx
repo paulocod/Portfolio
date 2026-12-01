@@ -44,7 +44,7 @@ const PostToc = ({ items, title }: Props) => {
 
   return (
     <nav className="post-toc" aria-label={title}>
-      <p className="post-toc__title" aria-hidden="true">
+      <p className="post-toc__label" aria-hidden="true">
         {title}
       </p>
       <ol className="post-toc__list">

@@ -7,7 +7,7 @@ const PostLinks = ({ links }: { links: readonly CitedLink[] }) => {
   const t = useTranslations('Journal.Post')
   return (
     <section className="post-links" aria-labelledby="post-links-title">
-      <h2 id="post-links-title" className="post-links__title">
+      <h2 id="post-links-title" className="post-links__label">
         {t('Links')}
       </h2>
       <ul className="post-links__list">

@@ -20,7 +20,7 @@ const PostChapters = ({ id, chapters, title }: Props) => {
 
   return (
     <nav className="post-chapters" aria-label={title}>
-      <p className="post-chapters__title" aria-hidden="true">
+      <p className="post-chapters__label" aria-hidden="true">
         {title}
       </p>
       <ol className="post-chapters__list">

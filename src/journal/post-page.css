@@ -129,9 +129,9 @@
 }
 
 .post-page__label,
-.post-toc__title,
-.post-chapters__title,
-.post-links__title {
+.post-toc__label,
+.post-chapters__label,
+.post-links__label {
   margin: 0;
   color: var(--accent-text);
   font-family: var(--font-mono);
@@ -376,7 +376,7 @@
   gap: var(--space-2);
 }
 
-.post-share__title {
+.post-share__label {
   display: none;
   margin: 0;
   color: var(--text-2);
@@ -555,7 +555,7 @@
     border-left: var(--bw) solid var(--divider);
   }
 
-  .post-toc__title {
+  .post-toc__label {
     padding: 0 0 var(--space-2) var(--space-3);
   }
 
@@ -586,7 +586,7 @@
   }
 
   .post-cta__text,
-  .post-share__title {
+  .post-share__label {
     display: block;
   }
 

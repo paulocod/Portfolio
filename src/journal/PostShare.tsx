@@ -9,7 +9,7 @@ const PostShare = ({ slug }: { slug: string }) => {
   const url = `${siteUrl}${localizedHref(locale, `/journal/${slug}`)}`
   return (
     <div className="post-share">
-      <p className="post-share__title">{t('Post.Share')}</p>
+      <p className="post-share__label">{t('Post.Share')}</p>
       <div className="post-share__items">
         <CopyLink
           label={t('Post.CopyLink')}
