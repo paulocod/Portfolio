@@ -32,4 +32,31 @@ describe('ButtonLink renderizado no servidor', () => {
     expect(html).toContain('class="ui-button ui-button--secondary cta"')
     expect(html).toContain('>Ver projetos</button>')
   })
+  it('ativo repassa ao <a> as props do Link, como aria-label, target e rel', () => {
+    const html = renderToString(
+      <ButtonLink href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener">
+        a
+      </ButtonLink>,
+    )
+    expect(html).toMatch(/^<a[^>]*aria-label="GitHub"/)
+    expect(html).toMatch(/^<a[^>]*target="_blank"/)
+    expect(html).toMatch(/^<a[^>]*rel="noopener"/)
+  })
+
+  it('desabilitado mantém o nome acessível e descarta o que só vale para link', () => {
+    const html = renderToString(
+      <ButtonLink
+        href="https://github.com"
+        aria-label="GitHub"
+        target="_blank"
+        rel="noopener"
+        disabled
+      >
+        a
+      </ButtonLink>,
+    )
+    expect(html).toMatch(/^<button[^>]*aria-label="GitHub"/)
+    expect(html).not.toContain('target')
+    expect(html).not.toContain('rel=')
+  })
 })

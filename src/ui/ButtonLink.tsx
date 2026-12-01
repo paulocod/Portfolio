@@ -1,31 +1,28 @@
-import Link, { type LinkProps } from 'next/link'
-import type { ReactNode } from 'react'
+import Link from 'next/link'
+import type { ComponentProps } from 'react'
 import Button, { type ButtonVariant, buttonClassName } from './Button'
 
-type ButtonLinkProps = {
-  href: LinkProps['href']
+type ButtonLinkProps = Omit<ComponentProps<typeof Link>, 'className'> & {
   variant?: ButtonVariant
   disabled?: boolean
-  prefetch?: LinkProps['prefetch']
   className?: string
-  children: ReactNode
 }
 
 const ButtonLink = ({
-  href,
   variant = 'primary',
   disabled = false,
   prefetch = false,
   className,
   children,
+  ...link
 }: ButtonLinkProps) =>
   disabled ? (
-    <Button variant={variant} className={className} disabled>
+    <Button variant={variant} className={className} aria-label={link['aria-label']} disabled>
       {children}
     </Button>
   ) : (
     <Link
-      href={href}
+      {...link}
       prefetch={prefetch}
       className={className ? `${buttonClassName(variant)} ${className}` : buttonClassName(variant)}
     >
