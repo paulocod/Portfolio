@@ -64,7 +64,7 @@
 }
 
 .mobile-menu__bar .site-logo {
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 44px;
   font-size: 1.0625rem;
 }
@@ -108,13 +108,13 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px var(--page-margin) 0;
+  padding: var(--space-3) var(--page-margin) 0;
 }
 
 .mobile-menu__link {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3);
   box-sizing: border-box;
   min-height: 76px;
   border-bottom: 1px solid var(--divider);
@@ -172,7 +172,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px var(--page-margin);
+  padding: var(--space-3) var(--page-margin);
   border-top: var(--bw) solid var(--border);
   background: var(--bg);
 }
@@ -193,7 +193,6 @@
 }
 
 .mobile-menu__jp {
-  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -228,7 +227,7 @@ html[data-menu-open="true"] {
   }
 
   .site-header .site-logo {
-    gap: 10px;
+    gap: var(--space-2);
     font-size: 1.0625rem;
   }
 

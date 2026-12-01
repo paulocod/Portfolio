@@ -51,9 +51,10 @@ describe('cabeçalho no mobile', () => {
     expect(mobile('.site-header .site-header__bar')).toMatch(/min-height:\s*62px/)
   })
 
-  it('o logo do cabeçalho tem 17 px e 10 px entre a bolinha e o texto no mobile', () => {
+  it('o logo do cabeçalho tem 17 px e um passo da escala entre a bolinha e o texto no mobile', () => {
     expect(mobile('.site-header .site-logo')).toContain('font-size: 1.0625rem')
-    expect(mobile('.site-header .site-logo')).toContain('gap: 10px')
+    expect(mobile('.site-header .site-logo')).toContain('gap: var(--space-2)')
+    expect(bodyIn(css, '.mobile-menu__bar .site-logo')).toContain('gap: var(--space-2)')
   })
 
   it('o ícone do botão tem 22 px e traço de 1,5 como no artboard', () => {
@@ -131,7 +132,7 @@ describe('itens do menu', () => {
     const link = baseOf('.mobile-menu__link')
     expect(link).toMatch(/min-height:\s*76px/)
     expect(link).toContain('box-sizing: border-box')
-    expect(link).toMatch(/gap:\s*14px/)
+    expect(link).toContain('gap: var(--space-3)')
     expect(link).toMatch(/border-bottom:\s*1px solid var\(--divider\)/)
     expect(baseOf('.mobile-menu__number')).toMatch(/width:\s*28px/)
     expect(baseOf('.mobile-menu__number')).toContain('font-size: 0.8125rem')
@@ -181,7 +182,8 @@ describe('rodapé do painel', () => {
     const footer = baseOf('.mobile-menu__footer')
     expect(footer).toMatch(/border-top:\s*var\(--bw\) solid var\(--border\)/)
     expect(footer).toContain('justify-content: space-between')
-    expect(footer).toContain('padding: 16px')
+    expect(footer).toContain('padding: var(--space-3) var(--page-margin)')
+    expect(baseOf('.mobile-menu__nav')).toContain('padding: var(--space-3) var(--page-margin) 0')
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch')).toContain('font-size: 0.8125rem')
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-height:\s*44px/)
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-width:\s*44px/)
@@ -195,6 +197,12 @@ describe('rodapé do painel', () => {
 
   it('o painel sempre fica atrás do rodapé de controles: o rodapé empurra para o fim', () => {
     expect(baseOf('.mobile-menu__nav')).toMatch(/flex:\s*1/)
+  })
+})
+
+describe('texto japonês', () => {
+  it('não fixa família: a fonte vem da regra de :lang(ja) do site', () => {
+    expect(baseOf('.mobile-menu__jp')).not.toContain('font-family')
   })
 })
 
