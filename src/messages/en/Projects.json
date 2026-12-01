@@ -1,24 +1,26 @@
 {
   "Title": "Projects",
   "Eyebrow": "03 — Projects ·",
-  "Lead": "Case studies with the problem, the architecture, the decisions and what was left out.",
-  "Count": "{count, plural, one {{padded} project} other {{padded} projects}} · newest first",
+  "Count": "{count, plural, one {# project} other {# projects}}",
   "ListLabel": "Project list",
+  "FilterLabel": "Filter",
   "FiltersLabel": "Filter by theme",
   "Themes": {
     "all": "All",
     "backend": "Backend",
-    "infra": "Infra",
     "iot": "IoT",
-    "open-source": "Open source"
+    "infra": "Infra"
   },
   "ViewLabel": "View",
-  "ViewGrid": "Grid",
-  "ViewList": "List",
+  "ViewGrid": "View as grid",
+  "ViewList": "View as list",
   "Code": "[AAAA]",
+  "Featured": "Featured",
+  "Kinds": {
+    "case": "Case",
+    "open": "Open source"
+  },
   "ReadCase": "Read case study",
-  "ViewCode": "View code",
-  "OpenSource": "Open source",
   "CtaTitle": "Have a similar problem?",
   "CtaButton": "Write",
   "Items": {
