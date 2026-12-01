@@ -56,32 +56,6 @@
       "tags": ["Time", "Processo"]
     }
   ],
-  "FeaturedTitleA": "Projetos em",
-  "FeaturedTitleB": "destaque",
-  "FeaturedEyebrow": "03 — Projetos ·",
-  "FeaturedAll": "Ver todos",
-  "FeaturedProjects": [
-    {
-      "code": "[AAAA]",
-      "name": "Plataforma de serviços",
-      "tags": "Backend · Eventos"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Rede de máquinas",
-      "tags": "IoT · Nuvem"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Pagamentos e cobrança",
-      "tags": "Backend · Segurança"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Infra como código",
-      "tags": "AWS · Terraform"
-    }
-  ],
   "ContactEyebrow": "06 — Contato ·",
   "ContactTitleA": "Vamos",
   "ContactTitleB": "conversar?",
@@ -116,6 +90,34 @@
         "role": "Tech lead",
         "place": "[EMPRESA ATUAL]",
         "current": true
+      }
+    ]
+  },
+  "Featured": {
+    "TitleA": "Projetos em",
+    "TitleB": "destaque",
+    "Eyebrow": "03 — Projetos ·",
+    "All": "Ver todos",
+    "Label": "Em destaque",
+    "Summary": "[Texto de exemplo: o problema, a decisão e o resultado, em até duas linhas.]",
+    "Items": [
+      {
+        "slug": "plataforma-de-servicos",
+        "code": "[AAAA]",
+        "name": "Plataforma de serviços",
+        "tags": ["Backend", "Eventos"]
+      },
+      {
+        "slug": "rede-de-maquinas",
+        "code": "[AAAA]",
+        "name": "Rede de máquinas",
+        "tags": ["IoT", "Nuvem"]
+      },
+      {
+        "slug": "pagamentos-e-cobranca",
+        "code": "[AAAA]",
+        "name": "Pagamentos e cobrança",
+        "tags": ["Backend", "Segurança"]
       }
     ]
   }

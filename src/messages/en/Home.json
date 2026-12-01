@@ -56,32 +56,6 @@
       "tags": ["Team", "Process"]
     }
   ],
-  "FeaturedTitleA": "Featured",
-  "FeaturedTitleB": "projects",
-  "FeaturedEyebrow": "03 — Projects ·",
-  "FeaturedAll": "See all",
-  "FeaturedProjects": [
-    {
-      "code": "[AAAA]",
-      "name": "Services platform",
-      "tags": "Backend · Events"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Machine network",
-      "tags": "IoT · Cloud"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Payments and billing",
-      "tags": "Backend · Security"
-    },
-    {
-      "code": "[AAAA]",
-      "name": "Infrastructure as code",
-      "tags": "AWS · Terraform"
-    }
-  ],
   "ContactEyebrow": "06 — Contact ·",
   "ContactTitleA": "Let’s",
   "ContactTitleB": "talk?",
@@ -116,6 +90,34 @@
         "role": "Tech lead",
         "place": "[CURRENT COMPANY]",
         "current": true
+      }
+    ]
+  },
+  "Featured": {
+    "TitleA": "Featured",
+    "TitleB": "projects",
+    "Eyebrow": "03 — Projects ·",
+    "All": "See all",
+    "Label": "Featured",
+    "Summary": "[Sample text: the problem, the decision and the result, in up to two lines.]",
+    "Items": [
+      {
+        "slug": "plataforma-de-servicos",
+        "code": "[AAAA]",
+        "name": "Services platform",
+        "tags": ["Backend", "Events"]
+      },
+      {
+        "slug": "rede-de-maquinas",
+        "code": "[AAAA]",
+        "name": "Machine network",
+        "tags": ["IoT", "Cloud"]
+      },
+      {
+        "slug": "pagamentos-e-cobranca",
+        "code": "[AAAA]",
+        "name": "Payments and billing",
+        "tags": ["Backend", "Security"]
       }
     ]
   }

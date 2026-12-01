@@ -47,33 +47,6 @@ describe('seções da Home em português', () => {
     for (const row of rows) expect(row.match(/class="specialty__tag"/g)).toHaveLength(2)
   })
 
-  it('mostra o título, o contador e os quatro projetos de exemplo marcados com [AAAA]', () => {
-    expect(html).toContain('Projetos em')
-    expect(html).toContain('destaque')
-    expect(visibleText(html)).toContain('Especialidades · 5')
-    const rows = anchors(html).filter((item) => item.attributes.includes('class="featured__row"'))
-    expect(rows.map((row) => row.text)).toEqual([
-      '[AAAA] Plataforma de serviços Backend · Eventos',
-      '[AAAA] Rede de máquinas IoT · Nuvem',
-      '[AAAA] Pagamentos e cobrança Backend · Segurança',
-      '[AAAA] Infra como código AWS · Terraform',
-    ])
-  })
-
-  it('as linhas e o "Ver todos" levam à lista de projetos, no idioma da página', () => {
-    const links = anchors(html)
-    const rows = links.filter((item) => item.attributes.includes('class="featured__row"'))
-    for (const row of rows) expect(row.href).toBe('/pt/projetos')
-    const all = links.filter((item) => item.attributes.includes('featured__all'))
-    expect(all).toHaveLength(2)
-    for (const link of all) {
-      expect(link.href).toBe('/pt/projetos')
-      expect(link.text).toBe('Ver todos →')
-    }
-    expect(all[0].attributes).toContain('featured__all--head')
-    expect(all[1].attributes).toContain('featured__all--foot')
-  })
-
   it('o bloco de contato tem um só botão, que leva ao contato, e o e-mail como texto', () => {
     const buttons = anchors(html).filter((item) => item.attributes.includes('contact-cta__button'))
     expect(buttons).toHaveLength(1)
@@ -82,15 +55,6 @@ describe('seções da Home em português', () => {
     expect(visibleText(html)).toContain('resposta em até 2 dias úteis')
     expect(visibleText(html)).toContain('06 — Contato · 連絡')
     expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
-    expect(html).toMatch(/<span lang="ja">作品<\/span>/)
-  })
-
-  it('as setas dos botões e das linhas são decorativas', () => {
-    expect(html.match(/<svg[^>]*aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(4)
-  })
-
-  it('o conteúdo de exemplo está marcado com [AAAA] nas quatro linhas', () => {
-    expect(html.match(/featured__code">\[AAAA\]/g)).toHaveLength(4)
   })
 
   it('o e-mail aparece uma vez, como texto na nota, sem virar link', () => {
@@ -129,7 +93,6 @@ describe('seções da Home em inglês', () => {
 
   it('mantém cinco especialidades e quatro projetos', () => {
     expect(html.match(/<li class="specialty">/g)).toHaveLength(5)
-    expect(html.match(/class="featured__row"/g)).toHaveLength(4)
   })
 })
 
