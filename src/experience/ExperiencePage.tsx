@@ -67,9 +67,9 @@ export const RoleItem = ({ role }: { role: Role }) => {
               ))}
             </div>
             <ul className="experience-role__stack">
-              {role.stack.map((item) => (
-                <li key={item.custom ? `custom-${item.name}` : item.id}>
-                  <Tag>{item.name}</Tag>
+              {keyed(role.stack.map((item) => item.name)).map((item) => (
+                <li key={item.key}>
+                  <Tag>{item.text}</Tag>
                 </li>
               ))}
             </ul>
