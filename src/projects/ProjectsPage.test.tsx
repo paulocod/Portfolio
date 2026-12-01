@@ -44,6 +44,31 @@ describe('fonte dos dados', () => {
   })
 })
 
+describe('ids e referências de acessibilidade', () => {
+  const pages: [string, ProjectsQuery][] = [
+    ['grade', { view: 'grade', theme: null }],
+    ['lista', { view: 'lista', theme: null }],
+    ['tema infra', { view: 'grade', theme: 'infra' }],
+  ]
+
+  it.each(pages)(
+    'em %s, todo id é único e todo aria-labelledby e aria-describedby aponta para um id existente',
+    (_, query) => {
+      for (const locale of ['pt', 'en'] as const) {
+        const html = render(locale, query)
+        const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)
+        expect(ids.length).toBeGreaterThan(0)
+        expect(new Set(ids).size, ids.join(' ')).toBe(ids.length)
+        const references = [...html.matchAll(/aria-(?:labelledby|describedby)="([^"]+)"/g)].flatMap(
+          ([, value]) => value.split(/\s+/),
+        )
+        expect(references.length).toBeGreaterThan(0)
+        for (const reference of references) expect(ids, reference).toContain(reference)
+      }
+    },
+  )
+})
+
 describe('cabeçalho', () => {
   const html = render('pt')
 
