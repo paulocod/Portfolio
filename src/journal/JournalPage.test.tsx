@@ -162,6 +162,9 @@ describe('estado vazio', () => {
     const html = render('pt', { ...none, q: 'kubernetes' })
     expect(visibleText(html)).toContain('Posts mais recentes')
     expect(visibleText(html)).toContain(all[0].title)
+    const recent = block(html, /<section class="journal-recent"[\s\S]*?<\/section>/)
+    expect(recent.match(/<h3 class="post-row__title">/g)).toHaveLength(3)
+    expect(recent.match(/<h2[\s>]/g)).toHaveLength(1)
   })
 
   it('filtro sem busca usa o título dos filtros e mantém a vista no Limpar', () => {

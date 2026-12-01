@@ -61,15 +61,16 @@ export const PostCard = ({ post }: Props) => {
   )
 }
 
-export const PostRow = ({ post }: Props) => {
+export const PostRow = ({ post, level = 'h2' }: Props & { level?: 'h2' | 'h3' }) => {
   const { t, href } = usePost(post)
+  const Title = level
   return (
     <li className="post-row">
       <Link className="post-row__link" href={href} prefetch={false}>
         <PostMedia post={post} className="post-row__thumb" sizes="200px" />
         <span className="post-row__body">
           <PostMeta post={post} minutes className="post-meta" />
-          <h2 className="post-row__title">{post.title}</h2>
+          <Title className="post-row__title">{post.title}</Title>
           <span className="post-row__summary">{post.summary}</span>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>
         </span>

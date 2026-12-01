@@ -169,7 +169,7 @@ const JournalPage = ({ query, posts }: Props) => {
                 </h2>
                 <ul className="journal__list" aria-label={t('Empty.Recent')}>
                   {posts.slice(0, RECENT).map((post) => (
-                    <PostRow key={post.slug} post={post} />
+                    <PostRow key={post.slug} post={post} level="h3" />
                   ))}
                 </ul>
               </section>
