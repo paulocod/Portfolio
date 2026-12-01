@@ -4,15 +4,15 @@ Resultado da #115. Fonte do desenho: artifact privado "Portfólio, decisões fin
 
 ## Decisões
 
-| Tema | Decisão | Motivo |
-|---|---|---|
-| Tema claro: cor de destaque | Vale o código: `--accent` `#FF4D00` no preenchimento, `--accent-text` `#B52F00` no texto laranja, `--on-accent` `#080909` sobre o laranja. | Preserva o laranja da marca e a família de contrastes já testada. O desenho (`#C2410C` com texto branco) fica descartado no claro. |
-| Tema claro: `--surface` e `--elevated` | Vale o código: `--surface` mais escuro que o fundo, `--elevated` mais claro. | Mantém o papel de cada token e os testes de contraste. Só os valores acompanham a paleta nova. |
-| Rota do Blog | `/journal`, com a aba chamada Journal. Posts em `/journal/<slug>`, qualquer tipo (artigo, vídeo, lab). `/lab` e `/escrita` redirecionam de forma permanente para `/journal`, em pt e en. | Decisão do Paulo. O rótulo "Blog" do desenho passa a "Journal". O plano antigo dizia `/escrita`. |
-| Menu no topo | Em todas as páginas. | É onde ficam tema, idioma e a pausa das animações. |
-| Escala tipográfica | O desenho é a referência. O letter-spacing continua por nível, como no código. | Títulos de página maiores, como no quadro, sem perder a hierarquia por nível. |
-| Espaçamento | Todo valor do desenho se encaixa na escala `--space-1..10`. Nenhum token novo de espaço. | Só 35% dos valores do desenho já estava na escala. Empate vai para o valor maior. |
-| Tablet e laptop (768 e 1024) | Regras abaixo aprovadas. | Sem quadro desenhado; viram critério da #133. |
+| Tema                                   | Decisão                                                                                                                                                                                  | Motivo                                                                                                                             |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Tema claro: cor de destaque            | Vale o código: `--accent` `#FF4D00` no preenchimento, `--accent-text` `#B52F00` no texto laranja, `--on-accent` `#080909` sobre o laranja.                                               | Preserva o laranja da marca e a família de contrastes já testada. O desenho (`#C2410C` com texto branco) fica descartado no claro. |
+| Tema claro: `--surface` e `--elevated` | Vale o código: `--surface` mais escuro que o fundo, `--elevated` mais claro.                                                                                                             | Mantém o papel de cada token e os testes de contraste. Só os valores acompanham a paleta nova.                                     |
+| Rota do Blog                           | `/journal`, com a aba chamada Journal. Posts em `/journal/<slug>`, qualquer tipo (artigo, vídeo, lab). `/lab` e `/escrita` redirecionam de forma permanente para `/journal`, em pt e en. | Decisão do Paulo. O rótulo "Blog" do desenho passa a "Journal". O plano antigo dizia `/escrita`.                                   |
+| Menu no topo                           | Em todas as páginas.                                                                                                                                                                     | É onde ficam tema, idioma e a pausa das animações.                                                                                 |
+| Escala tipográfica                     | O desenho é a referência. O letter-spacing continua por nível, como no código.                                                                                                           | Títulos de página maiores, como no quadro, sem perder a hierarquia por nível.                                                      |
+| Espaçamento                            | Todo valor do desenho se encaixa na escala `--space-1..10`. Nenhum token novo de espaço.                                                                                                 | Só 35% dos valores do desenho já estava na escala. Empate vai para o valor maior.                                                  |
+| Tablet e laptop (768 e 1024)           | Regras abaixo aprovadas.                                                                                                                                                                 | Sem quadro desenhado; viram critério da #133.                                                                                      |
 
 Efeito nas issues já criadas: onde elas dizem `/blog` (por exemplo #71, #72, #113, #127 e #128) o texto precisa passar para `/journal`. A edição no GitHub só sai com o "pode" do Paulo.
 
@@ -20,22 +20,22 @@ Efeito nas issues já criadas: onde elas dizem `/blog` (por exemplo #71, #72, #1
 
 Escuro: valores do desenho. Claro: neutros do desenho, destaque e papéis do código.
 
-| Token do código | Escuro | Claro | Observação |
-|---|---|---|---|
-| `--bg` | `#14171A` | `#F3F0E9` | |
-| `--surface` | `#1C2024` | `#E8E4DA` | Claro com o papel do código (mais escuro que o fundo). O desenho tinha `#FBFAF6`. |
-| `--elevated` | `#252A2F` | `#FBFAF6` | Claro com o papel do código (mais claro que o fundo). O desenho tinha `#E8E4DA`. |
-| `--text` | `#DCD9D2` | `#1C1F22` | |
-| `--text-2` | `#A3AAAF` | `#4A5157` | |
-| `--divider` (hoje `--border`/linha) | `#3B4248` | `#CDC8BC` | Linha decorativa de cartão e divisória. |
-| `--border` (controle) | `#6B7379` | `#6F777D` | Muda de papel: de borda branca de 2px para borda cinza de controle (3,6:1). Aplicada no escuro e no claro conforme o desenho; não foi pergunta separada. |
-| `--accent` | `#FF5A1A` | `#FF4D00` | |
-| `--accent-text` | `#FF5A1A` | `#B52F00` | |
-| `--on-accent` | `#14100C` | `#080909` | |
-| `--success` | `#5FCB91` | `#1E7B4C` | |
-| `--focus` | `#6F93FF` | `#1D4ED8` | |
-| `--shadow` (novo) | `#0C0E10` | `#B9B3A6` | Cor neutra da sombra dura. |
-| `--accent-glow`, `--accent-clear` (novo) | `rgba(255,90,26,.55)`, `0` | `rgba(194,65,12,.45)`, `0` | Só para o pulso do ponto da linha do tempo. No claro, ajustar ao `--accent` do código. |
+| Token do código                          | Escuro                     | Claro                      | Observação                                                                                                                                               |
+| ---------------------------------------- | -------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--bg`                                   | `#14171A`                  | `#F3F0E9`                  |                                                                                                                                                          |
+| `--surface`                              | `#1C2024`                  | `#E8E4DA`                  | Claro com o papel do código (mais escuro que o fundo). O desenho tinha `#FBFAF6`.                                                                        |
+| `--elevated`                             | `#252A2F`                  | `#FBFAF6`                  | Claro com o papel do código (mais claro que o fundo). O desenho tinha `#E8E4DA`.                                                                         |
+| `--text`                                 | `#DCD9D2`                  | `#1C1F22`                  |                                                                                                                                                          |
+| `--text-2`                               | `#A3AAAF`                  | `#4A5157`                  |                                                                                                                                                          |
+| `--divider` (hoje `--border`/linha)      | `#3B4248`                  | `#CDC8BC`                  | Linha decorativa de cartão e divisória.                                                                                                                  |
+| `--border` (controle)                    | `#6B7379`                  | `#6F777D`                  | Muda de papel: de borda branca de 2px para borda cinza de controle (3,6:1). Aplicada no escuro e no claro conforme o desenho; não foi pergunta separada. |
+| `--accent`                               | `#FF5A1A`                  | `#FF4D00`                  |                                                                                                                                                          |
+| `--accent-text`                          | `#FF5A1A`                  | `#B52F00`                  |                                                                                                                                                          |
+| `--on-accent`                            | `#14100C`                  | `#080909`                  |                                                                                                                                                          |
+| `--success`                              | `#5FCB91`                  | `#1E7B4C`                  |                                                                                                                                                          |
+| `--focus`                                | `#6F93FF`                  | `#1D4ED8`                  |                                                                                                                                                          |
+| `--shadow` (novo)                        | `#0C0E10`                  | `#B9B3A6`                  | Cor neutra da sombra dura.                                                                                                                               |
+| `--accent-glow`, `--accent-clear` (novo) | `rgba(255,90,26,.55)`, `0` | `rgba(194,65,12,.45)`, `0` | Só para o pulso do ponto da linha do tempo. No claro, ajustar ao `--accent` do código.                                                                   |
 
 As sombras `--shadow-1`, `--shadow-2` e `--shadow-3` passam a usar `--shadow` (neutra) em vez do laranja, nas medidas 3, 6 e 10px. `--accent-hover`, `--secondary`, `--secondary-text`, `--on-secondary`, `--warning` e `--error` ficam, sem uso, para estados futuros.
 
@@ -49,11 +49,11 @@ Space Grotesk, Space Mono e Inter ficam. Novo `--font-glitch` (Rubik Glitch), s�
 
 O desenho é a referência. Os três clamps propostos mantêm a fórmula do arquivo atual (390 a 1440 px):
 
-| Token | Hoje | Novo |
-|---|---|---|
-| `--fs-display-xl` (hero, 72 a 170 px) | 84 a 196 px | `clamp(4.5rem, calc(4.5rem + 98 * ((100vw - 390px) / 1050)), 10.625rem)` |
+| Token                                            | Hoje        | Novo                                                                      |
+| ------------------------------------------------ | ----------- | ------------------------------------------------------------------------- |
+| `--fs-display-xl` (hero, 72 a 170 px)            | 84 a 196 px | `clamp(4.5rem, calc(4.5rem + 98 * ((100vw - 390px) / 1050)), 10.625rem)`  |
 | `--fs-display-l` (título de página, 52 a 150 px) | 56 a 120 px | `clamp(3.25rem, calc(3.25rem + 98 * ((100vw - 390px) / 1050)), 9.375rem)` |
-| `--fs-h1` (44 a 64 px) | 40 a 80 px | `clamp(2.75rem, calc(2.75rem + 20 * ((100vw - 390px) / 1050)), 4rem)` |
+| `--fs-h1` (44 a 64 px)                           | 40 a 80 px  | `clamp(2.75rem, calc(2.75rem + 20 * ((100vw - 390px) / 1050)), 4rem)`     |
 
 Correspondência dos demais tamanhos do desenho (desktop) com os tokens do código: 11 px é `--fs-caption`; 12 px, `--fs-label`; 15 px, `--fs-body`; 19 px (corpo de leitura), `--fs-body-l`; 22 e 26 px, `--fs-h3`; 30, 36 e 44 px, `--fs-h2`; 52 e 64 px, `--fs-h1`. Os clamps de `--fs-h2`, `--fs-h3` e `--fs-body-l` ajustam o máximo ao valor do desenho na #116.
 
@@ -63,15 +63,15 @@ Letter-spacing por nível, como no código: `--ls-display-xl` -0,05em, `--ls-dis
 
 Regra: o valor do desenho vira o token mais próximo da escala; empate vai para o maior.
 
-| Desenho (px) | Token |
-|---|---|
-| 6, 8, 10 | `--space-2` (8) |
-| 12, 14, 16, 18 | `--space-3` (16) |
-| 20, 22, 24 | `--space-4` (24) |
-| 32 | `--space-5` |
-| 48 | `--space-6` |
-| 56, 64 | `--space-7` (64) |
-| 80 | `--page-margin` (80 em 1440 px) |
+| Desenho (px)   | Token                           |
+| -------------- | ------------------------------- |
+| 6, 8, 10       | `--space-2` (8)                 |
+| 12, 14, 16, 18 | `--space-3` (16)                |
+| 20, 22, 24     | `--space-4` (24)                |
+| 32             | `--space-5`                     |
+| 48             | `--space-6`                     |
+| 56, 64         | `--space-7` (64)                |
+| 80             | `--page-margin` (80 em 1440 px) |
 
 Já iguais: `--page-margin` (16, 32, 48 e 80 px em 390, 768, 1024 e 1440), `--radius-0` (quinas retas), `--radius-full` (só nos pontos redondos) e os breakpoints 390, 768, 1024 e 1440. Novo: `--bw` (borda de 2px, hoje escrita solta).
 
