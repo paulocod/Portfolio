@@ -1,0 +1,34 @@
+import { useTranslations } from 'next-intl'
+import type { CitedLink } from './schema'
+
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+const PostLinks = ({ links }: { links: readonly CitedLink[] }) => {
+  const t = useTranslations('Journal.Post')
+  return (
+    <section className="post-links" aria-labelledby="post-links-title">
+      <h2 id="post-links-title" className="post-links__title">
+        {t('Links')}
+      </h2>
+      <ul className="post-links__list">
+        {links.map((link) => (
+          <li key={link.url}>
+            <a
+              className="post-links__link"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="post-links__label">{link.label}</span>
+              <span className="post-links__host">
+                {host(link.url)} <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default PostLinks

@@ -4,7 +4,7 @@ import { localizedMetadata } from '@/i18n/localizedMetadata'
 import { requireLocale } from '@/i18n/requireLocale'
 import { routing } from '@/i18n/routing'
 import PostPage from '@/journal/PostPage'
-import { getPost, getPostSlugs } from '@/journal/posts'
+import { getNeighbors, getPost, getPostSlugs } from '@/journal/posts'
 
 type Params = Promise<{ locale: string; slug: string }>
 
@@ -26,7 +26,8 @@ export const generateMetadata = async ({ params }: { params: Params }): Promise<
 
 export default async function JournalPost({ params }: { params: Params }) {
   const { locale: raw, slug } = await params
-  const post = await getPost(requireLocale(raw), slug)
+  const locale = requireLocale(raw)
+  const post = await getPost(locale, slug)
   if (!post) notFound()
-  return <PostPage post={post} />
+  return <PostPage post={post} neighbors={getNeighbors(locale, slug)} />
 }

@@ -40,6 +40,25 @@
     "Description": "Articles and videos on backend, architecture and infra."
   },
   "Post": {
-    "Back": "Back to the Journal"
+    "Back": "Back to the Journal",
+    "Toc": "In this text",
+    "Chapters": "Chapters",
+    "Links": "Cited links",
+    "Share": "Share",
+    "CopyLink": "Copy link",
+    "Copied": "Link copied",
+    "CopyFailed": "Could not copy",
+    "LinkedIn": "LinkedIn",
+    "LinkedInLabel": "Share on LinkedIn (opens in a new tab)",
+    "Talk": "Liked it? Let's talk",
+    "Contact": "Talk to me",
+    "Neighbors": "More posts",
+    "Previous": "Previous",
+    "Next": "Next",
+    "VideoText": "Video text",
+    "Play": "Watch the video: {title}",
+    "Player": "Video: {title}",
+    "VideoBadge": "YouTube video",
+    "Figure": "Figure {number}"
   }
 }

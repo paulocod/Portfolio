@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import { cssBody } from '../ui/cssRules'
+
+const css = cssBody('src/journal/post-page.css')
+
+const DESKTOP = '@media (min-width: 1024px)'
+const REDUCED = '@media (prefers-reduced-motion: reduce)'
+
+describe('estilo da página do post', () => {
+  it('coluna de texto de 740 px e lateral de 340 px no desktop', () => {
+    for (const part of ['.post-body', '.post-cta', '.post-neighbors', '.post-page__label'])
+      expect(css(part)).toContain('max-width: var(--measure-reading)')
+    expect(css('.post-page__layout', DESKTOP)).toContain(
+      'grid-template-columns: minmax(0, 1fr) 340px',
+    )
+  })
+
+  it('a lateral é fixa ao rolar, longe do topo da janela', () => {
+    const side = css('.post-page__side', DESKTOP)
+    expect(side).toContain('position: sticky')
+    expect(side).toMatch(/top: var\(--space-(6|7|8)\)/)
+  })
+
+  it('no celular não há índice e a lateral entra no fluxo do texto', () => {
+    expect(css('.post-toc')).toContain('display: none')
+    expect(css('.post-toc', DESKTOP)).toContain('display: flex')
+    expect(css('.post-page__side')).toContain('display: contents')
+    expect(css('.post-chapters')).toMatch(/order: \d/)
+  })
+
+  it('a figura reserva a moldura e mostra o texto alternativo por baixo da imagem', () => {
+    expect(css('.post-figure__frame')).toContain('position: relative')
+    expect(css('.post-figure__img')).toContain('position: absolute')
+    expect(css('.post-figure__fallback')).toContain('place-items: center')
+  })
+
+  it('o player tem proporção 16:9 e o iframe ocupa a moldura', () => {
+    expect(css('.post-video')).toContain('aspect-ratio: 16 / 9')
+    expect(css('.post-video__frame')).toContain('inset: 0')
+  })
+
+  it('sem movimento no hover com movimento reduzido ou pausado', () => {
+    expect(css('.post-video__play', REDUCED)).toContain('transition: none')
+    for (const mode of ['reduced', 'paused'])
+      expect(css(`html[data-motion="${mode}"] .post-video__play`)).toContain('transition: none')
+  })
+})
