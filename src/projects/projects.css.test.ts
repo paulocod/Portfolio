@@ -149,6 +149,15 @@ describe('wireframe', () => {
   })
 })
 
+describe('vista em lista', () => {
+  it('a partir do tablet, índice e selo empilham na coluna da esquerda, sem espremer o selo', () => {
+    const top = bodyOf('.project-card--row .project-card__top', TABLET)
+    expect(top).toContain('flex-direction: column')
+    expect(top).toContain('align-items: flex-start')
+    expect(top).toContain('gap: var(--space-2)')
+  })
+})
+
 describe('destaque', () => {
   it('a moldura reserva o espaço pela proporção, com borda, e não depende do conteúdo para ter altura', () => {
     const media = bodyOf('.project-card__media')
