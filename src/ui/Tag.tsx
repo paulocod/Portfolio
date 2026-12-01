@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 import './tag.css'
 
-const Tag = ({ children }: { children: ReactNode }) => <span className="ui-tag">{children}</span>
+type TagVariant = 'filled' | 'outline'
+
+const Tag = ({ children, variant = 'filled' }: { children: ReactNode; variant?: TagVariant }) => (
+  <span className={variant === 'outline' ? 'ui-tag ui-tag--outline' : 'ui-tag'}>{children}</span>
+)
 
 export default Tag
