@@ -5,6 +5,7 @@ import { readTokens } from './parseTokens'
 const LAYOUT = 'src/app/[locale]/layout.tsx'
 const layout = readFileSync(LAYOUT, 'utf8')
 const glitch = readFileSync('src/notfound/rubik.ts', 'utf8')
+const notfoundCss = readFileSync('src/notfound/notfound.css', 'utf8')
 const { base } = readTokens()
 
 const fontVariables = Object.entries(base)
@@ -35,10 +36,13 @@ describe('layout carrega os tokens', () => {
     expect(declared).toHaveLength(3)
   })
 
-  it('a Rubik Glitch é declarada só na rota da 404, com a variável do --font-glitch', () => {
-    const variable = /var\((--font-[\w-]+)\)/.exec(base['font-glitch'])?.[1]
-    expect(variable).toBe('--font-rubik-glitch')
-    expect(glitch).toContain(`variable: '${variable}'`)
-    expect(layout).not.toContain(String(variable))
+  it('a Rubik Glitch é declarada só na rota da 404, com a variável que o --font-glitch lê', () => {
+    expect(glitch).toContain("variable: '--font-rubik-glitch'")
+    expect(layout).not.toContain('--font-rubik-glitch')
+    expect(notfoundCss).toMatch(/\.notfound\s*\{[^}]*--font-glitch:\s*var\(--font-rubik-glitch\), /)
+  })
+
+  it('no :root o --font-glitch é só o fallback, porque a variável da Rubik só existe na rota da 404', () => {
+    expect(base['font-glitch']).toBe('system-ui, sans-serif')
   })
 })

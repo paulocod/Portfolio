@@ -10,7 +10,7 @@ describe('página de 404 do idioma', () => {
     expect(page).not.toContain('framer-motion')
     expect(page).toContain("from '@/notfound/NotFoundPage'")
     expect(page).toContain("from '@/notfound/rubik'")
-    expect(page).toContain('numeralClassName={rubikGlitch.className}')
+    expect(page).toContain('glitchClassName={rubikGlitch.variable}')
   })
 
   it('o título é o da própria página, sem generateMetadata, porque a 404 reescrita não aplica os metadados da rota', () => {

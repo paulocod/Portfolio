@@ -9,7 +9,7 @@ import NotFoundPage from './NotFoundPage'
 const render = (locale: 'en' | 'pt') =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <NotFoundPage numeralClassName="fonte-teste" />
+      <NotFoundPage glitchClassName="fonte-teste" />
     </NextIntlClientProvider>,
   )
 
@@ -26,12 +26,12 @@ describe('página 404 em português', () => {
   it('tem um h1 só, com a mensagem, e a seção é nomeada por ele', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Essa página saiu do mapa.')
-    expect(html).toMatch(/<section class="notfound" aria-labelledby="notfound-title">/)
+    expect(html).toMatch(/<section class="notfound fonte-teste" aria-labelledby="notfound-title">/)
     expect(html).toContain('id="notfound-title"')
   })
 
-  it('o 404 gigante usa a fonte recebida e é decorativo, porque a etiqueta já diz o erro', () => {
-    expect(html).toMatch(/<p class="notfound__numeral fonte-teste" aria-hidden="true">404<\/p>/)
+  it('o 404 gigante é decorativo, porque a etiqueta já diz o erro', () => {
+    expect(html).toMatch(/<p class="notfound__numeral" aria-hidden="true">404<\/p>/)
   })
 
   it('a etiqueta diz o erro nos dois idiomas e marca o trecho em inglês', () => {

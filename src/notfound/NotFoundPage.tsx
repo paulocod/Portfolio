@@ -7,17 +7,20 @@ import Wireframe from '../projects/Wireframe'
 import './notfound.css'
 
 type Props = {
-  numeralClassName?: string
+  glitchClassName?: string
 }
 
-const NotFoundPage = ({ numeralClassName }: Props) => {
+const NotFoundPage = ({ glitchClassName }: Props) => {
   const t = useTranslations('NotFound')
   const locale = useLocale()
   const alternate = locale === 'pt' ? 'en' : 'pt'
   const titleLocale = isLocale(locale) ? locale : routing.defaultLocale
 
   return (
-    <section className="notfound" aria-labelledby="notfound-title">
+    <section
+      className={glitchClassName ? `notfound ${glitchClassName}` : 'notfound'}
+      aria-labelledby="notfound-title"
+    >
       <title>{pageTitle(titleLocale, { key: 'notFound' })}</title>
       <div className="notfound__dots" aria-hidden="true" />
       <svg className="notfound__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
@@ -30,12 +33,7 @@ const NotFoundPage = ({ numeralClassName }: Props) => {
         <p className="notfound__eyebrow">
           {t('Eyebrow')} <span lang={alternate}>{t('EyebrowAlt')}</span>
         </p>
-        <p
-          className={
-            numeralClassName ? `notfound__numeral ${numeralClassName}` : 'notfound__numeral'
-          }
-          aria-hidden="true"
-        >
+        <p className="notfound__numeral" aria-hidden="true">
           {t('Numeral')}
         </p>
         <h1 id="notfound-title" className="notfound__title">

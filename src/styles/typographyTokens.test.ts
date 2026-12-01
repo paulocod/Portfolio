@@ -134,9 +134,3 @@ describe('texto de botão e de campo', () => {
     expect(base['ls-button']).toBe('0.06em')
   })
 })
-
-describe('fonte do numeral da 404', () => {
-  it('--font-glitch aponta para a variável da Rubik Glitch com fallback', () => {
-    expect(base['font-glitch']).toMatch(/^var\(--font-rubik-glitch\), /)
-  })
-})
