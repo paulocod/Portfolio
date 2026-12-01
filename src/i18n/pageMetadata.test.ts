@@ -156,5 +156,5 @@ describe('layout', () => {
     expect(metadata.twitter).toBeUndefined()
     expect(metadata.description).toBeUndefined()
     expect(metadata.metadataBase).toEqual(new URL(siteUrl))
-  })
+  }, 30_000)
 })

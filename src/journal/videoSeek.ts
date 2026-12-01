@@ -14,5 +14,4 @@ export const toSeconds = (time: string): number =>
 
 export const prefersStill = (): boolean =>
   document.documentElement.dataset.motion === 'reduced' ||
-  document.documentElement.dataset.motion === 'paused' ||
   window.matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { activeSection } from '../case/spy'
 import type { Heading } from './outline'
+import '../motion/side-index.css'
 
 type Props = { items: readonly Heading[]; title: string }
 

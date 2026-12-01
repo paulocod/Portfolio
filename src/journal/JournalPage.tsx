@@ -16,6 +16,7 @@ import { PostCard, PostFeature, PostRow } from './PostItems'
 import type { PostSummary } from './posts'
 import { SUBJECTS } from './subjects'
 import './journal.css'
+import '../motion/list-swap.css'
 
 const FILTERS_ID = 'journal-filtros'
 

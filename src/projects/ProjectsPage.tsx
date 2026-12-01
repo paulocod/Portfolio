@@ -9,6 +9,7 @@ import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
 import { filterProjects, PROJECT_THEMES, type ProjectsQuery, pickFeatured } from './projectsQuery'
+import '../motion/list-swap.css'
 import './projects.css'
 
 const FILTERS_ID = 'projetos-filtros'
