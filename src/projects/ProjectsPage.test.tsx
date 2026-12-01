@@ -127,7 +127,9 @@ describe('página de projetos em português', () => {
   })
 
   it('o botão do bloco final é o ButtonLink de src/ui', () => {
-    expect(html).toMatch(/<a class="ui-button ui-button--primary projects-cta__button" href="\/pt\/contato">/)
+    expect(html).toMatch(
+      /<a class="ui-button ui-button--primary projects-cta__button" href="\/pt\/contato">/,
+    )
   })
 
   it('fecha com um bloco de contato, com um só botão para o contato', () => {
@@ -165,6 +167,12 @@ describe('filtro por tema na URL, sem JavaScript', () => {
       'open-source',
     ])
     expect(spaced(form?.[2] ?? '')).toBe('Todos Backend Infra IoT Open source')
+  })
+
+  it('a faixa de filtros fica fora do contêiner da lista, para a linha ir de ponta a ponta', () => {
+    expect(render('pt')).toMatch(
+      /<div class="projects__band"><div class="page-container projects__bar"><form class="projects__filters"/,
+    )
   })
 
   it('os chips formam um grupo nomeado', () => {

@@ -36,6 +36,7 @@ const LINES: [string, string, string][] = [
   ['src/lab/lab.css', '.lab-section', 'border-bottom'],
   ['src/projects/projects.css', '.projects-hero', 'border-bottom'],
   ['src/projects/projects.css', '.projects-cta', 'border-block'],
+  ['src/projects/projects.css', '.projects__band', 'border-bottom'],
   ['src/experience/experience.css', '.experience-hero', 'border-bottom'],
   ['src/experience/experience.css', '.experience-job', 'border-bottom'],
   ['src/experience/experience.css', '.experience-job:last-child', 'border-bottom'],

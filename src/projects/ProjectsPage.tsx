@@ -34,8 +34,8 @@ const ProjectsPage = ({ query }: Props) => {
         </div>
       </section>
       <section className="projects">
-        <div className="page-container">
-          <div className="projects__bar">
+        <div className="projects__band">
+          <div className="page-container projects__bar">
             <form className="projects__filters" method="get" action={action}>
               {query.view === 'lista' && <input type="hidden" name="vista" value="lista" />}
               <fieldset className="projects__chips" aria-label={t('FiltersLabel')}>
@@ -75,6 +75,8 @@ const ProjectsPage = ({ query }: Props) => {
               </form>
             </div>
           </div>
+        </div>
+        <div className="page-container projects__body">
           <ul className={isList ? 'projects__list' : 'projects__grid'} aria-label={t('ListLabel')}>
             {visible.map(({ project, position }) => (
               <ProjectCard

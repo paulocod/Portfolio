@@ -46,6 +46,34 @@ describe('grade de cards', () => {
   })
 })
 
+describe('faixa de filtros', () => {
+  it('ocupa a largura toda, com a linha estrutural embaixo', () => {
+    expect(bodyOf('.projects__band')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(bodyOf('.projects__band', DESKTOP)).toContain('min-height: 88px')
+  })
+
+  it('no celular, os chips ficam numa faixa só que rola na horizontal, sem quebrar', () => {
+    const chips = bodyOf('.projects__chips')
+    expect(chips).toContain('flex-wrap: nowrap')
+    expect(chips).toContain('overflow-x: auto')
+    expect(bodyOf('.projects__chips > .ui-chip')).toContain('flex: none')
+    expect(bodyOf('.projects__filters')).toContain('width: 100%')
+  })
+
+  it('no celular, o contador e o botão de vista dividem a linha de baixo', () => {
+    const meta = bodyOf('.projects__meta')
+    expect(meta).toContain('width: 100%')
+    expect(meta).toContain('justify-content: space-between')
+  })
+
+  it('no desktop, chips à esquerda e contador com a vista à direita, numa linha', () => {
+    expect(bodyOf('.projects__bar', DESKTOP)).toContain('flex-wrap: nowrap')
+    expect(bodyOf('.projects__filters', DESKTOP)).toContain('width: auto')
+    expect(bodyOf('.projects__meta', DESKTOP)).toContain('width: auto')
+    expect(bodyOf('.projects__chips', DESKTOP)).toContain('overflow-x: visible')
+  })
+})
+
 describe('card', () => {
   it('é um bloco de superfície, com borda de 2 px e sombra dura de 5 px no mobile e 6 px no desktop', () => {
     const card = bodyOf('.project-card')
