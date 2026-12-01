@@ -58,8 +58,16 @@ describe('matcher do proxy', () => {
 })
 
 describe('layout', () => {
+  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+
   it('valida o idioma antes de renderizar', () => {
-    const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
     expect(layout).toContain('requireLocale(')
+  })
+
+  it('fixa o idioma da requisição depois de validar, para a página reescrita pelo proxy', () => {
+    const validated = layout.indexOf('requireLocale(')
+    const fixed = layout.indexOf('setRequestLocale(locale)')
+    expect(fixed).toBeGreaterThan(validated)
+    expect(layout).toMatch(/import \{[^}]*setRequestLocale[^}]*\} from 'next-intl\/server'/)
   })
 })
