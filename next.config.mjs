@@ -17,6 +17,7 @@ const nextConfig = {
   },
   headers,
   redirects,
+  outputFileTracingIncludes: { '/**': ['./content/journal/**/*'] },
   env: {
     JOURNAL_SLUGS: publishedJournalSlugs().join(','),
   },
