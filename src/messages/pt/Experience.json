@@ -1,71 +1,10 @@
 {
   "Eyebrow": "04 — Experiência ·",
   "Title": "Experiência",
-  "ResumePt": "Currículo PT",
-  "ResumeEn": "Resume EN",
+  "Resume": "Currículo",
+  "Present": "até hoje",
+  "Period": "<lead>{start} — </lead>{end}",
   "ListLabel": "Cargos, do mais recente ao mais antigo",
   "Responsibilities": "Responsabilidades",
-  "Contributions": "Contribuições",
-  "Results": "Resultados",
-  "Jobs": [
-    {
-      "current": true,
-      "year": "[AAAA]",
-      "period": "até hoje",
-      "company": "[EMPRESA ATUAL]",
-      "role": "Tech lead",
-      "responsibilities": [
-        "Define a arquitetura e as prioridades técnicas.",
-        "Revisa decisões de desenho, dados e segurança.",
-        "Lidera um time de [N] pessoas."
-      ],
-      "contribution": "[Texto de exemplo: o que mudou por causa do seu trabalho.]",
-      "results": [
-        {
-          "value": "[N]%",
-          "label": "[MÉTRICA]"
-        },
-        {
-          "value": "[N]×",
-          "label": "[MÉTRICA]"
-        }
-      ],
-      "tech": ["TypeScript", "AWS", "Terraform"]
-    },
-    {
-      "current": false,
-      "year": "[AAAA]",
-      "period": "[AAAA] — [AAAA]",
-      "company": "[EMPRESA]",
-      "role": "Engenheiro de software sênior",
-      "responsibilities": [
-        "Desenvolvimento e operação de serviços de backend.",
-        "Modelagem de dados e integração com terceiros."
-      ],
-      "contribution": "[Texto de exemplo.]",
-      "results": [
-        {
-          "value": "[N]%",
-          "label": "[MÉTRICA]"
-        }
-      ],
-      "tech": ["[Stack 1]", "[Stack 2]"]
-    },
-    {
-      "current": false,
-      "year": "[AAAA]",
-      "period": "[AAAA] — [AAAA]",
-      "company": "[EMPRESA]",
-      "role": "Engenheiro de software",
-      "responsibilities": ["[Responsabilidade 1]", "[Responsabilidade 2]"],
-      "contribution": "[Texto de exemplo.]",
-      "results": [
-        {
-          "value": "[N]",
-          "label": "[MÉTRICA]"
-        }
-      ],
-      "tech": ["[Stack]"]
-    }
-  ]
+  "Contributions": "Contribuições"
 }

@@ -32,8 +32,13 @@ const LINES: [string, string, string, string][] = [
   ['src/projects/projects.css', '.projects-hero', 'border-bottom', '--divider'],
   ['src/projects/projects.css', '.projects__band', 'border-bottom', '--divider'],
   ['src/experience/experience.css', '.experience-hero', 'border-bottom', '--divider'],
-  ['src/experience/experience.css', '.experience-job', 'border-bottom', '--divider'],
-  ['src/experience/experience.css', '.experience-job:last-child', 'border-bottom', '--divider'],
+  ['src/experience/experience.css', '.experience-role__details', 'border-top', '--divider'],
+  [
+    'src/experience/experience.css',
+    '.experience-role:last-child .experience-role__details',
+    'border-bottom',
+    '--divider',
+  ],
 ]
 
 const declarations = (path: string, selector: string, property: string): string[] =>

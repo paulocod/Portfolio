@@ -1,18 +1,22 @@
 import { NextIntlClientProvider } from 'next-intl'
+import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { getRoles, type Role } from '../content/roles'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
-import ExperiencePage from './ExperiencePage'
+import ExperiencePage, { RoleItem } from './ExperiencePage'
 
-const render = (locale: 'en' | 'pt') =>
+const wrap = (locale: 'en' | 'pt', node: ReactNode) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <ExperiencePage />
+      {node}
     </NextIntlClientProvider>,
   )
 
-const JOB = /<li class="experience-job(?=[ "])/
+const render = (locale: 'en' | 'pt') => wrap(locale, <ExperiencePage />)
+
+const ROLE = /<li class="experience-role(?=[ "])/
 
 const spaced = (html: string) => visibleText(html.replace(/></g, '> <'))
 
@@ -22,6 +26,8 @@ const anchors = (html: string) =>
     href: /href="([^"]*)"/.exec(attributes)?.[1] ?? '',
     text: spaced(content),
   }))
+
+const roles = (html: string) => html.split(ROLE).slice(1)
 
 describe('página Experiência em português', () => {
   const html = render('pt')
@@ -33,87 +39,105 @@ describe('página Experiência em português', () => {
     expect(html).toMatch(/<span lang="ja">経歴<\/span>/)
   })
 
-  it('oferece os dois currículos para baixar, com o idioma do arquivo em hreflang e lang só no texto em inglês', () => {
+  it('oferece um único currículo, o do idioma da página, com rótulo "Currículo ↓"', () => {
     const links = anchors(html).filter((item) => item.href.startsWith('/files/'))
-    expect(links.map((item) => item.href)).toEqual([
-      '/files/desenvolvedor.pdf',
-      '/files/software-engineer.pdf',
-    ])
-    expect(links.map((item) => item.text)).toEqual(['Currículo PT ↓', 'Resume EN ↓'])
-    for (const link of links) expect(link.attributes).toContain('download=""')
+    expect(links).toHaveLength(1)
+    expect(links[0].href).toBe('/files/desenvolvedor.pdf')
+    expect(links[0].text).toBe('Currículo ↓')
+    expect(links[0].attributes).toContain('download=""')
     expect(links[0].attributes).toMatch(/hreflang="pt"/i)
-    expect(links[0].attributes).not.toMatch(/\slang=/)
-    expect(links[1].attributes).toMatch(/hreflang="en"/i)
-    expect(links[1].attributes).toMatch(/\slang="en"/)
+    expect(links[0].attributes).toContain('ui-button ui-button--primary')
   })
 
-  it('lista três cargos numa ol nomeada, e cada um é uma seção nomeada pela empresa em um h2', () => {
+  it('lista todos os cargos do modelo, na ordem dele, numa ol nomeada', () => {
+    const model = getRoles('pt')
     expect(html).toMatch(
-      /<ol class="experience-list" aria-label="Cargos, do mais recente ao mais antigo">/,
+      /<ol class="experience-roles" aria-label="Cargos, do mais recente ao mais antigo">/,
     )
-    expect(html.match(/<li class="experience-job(?: experience-job--current)?">/g)).toHaveLength(3)
-    expect(html.match(/<h2 class="experience-job__company"/g)).toHaveLength(3)
-    expect(html.match(/<article[^>]*aria-labelledby="job-\d-company"/g)).toHaveLength(3)
+    const items = roles(html)
+    expect(model.length).toBe(4)
+    expect(items).toHaveLength(model.length)
+    items.forEach((item, index) => {
+      expect(spaced(item)).toContain(model[index].company)
+      expect(spaced(item)).toContain(model[index].title)
+    })
   })
 
-  it('o primeiro cargo é o atual, até hoje, e só ele', () => {
-    const jobs = html.split(JOB).slice(1)
-    expect(jobs[0]).toContain('experience-job--current')
-    expect(spaced(jobs[0])).toContain('[AAAA] até hoje [EMPRESA ATUAL] Tech lead')
-    for (const job of jobs.slice(1)) expect(job).not.toContain('experience-job--current')
+  it('cada cargo abre e fecha sem JavaScript, por details e summary, e só o atual começa aberto', () => {
+    const items = roles(html)
+    for (const item of items) {
+      expect(item).toMatch(/<details class="experience-role__details"/)
+      expect(item).toMatch(
+        /<summary class="experience-role__summary"><h2 class="experience-role__company"/,
+      )
+    }
+    expect(items[0]).toMatch(/^ experience-role--current"/)
+    expect(items[0]).toMatch(/<details class="experience-role__details" open="">/)
+    for (const item of items.slice(1)) {
+      expect(item).not.toContain('experience-role--current')
+      expect(item).not.toMatch(/<details[^>]*open/)
+    }
   })
 
-  it('cada cargo traz responsabilidades, contribuições, resultados e tecnologias', () => {
-    const first = html.split(JOB)[1]
-    expect(spaced(first)).toContain(
-      'Responsabilidades Define a arquitetura e as prioridades técnicas. Revisa decisões de desenho, dados e segurança. Lidera um time de [N] pessoas.',
-    )
-    expect(spaced(first)).toContain(
-      'Contribuições [Texto de exemplo: o que mudou por causa do seu trabalho.]',
-    )
-    expect(spaced(first)).toContain('Resultados [N]% [MÉTRICA] [N]× [MÉTRICA]')
+  it('o ano fica fora do details, à esquerda, e o cargo atual diz "até hoje"', () => {
+    const [current, past] = roles(html)
+    expect(current.indexOf('experience-role__when')).toBeLessThan(current.indexOf('<details'))
+    expect(spaced(current)).toContain('[AAAA] até hoje [Empresa atual] Tech lead')
+    expect(spaced(past)).toContain('[AAAA] [AAAA] — [AAAA] [Empresa] Engenheiro sênior')
+  })
+
+  it('o período vem da mensagem Period e o ano grande dos cargos passados não se repete para leitor de tela', () => {
+    for (const messages of [pt, en]) {
+      expect(messages.Experience.Period).toContain('{start}')
+      expect(messages.Experience.Period).toContain('{end}')
+    }
+    const [current, ...past] = roles(html)
+    expect(current).toContain('<span class="experience-role__year">[AAAA]</span>')
+    for (const item of past) {
+      expect(item).toContain('<span class="experience-role__year" aria-hidden="true">[AAAA]</span>')
+      expect(item).toContain(
+        '<span class="experience-role__period"><span class="experience-role__period-start">[AAAA] — </span>[AAAA]</span>',
+      )
+    }
+  })
+
+  it('o ponto, o traço da linha do tempo e o sinal de abrir são decorativos', () => {
+    expect(html).toContain('<span class="experience-timeline__rail" aria-hidden="true"></span>')
+    expect(html).toContain('<span class="experience-timeline__fill" aria-hidden="true"></span>')
     expect(
-      [...first.matchAll(/<li class="experience-job__tag">([^<]*)<\/li>/g)].map((m) => m[1]),
-    ).toEqual(['TypeScript', 'AWS', 'Terraform'])
-    const third = html.split(JOB)[3]
-    expect(spaced(third)).toContain('Engenheiro de software')
-    expect(spaced(third)).toContain('[Responsabilidade 1] [Responsabilidade 2]')
+      html.match(/<span class="experience-role__dot" aria-hidden="true"><\/span>/g),
+    ).toHaveLength(4)
+    expect(
+      html.match(/<span class="experience-role__toggle" aria-hidden="true"><\/span>/g),
+    ).toHaveLength(4)
   })
 
-  it('as tecnologias de um mesmo cargo são todas diferentes, para servirem de chave', () => {
-    for (const messages of [pt, en]) {
-      for (const job of messages.Experience.Jobs) {
-        expect(new Set(job.tech).size).toBe(job.tech.length)
-      }
-    }
+  it('abre com responsabilidades, contribuições e stack em tags, sem métricas', () => {
+    const [first] = roles(html)
+    expect(spaced(first)).toContain(
+      'Responsabilidades [Responsabilidade de exemplo, em uma linha.] [Responsabilidade de exemplo, em uma linha.]',
+    )
+    expect(spaced(first)).toContain(
+      'Contribuições [Parágrafo de exemplo sobre o que você mudou no time e no produto.]',
+    )
+    expect(first.match(/<h3 class="experience-role__label"/g)).toHaveLength(2)
+    expect(spaced(html)).not.toContain('Resultados')
+    expect(html).not.toContain('metric')
   })
 
-  it('a chave ResumeLabel, que ninguém usava, saiu', () => {
-    for (const messages of [pt, en])
-      expect(Object.keys(messages.Experience)).not.toContain('ResumeLabel')
+  it('a stack mistura itens conhecidos e soltos, todos como tag, sem link nem nível', () => {
+    const [first, second] = roles(html)
+    const tags = (item: string) =>
+      [...item.matchAll(/<li><span class="ui-tag">([^<]*)<\/span><\/li>/g)].map((m) => m[1])
+    expect(tags(first)).toEqual(['Kotlin', 'Kafka', 'AWS'])
+    expect(tags(second)).toEqual(['Node.js', 'PostgreSQL', 'Redis', 'Docker'])
+    expect(first).not.toMatch(/<a\b/)
+    for (const level of ['daily', 'production', 'learning']) expect(html).not.toContain(level)
   })
 
-  it('os rótulos são h3, para a hierarquia ficar h1, h2 (empresa) e h3', () => {
-    const first = html.split(JOB)[1]
-    expect(first.match(/<h3 class="experience-job__label"/g)).toHaveLength(3)
-  })
-
-  it('o ano em contorno é lido, porque o período do cargo atual ("até hoje") não traz o ano', () => {
-    expect(html.match(/<p class="experience-job__year">/g)).toHaveLength(3)
-    expect(html).not.toContain('experience-job__year" aria-hidden')
-  })
-
-  it('todo cargo tem um ano, no ano em contorno ou no período', () => {
-    for (const messages of [pt, en]) {
-      for (const job of messages.Experience.Jobs) {
-        expect(`${job.year} ${job.period}`).toMatch(/\[AAAA\]|\d{4}/)
-        expect(job.year).toMatch(/\[AAAA\]|\d{4}/)
-      }
-    }
-  })
-
-  it('as contribuições existem no HTML de todos os cargos, em qualquer largura', () => {
-    expect(html.match(/<div class="experience-job__contribution">/g)).toHaveLength(3)
+  it('sem imagem no cargo, não desenha figura', () => {
+    expect(html).not.toContain('<figure')
+    expect(html).not.toContain('<img')
   })
 
   it('não declara landmarks próprios nem links vazios', () => {
@@ -125,39 +149,49 @@ describe('página Experiência em português', () => {
 describe('página Experiência em inglês', () => {
   const html = render('en')
 
-  it('traduz e marca os currículos: PT em inglês sem lang, EN sem lang', () => {
+  it('traduz título, lista e período atual, e troca o arquivo e o rótulo do currículo', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Experience')
     expect(visibleText(html)).toContain('04 — Experience · 経歴')
     const links = anchors(html).filter((item) => item.href.startsWith('/files/'))
-    expect(links.map((item) => item.text)).toEqual(['Resume PT ↓', 'Resume EN ↓'])
-    for (const link of links) expect(link.attributes).not.toMatch(/\slang=/)
-    expect(links[0].attributes).toMatch(/hreflang="pt"/i)
+    expect(links.map((item) => [item.href, item.text])).toEqual([
+      ['/files/software-engineer.pdf', 'Resume ↓'],
+    ])
+    expect(links[0].attributes).toMatch(/hreflang="en"/i)
     expect(html).toMatch(
-      /<ol class="experience-list" aria-label="Roles, from most recent to oldest">/,
+      /<ol class="experience-roles" aria-label="Roles, from most recent to oldest">/,
     )
-    expect(spaced(html)).toContain('to date')
+    expect(spaced(roles(html)[0])).toContain('[AAAA] to date [Current company] Tech lead')
+    expect(spaced(html)).toContain('Responsibilities')
+    expect(spaced(html)).toContain('Senior engineer')
   })
 })
 
-describe('ordem cronológica inversa', () => {
-  it('o primeiro é o atual e os anos numéricos, quando houver, nunca crescem do primeiro para o último', () => {
-    for (const messages of [pt, en]) {
-      const jobs = messages.Experience.Jobs
-      expect(jobs[0].current).toBe(true)
-      expect(jobs.slice(1).every((job) => job.current === false)).toBe(true)
-      const years = jobs
-        .map((job) => /\d{4}/.exec(job.year)?.[0])
-        .filter((year): year is string => year !== undefined)
-        .map(Number)
-      for (let index = 1; index < years.length; index += 1) {
-        expect(years[index]).toBeLessThanOrEqual(years[index - 1])
-      }
+describe('cargo com imagem', () => {
+  it('mostra a imagem com o texto alternativo do idioma', () => {
+    const role: Role = {
+      ...getRoles('pt')[1],
+      image: {
+        src: '/imgs/cargo.png',
+        width: 1600,
+        height: 1000,
+        alt: 'Painel do serviço',
+      },
     }
+    const html = wrap('pt', <RoleItem role={role} />)
+    expect(html).toContain('<figure class="experience-role__figure">')
+    expect(html).toMatch(/<img[^>]*alt="Painel do serviço"/)
+    expect(html).toContain('experience-role__body experience-role__body--with-image')
   })
 })
 
 describe('mensagens', () => {
-  it('pt e en têm as mesmas chaves e listas do mesmo tamanho', () => {
+  it('não sobram chaves da página antiga', () => {
+    for (const messages of [pt, en])
+      for (const key of ['ResumePt', 'ResumeEn', 'Results', 'Jobs', 'ResumeLabel'])
+        expect(Object.keys(messages.Experience)).not.toContain(key)
+  })
+
+  it('pt e en têm as mesmas chaves', () => {
     const shape = (value: unknown): unknown =>
       Array.isArray(value)
         ? value.map(shape)

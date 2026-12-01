@@ -60,6 +60,13 @@ describe('modelo de cargo', () => {
     }
   })
 
+  it('as tecnologias de um mesmo cargo são todas diferentes', () => {
+    for (const role of ROLE_CONTENT) {
+      const names = role.stack.map((entry) => (typeof entry === 'string' ? entry : entry.custom))
+      expect(new Set(names).size).toBe(names.length)
+    }
+  })
+
   it('slugs únicos e todo item de stack de um cargo existe', () => {
     const slugs = ROLE_CONTENT.map((entry) => entry.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
