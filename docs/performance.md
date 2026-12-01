@@ -135,7 +135,7 @@ Quando um rótulo em japonês muda, o teste `src/fonts/notoSansJp.test.ts` falha
 3. Rodar `PATH=<pasta>/venv/bin:$PATH npm run fonte:jp -- --fonte <caminho do .ttf>`.
 4. Rodar `npm test` e commitar o `.woff2` e o `.txt` junto com o rótulo novo.
 
-O script reescreve a lista de caracteres, corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e gera o woff2 com `pyftsubset`, mantendo na tabela `name` o aviso de licença. Com `SOURCE_DATE_EPOCH=0` fixo no script, a mesma fonte e o mesmo código dão o mesmo arquivo, byte a byte.
+O script corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e gera o woff2 com `pyftsubset` numa pasta temporária, mantendo na tabela `name` o aviso de licença. Só depois que os dois comandos terminam sem erro ele grava o woff2 e a lista de caracteres em `src/fonts/`; se o fontTools falhar, nenhum dos dois muda. Com `SOURCE_DATE_EPOCH=0` fixo no script, a mesma fonte e o mesmo código dão o mesmo arquivo, byte a byte.
 
 ### O que o teste garante
 

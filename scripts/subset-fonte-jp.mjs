@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,13 +17,12 @@ const source = resolve(values.fonte)
 const chars = japaneseCharsOfSite(join(root, 'src'))
 const output = join(root, SUBSET_FONT)
 
-writeFileSync(join(root, SUBSET_CHARS), chars)
-
 const run = { stdio: 'inherit', env: { ...process.env, SOURCE_DATE_EPOCH: '0' } }
 
 const work = mkdtempSync(join(tmpdir(), 'noto-sans-jp-'))
 try {
   const instance = join(work, 'instance.ttf')
+  const subset = join(work, 'subset.woff2')
   execFileSync('fonttools', ['varLib.instancer', '-q', source, 'wght=400:700', '-o', instance], run)
   execFileSync(
     'pyftsubset',
@@ -32,10 +31,12 @@ try {
       `--text=${chars}`,
       '--flavor=woff2',
       '--name-IDs=0,1,2,3,4,5,6,13,14',
-      `--output-file=${output}`,
+      `--output-file=${subset}`,
     ],
     run,
   )
+  copyFileSync(subset, output)
+  writeFileSync(join(root, SUBSET_CHARS), chars)
 } finally {
   rmSync(work, { recursive: true, force: true })
 }
