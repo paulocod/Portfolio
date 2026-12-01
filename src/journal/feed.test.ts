@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildFeed } from './feed'
 import { getPosts } from './posts'
@@ -35,12 +34,26 @@ describe('RSS do Journal', () => {
     expect(tricky).toContain('<language>en</language>')
   })
 
-  it('a rota é um route handler estático por idioma', () => {
-    const path = 'src/app/[locale]/journal/feed.xml/route.ts'
-    expect(existsSync(path)).toBe(true)
-    const route = readFileSync(path, 'utf8')
-    expect(route).toContain('export const GET')
-    expect(route).toContain('generateStaticParams')
-    expect(route).toContain("'Content-Type': 'application/rss+xml; charset=utf-8'")
+  it('o GET da rota responde RSS do idioma, com um item por post, e é estático por idioma', async () => {
+    const route = await import('../app/[locale]/journal/feed.xml/route')
+    expect(route.dynamic).toBe('force-static')
+    expect(route.generateStaticParams()).toHaveLength(2)
+    expect(route.generateStaticParams()).toEqual(
+      expect.arrayContaining([{ locale: 'pt' }, { locale: 'en' }]),
+    )
+    for (const locale of ['pt', 'en'] as const) {
+      const response = await route.GET(new Request('http://x'), {
+        params: Promise.resolve({ locale }),
+      })
+      expect(response.status).toBe(200)
+      expect(response.headers.get('Content-Type')).toBe('application/rss+xml; charset=utf-8')
+      const body = await response.text()
+      expect(body.match(/<item>/g)).toHaveLength(getPosts(locale).length)
+      expect(body).toContain(`/${locale}/journal/${getPosts(locale)[0].slug}</link>`)
+    }
+    const missing = await route.GET(new Request('http://x'), {
+      params: Promise.resolve({ locale: 'xx' }),
+    })
+    expect(missing.status).toBe(404)
   })
 })

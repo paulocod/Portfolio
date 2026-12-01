@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -41,14 +40,27 @@ describe('página mínima do post', () => {
     expect(visibleText(html)).toContain('Back to the Journal')
   })
 
-  it('a rota gera os slugs publicados nos dois idiomas e dá 404 para o resto', () => {
-    const path = 'src/app/[locale]/journal/[slug]/page.tsx'
-    expect(existsSync(path)).toBe(true)
-    const page = readFileSync(path, 'utf8')
-    expect(page).toContain('generateStaticParams')
-    expect(page).toContain('getPostSlugs()')
-    expect(page).toContain('notFound()')
-    expect(page).toMatch(/key: 'post',\s*title: post.title/)
-    expect(page).toContain('export const dynamicParams = false')
+  it('a rota gera os slugs publicados nos dois idiomas e não atende outros', async () => {
+    const page = await import('../app/[locale]/journal/[slug]/page')
+    expect(page.dynamicParams).toBe(false)
+    const slugs = getPostSlugs()
+    const params = page.generateStaticParams()
+    expect(params).toHaveLength(slugs.length * 2)
+    expect(params).toEqual(
+      expect.arrayContaining([
+        ...slugs.map((item) => ({ locale: 'pt', slug: item })),
+        ...slugs.map((item) => ({ locale: 'en', slug: item })),
+      ]),
+    )
+  })
+
+  it('o título da aba vem de Titles, pela chave post', async () => {
+    const page = await import('../app/[locale]/journal/[slug]/page')
+    const post = await getPost('en', slug)
+    const metadata = await page.generateMetadata({
+      params: Promise.resolve({ locale: 'en', slug }),
+    })
+    expect(metadata.title).toBe(`${post?.title} · Journal · Paulo Campos`)
+    expect(metadata.description).toBe(post?.summary)
   })
 })
