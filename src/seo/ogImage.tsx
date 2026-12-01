@@ -38,7 +38,9 @@ const Headline = ({ card }: { card: OgCardData }) =>
   ) : (
     <div
       style={{
-        display: 'flex',
+        display: 'block',
+        lineClamp: 3,
+        wordBreak: 'break-word',
         fontFamily: DISPLAY,
         fontWeight: 700,
         fontSize: 52,
@@ -103,7 +105,16 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
         style={{ display: 'flex', flexDirection: 'column', gap: colors.space(4), maxWidth: 600 }}
       >
         <Headline card={card} />
-        <div style={{ display: 'flex', fontSize: 22, lineHeight: 1.5, color: colors.text2 }}>
+        <div
+          style={{
+            display: 'block',
+            lineClamp: 2,
+            wordBreak: 'break-word',
+            fontSize: 22,
+            lineHeight: 1.5,
+            color: colors.text2,
+          }}
+        >
           {card.lead}
         </div>
       </div>
