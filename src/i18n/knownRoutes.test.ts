@@ -28,6 +28,10 @@ describe('rotas que existem', () => {
     `/en/journal/${post}/`,
     '/pt/journal/feed.xml',
     '/en/journal/feed.xml',
+    '/pt/opengraph-image',
+    '/en/opengraph-image',
+    `/pt/journal/${post}/opengraph-image`,
+    `/en/journal/${post}/opengraph-image`,
   ])('%s segue para a página', (pathname) => {
     expect(notFoundTarget(pathname)).toBeNull()
   })
@@ -50,6 +54,10 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     ['/pt/journal/nao-existe', 'pt'],
     [`/en/journal/${post}/extra`, 'en'],
     ['/en/journal/feed.json', 'en'],
+    ['/pt/sobre/opengraph-image', 'pt'],
+    ['/pt/journal/nao-existe/opengraph-image', 'pt'],
+    ['/pt/journal/rascunho/opengraph-image', 'pt'],
+    [`/en/journal/${post}/opengraph-image/extra`, 'en'],
   ])('%s', (pathname, locale) => {
     expect(notFoundTarget(pathname)).toBe(`/${locale}/${NOT_FOUND_SEGMENT}`)
   })
