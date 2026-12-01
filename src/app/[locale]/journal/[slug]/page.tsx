@@ -9,6 +9,8 @@ import { siteUrl } from '@/utils/siteUrl'
 
 type Params = Promise<{ locale: string; slug: string }>
 
+export const dynamicParams = false
+
 export const generateStaticParams = () =>
   routing.locales.flatMap((locale) => getPostSlugs().map((slug) => ({ locale, slug })))
 
