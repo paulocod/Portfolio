@@ -22,12 +22,12 @@ Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Butto
 
 ## Estados
 
-| Estado       | Regra                                                                                                                                                                                    |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hover        | `Button` sobe 4px em 160ms com `--shadow-2`; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                   |
-| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                           |
-| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`. |
-| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, texto `--text-2`, cursor `not-allowed`, sem hover.                                                                     |
+| Estado       | Regra                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hover        | `Button` sobe 4px em 160ms com `--shadow-2`; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                          |
+| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                  |
+| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.        |
+| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé. |
 
 `Tag` não é controle: não tem hover, foco nem cursor.
 

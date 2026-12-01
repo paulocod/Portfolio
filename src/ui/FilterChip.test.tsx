@@ -67,6 +67,12 @@ describe('estilo do chip', () => {
     expect(disabled).toContain('cursor: not-allowed')
   })
 
+  it('desabilitado e ligado mantém uma barra no pé, distinta do contorno pontilhado', () => {
+    const rule = body('.ui-chip:disabled[aria-pressed="true"]')
+    expect(rule).toContain('box-shadow: inset 0 calc(var(--bw) * -2) 0 var(--text-2)')
+    expect(rule).not.toContain('border-style')
+  })
+
   it('tem alvo de 44 px em tela de toque', () => {
     expect(body('.ui-chip', '@media (pointer: coarse)')).toMatch(/min-height:\s*44px/)
   })

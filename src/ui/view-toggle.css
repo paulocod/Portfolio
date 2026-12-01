@@ -49,6 +49,10 @@
   cursor: not-allowed;
 }
 
+.ui-view-toggle__button:disabled[aria-pressed="true"] {
+  box-shadow: inset 0 calc(var(--bw) * -2) 0 var(--text-2);
+}
+
 .ui-view-toggle__button:focus-visible {
   position: relative;
   z-index: 2;

@@ -124,6 +124,12 @@ describe('estilo do botão de vista', () => {
     expect(disabled).toContain('cursor: not-allowed')
   })
 
+  it('desabilitado e ligado mantém uma barra no pé, distinta do contorno pontilhado', () => {
+    const rule = body(`${BUTTON}:disabled[aria-pressed="true"]`)
+    expect(rule).toContain('box-shadow: inset 0 calc(var(--bw) * -2) 0 var(--text-2)')
+    expect(rule).not.toContain('border-style')
+  })
+
   it('tem alvo de 44 por 44 px em tela de toque', () => {
     const coarse = body(BUTTON, '@media (pointer: coarse)')
     expect(coarse).toMatch(/min-width:\s*44px/)
