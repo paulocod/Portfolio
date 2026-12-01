@@ -90,6 +90,7 @@ describe('planos 2.5D', () => {
     const outside =
       css.slice(0, start) + css.slice(css.indexOf('{', start) + mediaBody(MOTION).length + 2)
     expect(outside).not.toMatch(/(?<!text-)transform:/)
+    expect(outside).not.toMatch(/transition:/)
     expect(css.includes(REDUCED)).toBe(false)
   })
 
