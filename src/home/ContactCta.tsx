@@ -1,41 +1,66 @@
-import { useLocale, useTranslations } from 'next-intl'
-import { contactLinks } from '../data/contactLinks'
-import { localizedHref } from '../layout/nav'
-import ButtonLink from '../ui/ButtonLink'
+import { useTranslations } from 'next-intl'
+import CopyEmail from '../contact/CopyEmail'
+import { channels, displayFor, withData } from '../contact/channels'
+import { buttonClassName } from '../ui/Button'
+import '../contact/contact.css'
 import './home-contact.css'
+
+const EMAIL_ID = 'home-contact-email'
 
 const ContactCta = () => {
   const t = useTranslations('Home')
-  const locale = useLocale()
-  const email = contactLinks.email.replace('mailto:', '')
+  const contact = useTranslations('Contact')
+  const layout = useTranslations('Layout')
+  const rows = withData(channels)
+  const email = rows.find((channel) => channel.key === 'email')
+  const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
 
   return (
     <section className="contact-cta" aria-labelledby="contact-title">
+      <div className="contact-cta__dots" aria-hidden="true" />
       <div className="page-container contact-cta__inner">
-        <div className="contact-cta__copy">
-          <p className="contact-cta__eyebrow">
-            {t('ContactEyebrow')} <span lang="ja">連絡</span>
-          </p>
-          <h2 id="contact-title" className="contact-cta__title">
-            <span>{t('ContactTitleA')}</span> <span>{t('ContactTitleB')}</span>
-          </h2>
+        <p className="contact-cta__eyebrow">
+          {t('ContactEyebrow')} · <span lang="ja">連絡</span>
+        </p>
+        <h2 id="contact-title" className="contact-cta__title">
+          <span>{t('ContactTitleA')}</span> <span>{t('ContactTitleB')}</span>
+        </h2>
+        {email ? (
+          <a className="contact-cta__email" href={email.href}>
+            <span id={EMAIL_ID}>{displayFor(email.href)}</span>
+          </a>
+        ) : null}
+        <div className="contact-cta__actions">
+          {email ? (
+            <CopyEmail
+              email={displayFor(email.href)}
+              targetId={EMAIL_ID}
+              labels={{
+                copy: contact('Copy'),
+                copied: contact('Copied'),
+                failed: contact('CopyFailed'),
+                copiedAnnounce: contact('CopiedAnnounce'),
+                failedAnnounce: contact('CopyFailedAnnounce'),
+              }}
+            />
+          ) : null}
+          {links.map((channel) => (
+            <a
+              key={channel.key}
+              className={`${buttonClassName('secondary')} contact-cta__link`}
+              href={channel.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact(channel.label)}
+              <span className="visually-hidden"> {layout('NewTab')}</span>
+            </a>
+          ))}
         </div>
-        <div className="contact-cta__action">
-          <svg
-            className="contact-cta__sun"
-            viewBox="0 0 200 200"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="100" cy="100" r="96" />
-          </svg>
-          <ButtonLink className="contact-cta__button" href={localizedHref(locale, '/contato')}>
-            {t('ContactCta')} <span aria-hidden="true">→</span>
-          </ButtonLink>
-          <p className="contact-cta__note">
-            {email} · {t('ContactNote')}
-          </p>
-        </div>
+        <p className="contact-cta__status">
+          <span className="contact-cta__dot" aria-hidden="true" />
+          {t('ContactNote')}
+        </p>
       </div>
     </section>
   )
