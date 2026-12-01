@@ -130,3 +130,22 @@ describe('rotas de imagem', () => {
     ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
   })
 })
+
+describe('espaçamento da imagem', () => {
+  const source = readFileSync('src/seo/ogImage.tsx', 'utf8')
+
+  it('padding, margin e gap vêm de colors.space, sem número solto como 56px ou 1px', () => {
+    const literal =
+      /\b(?:padding|margin|gap|rowGap|columnGap)\w*\s*:\s*(?:['"`][^'"`]*\d+(?:px)?\b[^'"`]*['"`]|-?\d)/g
+    expect(source.match(literal) ?? []).toEqual([])
+  })
+
+  it('o teste pega os valores soltos que a tabela não aceita', () => {
+    const literal =
+      /\b(?:padding|margin|gap|rowGap|columnGap)\w*\s*:\s*(?:['"`][^'"`]*\d+(?:px)?\b[^'"`]*['"`]|-?\d)/
+    expect(literal.test("padding: '56px 64px'")).toBe(true)
+    expect(literal.test("padding: '1px 8px'")).toBe(true)
+    expect(literal.test('gap: 20')).toBe(true)
+    expect(literal.test('gap: colors.space(4)')).toBe(false)
+  })
+})

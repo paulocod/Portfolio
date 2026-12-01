@@ -62,7 +62,7 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '56px 64px',
+        padding: colors.space(7),
         background: colors.bg,
         color: colors.text,
         fontFamily: BODY,
@@ -100,17 +100,18 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
         <span>{card.brand}</span>
       </div>
       <div
-        style={{ display: 'flex', flexDirection: 'column', gap: colors.space(3), maxWidth: 600 }}
+        style={{ display: 'flex', flexDirection: 'column', gap: colors.space(4), maxWidth: 600 }}
       >
         <Headline card={card} />
         <div style={{ display: 'flex', fontSize: 22, lineHeight: 1.5, color: colors.text2 }}>
           {card.lead}
         </div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: colors.space(3), maxWidth: 600 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: colors.space(4), maxWidth: 600 }}>
         <span
           style={{
-            padding: '1px 8px',
+            paddingLeft: colors.space(2),
+            paddingRight: colors.space(2),
             border: `2px solid ${colors.line}`,
             fontFamily: MONO,
             fontWeight: 700,
