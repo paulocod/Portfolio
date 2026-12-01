@@ -9,7 +9,9 @@ export type Cover = { src: string; width: number; height: number; alt: string }
 
 export type Chapter = { time: string; title: string }
 
-export type VideoLink = { label: string; url: string }
+export type CitedLink = { label: string; url: string }
+
+export type VideoLink = CitedLink
 
 export type Video = { id: string; chapters: Chapter[]; links: VideoLink[] }
 
@@ -22,6 +24,7 @@ export type Frontmatter = {
   summary: string
   cover?: Cover
   video?: Video
+  links: CitedLink[]
   draft: boolean
 }
 
@@ -92,6 +95,12 @@ const list = <T>(
   )
 }
 
+const citedLinks = (file: string, value: unknown, field: string): CitedLink[] =>
+  list(file, value, field, (entry, index) => ({
+    label: text(file, entry, 'label', `${field}[${index}].`),
+    url: url(file, text(file, entry, 'url', `${field}[${index}].`), `${field}[${index}].url`),
+  }))
+
 const video = (file: string, value: unknown): Video => {
   if (!isRecord(value)) return fail(file, 'video.id', 'é obrigatório no tipo video')
   const id = value.id
@@ -105,14 +114,7 @@ const video = (file: string, value: unknown): Video => {
         fail(file, `video.chapters[${index}].time`, 'precisa ser mm:ss ou h:mm:ss')
       return { time, title: text(file, entry, 'title', `video.chapters[${index}].`) }
     }),
-    links: list(file, value.links, 'video.links', (entry, index) => ({
-      label: text(file, entry, 'label', `video.links[${index}].`),
-      url: url(
-        file,
-        text(file, entry, 'url', `video.links[${index}].`),
-        `video.links[${index}].url`,
-      ),
-    })),
+    links: citedLinks(file, value.links, 'video.links'),
   }
 }
 
@@ -128,6 +130,9 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
     return fail(file, 'draft', 'precisa ser true ou false')
   if (type === 'article' && data.video !== undefined)
     return fail(file, 'video', 'só vale no tipo video')
+  if (type === 'video' && data.links !== undefined)
+    return fail(file, 'links', 'no tipo video fica em video.links')
+  const parsedVideo = type === 'video' ? video(file, data.video) : undefined
   return {
     type: type as PostType,
     subject: data.subject,
@@ -136,7 +141,8 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
     title: text(file, data, 'title'),
     summary: text(file, data, 'summary'),
     cover: cover(file, data.cover),
-    video: type === 'video' ? video(file, data.video) : undefined,
+    video: parsedVideo,
+    links: parsedVideo ? parsedVideo.links : citedLinks(file, data.links, 'links'),
     draft: data.draft === true,
   }
 }

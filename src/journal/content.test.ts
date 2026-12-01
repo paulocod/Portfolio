@@ -24,4 +24,11 @@ describe('conteúdo do Journal', () => {
       expect(name).toMatch(/^(?:[a-z0-9-]+\.(?:pt|en)\.mdx|authors\.json|subjects\.json)$/)
     expect(getPostSlugs().length).toBe(getPosts('pt').length)
   })
+
+  it('todo post de exemplo cita ao menos um link https', () => {
+    for (const post of [...getPosts('pt'), ...getPosts('en')]) {
+      expect(post.links.length).toBeGreaterThan(0)
+      for (const link of post.links) expect(link.url).toMatch(/^https:\/\//)
+    }
+  })
 })

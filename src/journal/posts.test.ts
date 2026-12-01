@@ -117,6 +117,27 @@ describe('validação', () => {
     ).toThrow(/author/)
   })
 
+  it('artigo aceita links citados com título e URL https; o vídeo os tira de video.links', () => {
+    const base = {
+      type: 'article',
+      subject: 'infra',
+      author: 'paulo',
+      title: 'T',
+      summary: 'R',
+      date: '2026-02-03',
+    }
+    const links = [{ label: 'RFC', url: 'https://example.com/rfc' }]
+    expect(parseFrontmatter('x.pt.mdx', { ...base, links }).links).toEqual(links)
+    expect(parseFrontmatter('x.pt.mdx', base).links).toEqual([])
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'RFC', url: 'http://x.com' }] }),
+    ).toThrow(/links\[0\]\.url.*https/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, links: 'x' })).toThrow(/links/)
+    const video = { ...base, type: 'video', video: { id: 'dQw4w9WgXcQ', links } }
+    expect(parseFrontmatter('x.pt.mdx', video).links).toEqual(links)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...video, links })).toThrow(/video\.links/)
+  })
+
   it('vídeo sem id do YouTube não passa', () => {
     expect(() => createJournal(fixtures('video-invalido')).getPosts('pt')).toThrow(/video\.id/)
   })
