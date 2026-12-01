@@ -103,7 +103,9 @@ const ExperiencePage = () => {
           <div className="experience-hero__heading">
             <p className="experience-hero__eyebrow">
               <span className="experience-hero__mark" aria-hidden="true" />
-              {t('Eyebrow')} <span lang="ja">経歴</span>
+              <span>
+                {t('Eyebrow')} <span lang="ja">経歴</span>
+              </span>
             </p>
             <h1 id="experience-title" className="experience-hero__title">
               {t('Title')}
