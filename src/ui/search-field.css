@@ -1,0 +1,84 @@
+.ui-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ui-search__label {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
+  line-height: var(--lh-label);
+  text-transform: uppercase;
+}
+
+.ui-search__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ui-search__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ui-search__icon {
+  position: absolute;
+  left: var(--space-2);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.ui-search__input {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-0);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  transition: border-color 160ms ease-out;
+}
+
+.ui-search__input::placeholder {
+  color: var(--text-2);
+}
+
+.ui-search__input:disabled {
+  border-style: dotted;
+  background: transparent;
+  color: var(--text-2);
+  cursor: not-allowed;
+}
+
+.ui-search__input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ui-search__input:hover:not(:disabled) {
+    border-color: var(--text);
+  }
+}
+
+@media (pointer: coarse) {
+  .ui-search__input {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-search__input {
+    transition: none;
+  }
+}

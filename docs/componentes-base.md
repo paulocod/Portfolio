@@ -1,0 +1,45 @@
+# Componentes base
+
+Resultado da #120. Ficam em `src/ui/`, um arquivo `.tsx` e um `.css` por componente. Cada componente importa o próprio CSS, então basta importar o componente. Nenhum texto é fixo: rótulos e conteúdo vêm por props, e a página tira o texto do i18n dela.
+
+A troca dos estilos soltos de cada página por estes componentes é feita na issue da página (#122 a #130).
+
+## Componentes
+
+| Componente    | Import             | Elemento                                          | Props principais                                                                      |
+| ------------- | ------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Button`      | `@/ui/Button`      | `button`                                          | `variant` (`primary`, padrão, ou `secondary`), `type`, `disabled`                     |
+| `ButtonLink`  | `@/ui/ButtonLink`  | `Link` do Next; desabilitado, `button` sem `href` | `href`, `variant`, `disabled`, `className`                                            |
+| `FilterChip`  | `@/ui/FilterChip`  | `button` com `aria-pressed`                       | `pressed`, `onClick`, `disabled`                                                      |
+| `Tag`         | `@/ui/Tag`         | `span`                                            | `children`                                                                            |
+| `ViewToggle`  | `@/ui/ViewToggle`  | `fieldset` com dois `button` e `aria-pressed`     | `value` (`grid` ou `list`), `onChange`, `label`, `gridLabel`, `listLabel`, `disabled` |
+| `SearchField` | `@/ui/SearchField` | `label` + `input type="search"`                   | `label`, `hideLabel`, `id`, e os atributos de `input`                                 |
+| `IconButton`  | `@/ui/IconButton`  | `button` com `aria-label`                         | `label`, `icon`, `onClick`, `disabled`                                                |
+
+Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Button` com `disabled` e sem `href`, então clique e Enter não navegam e o controle sai da ordem de tabulação. Ativo, o `prefetch` vem desligado, como nos outros links do site; passe `prefetch` para mudar. As outras props do `Link` (`aria-label`, `target`, `rel`, `onClick`, `scroll` e afins) chegam ao `<a>`; desabilitado, só o `aria-label` passa para o `button`. `buttonClassName(variant)`, exportado de `@/ui/Button`, fica para o `ButtonLink` e para casos sem estado desabilitado.
+
+`FilterChip`, `ViewToggle` e `IconButton` recebem função por prop, então quem os usa é um componente cliente. `Tag`, `Button` sem `onClick` e `SearchField` sem `onChange` funcionam também no servidor. Os ícones vêm de `@phosphor-icons/react/ssr`, que roda nos dois lados.
+
+## Estados
+
+| Estado       | Regra                                                                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hover        | `Button` sobe 4px em 160ms com `--shadow-2`; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                          |
+| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                  |
+| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.        |
+| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé. |
+
+`Tag` não é controle: não tem hover, foco nem cursor.
+
+## Toque e movimento
+
+- Com `(pointer: coarse)`, todo controle tem pelo menos 44px de altura; `IconButton` e os botões de vista, 44 por 44px.
+- Com `prefers-reduced-motion: reduce` ou com as animações paradas pelo botão do site (`html[data-motion="reduced"]`), o `Button` não sobe no hover e nenhum componente tem transição.
+
+## Tokens
+
+Só tokens de `src/styles/tokens.css`: cor, `--bw`, `--radius-0`, `--shadow-2`, fontes e a escala `--space-*`. Nenhum token novo.
+
+## Testes
+
+Cada componente tem `<Nome>.test.tsx` com o HTML renderizado no servidor e as regras do CSS lidas por `src/ui/cssRules.ts`, que separa as regras por media query.
