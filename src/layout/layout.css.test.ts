@@ -530,4 +530,8 @@ describe('layout: robustez a texto maior e a telas estreitas', () => {
   it('o e-mail do rodapé quebra dentro da coluna em telas estreitas', () => {
     expect(bodiesOf('.site-footer__link')).toMatch(/overflow-wrap:\s*anywhere/)
   })
+
+  it('o link ativo da navegação tem uma marca além da cor', () => {
+    expect(bodiesOf('.site-nav__link[aria-current="page"]')).toMatch(/font-weight:\s*700/)
+  })
 })

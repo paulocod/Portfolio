@@ -153,6 +153,7 @@ body {
 
 .site-nav__link[aria-current="page"] {
   color: var(--accent-text);
+  font-weight: 700;
 }
 
 .site-header__tools {
