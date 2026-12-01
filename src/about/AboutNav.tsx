@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { activeSection } from '../case/spy'
 
 type Item = { id: string; label: string }
@@ -14,7 +14,6 @@ const BOTTOM_TOLERANCE_PX = 2
 
 const AboutNav = ({ items, label }: Props) => {
   const [active, setActive] = useState(items[0]?.id)
-  const list = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
     let frame = 0
@@ -47,16 +46,12 @@ const AboutNav = ({ items, label }: Props) => {
     }
   }, [items])
 
-  useEffect(() => {
-    const element = list.current
-    const link = element?.querySelector<HTMLElement>(`a[href="#${active}"]`)
-    if (!element || !link || element.scrollWidth <= element.clientWidth) return
-    element.scrollLeft = link.offsetLeft - element.offsetLeft
-  }, [active])
-
   return (
     <nav className="about-nav" aria-label={label}>
-      <ol ref={list} className="about-nav__list">
+      <p className="about-nav__title" aria-hidden="true">
+        {label}
+      </p>
+      <ol className="about-nav__list">
         {items.map((item) => (
           <li key={item.id}>
             <a

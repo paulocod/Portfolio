@@ -1,6 +1,8 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import AboutStack from '../about/AboutStack'
+import { STACK } from '../content/stack'
 import { en } from '../messages'
 import { PrimaryNav } from './PrimaryNav'
 import SiteFooter from './SiteFooter'
@@ -37,6 +39,12 @@ describe('prefetch dos destinos que ainda não existem', () => {
       (link) => link.href !== '/en',
     )
     expect(links).toHaveLength(5)
+    for (const link of links) expect(link.prefetch, link.href).toBe('false')
+  })
+
+  it('os itens da stack na Sobre não fazem prefetch dos projetos', () => {
+    const links = internalLinks(withIntl(<AboutStack />))
+    expect(links).toHaveLength(STACK.length)
     for (const link of links) expect(link.prefetch, link.href).toBe('false')
   })
 })

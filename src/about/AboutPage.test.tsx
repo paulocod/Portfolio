@@ -1,10 +1,11 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { getStackByCategory, STACK, STACK_LEVELS } from '../content/stack'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import AboutPage from './AboutPage'
-import { STACK } from './stack'
+import { stackHref } from './stackHref'
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -15,31 +16,34 @@ const render = (locale: 'en' | 'pt') =>
 
 const spaced = (html: string) => visibleText(html.replace(/></g, '> <'))
 
-const stackSection = (html: string) =>
-  /<section[^>]*aria-labelledby="stack-title"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
+const section = (html: string, title: string) =>
+  new RegExp(`<section[^>]*aria-labelledby="${title}"[\\s\\S]*?</section>`).exec(html)?.[0] ?? ''
+
+const titleOf = (html: string) => visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')
 
 describe('página Sobre em português', () => {
   const html = render('pt')
 
-  it('tem um h1 só, "Sobre mim", com a segunda palavra em contorno, e o japonês marcado', () => {
+  it('tem um h1 só, "Sobre mim", com a segunda palavra em contorno, e o 私 marcado como japonês', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Sobre mim')
     expect(html).toContain('<span class="about-hero__outline">mim</span>')
-    expect(visibleText(html)).toContain('02 — Sobre · 自己紹介')
-    expect(html).toMatch(/<span lang="ja">自己紹介<\/span>/)
+    expect(visibleText(html)).toContain('02 — Sobre · 私')
+    expect(html).toMatch(/<span lang="ja">私<\/span>/)
+    expect(html).toMatch(/<span class="about-hero__dot" aria-hidden="true"><\/span>/)
   })
 
-  it('traz o apoio com os trechos de exemplo marcados e os três marcos', () => {
-    expect(visibleText(html)).toContain('Comecei [AAAA] em [ÁREA]')
-    const list =
-      /<ul class="about-hero__milestones" aria-label="Marcos da carreira">([\s\S]*?)<\/ul>/.exec(
-        html,
-      )?.[1] ?? ''
-    expect(spaced(list)).toBe('[AAAA] começo [AAAA] primeiro time [AAAA] tech lead')
+  it('traz a frase de apresentação e o texto curto, sem os marcos de carreira', () => {
+    const lead = /<p class="about-hero__lead">([\s\S]*?)<\/p>/.exec(html)?.[1] ?? ''
+    expect(spaced(lead)).toBe(
+      'Engenheiro de software com foco em backend, hoje liderando tecnicamente um time. [Duas frases sobre de onde você vem e o que gosta de resolver.]',
+    )
+    expect(lead).toContain('<span class="about-hero__more">')
+    expect(html).not.toContain('about-hero__milestones')
   })
 
-  it('são três planos, na ordem grid, formas e foto; grid e formas são decorativos', () => {
-    expect(html).toMatch(/<div class="about-layers">/)
+  it('à direita do texto, três planos na ordem grid, formas e foto; os dois primeiros são decorativos', () => {
+    expect(html.indexOf('about-layers')).toBeGreaterThan(html.indexOf('about-hero__lead'))
     const order = [...html.matchAll(/class="about-layer about-layer--(grid|shapes|photo)"/g)].map(
       (m) => m[1],
     )
@@ -47,13 +51,16 @@ describe('página Sobre em português', () => {
     expect(html).toMatch(/about-layer--grid"[^>]*aria-hidden="true"/)
     expect(html).toMatch(/about-layer--shapes"[^>]*aria-hidden="true"/)
     expect(html).not.toMatch(/about-layer--photo"[^>]*aria-hidden/)
+    const factors = [
+      ...html.matchAll(/class="about-layer about-layer--[a-z]+" style="--plane-factor:([0-9.]+)"/g),
+    ].map((m) => m[1])
+    expect(factors).toEqual(['0.1', '0.25', '0.4'])
   })
 
-  it('a foto ocupa o lugar da ilustração: sem arquivo, o plano mostra só o marcador decorativo', () => {
-    expect(html).not.toContain('<circle')
+  it('sem arquivo, o plano da foto mostra só o marcador decorativo', () => {
     expect(html).not.toContain('<img')
     expect(html).toMatch(
-      /<span class="about-photo__placeholder" aria-hidden="true">\[FOTO\]<\/span>/,
+      /<span class="about-photo__placeholder" aria-hidden="true">sua foto aqui<\/span>/,
     )
   })
 
@@ -66,183 +73,146 @@ describe('página Sobre em português', () => {
     )
     const plane = /<div class="about-layer about-layer--photo"[\s\S]*?<\/div>/.exec(withPhoto)?.[0]
     expect(plane).toMatch(new RegExp(`<img[^>]*alt="${pt.About.Photo.Alt}"`))
-    expect(plane).toMatch(/<img[^>]*sizes="[^"]*\d+px[^"]*"/)
     expect(withPhoto).not.toContain('about-photo__placeholder')
-    const english = renderToString(
-      <NextIntlClientProvider locale="en" messages={en}>
-        <AboutPage photo={photo} />
-      </NextIntlClientProvider>,
-    )
-    expect(english).toContain(`alt="${en.About.Photo.Alt}"`)
   })
 
-  it('cada plano declara o seu fator de deslocamento: 10%, 25% e 40%', () => {
-    const factors = [
-      ...html.matchAll(/class="about-layer about-layer--[a-z]+" style="--plane-factor:([0-9.]+)"/g),
-    ].map((m) => m[1])
-    expect(factors).toEqual(['0.1', '0.25', '0.4'])
-  })
-
-  it('as partes têm h2 e são seções nomeadas, fora o cabeçalho', () => {
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(5)
-    for (const id of [
-      'areas-title',
-      'stack-title',
-      'philosophy-title',
-      'interests-title',
-      'method-title',
-    ]) {
-      expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
-      expect(html).toContain(`id="${id}"`)
-    }
-  })
-
-  it('"O que eu faço" vem logo depois do cabeçalho, com as cinco áreas numeradas em lista ordenada', () => {
-    const section =
-      /<section[^>]*aria-labelledby="areas-title"[\s\S]*?<\/section>/.exec(html)?.[0] ?? ''
-    expect(html.indexOf('areas-title')).toBeGreaterThan(html.indexOf('about-hero'))
-    expect(html.indexOf('areas-title')).toBeLessThan(html.indexOf('philosophy-title'))
-    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(section)?.[0] ?? '')).toBe('O que eu faço')
-    expect(section).toMatch(/<ol class="about-areas">/)
-    const areas = [...section.matchAll(/<li class="about-area">([\s\S]*?)<\/li>/g)].map((m) =>
-      spaced(m[1]),
-    )
-    expect(areas).toEqual([
-      '01 Backend e APIs Serviços com contratos claros e bancos bem modelados.',
-      '02 Arquitetura distribuída Fronteiras entre serviços, eventos e contratos que aguentam crescer.',
-      '03 Nuvem e infraestrutura Infra como código, pipelines e observabilidade.',
-      '04 IoT e dispositivos Do firmware ao backend: identidade, sincronização e atualização.',
-      '05 Liderança técnica Revisão, planejamento e mentoria para o time entregar bem.',
+  it('as seções, na ordem: O que eu faço, Stack, Filosofia de engenharia e Como penso e trabalho', () => {
+    const ids = [...html.matchAll(/<section id="([a-z-]+)"[^>]*aria-labelledby="([a-z-]+)"/g)]
+    expect(ids.map((m) => m[1])).toEqual(['o-que-eu-faco', 'stack', 'filosofia', 'como-penso'])
+    expect(ids.map((m) => titleOf(section(html, m[2])))).toEqual([
+      'O que eu faço',
+      'Stack',
+      'Filosofia de engenharia',
+      'Como penso e trabalho',
     ])
-    expect(section.match(/<span class="about-area__number" aria-hidden="true">/g)).toHaveLength(5)
-    expect(section.match(/<h3 class="about-area__title">/g)).toHaveLength(5)
+    expect(html).not.toContain('Interesses técnicos')
+    expect(html).not.toContain('about-chip')
   })
 
-  it('a stack vem depois das áreas, em grupos por categoria com título h3', () => {
-    const section = stackSection(html)
-    expect(html.indexOf('stack-title')).toBeGreaterThan(html.indexOf('areas-title'))
-    expect(html.indexOf('stack-title')).toBeLessThan(html.indexOf('philosophy-title'))
-    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(section)?.[0] ?? '')).toBe('Stack')
-    const groups = [...section.matchAll(/<h3 class="about-stack__group-title">([^<]*)<\/h3>/g)].map(
-      (m) => m[1],
-    )
-    expect(groups).toEqual(
-      STACK.map((group) => (pt.About.Stack.Groups as Record<string, string>)[group.key]),
-    )
-  })
-
-  it('cada item da stack mostra o nível em palavra, sem nota, e liga os estudos de caso relacionados', () => {
-    const section = stackSection(html)
-    const items = [...section.matchAll(/<li class="about-stack__item">([\s\S]*?<\/ul>)<\/li>/g)]
-    expect(items).toHaveLength(STACK.flatMap((group) => group.items).length)
-    const levels = Object.values(pt.About.Stack.Levels)
-    for (const [, item] of items) {
-      const tag = /<span class="ui-tag">([^<]*)<\/span>/.exec(item)?.[1] ?? ''
-      expect(levels).toContain(tag)
-      expect(item).toMatch(/<a [^>]*href="\/pt\/projetos\/[a-z-]+"/)
-    }
-    expect(section).not.toMatch(/<(meter|progress)\b|\d\s*\/\s*\d|★|role="img"/)
-    const typescript = items.find(([, item]) => item.includes('>TypeScript<'))?.[1] ?? ''
-    expect(typescript).toMatch(
-      /<ul class="about-stack__projects" aria-label="Projetos com TypeScript">/,
-    )
-    expect(typescript).toMatch(
-      /<a class="about-stack__link" href="\/pt\/projetos\/plataforma-de-servicos">Plataforma de serviços<\/a>/,
-    )
-  })
-
-  it('a legenda da stack lista os três níveis', () => {
-    const legend =
-      /<ul class="about-stack__levels" aria-label="Níveis">([\s\S]*?)<\/ul>/.exec(
-        stackSection(html),
-      )?.[1] ?? ''
-    expect([...legend.matchAll(/<span class="ui-tag">([^<]*)<\/span>/g)].map((m) => m[1])).toEqual(
-      Object.values(pt.About.Stack.Levels),
-    )
-  })
-
-  it('o índice é uma nav com nome, com um link por âncora para cada seção, na ordem da página', () => {
+  it('o índice "Nesta página" liga cada seção pela âncora, com os nomes curtos do design', () => {
     expect(html.match(/<nav[\s>]/g)).toHaveLength(1)
     const nav =
       /<nav class="about-nav" aria-label="Nesta página">[\s\S]*?<\/nav>/.exec(html)?.[0] ?? ''
     const links = [
       ...nav.matchAll(/<a class="about-nav__link" href="#([a-z-]+)"[^>]*>([^<]*)<\/a>/g),
-    ]
-    expect(links.map((m) => [m[1], m[2]])).toEqual([
+    ].map((m) => [m[1], m[2]])
+    expect(links).toEqual([
       ['o-que-eu-faco', 'O que eu faço'],
       ['stack', 'Stack'],
-      ['filosofia', 'Filosofia de engenharia'],
-      ['interesses', 'Interesses técnicos'],
-      ['como-trabalho', 'Como penso e trabalho'],
+      ['filosofia', 'Filosofia'],
+      ['como-penso', 'Como penso'],
     ])
-    const sectionIds = [...html.matchAll(/<section id="([a-z-]+)"/g)].map((m) => m[1])
-    expect(sectionIds).toEqual(links.map((m) => m[1]))
-  })
-
-  it('a primeira seção vem marcada como atual no HTML do servidor, e só ela', () => {
     expect(html.match(/aria-current="location"/g)).toHaveLength(1)
     expect(html).toMatch(/href="#o-que-eu-faco" aria-current="location"/)
   })
 
-  it('a filosofia tem quatro regras numeradas, em lista ordenada', () => {
-    const items = [...html.matchAll(/<li class="about-rule">([\s\S]*?)<\/li>/g)].map((m) =>
+  it('"O que eu faço" tem cinco áreas numeradas, com título e frase, sem tags', () => {
+    const areas = section(html, 'areas-title')
+    expect(visibleText(areas)).toContain('5 áreas')
+    const items = [...areas.matchAll(/<li class="about-area">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
     )
-    expect(items).toHaveLength(4)
-    expect(items[0]).toBe(
+    expect(items).toEqual([
+      '01 Backend e APIs Serviços com contratos claros e bancos bem modelados.',
+      '02 Arquitetura distribuída Fronteiras, eventos e contratos que aguentam crescer.',
+      '03 Nuvem e infraestrutura Infra como código, pipelines e observabilidade.',
+      '04 IoT e dispositivos Do firmware ao backend: identidade, sincronização e atualização.',
+      '05 Liderança técnica Revisão, planejamento e mentoria para o time entregar bem.',
+    ])
+    expect(areas).not.toContain('ui-tag')
+    expect(areas.match(/<span class="about-area__number" aria-hidden="true">/g)).toHaveLength(5)
+  })
+
+  it('a stack tem os 24 itens do modelo de conteúdo em quatro categorias, na ordem do modelo', () => {
+    const stack = section(html, 'stack-title')
+    expect(visibleText(stack)).toContain('24 itens · 4 categorias')
+    const groups = [...stack.matchAll(/<h3 class="about-stack__category">([^<]*)<\/h3>/g)].map(
+      (m) => m[1],
+    )
+    expect(groups).toEqual([
+      'Linguagens',
+      'Dados e mensageria',
+      'Nuvem e infra',
+      'Frameworks e testes',
+    ])
+    const names = [...stack.matchAll(/<span class="about-stack__name">([^<]*)<\/span>/g)].map(
+      (m) => m[1],
+    )
+    expect(names).toEqual(getStackByCategory().flatMap((group) => group.items.map((i) => i.name)))
+    expect(names).toHaveLength(24)
+  })
+
+  it('cada item é um link para os projetos que o usam, e o nome acessível diz o nível e o destino', () => {
+    const stack = section(html, 'stack-title')
+    const links = [
+      ...stack.matchAll(
+        /<a class="about-stack__item about-stack__item--([a-z]+)" href="([^"]*)">([\s\S]*?)<\/a>/g,
+      ),
+    ]
+    expect(links).toHaveLength(STACK.length)
+    STACK.forEach((item, index) => {
+      const [, level, href, inner] = links[index]
+      expect(level).toBe(item.level)
+      expect(href.replace(/&amp;/g, '&')).toBe(stackHref('pt', item.id))
+      expect(visibleText(inner)).toBe(
+        `${item.name}, ${pt.About.Stack.Levels[item.level]}. Projetos com ${item.name}`,
+      )
+      expect(inner).toMatch(/<span class="about-stack__dot" aria-hidden="true"><\/span>/)
+    })
+  })
+
+  it('a legenda traz os três níveis e a frase de que cada item leva aos projetos', () => {
+    const stack = section(html, 'stack-title')
+    const legend =
+      /<ul class="about-stack__legend" aria-label="Níveis">([\s\S]*?)<\/ul>/.exec(stack)?.[1] ?? ''
+    const items = [
+      ...legend.matchAll(
+        /<li class="about-stack__level about-stack__level--([a-z]+)">([\s\S]*?)<\/li>/g,
+      ),
+    ]
+    expect(items.map((m) => m[1])).toEqual([...STACK_LEVELS])
+    expect(items.map((m) => visibleText(m[2]))).toEqual([
+      'Uso todo dia',
+      'Já usei em produção',
+      'Estudando',
+    ])
+    expect(visibleText(stack)).toContain('Cada item leva aos projetos que o usam →')
+  })
+
+  it('a filosofia de engenharia continua com quatro regras numeradas', () => {
+    const philosophy = section(html, 'philosophy-title')
+    expect(visibleText(philosophy)).toContain('Quatro regras')
+    const rules = [...philosophy.matchAll(/<li class="about-rule">([\s\S]*?)<\/li>/g)].map((m) =>
+      spaced(m[1]),
+    )
+    expect(rules).toHaveLength(4)
+    expect(rules[0]).toBe(
       '01 O simples primeiro A solução mais chata que resolve costuma ser a certa. Complexidade entra quando o dado pede.',
     )
-    expect(html).toMatch(/<ol class="about-rules">/)
-    expect(visibleText(html)).toContain('Quatro regras · texto de exemplo')
   })
 
-  it('o número de cada regra e de cada passo é decorativo, porque a lista ordenada já numera', () => {
-    expect(html.match(/<span class="about-rule__number" aria-hidden="true">/g)).toHaveLength(4)
-    expect(html.match(/<span class="about-step__number" aria-hidden="true">/g)).toHaveLength(4)
-  })
-
-  it('uma lista com mais interesses que variações cai no contorno, sem classe indefinida', () => {
-    const more = {
-      ...pt,
-      About: {
-        ...pt.About,
-        Interests: { ...pt.About.Interests, Items: [...pt.About.Interests.Items, 'Oitavo'] },
-      },
-    }
-    const extra = renderToString(
-      <NextIntlClientProvider locale="pt" messages={more}>
-        <AboutPage />
-      </NextIntlClientProvider>,
-    )
-    expect(extra).toContain('<li class="about-chip about-chip--outline">Oitavo</li>')
-    expect(extra).not.toContain('undefined')
-  })
-
-  it('os interesses são sete chips, e o último é o tracejado', () => {
-    const chips = [
-      ...html.matchAll(/<li class="about-chip about-chip--([a-z]+)">([^<]*)<\/li>/g),
-    ].map((m) => [m[1], m[2]])
-    expect(chips).toEqual([
-      ['outline', 'Sistemas distribuídos'],
-      ['accent', 'Eventos e filas'],
-      ['outline', 'Infra como código'],
-      ['outline', 'Firmware e IoT'],
-      ['light', 'IA no fluxo de trabalho'],
-      ['outline', 'Self-hosting'],
-      ['dashed', 'Hardware retrô'],
-    ])
-  })
-
-  it('o método tem quatro passos numerados', () => {
-    const steps = [...html.matchAll(/<li class="about-step">([\s\S]*?)<\/li>/g)].map((m) =>
+  it('"Como penso e trabalho" tem quatro princípios só com o título', () => {
+    const method = section(html, 'method-title')
+    expect(visibleText(method)).toContain('4 princípios')
+    const steps = [...method.matchAll(/<li class="about-step">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
     )
     expect(steps).toEqual([
-      '01 Fecho o escopo Perguntas até o problema ficar pequeno e claro.',
-      '02 Plano curto Aprovado antes de escrever código.',
-      '03 Teste primeiro Um teste vermelho para cada critério de aceite.',
-      '04 Revisão de fora Quem escreveu não revisa. Verde só com a saída do comando.',
+      '01 Escopo fechado primeiro',
+      '02 Teste antes do código',
+      '03 Decisão escrita',
+      '04 Revisão de fora',
     ])
+    expect(method).not.toContain('about-step__text')
+  })
+
+  it('fecha com "Ver o que eu construí", "Projetos →" e "Falar comigo"', () => {
+    const cta = section(html, 'cta-title')
+    expect(titleOf(cta)).toBe('Ver o que eu construí')
+    expect(cta).toMatch(/<a [^>]*href="\/pt\/projetos"[^>]*>Projetos →<\/a>/)
+    expect(cta).toMatch(/<a [^>]*href="\/pt\/contato"[^>]*>Falar comigo<\/a>/)
+    expect(cta).toContain('ui-button--primary')
+    expect(cta).toContain('ui-button--secondary')
   })
 
   it('não declara landmarks próprios nem links vazios', () => {
@@ -253,19 +223,22 @@ describe('página Sobre em português', () => {
 describe('página Sobre em inglês', () => {
   const html = render('en')
 
-  it('traduz', () => {
+  it('traduz as seções, a stack e a chamada final', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('About me')
     const text = visibleText(html)
-    expect(text).toContain('What I do')
+    for (const label of [
+      'What I do',
+      'Data and messaging',
+      'Used in production',
+      'Engineering philosophy',
+      'How I think and work',
+      'See what I built',
+    ])
+      expect(text).toContain(label)
     expect(html).toContain('<nav class="about-nav" aria-label="On this page">')
-    expect(text).toContain('Distributed architecture')
-    expect(html.match(/<li class="about-area">/g)).toHaveLength(5)
-    expect(html).toContain('href="/en/projetos/plataforma-de-servicos">Services platform</a>')
-    expect(html).toContain('aria-label="Projects with TypeScript"')
-    expect(text).toContain('Engineering philosophy')
-    expect(text).toContain('Technical interests')
-    expect(text).toContain('How I think and work')
-    expect(html.match(/<li class="about-chip/g)).toHaveLength(7)
+    expect(html).toContain(`href="${stackHref('en', 'kafka')}"`)
+    expect(text).toContain('Kafka, Used in production. Projects with Kafka')
+    expect(html).toMatch(/<a [^>]*href="\/en\/contato"[^>]*>Talk to me<\/a>/)
   })
 })
 
@@ -278,5 +251,14 @@ describe('mensagens', () => {
           ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
           : typeof value
     expect(shape(pt.About)).toEqual(shape(en.About))
+  })
+
+  it('há rótulo para cada categoria e cada nível do modelo de conteúdo', () => {
+    for (const messages of [pt, en]) {
+      expect(Object.keys(messages.About.Stack.Categories)).toEqual(
+        getStackByCategory().map((group) => group.category),
+      )
+      expect(Object.keys(messages.About.Stack.Levels)).toEqual([...STACK_LEVELS])
+    }
   })
 })

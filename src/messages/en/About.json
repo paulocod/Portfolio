@@ -2,29 +2,22 @@
   "Eyebrow": "02 — About ·",
   "TitleA": "About",
   "TitleB": "me",
-  "Lead": "I am a software engineer focused on backend and I now lead a team technically. I started [AAAA] in [AREA] and kept ending up with the problems nobody wanted: what breaks, what scales and what needs explaining.",
-  "MilestonesLabel": "Career milestones",
-  "Milestones": [
-    {
-      "value": "[AAAA]",
-      "label": "start"
-    },
-    {
-      "value": "[AAAA]",
-      "label": "first team"
-    },
-    {
-      "value": "[AAAA]",
-      "label": "tech lead"
-    }
-  ],
+  "Lead": "Software engineer focused on backend, now leading a team technically.",
+  "LeadMore": "[Two sentences on where you come from and what you like to solve.]",
   "Photo": {
     "Alt": "Portrait of Paulo Campos",
-    "Placeholder": "[PHOTO]"
+    "Placeholder": "your photo here"
   },
   "NavLabel": "On this page",
+  "Nav": {
+    "Areas": "What I do",
+    "Stack": "Stack",
+    "Philosophy": "Philosophy",
+    "Method": "How I think"
+  },
   "Areas": {
     "Title": "What I do",
+    "Meta": "{count} areas",
     "Items": [
       {
         "title": "Backend and APIs",
@@ -32,7 +25,7 @@
       },
       {
         "title": "Distributed architecture",
-        "text": "Boundaries between services, events and contracts that can grow."
+        "text": "Boundaries, events and contracts that can grow."
       },
       {
         "title": "Cloud and infrastructure",
@@ -50,33 +43,25 @@
   },
   "Stack": {
     "Title": "Stack",
+    "Meta": "{items} items · {categories} categories",
+    "Categories": {
+      "languages": "Languages",
+      "data": "Data and messaging",
+      "cloud": "Cloud and infra",
+      "frameworks": "Frameworks and testing"
+    },
     "LevelsLabel": "Levels",
     "Levels": {
       "daily": "Use every day",
-      "production": "Shipped to production",
-      "familiar": "Familiar"
+      "production": "Used in production",
+      "learning": "Learning"
     },
-    "ProjectsLabel": "Projects with {name}",
-    "Groups": {
-      "languages": "Languages",
-      "data": "Data and events",
-      "cloud": "Cloud and delivery",
-      "devices": "IoT and edge"
-    },
-    "Items": {
-      "typescript": "TypeScript",
-      "postgres": "Postgres",
-      "events": "Events",
-      "aws": "AWS",
-      "terraform": "Terraform",
-      "cicd": "CI/CD",
-      "iot": "IoT",
-      "edge": "Edge"
-    }
+    "ItemTarget": "Projects with {name}",
+    "Usage": "Each item leads to the projects that use it →"
   },
   "Philosophy": {
     "Title": "Engineering philosophy",
-    "Meta": "Four rules · sample text",
+    "Meta": "Four rules",
     "Items": [
       {
         "title": "Simple first",
@@ -96,38 +81,14 @@
       }
     ]
   },
-  "Interests": {
-    "Title": "Technical interests",
-    "Meta": "Outside work hours too",
-    "Items": [
-      "Distributed systems",
-      "Events and queues",
-      "Infrastructure as code",
-      "Firmware and IoT",
-      "AI in the workflow",
-      "Self-hosting",
-      "Retro hardware"
-    ]
-  },
   "Method": {
     "Title": "How I think and work",
-    "Items": [
-      {
-        "title": "Close the scope",
-        "text": "Questions until the problem is small and clear."
-      },
-      {
-        "title": "Short plan",
-        "text": "Approved before writing code."
-      },
-      {
-        "title": "Test first",
-        "text": "A red test for each acceptance criterion."
-      },
-      {
-        "title": "Outside review",
-        "text": "Whoever wrote it does not review it. Green only with the command output."
-      }
-    ]
+    "Meta": "{count} principles",
+    "Items": ["Scope closed first", "Test before code", "Written decisions", "Outside review"]
+  },
+  "Cta": {
+    "Title": "See what I built",
+    "Projects": "Projects →",
+    "Contact": "Talk to me"
   }
 }
