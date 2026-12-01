@@ -38,8 +38,10 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
             prefetch={false}
             aria-label={t('Post.Back')}
           >
-            <span aria-hidden="true">← </span>
-            {t('Title')}
+            <span>
+              <span aria-hidden="true">← </span>
+              {t('Title')}
+            </span>
           </Link>
           <div className="post-page__meta">
             <span className="post-page__tags">
