@@ -1,5 +1,6 @@
 .trajectory__track {
   --dot: 22px;
+  --stops: 4;
 
   position: relative;
 }
@@ -174,7 +175,7 @@
   }
 
   .trajectory__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
     column-gap: var(--space-4);
   }
 

@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { getRoles } from '../content/roles'
+import { getRoles, type Role } from '../content/roles'
 import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
 import SectionHead from './SectionHead'
@@ -8,11 +8,11 @@ import './home-trajectory.css'
 
 const STOPS = 4
 
-const Trajectory = () => {
+const Trajectory = ({ roles: given }: { roles?: readonly Role[] }) => {
   const t = useTranslations('Home')
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
-  const roles = getRoles(locale).slice(0, STOPS)
+  const roles = (given ?? getRoles(locale)).slice(0, STOPS)
 
   return (
     <section className="home-section trajectory" aria-labelledby="trajectory-title">
@@ -24,7 +24,7 @@ const Trajectory = () => {
           href={localizedHref(locale, '/experiencia')}
           linkLabel={t('Trajectory.All')}
         />
-        <TrajectoryTrack>
+        <TrajectoryTrack stops={roles.length}>
           <span className="trajectory__line trajectory__rail" aria-hidden="true" />
           <span className="trajectory__line trajectory__fill" aria-hidden="true" />
           <ol className="trajectory__list">

@@ -8,10 +8,10 @@ import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
 import Trajectory from './Trajectory'
 
-const render = (locale: 'en' | 'pt') =>
+const render = (locale: 'en' | 'pt', roles?: ReturnType<typeof getRoles>) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <Trajectory />
+      <Trajectory roles={roles} />
     </NextIntlClientProvider>,
   )
 
@@ -79,8 +79,11 @@ describe('trajetória na Home', () => {
     expect(render('en')).toMatch(/<a [^>]*href="\/en\/experiencia"[^>]*>[\s\S]*?See details/)
   })
 
-  it('a trilha nasce pendente no servidor', () => {
-    expect(html).toMatch(/<div class="trajectory__track" data-state="pending">/)
+  it('a trilha nasce pendente no servidor e leva o número de paradas para o CSS', () => {
+    expect(html).toMatch(/<div class="trajectory__track" style="--stops:4" data-state="pending">/)
+    const three = render('pt', getRoles('pt').slice(0, 3))
+    expect(three).toContain('style="--stops:3"')
+    expect(stops(three)).toHaveLength(3)
   })
 
   it('não guarda mais as paradas nas mensagens', () => {
@@ -94,10 +97,10 @@ describe('estilo da trajetória', () => {
   const css = readFileSync('src/home/home-trajectory.css', 'utf8')
   const DESKTOP = '@media (min-width: 1024px)'
 
-  it('uma coluna no celular e quatro a partir de 1024', () => {
+  it('uma coluna no celular e uma por parada a partir de 1024', () => {
     expect(body('.trajectory__list')).toContain('grid-template-columns: minmax(0, 1fr)')
     expect(body('.trajectory__list', DESKTOP)).toContain(
-      'grid-template-columns: repeat(4, minmax(0, 1fr))',
+      'grid-template-columns: repeat(var(--stops), minmax(0, 1fr))',
     )
   })
 
