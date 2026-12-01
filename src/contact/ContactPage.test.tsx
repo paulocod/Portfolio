@@ -20,56 +20,73 @@ const anchors = (html: string) =>
     text: visibleText(content.replace(/></g, '> <')),
   }))
 
+const ordered = (html: string, markers: string[]) => {
+  const positions = markers.map((marker) => html.indexOf(marker))
+  expect(positions.every((position) => position >= 0)).toBe(true)
+  expect([...positions].sort((a, b) => a - b)).toEqual(positions)
+}
+
 describe('página de contato em português', () => {
   const html = render('pt')
 
-  it('tem um h1 só, "Vamos conversar", com a segunda palavra em contorno, e o japonês marcado', () => {
+  it('tem um h1 só, "Vamos conversar?", em duas linhas, e o japonês marcado no sobretítulo', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
-    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Vamos conversar')
-    expect(html).toContain('<span class="contact-hero__outline">conversar</span>')
+    const title = /<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? ''
+    expect(visibleText(title)).toBe('Vamos conversar?')
+    expect(title).toContain('<span>Vamos</span> <span>conversar?</span>')
     expect(visibleText(html)).toContain('06 — Contato · 連絡')
     expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
   })
 
-  it('não tem formulário nesta fase', () => {
-    for (const tag of ['<form', '<input', '<textarea', '<select', 'type="submit"']) {
-      expect(html).not.toContain(tag)
+  it('segue a ordem do desenho: sobretítulo, título, e-mail, botões e status', () => {
+    ordered(html, [
+      'contact-hero__eyebrow',
+      'contact-hero__title',
+      'contact-hero__email',
+      'contact-hero__actions',
+      'contact-hero__status',
+    ])
+  })
+
+  it('não tem formulário, ficha, lista de canais nem currículo', () => {
+    for (const marker of [
+      '<form',
+      '<input',
+      '<textarea',
+      'contact-card',
+      'contact-list',
+      'contact-hero__lead',
+      'contact-hero__sun',
+      '/files/',
+    ]) {
+      expect(html).not.toContain(marker)
     }
   })
 
-  it('o sol e o fundo pontilhado são decorativos', () => {
-    expect(html).toMatch(
-      /<svg[^>]*class="contact-hero__sun"[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*class="contact-hero__sun"/,
-    )
+  it('o fundo pontilhado é decorativo', () => {
     expect(html).toMatch(/<div class="contact-hero__dots" aria-hidden="true">/)
   })
 
-  it('lista os canais numa ul nomeada, com cinco linhas', () => {
-    expect(html).toMatch(/<ul class="contact-list" aria-label="Canais de contato">/)
-    expect(html.match(/<li class="contact-row/g)).toHaveLength(5)
-  })
-
-  it('e-mail é mailto, no mesmo contexto, com o nome "E-mail" e o endereço', () => {
-    const email = anchors(html).find((item) => item.href.startsWith('mailto:'))
-    expect(email?.text).toBe('E-mail paulo.campos.dev@gmail.com')
+  it('o e-mail em destaque é link mailto no mesmo contexto, legível sem JavaScript', () => {
+    const email = anchors(html).find((item) => item.attributes.includes('contact-hero__email'))
+    expect(email?.href).toBe('mailto:paulo.campos.dev@gmail.com')
+    expect(email?.text).toBe('paulo.campos.dev@gmail.com')
     expect(email?.attributes).not.toContain('target=')
+    expect(html).toMatch(/<span id="contact-email">paulo\.campos\.dev@<wbr\/>gmail\.com<\/span>/)
   })
 
-  it('LinkedIn e GitHub abrem em nova aba com rel seguro e avisam quem usa leitor de tela', () => {
-    const links = anchors(html)
-    const linkedin = links.find(
-      (item) => item.attributes.includes('contact-row__link') && item.text.startsWith('LinkedIn'),
-    )
-    const github = links.find(
-      (item) => item.attributes.includes('contact-row__link') && item.text.startsWith('GitHub'),
-    )
-    expect(new URL(linkedin?.href ?? '').hostname).toBe('www.linkedin.com')
-    expect(new URL(github?.href ?? '').hostname).toBe('github.com')
-    expect(linkedin?.text).toBe('LinkedIn /in/paulovcampos (abre em nova aba)')
-    expect(github?.text).toBe('GitHub github.com/paulocod (abre em nova aba)')
-    for (const link of [linkedin, github]) {
-      expect(link?.attributes).toContain('target="_blank"')
-      expect(link?.attributes).toContain('rel="noopener noreferrer"')
+  it('LinkedIn e GitHub são botões fantasma que abrem em nova aba com rel seguro e aviso', () => {
+    const links = anchors(html).filter((item) => item.attributes.includes('contact-hero__link'))
+    expect(links.map((item) => item.text)).toEqual([
+      'LinkedIn (abre em nova aba)',
+      'GitHub (abre em nova aba)',
+    ])
+    expect(new URL(links[0].href).hostname).toBe('www.linkedin.com')
+    expect(new URL(links[1].href).hostname).toBe('github.com')
+    for (const link of links) {
+      expect(link.attributes).toContain('class="ui-button ui-button--secondary contact-hero__link"')
+      expect(link.attributes).toContain('target="_blank"')
+      expect(link.attributes).toContain('rel="noopener noreferrer"')
     }
   })
 
@@ -84,52 +101,10 @@ describe('página de contato em português', () => {
     }
   })
 
-  it('as outras redes são três links, cada um com nome e aviso de nova aba', () => {
-    const names = anchors(html).filter((item) => item.attributes.includes('contact-row__chip'))
-    expect(names.map((item) => item.text)).toEqual([
-      'Medium ↗ (abre em nova aba)',
-      'DEV ↗ (abre em nova aba)',
-      'TabNews ↗ (abre em nova aba)',
-    ])
-  })
-
-  it('o currículo tem os dois PDFs para baixar; o idioma do arquivo vai em hreflang e o do texto em lang', () => {
-    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
-    expect(resumes.map((item) => item.href)).toEqual([
-      '/files/desenvolvedor.pdf',
-      '/files/software-engineer.pdf',
-    ])
-    expect(resumes[0].attributes).toMatch(/hreflang="pt"/i)
-    expect(resumes[0].attributes).not.toMatch(/\slang=/)
-    expect(resumes[1].attributes).toMatch(/hreflang="en"/i)
-    expect(resumes[1].attributes).toMatch(/\slang="en"/)
-    for (const resume of resumes) expect(resume.attributes).toContain('download=""')
-  })
-
-  it('o nome de cada PDF diz de que documento ele é, com "Currículo" escondido na frente', () => {
-    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
-    expect(resumes.map((item) => item.text)).toEqual([
-      'Currículo: PDF em português ↓',
-      'Currículo: PDF in English ↓',
-    ])
-  })
-
-  it('o rótulo de cada canal vem da mensagem do próprio canal', () => {
-    const rows = [...html.matchAll(/<a class="contact-row__link"[^>]*>([\s\S]*?)<\/a>/g)].map(
-      (m) => visibleText(m[1].replace(/></g, '> <')).split(' ')[0],
-    )
-    expect(rows).toEqual(['E-mail', 'LinkedIn', 'GitHub'])
-  })
-
-  it('a lista fica dentro do bloco de canais, depois do texto', () => {
-    expect(html.indexOf('contact-hero__copy')).toBeLessThan(html.indexOf('contact-hero__channels'))
-  })
-
-  it('os rótulos das linhas são texto, na ordem do design', () => {
-    const labels = [...html.matchAll(/<span class="contact-row__label">([^<]*)<\/span>/g)].map(
-      (m) => m[1],
-    )
-    expect(labels).toEqual(['E-mail', 'LinkedIn', 'GitHub', 'Outras redes', 'Currículo'])
+  it('o status diz que está aberto a conversas e o prazo de resposta, com o ponto decorativo', () => {
+    const status = /<p class="contact-hero__status">[\s\S]*?<\/p>/.exec(html)?.[0] ?? ''
+    expect(visibleText(status)).toBe('Aberto a conversas · resposta em até 2 dias úteis')
+    expect(status).toContain('<span class="contact-hero__dot" aria-hidden="true"></span>')
   })
 
   it('não declara landmarks próprios', () => {
@@ -137,44 +112,12 @@ describe('página de contato em português', () => {
   })
 })
 
-describe('ficha de contato', () => {
-  const html = render('pt')
-  const card = /<div class="contact-card"[\s\S]*$/.exec(html)?.[0] ?? ''
-
-  it('vem depois da lista de canais, com título e rótulo do desenho', () => {
-    expect(html.indexOf('contact-hero__channels')).toBeLessThan(html.indexOf('contact-card'))
-    expect(card).toMatch(
-      /<h2 id="contact-card-title" class="contact-card__title">Escreva aqui<\/h2>/,
-    )
-    expect(card).toContain('<span class="contact-card__tag">Ficha de contato</span>')
-  })
-
-  it('mostra o e-mail em destaque como link mailto, legível sem JavaScript', () => {
-    const email = anchors(card).find((item) => item.attributes.includes('contact-card__email'))
-    expect(email?.href).toBe('mailto:paulo.campos.dev@gmail.com')
-    expect(email?.text).toBe('paulo.campos.dev@gmail.com')
-    expect(email?.attributes).not.toContain('target=')
-    expect(card).toMatch(/<span id="contact-card-email">paulo\.campos\.dev@gmail\.com<\/span>/)
-  })
-
-  it('diz em quanto tempo responde', () => {
-    expect(visibleText(card)).toContain('Resposta em até 2 dias úteis.')
-  })
-
-  it('em inglês traduz título, rótulo e prazo', () => {
-    const text = visibleText(render('en'))
-    expect(text).toContain('Write here')
-    expect(text).toContain('Contact card')
-    expect(text).toContain('Reply within 2 business days.')
-  })
-})
-
 describe('copiar e-mail', () => {
   const html = render('pt')
   const copy = /<span class="contact-copy">[\s\S]*?<\/output><\/span>/.exec(html)?.[0] ?? ''
 
-  it('é um botão do componente base, que não envia formulário, dentro da ficha', () => {
-    expect(html.indexOf('contact-card')).toBeLessThan(html.indexOf('contact-copy'))
+  it('é o primeiro botão da fileira, do componente base, e não envia formulário', () => {
+    ordered(html, ['contact-hero__actions', 'contact-copy', 'contact-hero__link'])
     expect(copy).toMatch(
       /<button type="button" class="ui-button ui-button--primary contact-copy__button"/,
     )
@@ -209,6 +152,14 @@ describe('componentes', () => {
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 
+  it('a nova aba de cada canal vem do campo newTab de channels.ts', () => {
+    expect(page).toContain('channel.newTab')
+  })
+
+  it('a variante do botão em cada estado vem da função pura do controlador', () => {
+    expect(client).toContain('variant={feedbackVariant(view.state)}')
+  })
+
   it('o texto de cada estado vem da função pura do controlador', () => {
     expect(client).toContain('feedbackText(view.state, labels, view.seq)')
     expect(client).not.toMatch(/idle:\s*labels\./)
@@ -226,28 +177,34 @@ describe('componentes', () => {
 describe('página de contato em inglês', () => {
   const html = render('en')
 
-  it('traduz textos e rótulos', () => {
+  it('traduz sobretítulo, título, botões e status', () => {
     const text = visibleText(html)
-    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Let’s talk')
+    expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Shall we talk?')
     expect(text).toContain('06 — Contact · 連絡')
-    expect(text).toContain('Other networks')
-    expect(text).toContain('Resume')
-    expect(text).toContain('PDF in Portuguese ↓')
-    expect(html).toMatch(/<ul class="contact-list" aria-label="Contact channels">/)
-  })
-
-  it('em inglês o PDF em português não leva lang="pt" no texto, só hreflang no arquivo', () => {
-    const resumes = anchors(html).filter((item) => item.href.startsWith('/files/'))
-    expect(resumes[0].attributes).toMatch(/hreflang="pt"/i)
-    expect(resumes[0].attributes).not.toMatch(/\slang=/)
-    expect(resumes[0].text).toBe('Resume: PDF in Portuguese ↓')
-    expect(resumes[1].attributes).toMatch(/\slang="en"/)
-    expect(resumes[1].text).toBe('Resume: PDF in English ↓')
+    expect(text).toContain('LinkedIn (opens in a new tab)')
+    expect(text).toContain('Open to conversations · reply within 2 business days')
   })
 })
 
 describe('mensagens', () => {
   it('pt e en têm as mesmas chaves', () => {
     expect(Object.keys(pt.Contact).sort()).toEqual(Object.keys(en.Contact).sort())
+  })
+
+  it('não sobram chaves da página antiga', () => {
+    for (const key of [
+      'Email',
+      'Lead',
+      'ListLabel',
+      'Others',
+      'Resume',
+      'ResumePt',
+      'ResumeEn',
+      'CardTitle',
+      'CardTag',
+      'Reply',
+    ]) {
+      expect(Object.keys(pt.Contact)).not.toContain(key)
+    }
   })
 })

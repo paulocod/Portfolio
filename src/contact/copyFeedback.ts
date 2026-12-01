@@ -26,6 +26,9 @@ export const feedbackText = (
   return { label: labels.copy, announce: '' }
 }
 
+export const feedbackVariant = (state: CopyState): 'primary' | 'secondary' =>
+  state === 'idle' ? 'primary' : 'secondary'
+
 type Options = {
   write: (text: string) => Promise<void>
   select: () => void
