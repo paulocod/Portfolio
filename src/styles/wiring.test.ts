@@ -1,12 +1,25 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { SUBSET_FONT } from '../fonts/notoSansJp'
 import { readTokens } from './parseTokens'
 
 const LAYOUT = 'src/app/[locale]/layout.tsx'
 const layout = readFileSync(LAYOUT, 'utf8')
 const glitch = readFileSync('src/notfound/rubik.ts', 'utf8')
 const notfoundCss = readFileSync('src/notfound/notfound.css', 'utf8')
+const layoutCss = readFileSync('src/layout/layout.css', 'utf8')
 const { base } = readTokens()
+
+const files = (dir: string): string[] =>
+  readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry)
+    return statSync(path).isDirectory() ? files(path) : [path]
+  })
+
+const cssFiles = files('src').filter((path) => path.endsWith('.css'))
+
+const notoBlock = () => /const notoSansJp = localFont\(\{([\s\S]*?)\n\}\)/.exec(layout)?.[1] ?? ''
 
 const fontVariables = Object.entries(base)
   .filter(([name]) => name.startsWith('font-') && name !== 'font-glitch')
@@ -18,15 +31,15 @@ describe('layout carrega os tokens', () => {
     expect(layout).toMatch(/import ['"][^'"]*styles\/tokens\.css['"]/)
   })
 
-  it('há três famílias de fonte nos tokens', () => {
-    expect(fontVariables).toHaveLength(3)
+  it('há quatro famílias de fonte nos tokens', () => {
+    expect(fontVariables).toHaveLength(4)
   })
 
   it.each(fontVariables)('declara %s por next/font', (variable) => {
     expect(layout).toContain(`variable: '${variable}'`)
   })
 
-  it('aplica as três variáveis de fonte no elemento html', () => {
+  it('aplica as variáveis de fonte no elemento html', () => {
     const opening = layout.slice(layout.indexOf('<html'), layout.indexOf('<body'))
     expect(opening.match(/\.variable/g)).toHaveLength(fontVariables.length)
   })
@@ -34,6 +47,29 @@ describe('layout carrega os tokens', () => {
   it('as três fontes do design são declaradas com a variável de cada uma', () => {
     const declared = layout.match(/variable: '--font-(?:space-grotesk|space-mono|inter)'/g) ?? []
     expect(declared).toHaveLength(3)
+  })
+
+  it('a Noto Sans JP vem do subset local, sem next/font/google', () => {
+    expect(layout).toContain("import localFont from 'next/font/local'")
+    expect(layout).not.toContain('Noto_Sans_JP')
+    const src = /src: '([^']+)'/.exec(notoBlock())?.[1] ?? ''
+    expect(join(dirname(LAYOUT), src)).toBe(SUBSET_FONT)
+    expect(existsSync(SUBSET_FONT)).toBe(true)
+  })
+
+  it('a Noto Sans JP não é pré-carregada, cobre os pesos 400 e 700 e não gera fonte de reserva', () => {
+    const options = notoBlock()
+    expect(options).toContain("variable: '--font-noto-sans-jp'")
+    expect(options).toContain("weight: '400 700'")
+    expect(options).toContain("display: 'swap'")
+    expect(options).toContain('preload: false')
+    expect(options).toContain('adjustFontFallback: false')
+  })
+
+  it('só os trechos em japonês usam o --font-jp', () => {
+    expect(layoutCss).toMatch(/:root :lang\(ja\)\s*\{\s*font-family:\s*var\(--font-jp\);\s*\}/)
+    const users = cssFiles.filter((path) => readFileSync(path, 'utf8').includes('var(--font-jp)'))
+    expect(users.map((path) => relative('.', path))).toEqual(['src/layout/layout.css'])
   })
 
   it('a Rubik Glitch é declarada só na rota da 404, com a variável que o --font-glitch lê', () => {

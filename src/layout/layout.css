@@ -586,3 +586,7 @@ body {
     transform: none;
   }
 }
+
+:root :lang(ja) {
+  font-family: var(--font-jp);
+}

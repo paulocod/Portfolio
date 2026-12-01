@@ -9,6 +9,7 @@ import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
@@ -43,6 +44,15 @@ const inter = Inter({
   display: 'swap',
   preload: false,
   variable: '--font-inter',
+})
+
+const notoSansJp = localFont({
+  src: '../../fonts/NotoSansJP-subset.woff2',
+  weight: '400 700',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  variable: '--font-noto-sans-jp',
 })
 
 export const metadata: Metadata = {
@@ -85,7 +95,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable}`}
+      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable} ${notoSansJp.variable}`}
       lang={locale}
       dir="ltr"
       data-theme="dark"

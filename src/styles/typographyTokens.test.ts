@@ -114,6 +114,7 @@ describe('famílias de fonte', () => {
     ['font-display', 'space-grotesk'],
     ['font-mono', 'space-mono'],
     ['font-body', 'inter'],
+    ['font-jp', 'noto-sans-jp'],
   ])('--%s aponta para a variável de %s com fallback', (name, family) => {
     expect(base[name]).toMatch(new RegExp(`^var\\(--font-${family}\\), `))
   })
