@@ -291,7 +291,7 @@ describe('largura do botão de copiar', () => {
     )
     const button = bodyOf('.contact-copy__button')
     const match =
-      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\) \+ 2 \* var\(--bw\)\)/.exec(
+      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\)\)/.exec(
         button,
       )
     expect(match).not.toBeNull()
