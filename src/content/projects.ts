@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/routing'
 import type { ProjectKind, ProjectTheme } from '../projects/projects'
 import { PROJECTS_DATA } from './data/projects'
 import type { Localized } from './localized'
-import { getStackItem, type StackId, type StackItem } from './stack'
+import { resolveStack, type StackId, type StackItem } from './stack'
 
 export const PROJECT_SECTIONS = [
   'context',
@@ -80,12 +80,6 @@ export type Project = Omit<ProjectContent, 'stack' | 'visual' | 'text'> &
   }
 
 export const PROJECT_CONTENT: readonly ProjectContent[] = PROJECTS_DATA
-
-const resolveStack = (ids: readonly StackId[]): readonly StackItem[] =>
-  ids.flatMap((id) => {
-    const item = getStackItem(id)
-    return item ? [item] : []
-  })
 
 export const resolveVisual = (visual: ProjectVisualContent, locale: Locale): ProjectVisual => {
   if (visual.kind === 'none') return visual

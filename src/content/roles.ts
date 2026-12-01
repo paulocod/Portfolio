@@ -1,7 +1,7 @@
 import type { Locale } from '../i18n/routing'
 import { ROLES_DATA } from './data/roles'
 import type { Localized } from './localized'
-import { getStackItem, type StackId, type StackItem } from './stack'
+import { resolveStack, type StackId, type StackItem } from './stack'
 
 export type RoleText = {
   readonly company: string
@@ -45,10 +45,7 @@ export const toRole = (entry: RoleContent, locale: Locale): Role => {
     ...base,
     ...text[locale],
     current: entry.end === undefined,
-    stack: stack.flatMap((id) => {
-      const item = getStackItem(id)
-      return item ? [item] : []
-    }),
+    stack: resolveStack(stack),
     ...(image ? { image: { ...image, alt: image.alt[locale] } } : {}),
   }
 }

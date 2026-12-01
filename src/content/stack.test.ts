@@ -4,6 +4,7 @@ import {
   getStackByLevel,
   getStackItem,
   isStackId,
+  resolveStack,
   STACK,
   STACK_CATEGORIES,
   STACK_LEVELS,
@@ -78,5 +79,10 @@ describe('stack', () => {
     expect(getStackItem('postgresql')).toMatchObject({ name: 'PostgreSQL', category: 'data' })
     expect(isStackId('postgresql')).toBe(true)
     expect(isStackId('cobol')).toBe(false)
+  })
+
+  it('resolve ids de stack em itens, na ordem dada', () => {
+    expect(resolveStack(['kafka', 'aws']).map((item) => item.name)).toEqual(['Kafka', 'AWS'])
+    expect(resolveStack([])).toEqual([])
   })
 })

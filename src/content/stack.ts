@@ -48,6 +48,12 @@ export const isStackId = (value: string): value is StackId => byId.has(value)
 
 export const getStackItem = (id: string): StackItem | undefined => byId.get(id)
 
+export const resolveStack = (ids: readonly StackId[]): readonly StackItem[] =>
+  ids.flatMap((id) => {
+    const item = byId.get(id)
+    return item ? [item] : []
+  })
+
 export const getStackByCategory = (): readonly {
   category: StackCategory
   items: readonly StackItem[]
