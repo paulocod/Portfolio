@@ -37,7 +37,7 @@
 }
 
 @media (hover: hover) {
-  .ui-icon-button:hover:not(:disabled) {
+  .ui-icon-button:hover:not(:disabled, [aria-pressed="true"]) {
     background: var(--elevated);
   }
 }

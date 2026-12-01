@@ -42,8 +42,15 @@ describe('estilo do botão de ícone', () => {
   })
 
   it('no hover ganha o fundo elevado', () => {
-    const hover = body(`${BUTTON}:hover:not(:disabled)`, '@media (hover: hover)')
+    const hover = body(
+      `${BUTTON}:hover:not(:disabled, [aria-pressed="true"])`,
+      '@media (hover: hover)',
+    )
     expect(hover).toContain('background: var(--elevated)')
+  })
+
+  it('ligado não perde o preenchimento no hover', () => {
+    expect(body(`${BUTTON}:hover:not(:disabled)`, '@media (hover: hover)')).toBe('')
   })
 
   it('pressionado e ligado ficam preenchidos com o texto do tema', () => {
@@ -88,7 +95,10 @@ describe('ordem da cascata', () => {
   })
 
   it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
-    const hover = order('.ui-icon-button:hover:not(:disabled)', '@media (hover: hover)')
+    const hover = order(
+      '.ui-icon-button:hover:not(:disabled, [aria-pressed="true"])',
+      '@media (hover: hover)',
+    )
     expect(hover).toBeGreaterThan(-1)
     expect(order('.ui-icon-button:active:not(:disabled)')).toBeGreaterThan(hover)
   })
