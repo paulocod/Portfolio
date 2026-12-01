@@ -52,6 +52,12 @@ const PATTERNS: [string, RegExp][] = [
     ),
   ],
   ['Tailwind', new RegExp(`(?<![\\w-])-?${UTILITY}-\\[[^\\]\\s'"\`]*?${LOOSE}[^\\]\\s'"\`]*\\]`)],
+  [
+    'custom property de espaço',
+    new RegExp(
+      `--(?:[a-z0-9]+-)*(?:space|spacing|gap|gutter|padding|pad|margin|inset)(?:-[a-z0-9-]*)?['"]?\\s*:\\s*['"]?[^;{},'"]*${LOOSE}`,
+    ),
+  ],
   ['Tailwind da escala', new RegExp(`(?<![\\w-])-?${UTILITY}-${SCALE_STEP}(?![\\w.])`)],
 ]
 
@@ -80,6 +86,9 @@ describe('o que conta como espaçamento solto', () => {
     ['estilo inline', '{ gap: 10, rowGap: 22 }'],
     ['estilo inline', '{ marginTop: -6 }'],
     ['Tailwind', 'className="p-[10px]"'],
+    ['custom property de espaço', '.card { --card-gap: 12px; }'],
+    ['custom property de espaço', '.hero { --hero-padding: 0 1.25rem; }'],
+    ['custom property de espaço', "style={{ '--row-gutter': '20px' }}"],
     ['Tailwind da escala', 'className="p-3"'],
     ['Tailwind da escala', 'className="px-1.5 py-2.5"'],
     ['Tailwind da escala', 'className="md:-mt-3.5"'],
@@ -99,6 +108,7 @@ describe('o que conta como espaçamento solto', () => {
     'style={{ padding: 16, gap: 8 }}',
     'padding: 1rem 0.5rem; margin: 10.75rem; gap: 2.25rem;',
     'className="p-[16px] gap-[calc(100%-24px)] top-[10px] w-[10px]"',
+    '.card { --card-gap: 16px; --title-size: 12px; --shadow-x: 10px; }',
     '{ marginTop: 120, gap: 12.5 }',
   ])('%s passa', (sample) => {
     expect(caught(sample)).toEqual([])
