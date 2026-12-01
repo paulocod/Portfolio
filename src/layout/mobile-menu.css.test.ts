@@ -5,7 +5,7 @@ const css = readFileSync('src/layout/mobile-menu.css', 'utf8')
 const layout = readFileSync('src/layout/layout.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
-const MOBILE_ONLY = '@media (max-width: 1023.98px)'
+const MOBILE_ONLY = '@media (width < 1024px)'
 const TALL = '@media (min-height: 790px)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
@@ -45,6 +45,12 @@ const desktop = (selector: string): string => bodyIn(blockAfter(css, DESKTOP), s
 const mobile = (selector: string): string => bodyIn(blockAfter(css, MOBILE_ONLY), selector)
 
 describe('cabeçalho no mobile', () => {
+  it('o nav some exatamente onde o menu do celular aparece, sem fração de pixel com os dois ou nenhum', () => {
+    expect(css).not.toMatch(/max-width:\s*\d+\.\d+px/)
+    expect(blockAfter(css, MOBILE_ONLY)).not.toBe('')
+    expect(blockAfter(css, DESKTOP)).not.toBe('')
+  })
+
   it('abaixo de 1024 px o nav horizontal some e a barra tem 64 px com a borda', () => {
     expect(mobile('.site-header .site-nav')).toContain('display: none')
     expect(mobile('.site-header .site-header__bar')).toMatch(/min-height:\s*62px/)

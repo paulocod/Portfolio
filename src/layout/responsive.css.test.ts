@@ -4,7 +4,7 @@ import { cssBody, rulesOf } from '../ui/cssRules'
 
 const TABLET = '@media (min-width: 768px)'
 const LAPTOP = '@media (min-width: 1024px)'
-const BELOW_LAPTOP = '@media (max-width: 1023.98px)'
+const BELOW_LAPTOP = '@media (width < 1024px)'
 
 const columnsOutside = (path: string, selector: string, allowed: string[]): string[] =>
   rulesOf(readFileSync(path, 'utf8'))

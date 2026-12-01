@@ -198,7 +198,7 @@ html[data-menu-open="true"] {
   overflow: hidden;
 }
 
-@media (max-width: 1023.98px) {
+@media (width < 1024px) {
   .site-header .site-nav {
     display: none;
   }
