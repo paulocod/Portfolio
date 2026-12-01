@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
 import ProjectsPage from '@/projects/ProjectsPage'
+import { parseProjectsQuery } from '@/projects/projectsQuery'
 
 export const generateMetadata = ({
   params,
@@ -8,6 +9,10 @@ export const generateMetadata = ({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> => localizedMetadata(params, '/projetos', { key: 'projects' })
 
-export default function Projetos() {
-  return <ProjectsPage />
+export default async function Projetos({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  return <ProjectsPage query={parseProjectsQuery(await searchParams)} />
 }

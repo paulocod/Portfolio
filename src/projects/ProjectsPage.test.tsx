@@ -5,13 +5,20 @@ import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import ProjectsPage from './ProjectsPage'
 import { projects } from './projects'
+import type { ProjectsQuery } from './projectsQuery'
 
-const render = (locale: 'en' | 'pt') =>
+const render = (locale: 'en' | 'pt', query: ProjectsQuery = { view: 'grade', theme: null }) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <ProjectsPage />
+      <ProjectsPage query={query} />
     </NextIntlClientProvider>,
   )
+
+const spaced = (html: string) => visibleText(html.replace(/></g, '> <'))
+
+const forms = (html: string) => [...html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)]
+
+const tagsOf = (html: string, tag: string) => html.match(new RegExp(`<${tag}\\b[^>]*>`, 'g')) ?? []
 
 const anchors = (html: string) =>
   [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attributes, content]) => ({
@@ -127,6 +134,70 @@ describe('página de projetos em português', () => {
   })
 })
 
+describe('filtro por tema na URL, sem JavaScript', () => {
+  const filterForm = (html: string) =>
+    forms(html).find(([, , content]) => content.includes('name="tema"'))
+
+  it('é um formulário GET para a própria página, com um chip por tema e o Todos', () => {
+    const form = filterForm(render('pt'))
+    expect(form?.[1]).toContain('method="get"')
+    expect(form?.[1]).toContain('action="/pt/projetos"')
+    const chips = tagsOf(form?.[2] ?? '', 'button')
+    expect(chips).toHaveLength(5)
+    for (const chip of chips) {
+      expect(chip).toContain('type="submit"')
+      expect(chip).toContain('class="ui-chip"')
+    }
+    expect(chips[0]).not.toContain('name=')
+    expect(chips.slice(1).map((chip) => /value="([^"]*)"/.exec(chip)?.[1])).toEqual([
+      'backend',
+      'infra',
+      'iot',
+      'open-source',
+    ])
+    expect(spaced(form?.[2] ?? '')).toBe('Todos Backend Infra IoT Open source')
+  })
+
+  it('os chips formam um grupo nomeado', () => {
+    expect(filterForm(render('pt'))?.[2]).toMatch(
+      /<fieldset class="projects__chips" aria-label="Filtrar por tema">/,
+    )
+  })
+
+  it('sem tema, o Todos fica ligado e os seis aparecem', () => {
+    const html = render('pt')
+    const chips = tagsOf(filterForm(html)?.[2] ?? '', 'button')
+    expect(chips[0]).toContain('aria-pressed="true"')
+    for (const chip of chips.slice(1)) expect(chip).toContain('aria-pressed="false"')
+    expect(html.match(/<li class="projects__item/g)).toHaveLength(6)
+  })
+
+  it('com tema, só o chip dele fica ligado, a lista filtra e o contador acompanha', () => {
+    const html = render('pt', { view: 'grade', theme: 'infra' })
+    const chips = tagsOf(filterForm(html)?.[2] ?? '', 'button')
+    expect(chips.filter((chip) => chip.includes('aria-pressed="true"'))).toEqual([
+      expect.stringContaining('value="infra"'),
+    ])
+    const hrefs = anchors(html)
+      .filter((item) => item.attributes.includes('project-card'))
+      .map((item) => item.href)
+    expect(hrefs).toEqual(['/pt/projetos/infra-como-codigo', '/pt/projetos/pipelines-de-entrega'])
+    expect(visibleText(html)).toContain('02 projetos · mais recentes primeiro')
+  })
+
+  it('o número do cartão é a posição na lista completa, não na filtrada', () => {
+    const html = render('pt', { view: 'grade', theme: 'infra' })
+    expect(spaced(html)).toContain('[04] · [AAAA] Infra como código')
+  })
+
+  it('na vista em lista, o filtro leva a vista num campo oculto, para não perdê-la', () => {
+    const grade = filterForm(render('pt'))?.[2] ?? ''
+    expect(grade).not.toContain('name="vista"')
+    const lista = filterForm(render('pt', { view: 'lista', theme: null }))?.[2] ?? ''
+    expect(lista).toContain('<input type="hidden" name="vista" value="lista"/>')
+  })
+})
+
 describe('página de projetos em inglês', () => {
   const html = render('en')
 
@@ -136,6 +207,7 @@ describe('página de projetos em inglês', () => {
     expect(text).toContain('06 projects · newest first')
     expect(text).toContain('Read case study →')
     expect(text).toContain('Have a similar problem?')
+    expect(spaced(html)).toContain('All Backend Infra IoT Open source')
     for (const item of anchors(html).filter((link) => !link.href.startsWith('https://'))) {
       expect(item.href).toMatch(/^\/en\//)
     }

@@ -1,13 +1,20 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
+import FilterChip from '../ui/FilterChip'
 import ProjectCard from './ProjectCard'
-import { projects } from './projects'
+import { filterProjects, PROJECT_THEMES, type ProjectsQuery } from './projectsQuery'
 import './projects.css'
 
-const ProjectsPage = () => {
+type Props = {
+  query: ProjectsQuery
+}
+
+const ProjectsPage = ({ query }: Props) => {
   const t = useTranslations('Projects')
   const locale = useLocale()
+  const action = localizedHref(locale, '/projetos')
+  const visible = filterProjects(query.theme)
 
   return (
     <>
@@ -25,15 +32,36 @@ const ProjectsPage = () => {
       </section>
       <section className="projects">
         <div className="page-container">
-          <p className="projects__count">
-            {t('Count', {
-              count: projects.length,
-              padded: String(projects.length).padStart(2, '0'),
-            })}
-          </p>
+          <div className="projects__bar">
+            <form className="projects__filters" method="get" action={action}>
+              {query.view === 'lista' && <input type="hidden" name="vista" value="lista" />}
+              <fieldset className="projects__chips" aria-label={t('FiltersLabel')}>
+                <FilterChip type="submit" pressed={query.theme === null}>
+                  {t('Themes.all')}
+                </FilterChip>
+                {PROJECT_THEMES.map((theme) => (
+                  <FilterChip
+                    key={theme}
+                    type="submit"
+                    name="tema"
+                    value={theme}
+                    pressed={query.theme === theme}
+                  >
+                    {t(`Themes.${theme}`)}
+                  </FilterChip>
+                ))}
+              </fieldset>
+            </form>
+            <p className="projects__count">
+              {t('Count', {
+                count: visible.length,
+                padded: String(visible.length).padStart(2, '0'),
+              })}
+            </p>
+          </div>
           <ul className="projects__grid" aria-label={t('ListLabel')}>
-            {projects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} position={index + 1} />
+            {visible.map(({ project, position }) => (
+              <ProjectCard key={project.slug} project={project} position={position} />
             ))}
           </ul>
         </div>

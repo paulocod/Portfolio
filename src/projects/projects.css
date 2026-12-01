@@ -56,8 +56,31 @@
   color: var(--text);
 }
 
+.projects__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.projects__filters {
+  min-width: 0;
+}
+
+.projects__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .projects__count {
-  margin: 0 0 20px;
+  margin: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.6875rem;

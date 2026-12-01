@@ -10,7 +10,7 @@ describe('rota /projetos', () => {
     expect(page).not.toContain("'use client'")
     expect(page).toContain("from '@/projects/ProjectsPage'")
     expect(page).toContain("localizedMetadata(params, '/projetos', { key: 'projects' })")
-    expect(page).toContain('<ProjectsPage />')
+    expect(page).toContain('<ProjectsPage query={parseProjectsQuery(await searchParams)} />')
   })
 
   it('os cartões e a lista antigos saíram do repositório', () => {

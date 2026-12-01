@@ -4,6 +4,14 @@
   "Lead": "Case studies with the problem, the architecture, the decisions and what was left out.",
   "Count": "{count, plural, one {{padded} project} other {{padded} projects}} · newest first",
   "ListLabel": "Project list",
+  "FiltersLabel": "Filter by theme",
+  "Themes": {
+    "all": "All",
+    "backend": "Backend",
+    "infra": "Infra",
+    "iot": "IoT",
+    "open-source": "Open source"
+  },
   "Code": "[AAAA]",
   "ReadCase": "Read case study",
   "ViewCode": "View code",
