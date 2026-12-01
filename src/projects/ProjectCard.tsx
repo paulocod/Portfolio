@@ -4,12 +4,15 @@ import { localizedHref } from '../layout/nav'
 import { OPEN_SOURCE_URL, type ProjectEntry } from './projects'
 import Wireframe from './Wireframe'
 
+export type ProjectCardVariant = 'card' | 'featured' | 'row'
+
 type Props = {
   project: ProjectEntry
   position: number
+  variant?: ProjectCardVariant
 }
 
-const ProjectCard = ({ project, position }: Props) => {
+const ProjectCard = ({ project, position, variant = 'card' }: Props) => {
   const t = useTranslations('Projects')
   const layout = useTranslations('Layout')
   const locale = useLocale()
@@ -19,6 +22,7 @@ const ProjectCard = ({ project, position }: Props) => {
   const ctaId = `project-${project.slug}-cta`
   const number = String(position).padStart(2, '0')
   const tags = t.raw(`${base}.tags`) as string[]
+  const variantClass = variant === 'card' ? '' : ` project-card--${variant}`
   const body = (
     <>
       <span className="project-card__top">
@@ -28,7 +32,7 @@ const ProjectCard = ({ project, position }: Props) => {
         {project.kind === 'open' ? (
           <span className="project-card__badge">{t('OpenSource')}</span>
         ) : (
-          <Wireframe />
+          variant !== 'row' && <Wireframe />
         )}
       </span>
       <h2 id={titleId} className="project-card__title">
@@ -51,7 +55,7 @@ const ProjectCard = ({ project, position }: Props) => {
     return (
       <li className="projects__item">
         <a
-          className="project-card project-card--open"
+          className={`project-card project-card--open${variantClass}`}
           href={OPEN_SOURCE_URL}
           target="_blank"
           rel="noopener noreferrer"
@@ -72,7 +76,7 @@ const ProjectCard = ({ project, position }: Props) => {
   return (
     <li className="projects__item">
       <Link
-        className="project-card"
+        className={`project-card${variantClass}`}
         href={localizedHref(locale, `/projetos/${project.slug}`)}
         prefetch={false}
         data-cursor="view"

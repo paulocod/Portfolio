@@ -12,6 +12,9 @@
     "iot": "IoT",
     "open-source": "Open source"
   },
+  "ViewLabel": "View",
+  "ViewGrid": "Grid",
+  "ViewList": "List",
   "Code": "[AAAA]",
   "ReadCase": "Read case study",
   "ViewCode": "View code",

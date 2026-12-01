@@ -198,6 +198,89 @@ describe('filtro por tema na URL, sem JavaScript', () => {
   })
 })
 
+describe('vista na URL, sem JavaScript', () => {
+  const viewForm = (html: string) =>
+    forms(html).find(([, , content]) => content.includes('ui-view-toggle'))
+
+  it('é um formulário GET com o botão de vista, um submit por vista', () => {
+    const form = viewForm(render('pt'))
+    expect(form?.[1]).toContain('method="get"')
+    expect(form?.[1]).toContain('action="/pt/projetos"')
+    expect(form?.[2]).toContain('<fieldset aria-label="Vista" class="ui-view-toggle">')
+    const [grid, list] = tagsOf(form?.[2] ?? '', 'button')
+    expect(grid).toContain('type="submit"')
+    expect(grid).toContain('name="vista"')
+    expect(grid).toContain('value="grade"')
+    expect(grid).toContain('aria-label="Grade"')
+    expect(list).toContain('value="lista"')
+    expect(list).toContain('aria-label="Lista"')
+  })
+
+  it('o botão ligado acompanha a URL', () => {
+    const [grid, list] = tagsOf(viewForm(render('pt'))?.[2] ?? '', 'button')
+    expect(grid).toContain('aria-pressed="true"')
+    expect(list).toContain('aria-pressed="false"')
+    const [gridOff, listOn] = tagsOf(
+      viewForm(render('pt', { view: 'lista', theme: null }))?.[2] ?? '',
+      'button',
+    )
+    expect(gridOff).toContain('aria-pressed="false"')
+    expect(listOn).toContain('aria-pressed="true"')
+  })
+
+  it('com tema, a vista leva o tema num campo oculto, para não perdê-lo', () => {
+    expect(viewForm(render('pt'))?.[2]).not.toContain('name="tema"')
+    expect(viewForm(render('pt', { view: 'grade', theme: 'iot' }))?.[2]).toContain(
+      '<input type="hidden" name="tema" value="iot"/>',
+    )
+  })
+})
+
+describe('vista em grade', () => {
+  it('o primeiro estudo de caso da lista filtrada é o destaque, e só ele', () => {
+    const html = render('pt')
+    const featured = anchors(html).filter((item) =>
+      item.attributes.includes('project-card--featured'),
+    )
+    expect(featured.map((item) => item.href)).toEqual(['/pt/projetos/plataforma-de-servicos'])
+    const infra = anchors(render('pt', { view: 'grade', theme: 'infra' })).filter((item) =>
+      item.attributes.includes('project-card--featured'),
+    )
+    expect(infra.map((item) => item.href)).toEqual(['/pt/projetos/infra-como-codigo'])
+  })
+
+  it('o open source nunca é destaque', () => {
+    expect(render('pt', { view: 'grade', theme: 'open-source' })).not.toContain(
+      'project-card--featured',
+    )
+  })
+})
+
+describe('vista em lista', () => {
+  const html = render('pt', { view: 'lista', theme: null })
+
+  it('é uma lista nomeada com os seis, em linhas', () => {
+    expect(html).toMatch(/<ul class="projects__list" aria-label="Lista de projetos">/)
+    expect(html).not.toContain('projects__grid')
+    expect(html.match(/<li class="projects__item">/g)).toHaveLength(6)
+    const rows = anchors(html).filter((item) => item.attributes.includes('project-card--row'))
+    expect(rows).toHaveLength(6)
+  })
+
+  it('não tem imagem nem desenho, nem destaque', () => {
+    expect(html).not.toContain('class="wireframe"')
+    expect(html).not.toContain('project-card--featured')
+    expect(html).not.toContain('<img')
+  })
+
+  it('mantém título, texto, etiquetas e chamada de cada projeto', () => {
+    const first = anchors(html).find((item) => item.href === '/pt/projetos/plataforma-de-servicos')
+    expect(first?.text).toBe(
+      '[01] · [AAAA] Plataforma de serviços Fronteiras entre serviços, eventos e contratos. [MÉTRICA] de impacto. TypeScript Eventos Postgres Ler estudo de caso →',
+    )
+  })
+})
+
 describe('página de projetos em inglês', () => {
   const html = render('en')
 

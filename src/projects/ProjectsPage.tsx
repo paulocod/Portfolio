@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
 import FilterChip from '../ui/FilterChip'
+import ViewToggle from '../ui/ViewToggle'
 import ProjectCard from './ProjectCard'
 import { filterProjects, PROJECT_THEMES, type ProjectsQuery } from './projectsQuery'
 import './projects.css'
@@ -15,6 +16,8 @@ const ProjectsPage = ({ query }: Props) => {
   const locale = useLocale()
   const action = localizedHref(locale, '/projetos')
   const visible = filterProjects(query.theme)
+  const isList = query.view === 'lista'
+  const featured = isList ? undefined : visible.find(({ project }) => project.kind === 'case')
 
   return (
     <>
@@ -52,16 +55,34 @@ const ProjectsPage = ({ query }: Props) => {
                 ))}
               </fieldset>
             </form>
-            <p className="projects__count">
-              {t('Count', {
-                count: visible.length,
-                padded: String(visible.length).padStart(2, '0'),
-              })}
-            </p>
+            <div className="projects__meta">
+              <p className="projects__count">
+                {t('Count', {
+                  count: visible.length,
+                  padded: String(visible.length).padStart(2, '0'),
+                })}
+              </p>
+              <form className="projects__view" method="get" action={action}>
+                {query.theme && <input type="hidden" name="tema" value={query.theme} />}
+                <ViewToggle
+                  value={isList ? 'list' : 'grid'}
+                  name="vista"
+                  values={{ grid: 'grade', list: 'lista' }}
+                  label={t('ViewLabel')}
+                  gridLabel={t('ViewGrid')}
+                  listLabel={t('ViewList')}
+                />
+              </form>
+            </div>
           </div>
-          <ul className="projects__grid" aria-label={t('ListLabel')}>
+          <ul className={isList ? 'projects__list' : 'projects__grid'} aria-label={t('ListLabel')}>
             {visible.map(({ project, position }) => (
-              <ProjectCard key={project.slug} project={project} position={position} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                position={position}
+                variant={isList ? 'row' : project === featured?.project ? 'featured' : 'card'}
+              />
             ))}
           </ul>
         </div>
