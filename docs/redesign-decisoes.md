@@ -113,6 +113,8 @@ Já iguais: `--page-margin` (16, 32, 48 e 80 px em 390, 768, 1024 e 1440), `--ra
 
 Os `--iso-*` passam para os valores do desenho como ponto de partida, com um ajuste: no desenho `--iso-graphite-top` e `--iso-graphite-left` ficaram iguais, e `--iso-platform-left` e `--iso-platform-right` também, o que apaga o sombreado entre as faces. Aplicado na #116: `--iso-graphite-top` ficou `#454C52`, para o topo ser mais claro que a face esquerda. No tema claro a cena mantém as mesmas cores.
 
+Posição no hero (#179): no desktop a cena fica como no `HomeFinal` e no `HomeClaro`, a 36 px do topo do hero e a 40 px da direita do contêiner de 1440, com 600 px de largura. O trecho preso da #97 ancorava a cena no pé do hero (`top: auto; bottom: 0`), e com o hero de 100% da altura da tela ela começava no canto de baixo, abaixo do "CAMPOS". Essa âncora saiu: a cena parte da posição do design e o resto do efeito continua igual (aproximação, sol que se põe e título que sobe com o scroll, e a faixa que passa por cima do hero preso). Com reduzir movimento ou pausa o trecho não prende e a cena fica na mesma posição, parada.
+
 ## Navbar, rodapé e botão de topo (#155)
 
 Seguem os artboards Navbar, NavbarM, MenuM, Footer, FooterM e Fab do artifact vigente.
