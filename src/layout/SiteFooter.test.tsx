@@ -99,6 +99,15 @@ describe('links externos', () => {
     ])
   })
 
+  it('o e-mail pode quebrar logo depois do @, num item só, e o mailto continua o endereço puro', () => {
+    const [local, domain] = footerLinks.email.replace(/^mailto:/, '').split('@')
+    const mail = /<a\b[^>]*href="mailto:[^"]*"[^>]*>([\s\S]*?)<\/a>/.exec(html)
+    expect(mail?.[0]).toContain(`href="${footerLinks.email}"`)
+    expect(mail?.[1]).toContain(
+      `<span class="site-footer__address">${local}@<wbr/>${domain}</span>`,
+    )
+  })
+
   it('traz e-mail, LinkedIn e GitHub', () => {
     expect(external.map((item) => item.href)).toEqual([
       footerLinks.email,

@@ -13,8 +13,19 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
   const t = useTranslations('Layout')
   const f = useTranslations('Footer')
 
+  const [mailbox, domain] = footerLinks.email.replace(/^mailto:/, '').split('@')
   const external = [
-    { label: footerLinks.email.replace(/^mailto:/, ''), href: footerLinks.email, newTab: false },
+    {
+      label: (
+        <span className="site-footer__address">
+          {`${mailbox}@`}
+          <wbr />
+          {domain}
+        </span>
+      ),
+      href: footerLinks.email,
+      newTab: false,
+    },
     { label: 'LinkedIn', href: footerLinks.linkedin, newTab: true },
     { label: 'GitHub', href: footerLinks.github, newTab: true },
   ]
@@ -58,7 +69,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           <h2 className="site-footer__heading">{f('Elsewhere')}</h2>
           <ul className="site-footer__list">
             {external.map((item) => (
-              <li key={item.label}>
+              <li key={item.href}>
                 <a
                   className="site-footer__link"
                   href={item.href}

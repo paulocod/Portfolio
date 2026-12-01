@@ -306,6 +306,11 @@ body {
   text-decoration: none;
 }
 
+.site-footer__address {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .site-footer__link:hover {
   color: var(--accent-text);
 }
