@@ -409,7 +409,6 @@ a.journal-hero__channel:focus-visible {
   }
 
   .journal-hero__channels {
-    flex-wrap: nowrap;
     padding-bottom: var(--space-2);
   }
 

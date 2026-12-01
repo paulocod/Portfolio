@@ -55,3 +55,9 @@ describe('estilo do Journal', () => {
     expect(body('.journal__list')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
   })
 })
+
+describe('texto ampliado no cabeçalho do Journal', () => {
+  it('os canais quebram de linha a partir do tablet em vez de vazar', () => {
+    expect(body('.journal-hero__channels', TABLET)).not.toContain('flex-wrap: nowrap')
+  })
+})
