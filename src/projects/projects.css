@@ -102,7 +102,7 @@
 }
 
 .project-card--open {
-  border: 2px dashed var(--divider);
+  border: var(--bw) dashed var(--border);
   box-shadow: none;
 }
 

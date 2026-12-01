@@ -100,7 +100,7 @@ describe('card', () => {
 
   it('o card de open source tem borda tracejada, sem sombra em nenhuma largura, e selo azul', () => {
     const open = bodyOf('.project-card--open')
-    expect(open).toMatch(/border:\s*2px dashed var\(--divider\)/)
+    expect(open).toMatch(/border:\s*var\(--bw\) dashed var\(--border\)/)
     expect(open).toContain('box-shadow: none')
     expect(bodyOf('.project-card--open', DESKTOP)).toContain('box-shadow: none')
     expect(bodyOf('.project-card__badge')).toContain('background: var(--secondary)')
