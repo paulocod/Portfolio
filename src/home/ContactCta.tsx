@@ -2,7 +2,6 @@ import { useTranslations } from 'next-intl'
 import CopyEmail from '../contact/CopyEmail'
 import { channels, displayFor, withData } from '../contact/channels'
 import { buttonClassName } from '../ui/Button'
-import '../contact/contact.css'
 import './home-contact.css'
 
 const EMAIL_ID = 'home-contact-email'

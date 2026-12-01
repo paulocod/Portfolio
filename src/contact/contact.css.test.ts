@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { en, pt } from '../messages'
 
 const css = readFileSync('src/contact/contact.css', 'utf8')
+const copyCss = readFileSync('src/contact/copy-email.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
 
@@ -18,6 +19,16 @@ const mediaBody = (media: string): string => {
   }
   return ''
 }
+
+const rulesIn = (source: string, selector: string): string =>
+  [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
+    .filter((match) =>
+      match[1].split(',').some((part) => part.replace(/\s+/g, ' ').trim() === selector),
+    )
+    .map((match) => match[2])
+    .join('\n')
+
+const copyOf = (selector: string): string => rulesIn(copyCss, selector)
 
 const bodyOf = (selector: string, media?: string): string => {
   const source = media ? mediaBody(media) : (css.split('@media')[0] ?? '')
@@ -107,7 +118,7 @@ describe('botões', () => {
     const actions = bodyOf('.contact-hero__actions')
     expect(actions).toContain('flex-direction: column')
     expect(actions).toContain('gap: var(--space-4)')
-    expect(bodyOf('.contact-copy__button')).toContain('width: 100%')
+    expect(copyOf('.contact-copy__button')).toContain('width: 100%')
     const wide = bodyOf('.contact-hero__actions', DESKTOP)
     expect(wide).toContain('flex-direction: row')
     expect(wide).toContain('gap: var(--space-3)')
@@ -115,8 +126,8 @@ describe('botões', () => {
   })
 
   it('sem JavaScript o de copiar fica fora da tela e da árvore de acessibilidade; com JavaScript aparece', () => {
-    expect(bodyOf('.contact-copy')).toContain('display: none')
-    expect(bodyOf('.js .contact-copy')).toContain('display: block')
+    expect(copyOf('.contact-copy')).toContain('display: none')
+    expect(copyOf('.js .contact-copy')).toContain('display: block')
   })
 
   it('o de copiar tem a largura do rótulo mais longo, para a fileira não andar quando o rótulo muda', () => {
@@ -127,7 +138,7 @@ describe('botões', () => {
         ),
       ),
     )
-    const button = bodyOf('.contact-copy__button')
+    const button = copyOf('.contact-copy__button')
     const match =
       /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\)\)/.exec(
         button,
@@ -138,7 +149,7 @@ describe('botões', () => {
   })
 
   it('no repouso tem borda transparente da mesma espessura da fantasma, para não crescer quando vira aviso', () => {
-    expect(bodyOf('.contact-copy__button.ui-button--primary')).toContain(
+    expect(copyOf('.contact-copy__button.ui-button--primary')).toContain(
       'border: var(--bw) solid transparent',
     )
   })
@@ -166,5 +177,10 @@ describe('regras gerais', () => {
 
   it('só usa cores dos tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+    expect(copyCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+  })
+
+  it('o CSS do botão de copiar vem com o próprio componente', () => {
+    expect(readFileSync('src/contact/CopyEmail.tsx', 'utf8')).toContain("import './copy-email.css'")
   })
 })
