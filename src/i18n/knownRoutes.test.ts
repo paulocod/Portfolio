@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CASE_SLUGS } from '../case/caseData'
+import { getCaseSlugs } from '../content/projects'
 import { navItems } from '../layout/nav'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
-const slug = CASE_SLUGS[0]
+const slug = getCaseSlugs()[0]
 
 describe('rotas que existem', () => {
   it.each([

@@ -99,6 +99,11 @@ const toProject = (entry: ProjectContent, locale: Locale): Project => {
 
 export const getProjectSlugs = (): readonly string[] => PROJECT_CONTENT.map((entry) => entry.slug)
 
+export const getCaseSlugs = (): readonly string[] =>
+  PROJECT_CONTENT.filter((entry) => entry.kind === 'case').map((entry) => entry.slug)
+
+export const isCaseSlug = (value: string): boolean => getCaseSlugs().includes(value)
+
 export const getProjects = (locale: Locale): readonly Project[] =>
   PROJECT_CONTENT.map((entry) => toProject(entry, locale))
 

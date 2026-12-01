@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { adjacentCases, CASE_SLUGS } from '../case/caseData'
 import { FEATURED_SLUGS } from '../home/featured'
 import { routing } from '../i18n/routing'
 import { en, pt } from '../messages'
 import { projects as currentProjects } from '../projects/projects'
 import {
   getAdjacentProjects,
+  getCaseSlugs,
   getFeaturedProjects,
   getProject,
   getProjectSlugs,
   getProjects,
+  isCaseSlug,
   PROJECT_CONTENT,
   PROJECT_SECTIONS,
   PROJECT_VISUALS,
@@ -175,14 +176,24 @@ describe('leitura de projetos', () => {
     expect(getAdjacentProjects('pt', 'nao-existe')).toBeUndefined()
   })
 
-  it('anterior e próximo batem com adjacentCases e nunca levam a projeto aberto', () => {
-    for (const slug of CASE_SLUGS)
+  it('os slugs de caso são os projetos do tipo caso, na ordem da lista, sem o open source', () => {
+    expect(getCaseSlugs()).toEqual(
+      PROJECT_CONTENT.filter((entry) => entry.kind === 'case').map((entry) => entry.slug),
+    )
+    expect(getCaseSlugs()).toHaveLength(5)
+    expect(getCaseSlugs()).not.toContain('projeto-pessoal')
+  })
+
+  it('reconhece só os slugs de caso', () => {
+    expect(isCaseSlug('rede-de-maquinas')).toBe(true)
+    expect(isCaseSlug('projeto-pessoal')).toBe(false)
+    expect(isCaseSlug('nao-existe')).toBe(false)
+  })
+
+  it('anterior e próximo nunca levam a projeto aberto', () => {
+    for (const slug of getCaseSlugs())
       for (const locale of routing.locales) {
         const adjacent = getAdjacentProjects(locale, slug)
-        expect(
-          { previous: adjacent?.previous.slug, next: adjacent?.next.slug },
-          `${locale}/${slug}`,
-        ).toEqual(adjacentCases(slug))
         expect(adjacent?.previous.kind, slug).toBe('case')
         expect(adjacent?.next.kind, slug).toBe('case')
       }

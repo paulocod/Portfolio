@@ -73,9 +73,10 @@ describe('deslocamento de âncora no índice', () => {
     expect(source).toContain('scrollMarginTop')
   })
 
-  it('o estudo de caso continua sem deslocamento', () => {
-    expect(read('src/case/CaseNav.tsx')).toContain(
-      'activeSection(tops, window.innerHeight, atBottom)',
-    )
+  it('o estudo de caso passa o mesmo deslocamento, lido do CSS computado', () => {
+    const source = read('src/case/CaseNav.tsx')
+    expect(source).toContain('activeSection(tops, window.innerHeight, atBottom, offset)')
+    expect(source).toContain('getComputedStyle(document.documentElement).scrollPaddingTop')
+    expect(source).toContain('getComputedStyle(first).scrollMarginTop')
   })
 })

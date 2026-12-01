@@ -1,4 +1,4 @@
-import { CASE_SLUGS } from '../case/caseData'
+import { isCaseSlug } from '../content/projects'
 import { isLocale, routing } from './routing'
 
 export const NOT_FOUND_SEGMENT = 'nao-encontrada'
@@ -11,7 +11,7 @@ const exists = (rest: string[]): boolean => {
   if (section === NOT_FOUND_SEGMENT) return false
   if (!topLevel.has(section)) return false
   if (child === undefined) return true
-  return section === 'projetos' && extra.length === 0 && CASE_SLUGS.includes(child)
+  return section === 'projetos' && extra.length === 0 && isCaseSlug(child)
 }
 
 export const notFoundTarget = (pathname: string): string | null => {
