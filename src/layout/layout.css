@@ -301,6 +301,7 @@ body {
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 

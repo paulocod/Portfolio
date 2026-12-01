@@ -526,4 +526,8 @@ describe('layout: robustez a texto maior e a telas estreitas', () => {
     expect(bar).toMatch(/flex-wrap:\s*wrap/)
     expect(bar).not.toMatch(/(^|[;\s])height:/)
   })
+
+  it('o e-mail do rodapé quebra dentro da coluna em telas estreitas', () => {
+    expect(bodiesOf('.site-footer__link')).toMatch(/overflow-wrap:\s*anywhere/)
+  })
 })
