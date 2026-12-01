@@ -11,7 +11,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: var(--ls-label);
   line-height: var(--lh-label);
   text-transform: uppercase;
   cursor: pointer;

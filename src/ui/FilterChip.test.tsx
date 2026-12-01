@@ -63,6 +63,7 @@ describe('estilo do chip', () => {
     expect(base).toContain('font-family: var(--font-mono)')
     expect(base).toContain('font-weight: 700')
     expect(base).toContain('text-transform: uppercase')
+    expect(base).not.toContain('letter-spacing')
   })
 
   it('ligado fica preenchido com o texto do tema', () => {
