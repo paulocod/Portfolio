@@ -18,9 +18,28 @@ const writeStored = (storage: StorageLike, theme: Theme) => {
   }
 }
 
-export const createThemeStore = (storage: StorageLike, doc: Document) => {
-  let current: Theme = resolveTheme(readStored(storage))
+export const THEME_FADE_MS = 200
+
+interface ThemeStoreOptions {
+  prefersLight?: () => boolean
+}
+
+export const createThemeStore = (
+  storage: StorageLike,
+  doc: Document,
+  { prefersLight = () => false }: ThemeStoreOptions = {},
+) => {
+  let current: Theme = resolveTheme(readStored(storage), prefersLight())
   const listeners = new Set<() => void>()
+  let fadeTimer: ReturnType<typeof setTimeout> | undefined
+
+  const startFade = () => {
+    clearTimeout(fadeTimer)
+    doc.documentElement.dataset.themeFade = 'on'
+    fadeTimer = setTimeout(() => {
+      Reflect.deleteProperty(doc.documentElement.dataset, 'themeFade')
+    }, THEME_FADE_MS)
+  }
 
   return {
     get: (): Theme => current,
@@ -32,6 +51,7 @@ export const createThemeStore = (storage: StorageLike, doc: Document) => {
     },
     toggle() {
       current = nextTheme(current)
+      startFade()
       doc.documentElement.dataset.theme = current
       writeStored(storage, current)
       for (const listener of listeners) listener()

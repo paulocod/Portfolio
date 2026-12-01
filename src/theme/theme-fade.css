@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-fade="on"]:not([data-motion="reduced"]),
+  html[data-theme-fade="on"]:not([data-motion="reduced"]) *,
+  html[data-theme-fade="on"]:not([data-motion="reduced"]) *::before,
+  html[data-theme-fade="on"]:not([data-motion="reduced"]) *::after {
+    transition-property:
+      background-color, color, border-color, outline-color, text-decoration-color, fill, stroke,
+      box-shadow !important;
+    transition-duration: 200ms !important;
+    transition-timing-function: ease-out !important;
+    transition-delay: 0s !important;
+  }
+}

@@ -2,12 +2,15 @@
 
 import { useSyncExternalStore } from 'react'
 import { getSafeStorage } from './safeStorage'
-import type { Theme } from './theme'
+import { prefersLightOf, type Theme } from './theme'
 import { createThemeStore } from './themeStore'
 
 let themeStore: ReturnType<typeof createThemeStore> | undefined
 
-const getThemeStore = () => (themeStore ??= createThemeStore(getSafeStorage(window), document))
+const getThemeStore = () =>
+  (themeStore ??= createThemeStore(getSafeStorage(window), document, {
+    prefersLight: prefersLightOf(window),
+  }))
 
 const noop = () => {}
 

@@ -89,6 +89,7 @@
 
 :root,
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #14171a;
   --surface: #1c2024;
   --elevated: #252a2f;
@@ -111,6 +112,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #f3f0e9;
   --surface: #e8e4da;
   --elevated: #fbfaf6;
