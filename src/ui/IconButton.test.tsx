@@ -1,0 +1,72 @@
+import { X } from '@phosphor-icons/react/ssr'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { cssBody } from './cssRules'
+import IconButton from './IconButton'
+
+const body = cssBody('src/ui/icon-button.css')
+const BUTTON = '.ui-icon-button'
+
+describe('IconButton renderizado no servidor', () => {
+  it('é um button que não envia formulário, com nome acessível das props', () => {
+    const html = renderToString(<IconButton label="Fechar" icon={<X />} />)
+    expect(html).toMatch(/^<button[^>]*type="button"/)
+    expect(html).toContain('class="ui-icon-button"')
+    expect(html).toContain('aria-label="Fechar"')
+    expect(html).toContain('title="Fechar"')
+  })
+
+  it('o ícone fica escondido do leitor de tela', () => {
+    expect(renderToString(<IconButton label="Fechar" icon={<X />} />)).toMatch(
+      /<span class="ui-icon-button__icon" aria-hidden="true"><svg/,
+    )
+  })
+
+  it('pode vir desabilitado', () => {
+    expect(renderToString(<IconButton label="Fechar" icon={<X />} disabled />)).toContain(
+      'disabled=""',
+    )
+  })
+})
+
+describe('estilo do botão de ícone', () => {
+  it('é quadrado, com a borda de controle e o texto do tema', () => {
+    const base = body(BUTTON)
+    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
+    expect(base).toContain('color: var(--text)')
+    expect(base).toMatch(/min-width:\s*36px/)
+    expect(base).toMatch(/min-height:\s*36px/)
+  })
+
+  it('no hover inverte as cores', () => {
+    const hover = body(`${BUTTON}:hover:not(:disabled)`, '@media (hover: hover)')
+    expect(hover).toContain('background: var(--text)')
+    expect(hover).toContain('color: var(--bg)')
+  })
+
+  it('pressionado fica no laranja', () => {
+    const active = body(`${BUTTON}:active:not(:disabled)`)
+    expect(active).toContain('background: var(--accent)')
+    expect(active).toContain('color: var(--on-accent)')
+  })
+
+  it('tem foco visível com a cor de foco do token', () => {
+    expect(body(`${BUTTON}:focus-visible`)).toMatch(/outline:\s*3px solid var\(--focus\)/)
+  })
+
+  it('desabilitado tem contorno pontilhado', () => {
+    const disabled = body(`${BUTTON}:disabled`)
+    expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('cursor: not-allowed')
+  })
+
+  it('tem alvo de 44 por 44 px em tela de toque', () => {
+    const coarse = body(BUTTON, '@media (pointer: coarse)')
+    expect(coarse).toMatch(/min-width:\s*44px/)
+    expect(coarse).toMatch(/min-height:\s*44px/)
+  })
+
+  it('sem transição com movimento reduzido', () => {
+    expect(body(BUTTON, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+  })
+})
