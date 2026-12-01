@@ -247,3 +247,34 @@ describe('botão de copiar', () => {
     expect(bodyOf('.js .contact-copy')).toContain('display: block')
   })
 })
+
+describe('ficha de contato no mobile', () => {
+  it('a faixa de canais fecha com linha de 2 px embaixo, que some no desktop', () => {
+    expect(bodyOf('.contact-hero__channels')).toMatch(
+      /border-bottom:\s*var\(--bw\) solid var\(--rule\)/,
+    )
+    expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('border-bottom: 0')
+  })
+
+  it('o cartão fica a --space-4 da faixa e do fim da seção, com sombra de 6 px', () => {
+    const card = bodyOf('.contact-card')
+    expect(card).toContain('margin-block: var(--space-4)')
+    expect(card).toContain('box-shadow: 6px 6px 0 var(--accent)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('margin-block: 0')
+  })
+
+  it('o botão ocupa a largura toda com o prazo embaixo; no desktop ficam lado a lado', () => {
+    const actions = bodyOf('.contact-card__actions')
+    expect(actions).toContain('flex-direction: column')
+    expect(actions).toContain('align-items: stretch')
+    expect(bodyOf('.contact-copy__button')).toContain('width: 100%')
+    expect(bodyOf('.contact-card__actions', DESKTOP)).toContain('flex-direction: row')
+    expect(bodyOf('.contact-card__actions', DESKTOP)).toContain('align-items: center')
+    expect(bodyOf('.contact-copy__button', DESKTOP)).toContain('width: auto')
+  })
+
+  it('o rótulo "Ficha de contato" só aparece no desktop, como no desenho', () => {
+    expect(bodyOf('.contact-card__tag')).toContain('display: none')
+    expect(bodyOf('.contact-card__tag', DESKTOP)).toContain('display: inline')
+  })
+})
