@@ -23,4 +23,11 @@ describe('título da 404', () => {
     expect(html).toContain('<title>Page not found · Paulo Campos</title>')
     expect(html.match(/<title>/g)).toHaveLength(1)
   })
+
+  it.each(['pt', 'en'] as const)('em %s, traz a descrição do idioma e não é indexada', (locale) => {
+    const html = render(locale)
+    const description = (locale === 'pt' ? pt : en).Seo.Descriptions.notFound
+    expect(html).toContain(`<meta name="description" content="${description}"/>`)
+    expect(html).toContain('<meta name="robots" content="noindex"/>')
+  })
 })

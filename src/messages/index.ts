@@ -10,6 +10,7 @@ import enLayout from './en/Layout.json'
 import enMotion from './en/Motion.json'
 import enNotFound from './en/NotFound.json'
 import enProjects from './en/Projects.json'
+import enSeo from './en/Seo.json'
 import enTheme from './en/Theme.json'
 import enTitles from './en/Titles.json'
 import ptAbout from './pt/About.json'
@@ -24,6 +25,7 @@ import ptLayout from './pt/Layout.json'
 import ptMotion from './pt/Motion.json'
 import ptNotFound from './pt/NotFound.json'
 import ptProjects from './pt/Projects.json'
+import ptSeo from './pt/Seo.json'
 import ptTheme from './pt/Theme.json'
 import ptTitles from './pt/Titles.json'
 
@@ -42,6 +44,7 @@ export const en = {
   Experience: enExperience,
   Journal: enJournal,
   Titles: enTitles,
+  Seo: enSeo,
 }
 
 export type Messages = typeof en
@@ -61,6 +64,7 @@ export const pt: Messages = {
   Experience: ptExperience,
   Journal: ptJournal,
   Titles: ptTitles,
+  Seo: ptSeo,
 }
 
 export const messages = { en, pt }

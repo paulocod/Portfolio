@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { pageDescription } from '../i18n/descriptions'
 import { isLocale, routing } from '../i18n/routing'
 import { pageTitle } from '../i18n/titles'
 import { localizedHref } from '../layout/nav'
@@ -23,6 +24,8 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
       aria-labelledby="notfound-title"
     >
       <title>{pageTitle(titleLocale, { key: 'notFound' })}</title>
+      <meta name="description" content={pageDescription(titleLocale, { key: 'notFound' })} />
+      <meta name="robots" content="noindex" />
       <div className="notfound__dots" aria-hidden="true" />
       <div className="notfound__orbit" aria-hidden="true">
         <svg className="notfound__sun" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
