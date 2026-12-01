@@ -5,7 +5,13 @@ import ButtonLink from '../ui/ButtonLink'
 import FilterChip from '../ui/FilterChip'
 import SearchField from '../ui/SearchField'
 import ViewToggle from '../ui/ViewToggle'
-import { filterPosts, JOURNAL_TYPES, type JournalQuery, journalHref } from './journalQuery'
+import {
+  filterPosts,
+  JOURNAL_TYPES,
+  type JournalQuery,
+  journalHref,
+  QUERY_MAX,
+} from './journalQuery'
 import { PostCard, PostFeature, PostRow } from './PostItems'
 import type { PostSummary } from './posts'
 import { SUBJECTS } from './subjects'
@@ -77,7 +83,7 @@ const JournalPage = ({ query, posts }: Props) => {
                   name="q"
                   defaultValue={query.q}
                   placeholder={t('SearchPlaceholder')}
-                  maxLength={80}
+                  maxLength={QUERY_MAX}
                 />
               </div>
               <button type="submit" className="journal__submit">
