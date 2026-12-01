@@ -52,8 +52,8 @@
   "Posts": {
     "Title": "Posts recentes",
     "Eyebrow": "05 — Journal",
-    "All": "Ver todos",
-    "Read": "Ler",
-    "Empty": "Ainda não há posts publicados."
+    "All": "Ver mais",
+    "Empty": "Ainda não há posts publicados.",
+    "More": "Ver o blog"
   }
 }
