@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { readTokens } from '../styles/parseTokens'
 
 const css = readFileSync('src/notfound/notfound.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
-const WIDE = '@media (min-width: 1440px)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -30,131 +30,190 @@ const bodyOf = (selector: string, media?: string): string => {
 }
 
 describe('seção', () => {
-  it('pinta o fundo e o texto do tema, corta o que sobra e ocupa a tela abaixo do cabeçalho no desktop', () => {
+  it('pinta o fundo e o texto do tema, corta o que sobra e tem 640 px no mobile e 760 px no desktop', () => {
     const section = bodyOf('.notfound')
     expect(section).toContain('background: var(--bg)')
     expect(section).toContain('color: var(--text)')
     expect(section).toContain('overflow: hidden')
-    expect(bodyOf('.notfound', DESKTOP)).toContain('min-height: 788px')
+    expect(section).toContain('min-height: 640px')
+    expect(bodyOf('.notfound', DESKTOP)).toContain('min-height: 760px')
   })
 
-  it('o fundo pontilhado tem 24 px e 40% de opacidade', () => {
+  it('o fundo pontilhado tem 24 px e 60% de opacidade, na cor das linhas', () => {
     const dots = bodyOf('.notfound__dots')
     expect(dots).toContain('radial-gradient(circle, var(--divider) 1px, transparent 1.5px)')
     expect(dots).toContain('background-size: 24px 24px')
-    expect(dots).toContain('opacity: 0.4')
+    expect(dots).toContain('opacity: 0.6')
   })
 
-  it('o sol tem 420 px a partir de 1440 px, ancorado ao contêiner de 1440, e atrás do texto', () => {
-    const sun = bodyOf('.notfound__sun', WIDE)
-    expect(sun).toContain('width: 420px')
-    expect(sun).toContain('top: 130px')
-    expect(sun).toContain('right: max(120px, calc((100% - 1440px) / 2 + 120px))')
+  it('abaixo de 1024 px a órbita tem 160 px, inteira na tela, com o wireframe centrado no círculo', () => {
+    const orbit = bodyOf('.notfound__orbit')
+    expect(orbit).toContain('width: 160px')
+    expect(orbit).toContain('right: var(--space-3)')
+    expect(orbit).toContain('pointer-events: none')
+    const wire = bodyOf('.notfound__wireframe')
+    expect(wire).not.toContain('display: none')
+    expect(wire).toContain('position: absolute')
+    expect(wire).toContain('inset: 15%')
     expect(bodyOf('.notfound__sun')).toContain('fill: var(--accent)')
-    expect(bodyOf('.notfound__sun')).toContain('pointer-events: none')
-    expect(bodyOf('.notfound__inner')).toContain('position: relative')
-    expect(bodyOf('.notfound__inner')).toContain('z-index: 1')
   })
 
-  it('o wireframe tem 288 px a partir de 1440 px, à direita do texto, e 120 px antes disso', () => {
-    const wire = bodyOf('.notfound__wireframe', WIDE)
-    expect(wire).toContain('width: 288px')
-    expect(wire).toContain('top: 196px')
-    expect(wire).toContain('right: max(150px, calc((100% - 1440px) / 2 + 150px))')
-    expect(bodyOf('.notfound__wireframe')).toContain('width: 120px')
+  it('no desktop a órbita chega a 420 px, ancorada ao contêiner de 1440, com o wireframe centrado no círculo', () => {
+    const orbit = bodyOf('.notfound__orbit', DESKTOP)
+    expect(orbit).toContain('width: clamp(260px, 29.17vw, 420px)')
+    expect(orbit).toContain('top: 90px')
+    expect(orbit).toContain('right: max(60px, calc((100% - 1440px) / 2 + 60px))')
+    expect(bodyOf('.notfound__wireframe', DESKTOP)).toBe('')
     expect(bodyOf('.notfound__wireframe .wireframe')).toContain('width: 100%')
   })
-})
 
-describe('sem sobreposição antes de 1440 px', () => {
-  it('o sol e o wireframe ficam no canto de cima e o texto começa abaixo deles', () => {
-    const sun = bodyOf('.notfound__sun')
-    expect(sun).toContain('top: -50px')
-    expect(sun).toContain('width: 180px')
-    expect(bodyOf('.notfound__wireframe')).toContain('top: 20px')
-    expect(bodyOf('.notfound__inner')).toContain('padding-block: 152px 64px')
+  it('o traço do wireframe engrossa na escala do círculo, como no desenho', () => {
+    expect(bodyOf('.notfound__wireframe .wireframe path')).toBe('')
+    expect(bodyOf('.notfound__wireframe .wireframe path', DESKTOP)).toContain('stroke-width: 3.5px')
   })
 
-  it('a composição do desktop não vale entre 1024 e 1439 px', () => {
-    expect(bodyOf('.notfound__sun', DESKTOP)).toBe('')
-    expect(bodyOf('.notfound__wireframe', DESKTOP)).toBe('')
+  it('o texto fica acima da órbita', () => {
+    expect(bodyOf('.notfound__inner')).toContain('position: relative')
+    expect(bodyOf('.notfound__inner')).toContain('z-index: 1')
   })
 })
 
 describe('texto', () => {
-  it('o 404 sobe de 128 para 360 px, com entrelinha 0,85 e -0,02em, e tem extrusão laranja no desktop', () => {
+  it('o 404 é Rubik Glitch plano, de 150 px no mobile a 360 px no desktop', () => {
     const numeral = bodyOf('.notfound__numeral')
+    expect(numeral).toContain('font-family: var(--font-glitch)')
+    expect(numeral).toContain('font-size: 9.375rem')
     expect(numeral).toContain('line-height: 0.85')
     expect(numeral).toContain('letter-spacing: -0.02em')
-    expect(numeral).toMatch(/font-size:\s*min\(clamp\(8rem,[^;]*22\.5rem\),\s*38vw\)/)
-    expect(numeral).toContain('3px 3px 0 var(--accent)')
-    const wide = bodyOf('.notfound__numeral', DESKTOP)
-    expect(wide).toContain('2px 2px 0 var(--accent)')
-    expect(wide).toContain('12px 12px 0 var(--accent)')
+    expect(bodyOf('.notfound__numeral', DESKTOP)).toContain('font-size: min(22.5rem, 25vw)')
+    expect(css).not.toContain('text-shadow')
   })
 
-  it('o título tem 32 px no mobile e 44 px no desktop, com entrelinha 1 e -0,03em', () => {
+  it('o título tem 36 px no mobile e 44 px no desktop, até 640 px de largura', () => {
     const title = bodyOf('.notfound__title')
-    expect(title).toContain('font-size: 2rem')
-    expect(title).toContain('letter-spacing: -0.03em')
-    expect(title).toContain('line-height: 1')
-    expect(bodyOf('.notfound__title', DESKTOP)).toContain('font-size: 2.75rem')
-    expect(bodyOf('.notfound__title', DESKTOP)).toContain('max-width: 640px')
+    expect(title).toContain('font-family: var(--font-display)')
+    expect(title).toContain('font-size: 2.25rem')
+    expect(title).toContain('letter-spacing: -0.04em')
+    const wide = bodyOf('.notfound__title', DESKTOP)
+    expect(wide).toContain('font-size: 2.75rem')
   })
 
-  it('o apoio tem 15 px no mobile e 17 px no desktop, com no máximo 520 px', () => {
-    expect(bodyOf('.notfound__lead')).toContain('font-size: 0.9375rem')
-    expect(bodyOf('.notfound__lead', DESKTOP)).toContain('font-size: 1.0625rem')
-    expect(bodyOf('.notfound__lead', DESKTOP)).toContain('max-width: 520px')
+  it('o apoio tem 19 px, entrelinha 1,7 e até 520 px no desktop', () => {
+    const lead = bodyOf('.notfound__lead')
+    expect(lead).toContain('font-size: 1.1875rem')
+    expect(lead).toContain('line-height: 1.7')
+    expect(lead).toContain('color: var(--text-2)')
   })
 
-  it('a etiqueta é mono de 11 px, e 12 px no desktop', () => {
-    expect(bodyOf('.notfound__eyebrow')).toContain('font-size: 0.6875rem')
-    expect(bodyOf('.notfound__eyebrow', DESKTOP)).toContain('font-size: 0.75rem')
+  it('a repetição da etiqueta em outro idioma só aparece no desktop', () => {
+    expect(bodyOf('.notfound__eyebrow-alt')).toContain('display: none')
+    expect(bodyOf('.notfound__eyebrow-alt', DESKTOP)).toContain('display: inline')
   })
 })
 
-describe('botões', () => {
-  it('têm 8 px entre o texto e a seta, porque o espaço colapsa dentro de um flex', () => {
-    expect(bodyOf('.notfound__button')).toContain('gap: 8px')
+const { base } = readTokens()
+const REM = 16
+
+const declaration = (body: string, property: string): string =>
+  new RegExp(`(?:^|[;\\s])${property}:\\s*([^;]+);`).exec(body)?.[1]?.trim() ?? ''
+
+const px = (value: string): number => {
+  const token = /^var\(--([\w-]+)\)$/.exec(value)
+  if (token) return px(base[token[1]] ?? '')
+  if (value.endsWith('rem')) return Number.parseFloat(value) * REM
+  if (value.endsWith('px')) return Number.parseFloat(value)
+  return Number.NaN
+}
+
+const mobileGeometry = (width: number) => {
+  const inner = bodyOf('.notfound__inner')
+  const eyebrow = bodyOf('.notfound__eyebrow')
+  const numeral = bodyOf('.notfound__numeral')
+  const orbit = bodyOf('.notfound__orbit')
+  const gap = px(declaration(inner, 'gap'))
+  const eyebrowTop = px(declaration(inner, 'padding-block'))
+  const eyebrowBottom =
+    eyebrowTop + px(declaration(eyebrow, 'font-size')) * Number(declaration(eyebrow, 'line-height'))
+  const numeralTop = eyebrowBottom + gap
+  const numeralBottom =
+    numeralTop + px(declaration(numeral, 'font-size')) * Number(declaration(numeral, 'line-height'))
+  const titleTop = numeralBottom + gap
+  const size = px(declaration(orbit, 'width'))
+  const top = px(declaration(orbit, 'top'))
+  const left = width - px(declaration(orbit, 'right')) - size
+  return { eyebrowBottom, numeralTop, numeralBottom, titleTop, top, bottom: top + size, left, size }
+}
+
+describe('o texto de leitura nunca fica sobre o laranja abaixo de 1024 px', () => {
+  it.each([360, 390, 600, 768, 1023])(
+    'em %i px o círculo fica entre a etiqueta e o título, só atrás do 404 decorativo',
+    (width) => {
+      const geometry = mobileGeometry(width)
+      expect(Number.isFinite(geometry.titleTop)).toBe(true)
+      expect(geometry.top).toBeGreaterThanOrEqual(geometry.eyebrowBottom + 4)
+      expect(geometry.bottom).toBeLessThanOrEqual(geometry.titleTop - 4)
+      expect(geometry.left).toBeGreaterThanOrEqual(0)
+      expect(geometry.left + geometry.size).toBeLessThanOrEqual(width)
+    },
+  )
+
+  it('a órbita fica por cima do 404 para o wireframe aparecer, e volta para trás do texto no desktop', () => {
+    expect(bodyOf('.notfound__inner')).toContain('z-index: 1')
+    expect(bodyOf('.notfound__orbit')).toContain('z-index: 2')
+    expect(bodyOf('.notfound__orbit', DESKTOP)).toContain('z-index: 0')
   })
 
-  it('têm 52 px, borda de 2 px e sombra dura de 5 px; o principal é laranja e o secundário contornado', () => {
-    const button = bodyOf('.notfound__button')
-    expect(button).toContain('min-height: 52px')
-    expect(button).toContain('box-shadow: 5px 5px 0')
-    expect(bodyOf('.notfound__button--primary')).toContain('background: var(--accent)')
-    expect(bodyOf('.notfound__button--primary')).toContain('color: var(--on-accent)')
-    expect(bodyOf('.notfound__button--primary')).toContain('box-shadow: 5px 5px 0 var(--text)')
-    expect(button).toMatch(/border:\s*2px solid var\(--text\)/)
-    expect(button).toContain('box-shadow: 5px 5px 0 var(--divider)')
-    expect(bodyOf('.notfound__button--secondary')).toContain('background: var(--bg)')
+  it('a órbita fica centrada na faixa do 404', () => {
+    const geometry = mobileGeometry(390)
+    const middle = (geometry.numeralTop + geometry.numeralBottom) / 2
+    expect(Math.abs((geometry.top + geometry.bottom) / 2 - middle)).toBeLessThanOrEqual(1)
   })
 
-  it('ficam em coluna e de largura total no mobile e em fila com 20 px no desktop', () => {
-    expect(bodyOf('.notfound__actions')).toContain('flex-direction: column')
-    expect(bodyOf('.notfound__actions', DESKTOP)).toContain('flex-direction: row')
-    expect(bodyOf('.notfound__actions', DESKTOP)).toContain('gap: 20px')
+  it('a partir de 1024 px o título e o apoio param antes da órbita, sem passar de 640 e 520 px', () => {
+    const room = 'calc(100% - clamp(260px, 29.17vw, 420px) - var(--space-8))'
+    expect(bodyOf('.notfound__title', DESKTOP)).toContain(`max-width: min(640px, ${room})`)
+    expect(bodyOf('.notfound__lead', DESKTOP)).toContain(`max-width: min(520px, ${room})`)
+  })
+})
+
+describe('ações', () => {
+  it('ficam lado a lado e quebram linha quando não cabem', () => {
+    const actions = bodyOf('.notfound__actions')
+    expect(actions).toContain('display: flex')
+    expect(actions).toContain('flex-wrap: wrap')
+    expect(actions).toContain('align-items: center')
   })
 
-  it('o foco tem anel de 3 px na cor de foco e o hover só vale com hover', () => {
-    const ring = bodyOf('.notfound__button:focus-visible')
-    expect(ring).toMatch(/outline:\s*3px solid var\(--focus\)/)
-    expect(ring).toContain('outline-offset: 3px')
-    expect(css.split('@media (hover: hover)')[0]).not.toMatch(/\.notfound__button:hover/)
-    expect(bodyOf('.notfound__button:hover', '@media (hover: hover)')).toContain(
-      'transform: translate(-3px, -3px)',
+  it('o link da Home repete o .home-head__link: alvo de 44 px, mono, maiúsculo e sublinhado laranja no texto', () => {
+    const home = bodyOf('.notfound__home')
+    expect(home).toContain('display: inline-flex')
+    expect(home).toContain('align-items: center')
+    expect(home).toContain('min-height: 44px')
+    expect(home).toContain('font-family: var(--font-mono)')
+    expect(home).toContain('font-weight: 700')
+    expect(home).toContain('font-size: 0.8125rem')
+    expect(home).toContain('text-transform: uppercase')
+    expect(home).toContain('letter-spacing: var(--ls-button)')
+    expect(home).toContain('color: var(--text)')
+    expect(home).toContain('text-decoration: none')
+    expect(home).not.toContain('border-bottom')
+    const text = bodyOf('.notfound__home-text')
+    expect(text).toContain('padding-bottom: var(--space-1)')
+    expect(text).toContain('border-bottom: var(--bw) solid var(--accent)')
+  })
+
+  it('no hover o sublinhado troca de cor, só em quem tem hover', () => {
+    expect(bodyOf('.notfound__home:hover .notfound__home-text', '@media (hover: hover)')).toContain(
+      'border-bottom-color: var(--text)',
     )
   })
+
+  it('nenhum espaço solto fora da escala', () => {
+    expect(css).not.toMatch(/(?:padding|margin|gap)[\w-]*:\s*[^;]*\b2px/)
+  })
 })
 
-describe('movimento e tokens', () => {
-  it('reduzir movimento desliga a transição e o deslocamento', () => {
-    const reduce = mediaBody('@media (prefers-reduced-motion: reduce)')
-    expect(reduce).toContain('transition: none')
-    expect(reduce).toContain('transform: none')
-  })
-
+describe('tokens', () => {
   it('só usa cores dos tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
   })

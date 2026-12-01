@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -29,31 +30,33 @@ describe('página 404 em português', () => {
     expect(html).toContain('id="notfound-title"')
   })
 
-  it('o 404 gigante é decorativo, porque a etiqueta já diz o erro', () => {
+  it('o 404 gigante é decorativo, texto plano, porque a etiqueta já diz o erro', () => {
     expect(html).toMatch(/<p class="notfound__numeral" aria-hidden="true">404<\/p>/)
   })
 
-  it('a etiqueta diz o erro nos dois idiomas e marca o trecho em inglês', () => {
+  it('a etiqueta diz o erro e, no desktop, repete em inglês marcando o idioma', () => {
     expect(visibleText(html)).toContain('Erro 404 · página não encontrada / page not found')
-    expect(html).toMatch(/<span lang="en">page not found<\/span>/)
+    expect(html).toMatch(
+      /<span class="notfound__eyebrow-alt"> \/ <span lang="en">page not found<\/span><\/span>/,
+    )
   })
 
-  it('traz o apoio e dois botões: voltar à Home e ver os projetos, no idioma da página', () => {
+  it('traz o apoio, o botão principal para os projetos e, depois, o link sublinhado para a Home', () => {
     expect(visibleText(html)).toContain(
       'O endereço não existe ou mudou de lugar. Volte para o começo ou veja os projetos.',
     )
-    const buttons = anchors(html)
-    expect(buttons.map((item) => item.href)).toEqual(['/pt', '/pt/projetos'])
-    expect(buttons.map((item) => item.text)).toEqual(['Voltar à Home →', 'Ver projetos'])
-    expect(buttons[0].attributes).toContain('notfound__button--primary')
-    expect(buttons[1].attributes).toContain('notfound__button--secondary')
+    const actions = anchors(html)
+    expect(actions.map((item) => item.href)).toEqual(['/pt/projetos', '/pt'])
+    expect(actions.map((item) => item.text)).toEqual(['Ver projetos →', 'ou voltar à Home'])
+    expect(actions[0].attributes).toMatch(/class="ui-button ui-button--primary"/)
+    expect(actions[1].attributes).toMatch(/class="notfound__home"/)
+    expect(html).toMatch(/<a [^>]*class="notfound__home"[^>]*><span class="notfound__home-text">/)
   })
 
-  it('o sol, os pontos e o wireframe são decorativos', () => {
+  it('o círculo e o wireframe ficam juntos na órbita decorativa', () => {
     expect(html).toMatch(/<div class="notfound__dots" aria-hidden="true">/)
-    expect(html).toMatch(/<svg[^>]*class="notfound__sun"[^>]*aria-hidden="true"/)
     expect(html).toMatch(
-      /<div class="notfound__wireframe" aria-hidden="true"><svg[^>]*class="wireframe"/,
+      /<div class="notfound__orbit" aria-hidden="true"><svg[^>]*class="notfound__sun"[\s\S]*?<\/svg><div class="notfound__wireframe"><svg[^>]*class="wireframe"/,
     )
   })
 
@@ -67,21 +70,27 @@ describe('página 404 em português', () => {
 describe('página 404 em inglês', () => {
   const html = render('en')
 
-  it('traduz a mensagem, a etiqueta e os botões, com rotas em /en', () => {
+  it('traduz a mensagem, a etiqueta e as ações, com rotas em /en', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe(
       'That page fell off the map.',
     )
     expect(visibleText(html)).toContain('Error 404 · page not found / página não encontrada')
     expect(html).toMatch(/<span lang="pt">página não encontrada<\/span>/)
-    const buttons = anchors(html)
-    expect(buttons.map((item) => item.href)).toEqual(['/en', '/en/projetos'])
-    expect(buttons.map((item) => item.text)).toEqual(['Back to Home →', 'See projects'])
+    const actions = anchors(html)
+    expect(actions.map((item) => item.href)).toEqual(['/en/projetos', '/en'])
+    expect(actions.map((item) => item.text)).toEqual(['See projects →', 'or back to Home'])
   })
 })
 
 describe('mensagens', () => {
   it('pt e en têm as mesmas chaves', () => {
     expect(Object.keys(pt.NotFound).sort()).toEqual(Object.keys(en.NotFound).sort())
+  })
+
+  it('o separador da etiqueta vem das mensagens, nos dois idiomas', () => {
+    expect(pt.NotFound.EyebrowSeparator).toBe(' / ')
+    expect(en.NotFound.EyebrowSeparator).toBe(' / ')
+    expect(readFileSync('src/notfound/NotFoundPage.tsx', 'utf8')).not.toContain("' / '")
   })
 
   it('as chaves antigas do 404 saíram', () => {
