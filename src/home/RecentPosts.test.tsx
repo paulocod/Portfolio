@@ -111,6 +111,11 @@ describe('estilo dos posts', () => {
     expect(body('.posts__media')).toContain('aspect-ratio: 16 / 8')
   })
 
+  it('a imagem pede meia largura a partir do mesmo ponto em que a grade passa a duas colunas', () => {
+    const source = readFileSync('src/home/RecentPosts.tsx', 'utf8')
+    expect(source).toContain('sizes="(min-width: 768px) 50vw, 100vw"')
+  })
+
   it('só usa tokens e a escala de espaço', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
     const spacing = [...css.matchAll(/(?:padding|margin|gap)[\w-]*:\s*([^;]+);/g)].map((m) => m[1])
