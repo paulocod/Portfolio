@@ -14,8 +14,8 @@ describe('slugs do Journal no build', () => {
     expect(config).toContain("JOURNAL_SLUGS: publishedJournalSlugs().join(',')")
   })
 
-  it('o build leva os arquivos do Journal junto das rotas que os leem em tempo de execução', () => {
-    const config = readFileSync('next.config.mjs', 'utf8')
-    expect(config).toContain("outputFileTracingIncludes: { '/**': ['./content/journal/**/*'] }")
+  it('o build leva os arquivos do Journal junto das rotas que os leem em tempo de execução', async () => {
+    const { default: config } = await import('../../next.config.mjs')
+    expect(config.outputFileTracingIncludes?.['/**']).toEqual(['./content/journal/**/*'])
   })
 })

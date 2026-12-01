@@ -17,7 +17,11 @@ const nextConfig = {
   },
   headers,
   redirects,
-  outputFileTracingIncludes: { '/**': ['./content/journal/**/*'] },
+  outputFileTracingIncludes: {
+    '/**': ['./content/journal/**/*'],
+    '/[locale]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
+    '/[locale]/journal/[slug]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
+  },
   env: {
     JOURNAL_SLUGS: publishedJournalSlugs().join(','),
   },
