@@ -2,7 +2,7 @@
   position: relative;
   padding-top: 24px;
   overflow: hidden;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
   background: var(--bg);
   color: var(--text);
 }
@@ -73,7 +73,7 @@ html[data-motion="reduced"] .case-hero__title {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 12px calc(-1 * var(--page-margin)) 0;
-  border-top: 2px solid var(--text);
+  border-top: 2px solid var(--rule);
   background: var(--bg);
 }
 
@@ -114,7 +114,7 @@ html[data-motion="reduced"] .case-hero__title {
 }
 
 .case-nav {
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
 }
 
 .case-nav__title {
@@ -385,7 +385,7 @@ html[data-motion="reduced"] .case-hero__title {
 }
 
 .case-tradeoffs {
-  border-top: 2px solid var(--text);
+  border-top: 2px solid var(--rule);
 }
 
 .case-tradeoff {
@@ -522,7 +522,7 @@ html[data-motion="reduced"] .case-hero__title {
 }
 
 .case-pager {
-  border-block: 2px solid var(--text);
+  border-block: 2px solid var(--rule);
   background: var(--bg);
   color: var(--text);
 }
@@ -736,7 +736,7 @@ html[data-motion="reduced"] .case-hero__title {
   .case-tradeoffs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: 2px solid var(--text);
+    border-bottom: 2px solid var(--rule);
   }
 
   .case-tradeoff {

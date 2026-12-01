@@ -41,7 +41,7 @@ describe('cabeçalho', () => {
     expect(bodyOf('.lab-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.lab-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.lab-hero')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
     expect(bodyOf('.lab-hero', DESKTOP)).toContain('min-height: 260px')
   })
 

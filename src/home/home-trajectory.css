@@ -4,7 +4,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--bw) solid var(--text);
+  border-top: var(--bw) solid var(--rule);
 }
 
 .trajectory__stop {
@@ -77,7 +77,7 @@
 
   .trajectory__stop {
     padding: var(--space-5) var(--space-4) 0 0;
-    border-top: var(--bw) solid var(--text);
+    border-top: var(--bw) solid var(--rule);
     border-bottom: none;
   }
 

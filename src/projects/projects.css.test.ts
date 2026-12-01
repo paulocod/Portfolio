@@ -136,7 +136,7 @@ describe('cabeçalho da página', () => {
     expect(bodyOf('.projects-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.projects-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.projects-hero')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
     expect(bodyOf('.projects-hero', DESKTOP)).toContain('min-height: 360px')
   })
 

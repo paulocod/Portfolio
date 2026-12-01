@@ -85,7 +85,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  border-bottom: var(--bw) solid var(--border);
+  border-bottom: var(--bw) solid var(--rule);
 }
 
 .site-header__top {
@@ -246,7 +246,7 @@ body {
 
 .site-footer__rule {
   height: 6px;
-  border-block: var(--bw) solid var(--border);
+  border-block: var(--bw) solid var(--rule);
 }
 
 .site-footer__main {

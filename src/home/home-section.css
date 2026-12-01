@@ -1,6 +1,6 @@
 .home-section {
   padding-block: var(--space-6);
-  border-bottom: var(--bw) solid var(--text);
+  border-bottom: var(--bw) solid var(--rule);
   background: var(--bg);
   color: var(--text);
 }
