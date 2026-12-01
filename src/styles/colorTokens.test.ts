@@ -48,12 +48,14 @@ const PAIRS: Pair[] = [
   { theme: 'light', foreground: 'text-2', background: 'elevated', minimum: TEXT },
   { theme: 'light', foreground: 'accent-text', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'accent-text', background: 'surface', minimum: TEXT },
+  { theme: 'light', foreground: 'accent-text', background: 'elevated', minimum: UI },
   { theme: 'light', foreground: 'on-accent', background: 'accent', minimum: TEXT },
   { theme: 'light', foreground: 'secondary-text', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'secondary-text', background: 'surface', minimum: TEXT },
   { theme: 'light', foreground: 'on-secondary', background: 'secondary', minimum: TEXT },
   { theme: 'light', foreground: 'success', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'success', background: 'surface', minimum: TEXT },
+  { theme: 'light', foreground: 'success', background: 'elevated', minimum: UI },
   { theme: 'light', foreground: 'warning', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'error', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'border', background: 'bg', minimum: UI },
@@ -63,6 +65,21 @@ const PAIRS: Pair[] = [
   { theme: 'light', foreground: 'focus', background: 'surface', minimum: UI },
   { theme: 'light', foreground: 'focus', background: 'elevated', minimum: UI },
 ]
+
+interface KnownException {
+  theme: Theme
+  foreground: string
+  background: string
+  measured: number
+}
+
+const BELOW_AA_FOR_SMALL_TEXT_PENDING_DECISION: KnownException[] = [
+  { theme: 'light', foreground: 'accent-text', background: 'elevated', measured: 4.08 },
+]
+
+const GLOW_STRENGTH: Record<Theme, string> = { dark: '55%', light: '45%' }
+
+const DERIVED = new Set(['accent-glow'])
 
 const tokens = readTokens()
 
@@ -81,10 +98,26 @@ describe('tokens de cor', () => {
   it('todo valor de cor é hexadecimal', () => {
     for (const theme of ['dark', 'light'] as const) {
       for (const [name, color] of Object.entries(tokens[theme])) {
+        if (DERIVED.has(name)) continue
         expect(color, `--${name} no tema ${theme}`).toMatch(/^#[0-9a-f]{6}$/i)
       }
     }
   })
+
+  it.each(['dark', 'light'] as const)('%s: o brilho deriva do --accent do tema', (theme) => {
+    expect(tokens[theme]['accent-glow']).toBe(
+      `color-mix(in srgb, var(--accent) ${GLOW_STRENGTH[theme]}, transparent)`,
+    )
+  })
+
+  it.each(BELOW_AA_FOR_SMALL_TEXT_PENDING_DECISION)(
+    '$theme: --$foreground sobre --$background fica abaixo de 4,5:1 e está registrado',
+    ({ theme, foreground, background, measured }) => {
+      const ratio = contrastRatio(value(theme, foreground), value(theme, background))
+      expect(ratio).toBeCloseTo(measured, 2)
+      expect(ratio).toBeLessThan(TEXT)
+    },
+  )
 
   it.each(PAIRS)(
     '$theme: --$foreground sobre --$background',
@@ -120,22 +153,22 @@ const DESIGN: Record<Theme, TokenMap> = {
   },
   light: {
     bg: '#f3f0e9',
-    surface: '#e8e4da',
-    elevated: '#fbfaf6',
+    surface: '#fbfaf6',
+    elevated: '#e8e4da',
     text: '#1c1f22',
     'text-2': '#4a5157',
     border: '#6f777d',
     divider: '#cdc8bc',
     shadow: '#b9b3a6',
-    accent: '#ff4d00',
+    accent: '#c2410c',
     'accent-hover': '#ff7a45',
-    'accent-text': '#b52f00',
-    'on-accent': '#080909',
+    'accent-text': '#c2410c',
+    'on-accent': '#ffffff',
     secondary: '#2750d6',
     'secondary-text': '#2750d6',
     'on-secondary': '#f3f0e9',
     focus: '#1d4ed8',
-    success: '#1b7346',
+    success: '#1e7b4c',
     warning: '#7a5000',
     error: '#b21b34',
   },
@@ -146,7 +179,11 @@ describe('fidelidade ao mapa de tokens do redesign', () => {
     'o tema %s tem os hex do design, token por token',
     (theme) => {
       expect(
-        Object.fromEntries(Object.entries(tokens[theme]).map(([k, v]) => [k, v.toLowerCase()])),
+        Object.fromEntries(
+          Object.entries(tokens[theme])
+            .filter(([k]) => !DERIVED.has(k))
+            .map(([k, v]) => [k, v.toLowerCase()]),
+        ),
       ).toEqual(DESIGN[theme])
     },
   )

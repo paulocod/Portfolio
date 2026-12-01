@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readTokens } from './parseTokens'
 
-const { base } = readTokens()
+const { base, dark, light } = readTokens()
 
 const px = (name: string): number => {
   const raw = base[name]
@@ -60,8 +60,10 @@ describe('borda e brilho do destaque', () => {
     expect(base.bw).toBe('2px')
   })
 
-  it('o brilho do destaque deriva do --accent e o apagado é transparente', () => {
-    expect(base['accent-glow']).toBe('color-mix(in srgb, var(--accent) 55%, transparent)')
+  it('o brilho do destaque deriva do --accent de cada tema e o apagado é transparente', () => {
+    expect(base['accent-glow']).toBeUndefined()
+    expect(dark['accent-glow']).toBe('color-mix(in srgb, var(--accent) 55%, transparent)')
+    expect(light['accent-glow']).toBe('color-mix(in srgb, var(--accent) 45%, transparent)')
     expect(base['accent-clear']).toBe('transparent')
   })
 })
