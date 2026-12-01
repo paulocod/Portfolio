@@ -23,7 +23,11 @@ describe('posts recentes', () => {
   it('é uma seção nomeada pelo h2, com a etiqueta da página de escrita', () => {
     expect(html).toMatch(/^<section class="home-section posts" aria-labelledby="posts-title">/)
     expect(html).toMatch(/<h2 id="posts-title"[^>]*>Posts recentes<\/h2>/)
-    expect(html).toMatch(/<span lang="ja">実験<\/span>/)
+    expect(html).toMatch(/<span lang="ja">記事<\/span>/)
+    for (const messages of [pt, en]) {
+      expect(messages.Home.Posts.Eyebrow).toBe('05 — Journal ·')
+      expect(messages.Home.Posts.Eyebrow).not.toMatch(/Lab/)
+    }
   })
 
   it('usa os três posts mais recentes do Journal, com link interno do idioma', () => {

@@ -21,7 +21,7 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
           id="posts-title"
           title={t('Posts.Title')}
           eyebrow={t('Posts.Eyebrow')}
-          jp="実験"
+          jp="記事"
           href={localizedHref(locale, '/journal')}
           linkLabel={t('Posts.All')}
         />
