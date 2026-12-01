@@ -4,6 +4,18 @@ import CopyEmail from './CopyEmail'
 import { channels, displayFor, withData } from './channels'
 import './contact.css'
 
+const breakAfterAt = (address: string) => {
+  const at = address.indexOf('@')
+  if (at === -1) return address
+  return (
+    <>
+      {address.slice(0, at + 1)}
+      <wbr />
+      {address.slice(at + 1)}
+    </>
+  )
+}
+
 const ContactPage = () => {
   const t = useTranslations('Contact')
   const layout = useTranslations('Layout')
@@ -23,7 +35,7 @@ const ContactPage = () => {
         </h1>
         {email ? (
           <a className="contact-hero__email" href={email.href}>
-            <span id="contact-email">{displayFor(email.href)}</span>
+            <span id="contact-email">{breakAfterAt(displayFor(email.href))}</span>
           </a>
         ) : null}
         <div className="contact-hero__actions">

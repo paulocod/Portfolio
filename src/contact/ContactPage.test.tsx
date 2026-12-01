@@ -72,7 +72,7 @@ describe('página de contato em português', () => {
     expect(email?.href).toBe('mailto:paulo.campos.dev@gmail.com')
     expect(email?.text).toBe('paulo.campos.dev@gmail.com')
     expect(email?.attributes).not.toContain('target=')
-    expect(html).toMatch(/<span id="contact-email">paulo\.campos\.dev@gmail\.com<\/span>/)
+    expect(html).toMatch(/<span id="contact-email">paulo\.campos\.dev@<wbr\/>gmail\.com<\/span>/)
   })
 
   it('LinkedIn e GitHub são botões fantasma que abrem em nova aba com rel seguro e aviso', () => {
