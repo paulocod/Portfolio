@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from './cssRules'
+import { cssBody, cssOrder } from './cssRules'
 import ViewToggle from './ViewToggle'
 
 const body = cssBody('src/ui/view-toggle.css')
+const order = cssOrder('src/ui/view-toggle.css')
 
 const render = (value: 'grid' | 'list', disabled = false) =>
   renderToString(
@@ -114,5 +115,25 @@ describe('estilo do botão de vista', () => {
 
   it('sem transição com movimento reduzido', () => {
     expect(body(BUTTON, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+  })
+})
+
+describe('ordem da cascata', () => {
+  it('a regra sem transição do movimento reduzido vem depois da regra base', () => {
+    expect(order('.ui-view-toggle__button')).toBeGreaterThan(-1)
+    expect(
+      order('.ui-view-toggle__button', '@media (prefers-reduced-motion: reduce)'),
+    ).toBeGreaterThan(order('.ui-view-toggle__button'))
+  })
+
+  it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
+    const hover = order(
+      '.ui-view-toggle__button:hover:not(:disabled, [aria-pressed="true"])',
+      '@media (hover: hover)',
+    )
+    expect(hover).toBeGreaterThan(-1)
+    expect(
+      order('.ui-view-toggle__button:active:not(:disabled, [aria-pressed="true"])'),
+    ).toBeGreaterThan(hover)
   })
 })

@@ -1,9 +1,10 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import Button, { buttonClassName } from './Button'
-import { cssBody } from './cssRules'
+import { cssBody, cssOrder } from './cssRules'
 
 const body = cssBody('src/ui/button.css')
+const order = cssOrder('src/ui/button.css')
 const ENABLED_HOVER = '.ui-button:hover:not(:disabled, [aria-disabled="true"])'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
@@ -83,5 +84,23 @@ describe('estilo do botão', () => {
     expect(body(ENABLED_HOVER, REDUCED)).toContain('transform: none')
     expect(body('.ui-button', REDUCED)).toContain('transition: none')
     expect(body(`html[data-motion="reduced"] ${ENABLED_HOVER}`)).toContain('transform: none')
+  })
+})
+
+describe('ordem da cascata do botão', () => {
+  const hover = order(ENABLED_HOVER, '@media (hover: hover)')
+
+  it('a regra de hover existe', () => {
+    expect(hover).toBeGreaterThan(-1)
+  })
+
+  it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
+    expect(order('.ui-button:active:not(:disabled, [aria-disabled="true"])')).toBeGreaterThan(hover)
+  })
+
+  it('o movimento reduzido vem depois do hover, pelo sistema e pelo botão do site', () => {
+    expect(order(ENABLED_HOVER, REDUCED)).toBeGreaterThan(hover)
+    expect(order('.ui-button', REDUCED)).toBeGreaterThan(order('.ui-button'))
+    expect(order(`html[data-motion="reduced"] ${ENABLED_HOVER}`)).toBeGreaterThan(hover)
   })
 })

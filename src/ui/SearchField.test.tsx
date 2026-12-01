@@ -1,9 +1,10 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from './cssRules'
+import { cssBody, cssOrder } from './cssRules'
 import SearchField from './SearchField'
 
 const body = cssBody('src/ui/search-field.css')
+const order = cssOrder('src/ui/search-field.css')
 
 const idOf = (html: string): string => /<input[^>]*id="([^"]+)"/.exec(html)?.[1] ?? ''
 
@@ -89,5 +90,14 @@ describe('estilo do campo de busca', () => {
 
   it('sem transição com movimento reduzido', () => {
     expect(body(INPUT, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+  })
+})
+
+describe('ordem da cascata', () => {
+  it('a regra sem transição do movimento reduzido vem depois da regra base', () => {
+    expect(order('.ui-search__input')).toBeGreaterThan(-1)
+    expect(order('.ui-search__input', '@media (prefers-reduced-motion: reduce)')).toBeGreaterThan(
+      order('.ui-search__input'),
+    )
   })
 })

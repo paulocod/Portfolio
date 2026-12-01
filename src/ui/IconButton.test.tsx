@@ -1,10 +1,11 @@
 import { X } from '@phosphor-icons/react/ssr'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from './cssRules'
+import { cssBody, cssOrder } from './cssRules'
 import IconButton from './IconButton'
 
 const body = cssBody('src/ui/icon-button.css')
+const order = cssOrder('src/ui/icon-button.css')
 const BUTTON = '.ui-icon-button'
 
 describe('IconButton renderizado no servidor', () => {
@@ -68,5 +69,20 @@ describe('estilo do botão de ícone', () => {
 
   it('sem transição com movimento reduzido', () => {
     expect(body(BUTTON, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+  })
+})
+
+describe('ordem da cascata', () => {
+  it('a regra sem transição do movimento reduzido vem depois da regra base', () => {
+    expect(order('.ui-icon-button')).toBeGreaterThan(-1)
+    expect(order('.ui-icon-button', '@media (prefers-reduced-motion: reduce)')).toBeGreaterThan(
+      order('.ui-icon-button'),
+    )
+  })
+
+  it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
+    const hover = order('.ui-icon-button:hover:not(:disabled)', '@media (hover: hover)')
+    expect(hover).toBeGreaterThan(-1)
+    expect(order('.ui-icon-button:active:not(:disabled)')).toBeGreaterThan(hover)
   })
 })

@@ -1,9 +1,10 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from './cssRules'
+import { cssBody, cssOrder } from './cssRules'
 import FilterChip from './FilterChip'
 
 const body = cssBody('src/ui/filter-chip.css')
+const order = cssOrder('src/ui/filter-chip.css')
 
 describe('FilterChip renderizado no servidor', () => {
   it('é um button que não envia formulário, com o texto das props', () => {
@@ -74,5 +75,23 @@ describe('estilo do chip', () => {
     expect(body('.ui-chip', '@media (prefers-reduced-motion: reduce)')).toContain(
       'transition: none',
     )
+  })
+})
+
+describe('ordem da cascata', () => {
+  it('a regra sem transição do movimento reduzido vem depois da regra base', () => {
+    expect(order('.ui-chip')).toBeGreaterThan(-1)
+    expect(order('.ui-chip', '@media (prefers-reduced-motion: reduce)')).toBeGreaterThan(
+      order('.ui-chip'),
+    )
+  })
+
+  it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
+    const hover = order(
+      '.ui-chip:hover:not(:disabled, [aria-pressed="true"])',
+      '@media (hover: hover)',
+    )
+    expect(hover).toBeGreaterThan(-1)
+    expect(order('.ui-chip:active:not(:disabled, [aria-pressed="true"])')).toBeGreaterThan(hover)
   })
 })
