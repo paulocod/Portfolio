@@ -1,23 +1,24 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '../styles/parseTokens'
+
+const ICON_DISC = '#ff4d00'
+const ICON_UNDERLINE = '#080909'
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
 describe('icon.svg', () => {
   const svg = existsSync('src/app/icon.svg') ? readFileSync('src/app/icon.svg', 'utf8') : ''
-  const { light } = readTokens()
 
   it('existe e é um SVG com viewBox quadrado', () => {
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 120 120"/)
   })
 
-  it('o disco usa o laranja da marca, o accent do tema claro, porque o ícone não tem tema', () => {
-    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${light.accent}"`, 'i'))
+  it('o disco usa o laranja do ícone, que não acompanha o tema', () => {
+    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${ICON_DISC}"`, 'i'))
   })
 
-  it('o sublinhado é preto, o on-accent do tema claro', () => {
-    expect(svg).toMatch(new RegExp(`<rect[^>]*fill="${light['on-accent']}"`, 'i'))
+  it('o sublinhado é preto', () => {
+    expect(svg).toMatch(new RegExp(`<rect[^>]*fill="${ICON_UNDERLINE}"`, 'i'))
   })
 
   it('o sublinhado fica dentro do disco', () => {
