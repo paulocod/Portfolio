@@ -3,6 +3,7 @@
   "Title": "Experiência",
   "Resume": "Currículo",
   "Present": "até hoje",
+  "Period": "<lead>{start} — </lead>{end}",
   "ListLabel": "Cargos, do mais recente ao mais antigo",
   "Responsibilities": "Responsabilidades",
   "Contributions": "Contribuições"

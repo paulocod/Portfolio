@@ -3,6 +3,7 @@
   "Title": "Experience",
   "Resume": "Resume",
   "Present": "to date",
+  "Period": "<lead>{start} — </lead>{end}",
   "ListLabel": "Roles, from most recent to oldest",
   "Responsibilities": "Responsibilities",
   "Contributions": "Contributions"

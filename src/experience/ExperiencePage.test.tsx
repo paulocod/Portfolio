@@ -86,6 +86,21 @@ describe('página Experiência em português', () => {
     expect(spaced(past)).toContain('[AAAA] [AAAA] — [AAAA] [Empresa] Engenheiro sênior')
   })
 
+  it('o período vem da mensagem Period e o ano grande dos cargos passados não se repete para leitor de tela', () => {
+    for (const messages of [pt, en]) {
+      expect(messages.Experience.Period).toContain('{start}')
+      expect(messages.Experience.Period).toContain('{end}')
+    }
+    const [current, ...past] = roles(html)
+    expect(current).toContain('<span class="experience-role__year">[AAAA]</span>')
+    for (const item of past) {
+      expect(item).toContain('<span class="experience-role__year" aria-hidden="true">[AAAA]</span>')
+      expect(item).toContain(
+        '<span class="experience-role__period"><span class="experience-role__period-start">[AAAA] — </span>[AAAA]</span>',
+      )
+    }
+  })
+
   it('o ponto, o traço da linha do tempo e o sinal de abrir são decorativos', () => {
     expect(html).toContain('<span class="experience-timeline__rail" aria-hidden="true"></span>')
     expect(html).toContain('<span class="experience-timeline__fill" aria-hidden="true"></span>')

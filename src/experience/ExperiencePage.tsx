@@ -23,16 +23,17 @@ export const RoleItem = ({ role }: { role: Role }) => {
     <li className={role.current ? 'experience-role experience-role--current' : 'experience-role'}>
       <span className="experience-role__dot" aria-hidden="true" />
       <p className="experience-role__when">
-        <span className="experience-role__year">{role.start}</span>
+        <span className="experience-role__year" aria-hidden={role.current ? undefined : true}>
+          {role.start}
+        </span>
         <span className="experience-role__period">
-          {role.current ? (
-            t('Present')
-          ) : (
-            <>
-              <span className="experience-role__period-start">{role.start} — </span>
-              {role.end}
-            </>
-          )}
+          {role.current
+            ? t('Present')
+            : t.rich('Period', {
+                start: role.start,
+                end: role.end ?? '',
+                lead: (chunks) => <span className="experience-role__period-start">{chunks}</span>,
+              })}
         </span>
       </p>
       <details className="experience-role__details" open={role.current}>
