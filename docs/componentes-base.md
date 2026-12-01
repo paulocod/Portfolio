@@ -22,23 +22,24 @@ Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Butto
 
 ## Estados
 
-| Estado       | Regra                                                                                                                                                                                           |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hover        | `Button` sobe 4px em 160ms com `--shadow-2`; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                          |
-| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                  |
-| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.        |
-| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé. |
+| Estado       | Regra                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repouso      | `Button` tem sombra dura deslocada de 4px, como no desenho (#150): o principal tem fundo `--accent`, contorno `--on-accent` e sombra `--text`; o secundário tem fundo transparente, borda `--text` e sombra `--divider`. O artboard da Home no desktop usa 5px no hero e 6px no "Escrever"; a #150 fixou 4px. Vale nos dois temas: no claro, o principal troca o contorno `--accent` por `--on-accent` (`#080909`) e ganha sombra `#1C1F22`; o secundário troca a borda `--border` por `--text` (`#1C1F22`) e ganha sombra `#CDC8BC`. |
+| Hover        | `Button` sobe 4px em 160ms e a sombra acompanha, sem mudar de tamanho; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                                                                                                                                                                                                                                                                                                                                      |
+| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.                                                                                                                                                                                                                                                                                                                                              |
+| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, sem sombra, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé.                                                                                                                                                                                                                                                                                                                           |
 
 `Tag` não é controle: não tem hover, foco nem cursor.
 
 ## Toque e movimento
 
 - Com `(pointer: coarse)`, todo controle tem pelo menos 44px de altura; `IconButton` e os botões de vista, 44 por 44px.
-- Com `prefers-reduced-motion: reduce` ou com as animações paradas pelo botão do site (`html[data-motion="reduced"]`), o `Button` não sobe no hover e nenhum componente tem transição.
+- Com `prefers-reduced-motion: reduce` ou com as animações paradas pelo botão do site (`html[data-motion="reduced"]`), o `Button` não sobe no hover e nenhum componente tem transição. A sombra parada fica; só o deslocamento sai. O CTA do header (`.site-cta`) segue a mesma regra.
 
 ## Tokens
 
-Só tokens de `src/styles/tokens.css`: cor, `--bw`, `--radius-0`, `--shadow-2`, fontes e a escala `--space-*`. Nenhum token novo.
+Só tokens de `src/styles/tokens.css`: cor, `--bw`, `--radius-0`, fontes e a escala `--space-*`. A sombra do botão é `4px 4px 0` com a cor do token (`--text` ou `--divider`), como o CTA do header. Nenhum token novo.
 
 ## Testes
 

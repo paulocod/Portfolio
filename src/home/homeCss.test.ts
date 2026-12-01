@@ -33,6 +33,12 @@ describe('regras que seguem do CSS antigo da Home', () => {
     expect(ring).toContain('outline-offset: -6px')
   })
 
+  it('contato: a sombra dura do botão é laranja, porque o bloco já tem a cor do texto', () => {
+    expect(contact('.contact-cta .contact-cta__button')).toContain(
+      'box-shadow: 4px 4px 0 var(--accent)',
+    )
+  })
+
   it('contato: o foco do botão contrasta com o bloco invertido', () => {
     expect(contact('.contact-cta .contact-cta__button:focus-visible')).toContain(
       'outline-color: var(--bg)',

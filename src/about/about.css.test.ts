@@ -45,7 +45,7 @@ describe('cabeçalho', () => {
     expect(bodyOf('.about-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.about-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.about-hero')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
     expect(bodyOf('.about-hero', DESKTOP)).toContain('min-height: 518px')
     expect(bodyOf('.about-hero__inner', DESKTOP)).toContain('min-height: 518px')
     const inner = bodyOf('.about-hero__inner', DESKTOP)
@@ -230,8 +230,8 @@ describe('método', () => {
 
   it('a primeira linha tem borda de 2 px, as outras 1 px, e a última fecha com 2 px', () => {
     expect(bodyOf('.about-step')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
-    expect(bodyOf('.about-step:first-child')).toMatch(/border-top:\s*2px solid var\(--text\)/)
-    expect(bodyOf('.about-step:last-child')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.about-step:first-child')).toMatch(/border-top:\s*2px solid var\(--rule\)/)
+    expect(bodyOf('.about-step:last-child')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
   })
 
   it('o texto de apoio nunca passa de 54ch, que mede de 60 a 68 caracteres por linha', () => {

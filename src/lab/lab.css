@@ -7,7 +7,7 @@
 .lab-hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
 }
 
 .lab-hero__dots {
@@ -60,7 +60,7 @@
 }
 
 .lab-section {
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
 }
 
 .lab-section:last-child {

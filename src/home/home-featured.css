@@ -62,7 +62,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: var(--bw) solid var(--text);
+  border-bottom: var(--bw) solid var(--rule);
 }
 
 .featured__row {
@@ -71,7 +71,7 @@
   column-gap: var(--space-3);
   align-items: center;
   padding-block: var(--space-3);
-  border-top: var(--bw) solid var(--text);
+  border-top: var(--bw) solid var(--rule);
   color: var(--text);
   text-decoration: none;
   transition:

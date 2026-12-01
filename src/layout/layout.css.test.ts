@@ -496,3 +496,9 @@ describe('cores do corpo da página seguem o tema', () => {
     expect(focus).toContain('outline: 2px solid var(--focus)')
   })
 })
+
+describe('CTA do header com movimento reduzido', () => {
+  it('não se desloca no hover com as animações paradas pelo botão do site', () => {
+    expect(bodiesOf('html[data-motion="reduced"] .site-cta:hover')).toContain('transform: none')
+  })
+})

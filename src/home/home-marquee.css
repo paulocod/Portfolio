@@ -3,7 +3,7 @@
   align-items: center;
   height: var(--space-8);
   overflow: hidden;
-  border-bottom: var(--bw) solid var(--text);
+  border-bottom: var(--bw) solid var(--rule);
   background: var(--bg);
   color: var(--text);
   white-space: nowrap;

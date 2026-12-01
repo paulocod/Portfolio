@@ -34,7 +34,7 @@ describe('seção', () => {
     expect(hero).toContain('background: var(--bg)')
     expect(hero).toContain('color: var(--text)')
     expect(hero).toContain('overflow: hidden')
-    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
   })
 
   it('tem fundo pontilhado de 24 px a 35% e 828 px de altura mínima no desktop', () => {
@@ -116,7 +116,7 @@ describe('lista de canais', () => {
   it('no mobile fica numa faixa de largura total, com fundo opaco e borda de 2 px em cima', () => {
     const list = bodyOf('.contact-hero__channels')
     expect(list).toContain('background: var(--bg)')
-    expect(list).toMatch(/border-top:\s*2px solid var\(--text\)/)
+    expect(list).toMatch(/border-top:\s*2px solid var\(--rule\)/)
     expect(list).toContain('margin: 0 calc(-1 * var(--page-margin))')
   })
 
@@ -136,7 +136,7 @@ describe('lista de canais', () => {
   it('no mobile a última linha mantém 1 px, porque a seção já fecha com 2 px; no desktop fecha com 2 px', () => {
     expect(bodyOf('.contact-row:last-child')).not.toMatch(/border-bottom:\s*2px/)
     expect(bodyOf('.contact-row:last-child', DESKTOP)).toMatch(
-      /border-bottom:\s*2px solid var\(--text\)/,
+      /border-bottom:\s*2px solid var\(--rule\)/,
     )
   })
 

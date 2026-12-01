@@ -2,7 +2,7 @@
   position: relative;
   padding-block: 32px 28px;
   overflow: hidden;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
   background: var(--bg);
   color: var(--text);
 }
@@ -182,7 +182,7 @@
 .projects-cta {
   margin-top: 24px;
   padding-block: 40px;
-  border-block: 2px solid var(--text);
+  border-block: 2px solid var(--rule);
   background: var(--text);
   color: var(--bg);
 }

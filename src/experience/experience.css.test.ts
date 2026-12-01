@@ -44,7 +44,7 @@ describe('cabeçalho', () => {
     expect(bodyOf('.experience-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.experience-hero')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.experience-hero')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
     expect(bodyOf('.experience-hero', DESKTOP)).toContain('min-height: 320px')
   })
 
@@ -103,7 +103,7 @@ describe('cargo', () => {
     expect(wide).toContain('align-items: center')
     expect(wide).not.toContain('flex: 1')
     expect(wide).toContain('width: min(100% - 2 * var(--page-margin), 1280px)')
-    expect(bodyOf('.experience-job')).toMatch(/border-bottom:\s*2px solid var\(--text\)/)
+    expect(bodyOf('.experience-job')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
     expect(bodyOf('.experience-job', DESKTOP)).toContain('min-height: 400px')
   })
 
@@ -185,7 +185,7 @@ describe('cargo', () => {
   it('o último cargo não fecha com borda no mobile, e fecha no desktop', () => {
     expect(bodyOf('.experience-job:last-child')).toContain('border-bottom: 0')
     expect(bodyOf('.experience-job:last-child', DESKTOP)).toMatch(
-      /border-bottom:\s*2px solid var\(--text\)/,
+      /border-bottom:\s*2px solid var\(--rule\)/,
     )
   })
 })

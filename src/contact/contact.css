@@ -1,7 +1,7 @@
 .contact-hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
   background: var(--bg);
   color: var(--text);
 }
@@ -76,7 +76,7 @@
 .contact-hero__channels {
   margin: 0 calc(-1 * var(--page-margin));
   padding: 8px var(--page-margin) 24px;
-  border-top: 2px solid var(--text);
+  border-top: 2px solid var(--rule);
   background: var(--bg);
 }
 
@@ -231,7 +231,7 @@
   }
 
   .contact-list {
-    border-top: 2px solid var(--text);
+    border-top: 2px solid var(--rule);
   }
 
   .contact-row {
@@ -239,7 +239,7 @@
   }
 
   .contact-row:last-child {
-    border-bottom: 2px solid var(--text);
+    border-bottom: 2px solid var(--rule);
   }
 
   .contact-row__link {

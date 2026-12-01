@@ -7,7 +7,7 @@
 .experience-hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
 }
 
 .experience-hero__dots {
@@ -102,7 +102,7 @@
 }
 
 .experience-job {
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--rule);
 }
 
 .experience-job:last-child {
@@ -306,11 +306,11 @@
     display: flex;
     align-items: center;
     min-height: 400px;
-    border-bottom: 2px solid var(--text);
+    border-bottom: 2px solid var(--rule);
   }
 
   .experience-job:last-child {
-    border-bottom: 2px solid var(--text);
+    border-bottom: 2px solid var(--rule);
   }
 
   .experience-job__grid {
