@@ -1,6 +1,9 @@
+import type { StaticImageData } from 'next/image'
 import { useTranslations } from 'next-intl'
 import AboutLayers from './AboutLayers'
+import AboutPhoto from './AboutPhoto'
 import './about.css'
+import { ABOUT_PHOTO } from './photo'
 
 type Milestone = { value: string; label: string }
 type Entry = { title: string; text: string }
@@ -9,7 +12,7 @@ const CHIP_VARIANTS = ['outline', 'accent', 'outline', 'outline', 'light', 'outl
 
 const number = (index: number) => String(index + 1).padStart(2, '0')
 
-const AboutPage = () => {
+const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) => {
   const t = useTranslations('About')
   const milestones = t.raw('Milestones') as Milestone[]
   const rules = t.raw('Philosophy.Items') as Entry[]
@@ -37,7 +40,9 @@ const AboutPage = () => {
               ))}
             </ul>
           </div>
-          <AboutLayers />
+          <AboutLayers>
+            <AboutPhoto photo={photo} alt={t('Photo.Alt')} placeholder={t('Photo.Placeholder')} />
+          </AboutLayers>
         </div>
       </section>
 

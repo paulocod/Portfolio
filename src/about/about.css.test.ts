@@ -106,29 +106,33 @@ describe('planos 2.5D', () => {
     expect(wide('.about-layer--grid')).toContain('width: 380px')
     expect(wide('.about-layer--grid')).toContain('height: 340px')
     expect(wide('.about-layer--shapes')).toContain('left: 60px')
-    expect(wide('.about-layer--art')).toContain('width: 340px')
-    expect(wide('.about-layer--art')).toContain('box-shadow: 8px 8px 0 var(--text)')
+    expect(wide('.about-layer--photo')).toContain('width: 340px')
+    expect(wide('.about-layer--photo')).toContain('box-shadow: 8px 8px 0 var(--text)')
     expect(wide('.about-layers')).toContain('height: 420px')
     expect(bodyOf('.about-layer--grid', DESKTOP)).toBe('')
     expect(bodyOf('.about-layers', DESKTOP)).not.toContain('height: 420px')
   })
 
-  it('o desenho do plano 3 tem 120 px até 1365 px e 190 px na composição larga', () => {
-    expect(bodyOf('.about-layer--art svg')).toContain('width: 120px')
-    expect(bodyOf('.about-layer--art svg', WIDE)).toContain('width: 190px')
+  it('a foto cobre o plano 3 sem distorcer, e o marcador sem foto é rótulo mono escuro sobre o laranja', () => {
+    expect(bodyOf('.about-photo__image')).toContain('object-fit: cover')
+    const placeholder = bodyOf('.about-photo__placeholder')
+    expect(placeholder).toContain('color: var(--on-accent)')
+    expect(placeholder).toContain('font-family: var(--font-mono)')
+    expect(css).not.toContain('about-layer--art')
+    expect(css).not.toContain('svg')
   })
 
   it('no mobile são 250x220, 250x210 e 240x200 numa caixa de 300 px', () => {
     expect(bodyOf('.about-layers')).toContain('height: 300px')
     expect(bodyOf('.about-layer--grid')).toContain('width: 250px')
     expect(bodyOf('.about-layer--shapes')).toContain('height: 210px')
-    expect(bodyOf('.about-layer--art')).toContain('box-shadow: 6px 6px 0 var(--text)')
+    expect(bodyOf('.about-layer--photo')).toContain('box-shadow: 6px 6px 0 var(--text)')
   })
 
   it('as cores vêm dos tokens: elevado com borda divisória, azul secundário e laranja de destaque', () => {
     expect(bodyOf('.about-layer--grid')).toContain('background: var(--elevated)')
     expect(bodyOf('.about-layer--shapes')).toContain('background: var(--secondary)')
-    expect(bodyOf('.about-layer--art')).toContain('background: var(--accent)')
+    expect(bodyOf('.about-layer--photo')).toContain('background: var(--accent)')
   })
 })
 
@@ -176,17 +180,9 @@ describe('títulos de seção', () => {
 })
 
 describe('planos no tema claro', () => {
-  it('as bordas dos planos de formas e de ilustração são escuras nos dois temas', () => {
+  it('as bordas dos planos de formas e da foto são escuras nos dois temas', () => {
     expect(bodyOf('.about-layer--shapes')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
-    expect(bodyOf('.about-layer--art')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
-  })
-
-  it('o círculo central continua claro no tema claro', () => {
-    expect(bodyOf('.about-layer__core')).toContain('fill: var(--text)')
-    expect(css).toMatch(
-      /:root\[data-theme="light"\] \.about-layer__core\s*\{[^}]*fill:\s*var\(--bg\)/,
-    )
-    expect(bodyOf('.about-layer__ring')).toContain('fill: var(--on-accent)')
+    expect(bodyOf('.about-layer--photo')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
   })
 })
 

@@ -34,13 +34,42 @@ describe('página Sobre em português', () => {
     expect(spaced(list)).toBe('[AAAA] começo [AAAA] primeiro time [AAAA] tech lead')
   })
 
-  it('os três planos são decorativos, na ordem grid, formas e ilustração, com a ilustração em círculos', () => {
-    expect(html).toMatch(/<div class="about-layers" aria-hidden="true">/)
-    const order = [...html.matchAll(/class="about-layer about-layer--(grid|shapes|art)"/g)].map(
+  it('são três planos, na ordem grid, formas e foto; grid e formas são decorativos', () => {
+    expect(html).toMatch(/<div class="about-layers">/)
+    const order = [...html.matchAll(/class="about-layer about-layer--(grid|shapes|photo)"/g)].map(
       (m) => m[1],
     )
-    expect(order).toEqual(['grid', 'shapes', 'art'])
-    expect(html.match(/<circle/g)).toHaveLength(2)
+    expect(order).toEqual(['grid', 'shapes', 'photo'])
+    expect(html).toMatch(/about-layer--grid"[^>]*aria-hidden="true"/)
+    expect(html).toMatch(/about-layer--shapes"[^>]*aria-hidden="true"/)
+    expect(html).not.toMatch(/about-layer--photo"[^>]*aria-hidden/)
+  })
+
+  it('a foto ocupa o lugar da ilustração: sem arquivo, o plano mostra só o marcador decorativo', () => {
+    expect(html).not.toContain('<circle')
+    expect(html).not.toContain('<img')
+    expect(html).toMatch(
+      /<span class="about-photo__placeholder" aria-hidden="true">\[FOTO\]<\/span>/,
+    )
+  })
+
+  it('com o arquivo da foto, o plano da frente traz a imagem com o alt do i18n', () => {
+    const photo = { src: '/sobre.jpg', width: 680, height: 600 }
+    const withPhoto = renderToString(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <AboutPage photo={photo} />
+      </NextIntlClientProvider>,
+    )
+    const plane = /<div class="about-layer about-layer--photo"[\s\S]*?<\/div>/.exec(withPhoto)?.[0]
+    expect(plane).toMatch(new RegExp(`<img[^>]*alt="${pt.About.Photo.Alt}"`))
+    expect(plane).toMatch(/<img[^>]*sizes="[^"]*\d+px[^"]*"/)
+    expect(withPhoto).not.toContain('about-photo__placeholder')
+    const english = renderToString(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <AboutPage photo={photo} />
+      </NextIntlClientProvider>,
+    )
+    expect(english).toContain(`alt="${en.About.Photo.Alt}"`)
   })
 
   it('cada plano declara o seu fator de deslocamento: 10%, 25% e 40%', () => {

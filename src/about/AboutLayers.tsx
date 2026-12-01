@@ -1,6 +1,6 @@
 'use client'
 
-import { type CSSProperties, useEffect, useRef } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react'
 import { useMedia, useReducedMotion } from '../motion/hooks'
 import { isStageVisible } from '../scene/orbit'
 import { layerShiftY, normalizePointer, scrollProgress } from './layers'
@@ -9,7 +9,7 @@ const factor = (value: number): CSSProperties => ({ '--plane-factor': value }) a
 
 const VARIABLES = ['--layer-x', '--layer-y'] as const
 
-const AboutLayers = () => {
+const AboutLayers = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const finePointer = useMedia('(pointer: fine)')
@@ -56,14 +56,11 @@ const AboutLayers = () => {
   }, [reducedMotion, finePointer])
 
   return (
-    <div ref={ref} className="about-layers" aria-hidden="true">
-      <div className="about-layer about-layer--grid" style={factor(0.1)} />
-      <div className="about-layer about-layer--shapes" style={factor(0.25)} />
-      <div className="about-layer about-layer--art" style={factor(0.4)}>
-        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-          <circle cx="100" cy="100" r="70" className="about-layer__ring" />
-          <circle cx="100" cy="100" r="40" className="about-layer__core" />
-        </svg>
+    <div ref={ref} className="about-layers">
+      <div className="about-layer about-layer--grid" style={factor(0.1)} aria-hidden="true" />
+      <div className="about-layer about-layer--shapes" style={factor(0.25)} aria-hidden="true" />
+      <div className="about-layer about-layer--photo" style={factor(0.4)}>
+        {children}
       </div>
     </div>
   )

@@ -117,7 +117,7 @@
   background: var(--secondary);
 }
 
-.about-layer--art {
+.about-layer--photo {
   top: 70px;
   left: 80px;
   display: flex;
@@ -130,21 +130,16 @@
   box-shadow: 6px 6px 0 var(--text);
 }
 
-.about-layer--art svg {
-  width: 120px;
-  height: 120px;
+.about-photo__image {
+  object-fit: cover;
 }
 
-.about-layer__ring {
-  fill: var(--on-accent);
-}
-
-.about-layer__core {
-  fill: var(--text);
-}
-
-:root[data-theme="light"] .about-layer__core {
-  fill: var(--bg);
+.about-photo__placeholder {
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
 }
 
 .about-block {
@@ -491,16 +486,11 @@
     height: 320px;
   }
 
-  .about-layer--art {
+  .about-layer--photo {
     top: 100px;
     left: 120px;
     width: 340px;
     height: 300px;
     box-shadow: 8px 8px 0 var(--text);
-  }
-
-  .about-layer--art svg {
-    width: 190px;
-    height: 190px;
   }
 }

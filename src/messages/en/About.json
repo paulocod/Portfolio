@@ -18,6 +18,10 @@
       "label": "tech lead"
     }
   ],
+  "Photo": {
+    "Alt": "Portrait of Paulo Campos",
+    "Placeholder": "[PHOTO]"
+  },
   "Philosophy": {
     "Title": "Engineering philosophy",
     "Meta": "Four rules · sample text",
