@@ -35,7 +35,7 @@ export const LanguageSwitch = ({ locale, pathname }: LanguageSwitchProps) => {
   }
 
   return (
-    <nav className="lang-switch" aria-label={t('Language')}>
+    <fieldset className="lang-switch" aria-label={t('Language')}>
       {ORDER.map((target) => (
         <a
           key={target}
@@ -51,6 +51,6 @@ export const LanguageSwitch = ({ locale, pathname }: LanguageSwitchProps) => {
           {target.toUpperCase()}
         </a>
       ))}
-    </nav>
+    </fieldset>
   )
 }

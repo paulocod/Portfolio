@@ -1,6 +1,5 @@
 {
   "SkipLink": "Pular para o conteúdo principal",
-  "Role": "Backend / Software Engineer · Tech lead",
   "NavLabel": "Principal",
   "Home": "Paulo Campos",
   "Language": "Idioma",
@@ -13,19 +12,6 @@
     "experience": "Experiência",
     "journal": "Journal",
     "contact": "Contato"
-  },
-  "Footer": {
-    "Label": "Rodapé",
-    "Tagline": "Engenheiro de software backend e tech lead. Sistemas distribuídos, nuvem e dispositivos.",
-    "Sheet": "Ficha nº 001 · Rev. 01",
-    "Navigate": "Navegar",
-    "Home": "Home",
-    "Elsewhere": "Fora daqui",
-    "Resume": "Currículo",
-    "ResumeFile": "PDF em português",
-    "Rights": "© 2026 Paulo Campos",
-    "Bilingual": "Bilíngue · PT / EN",
-    "ThemeNote": "Tema escuro · claro"
   },
   "NewTab": "(abre em nova aba)",
   "BackToTop": "Voltar ao topo",

@@ -2,6 +2,7 @@ import enAbout from './en/About.json'
 import enCase from './en/Case.json'
 import enContact from './en/Contact.json'
 import enExperience from './en/Experience.json'
+import enFooter from './en/Footer.json'
 import enHome from './en/Home.json'
 import enInfoText from './en/InfoText.json'
 import enLab from './en/Lab.json'
@@ -15,6 +16,7 @@ import ptAbout from './pt/About.json'
 import ptCase from './pt/Case.json'
 import ptContact from './pt/Contact.json'
 import ptExperience from './pt/Experience.json'
+import ptFooter from './pt/Footer.json'
 import ptHome from './pt/Home.json'
 import ptInfoText from './pt/InfoText.json'
 import ptLab from './pt/Lab.json'
@@ -31,6 +33,7 @@ export const en = {
   Theme: enTheme,
   Motion: enMotion,
   Layout: enLayout,
+  Footer: enFooter,
   Home: enHome,
   Projects: enProjects,
   Case: enCase,
@@ -49,6 +52,7 @@ export const pt: Messages = {
   Theme: ptTheme,
   Motion: ptMotion,
   Layout: ptLayout,
+  Footer: ptFooter,
   Home: ptHome,
   Projects: ptProjects,
   Case: ptCase,

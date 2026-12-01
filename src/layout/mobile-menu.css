@@ -2,12 +2,14 @@
   display: block;
 }
 
-.mobile-menu__opener .menu-toggle {
-  width: 44px;
-  height: 44px;
-  box-sizing: border-box;
-  background: transparent;
-  box-shadow: none;
+.mobile-menu__opener .ui-icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-menu__opener .ui-icon-button__icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .mobile-menu__panel {
@@ -32,14 +34,14 @@
   inset: 0;
   background-image: radial-gradient(circle, var(--divider) 1px, transparent 1.5px);
   background-size: 24px 24px;
-  opacity: 0.35;
+  opacity: 0.6;
   pointer-events: none;
 }
 
 .mobile-menu__sun {
   position: absolute;
   right: -90px;
-  bottom: 60px;
+  bottom: 90px;
   display: none;
   width: 260px;
   height: 260px;
@@ -66,12 +68,6 @@
 .mobile-menu__bar .site-logo {
   gap: var(--space-2);
   min-height: 44px;
-  font-size: 1.0625rem;
-}
-
-.mobile-menu__bar .site-logo__mark {
-  width: 16px;
-  height: 16px;
 }
 
 .mobile-menu__close {
@@ -92,15 +88,6 @@
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: square;
-}
-
-.mobile-menu__opener .menu-toggle svg {
-  width: 22px;
-  height: 22px;
-}
-
-.mobile-menu__opener .menu-toggle__bar {
-  stroke-width: 1.5;
 }
 
 .mobile-menu__nav {
@@ -127,7 +114,7 @@
   width: 28px;
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -145,7 +132,7 @@
 .mobile-menu__cta {
   margin-inline: calc(-1 * var(--page-margin));
   padding-inline: var(--page-margin);
-  border-bottom: var(--bw) solid var(--divider);
+  border-bottom: var(--bw) solid var(--border);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -178,7 +165,7 @@
 }
 
 .mobile-menu__footer .lang-switch {
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
 }
 
 .mobile-menu__footer .lang-switch__link {
@@ -186,16 +173,15 @@
   min-height: 44px;
 }
 
-.mobile-menu__footer .motion-toggle,
-.mobile-menu__footer .theme-toggle {
-  min-width: 44px;
-  min-height: 44px;
+.mobile-menu__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.mobile-menu__jp {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+.mobile-menu__footer .ui-icon-button {
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .mobile-menu__link:focus-visible,
@@ -213,27 +199,12 @@ html[data-menu-open="true"] {
 }
 
 @media (max-width: 1023.98px) {
-  .site-header .site-header__top {
-    display: none;
-  }
-
   .site-header .site-nav {
     display: none;
   }
 
   .site-header .site-header__bar {
     min-height: 62px;
-    flex-wrap: nowrap;
-  }
-
-  .site-header .site-logo {
-    gap: var(--space-2);
-    font-size: 1.0625rem;
-  }
-
-  .site-header .site-logo__mark {
-    width: 16px;
-    height: 16px;
   }
 }
 

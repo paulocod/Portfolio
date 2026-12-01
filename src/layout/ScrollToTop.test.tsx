@@ -24,18 +24,11 @@ describe('botão de voltar ao topo', () => {
     expect(html).toMatch(/<button[^>]*tabindex="-1"/)
   })
 
-  it('o botão é o IconButton dos componentes base, dentro do suporte fixo', () => {
+  it('é o botão do artboard Fab, com a seta em texto decorativa', () => {
     const html = render('pt')
-    expect(html).toMatch(/^<div class="scroll-top"[^>]*><button[^>]*class="ui-icon-button"/)
-    expect(readFileSync('src/layout/ScrollToTop.tsx', 'utf8')).toContain(
-      "import IconButton from '../ui/IconButton'",
-    )
-  })
-
-  it('a seta é um desenho decorativo, sem texto', () => {
-    const html = render('pt')
-    expect(html).toMatch(/<span class="ui-icon-button__icon" aria-hidden="true"><svg\b/)
-    expect(html).not.toContain('↑')
+    expect(html).toMatch(/^<div class="scroll-top"[^>]*><button[^>]*class="scroll-top__button"/)
+    expect(html).toMatch(/<span aria-hidden="true">↑<\/span>/)
+    expect(html).toMatch(/<button[^>]*title="Voltar ao topo"/)
   })
 
   it('o módulo é de cliente e não usa classes de paleta nem biblioteca de ícones', () => {

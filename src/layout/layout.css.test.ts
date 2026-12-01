@@ -82,8 +82,6 @@ const COARSE = '(pointer: coarse)'
 
 const FOOTER_WIDE = '(min-width: 1024px)'
 
-const FOOTER_TABLET = '(min-width: 768px)'
-
 describe('container e grade', () => {
   it('o conteúdo tem no máximo 1280 px e fica centralizado', () => {
     const body = bodiesOf('.page-container')
@@ -143,59 +141,76 @@ describe('fonte do corpo', () => {
 })
 
 describe('alvos de toque', () => {
-  it.each(['.site-cta', '.site-skip-link'])('%s tem 44 px sempre', (selector) => {
-    expect(bodiesOf(selector)).toMatch(/min-height:\s*44px/)
+  it('.site-skip-link tem 44 px sempre', () => {
+    expect(bodiesOf('.site-skip-link')).toMatch(/min-height:\s*44px/)
   })
 
-  it.each(['.site-logo', '.site-nav__link', '.lang-switch__link', '.site-footer__link'])(
-    '%s tem 44 px em tela de toque',
-    (selector) => {
-      expect(inMedia(COARSE, selector)).toMatch(/min-height:\s*44px/)
-    },
-  )
-
-  it('a barra superior sobe de 40 para 48 px em tela de toque', () => {
-    expect(inMedia(COARSE, '.site-header__top-inner')).toMatch(/min-height:\s*48px/)
+  it.each([
+    '.site-logo',
+    '.site-nav__link',
+    '.site-cta',
+    '.lang-switch__link',
+    '.site-footer__link',
+  ])('%s tem 44 px em tela de toque', (selector) => {
+    expect(inMedia(COARSE, selector)).toMatch(/min-height:\s*44px/)
   })
 })
 
-describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
-  it('a barra superior tem 40 px e texto de 11 px', () => {
-    const body = baseOf('.site-header__top-inner')
-    expect(body).toMatch(/min-height:\s*39px/)
-    expect(body).toContain('font-size: var(--fs-caption)')
+describe('cabeçalho nas medidas do artboard Navbar', () => {
+  it('é uma barra só, de 70 px com a borda de 2 px em --divider, sem a faixa de cima', () => {
+    expect(baseOf('.site-header')).toContain('border-bottom: var(--bw) solid var(--divider)')
+    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*68px/)
+    expect(css).not.toContain('.site-header__top')
   })
 
-  it('a barra principal tem 72 px com a borda de 2 px do cabeçalho', () => {
-    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*70px/)
+  it('o logo tem a bolinha de 16 px e o nome em 22 px, bold e maiúsculo', () => {
+    const logo = baseOf('.site-logo')
+    expect(logo).toContain('font-size: 1.375rem')
+    expect(logo).toContain('font-weight: 700')
+    expect(logo).toContain('text-transform: uppercase')
+    expect(logo).toContain('gap: var(--space-2)')
+    const mark = baseOf('.site-logo__mark')
+    expect(mark).toMatch(/width:\s*16px/)
+    expect(mark).toMatch(/height:\s*16px/)
   })
 
-  it('o logo tem 20 px e a bolinha fica a um passo da escala do texto', () => {
-    expect(baseOf('.site-logo')).toContain('font-size: 1.25rem')
-    expect(baseOf('.site-logo')).toContain('gap: var(--space-3)')
-    expect(baseOf('.site-logo')).not.toMatch(/min-height:\s*44px/)
+  it('os links são mono 12 px maiúsculos com o espaçamento de label, na cor do texto', () => {
+    const link = baseOf('.site-nav__link')
+    expect(link).toContain('font-family: var(--font-mono)')
+    expect(link).toContain('font-size: 0.75rem')
+    expect(link).toContain('letter-spacing: var(--ls-label)')
+    expect(link).toContain('color: var(--text)')
+    expect(link).not.toMatch(/border|min-height:\s*44px/)
   })
 
-  it('os links do menu têm um passo da escala em cima e embaixo, sem altura mínima de 44', () => {
-    const body = baseOf('.site-nav__link')
-    expect(body).toMatch(/padding:\s*var\(--space-2\) 0/)
-    expect(body).not.toMatch(/min-height:\s*44px/)
+  it('o item ativo fica laranja, sem sublinhado', () => {
+    const active = bodiesOf('.site-nav__link[aria-current="page"]')
+    expect(active).toContain('color: var(--accent-text)')
+    expect(active).not.toMatch(/border|text-decoration:\s*underline/)
+    expect(css).not.toContain('.site-nav__number')
   })
 
-  it('o número fica separado do rótulo por um passo da escala, porque o espaço do texto colapsa no flex', () => {
-    expect(baseOf('.site-nav__number')).not.toMatch(/margin/)
-    expect(baseOf('.site-nav__link')).toContain('gap: var(--space-2)')
+  it('o idioma são dois textos: o atual laranja e bold, o outro em --text-2', () => {
+    expect(baseOf('.lang-switch__link')).toContain('color: var(--text-2)')
+    const current = bodiesOf('.lang-switch__link[aria-current="true"]')
+    expect(current).toContain('color: var(--accent-text)')
+    expect(current).toContain('font-weight: 700')
+    expect(baseOf('.lang-switch')).toContain('border: 0')
   })
 
-  it('o seletor de idioma tem respiro da escala em cada link', () => {
-    const body = baseOf('.lang-switch__link')
-    expect(body).toMatch(/padding:\s*var\(--space-1\) var\(--space-2\)/)
-    expect(body).not.toMatch(/min-height:\s*44px/)
+  it('o CTA é chapado: laranja, texto --on-accent, bold, sem sombra nem borda', () => {
+    const cta = baseOf('.site-cta')
+    expect(cta).toContain('background: var(--accent)')
+    expect(cta).toContain('color: var(--on-accent)')
+    expect(cta).toContain('font-weight: 700')
+    expect(cta).toContain('padding: var(--space-2) var(--space-3)')
+    expect(cta).not.toMatch(/box-shadow|border:|transition/)
+    expect(css).not.toContain('.site-cta:hover')
   })
 
-  it('o botão de aviso do CTA usa a borda escura da marca, também no tema claro', () => {
-    expect(baseOf('.site-cta')).toMatch(/border:\s*var\(--bw\) solid var\(--on-accent\)/)
-    expect(baseOf('.site-cta')).toMatch(/padding-inline:\s*var\(--space-4\)/)
+  it('o espaço entre os itens do nav sobe para o do artboard só a partir de 1440 px', () => {
+    expect(baseOf('.site-nav')).toContain('gap: var(--space-3)')
+    expect(inMedia('(min-width: 1440px)', '.site-nav')).toContain('gap: var(--space-5)')
   })
 })
 
@@ -230,84 +245,88 @@ describe('espaçamento do cabeçalho, do rodapé e do botão de topo', () => {
   })
 })
 
-describe('rodapé nas medidas do design', () => {
+describe('rodapé nas medidas dos artboards Footer e FooterM', () => {
+  const MOBILE = '(max-width: 1023.98px)'
+
   it('não tem margem em cima: o espaço entre a página e o rodapé é da página', () => {
     expect(baseOf('.site-footer')).not.toContain('margin-top')
   })
 
-  it('a faixa dupla de 6 px continua separando o rodapé', () => {
-    expect(baseOf('.site-footer__rule')).toMatch(/height:\s*6px/)
+  it('a faixa dupla tem 6 px, com as bordas de 2 px em --border', () => {
+    const rule = baseOf('.site-footer__rule')
+    expect(rule).toMatch(/height:\s*6px/)
+    expect(rule).toContain('border-block: var(--bw) solid var(--border)')
   })
 
-  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1 com intervalo e topo da escala', () => {
+  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1, com 48 em cima e 32 embaixo', () => {
     const body = inMedia(FOOTER_WIDE, '.site-footer__main')
     expect(body).toContain('grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr))')
     expect(body).toContain('column-gap: var(--space-5)')
-    expect(body).toContain('padding-top: var(--space-6)')
-    expect(body).toMatch(/min-height:\s*298px/)
+    expect(body).toContain('padding-block: var(--space-6) var(--space-5)')
   })
 
-  it('no tablet são duas colunas', () => {
-    expect(inMedia(FOOTER_TABLET, '.site-footer__main')).toContain(
-      'grid-template-columns: repeat(2, minmax(0, 1fr))',
-    )
+  it('no mobile a marca e o sol ocupam a largura e as duas colunas de links ficam lado a lado', () => {
+    const base = baseOf('.site-footer__main')
+    expect(base).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(base).toContain('gap: var(--space-4)')
+    expect(base).toContain('padding-block: var(--space-5) var(--space-4)')
+    for (const selector of ['.site-footer__brand', '.site-footer__mark'])
+      expect(inMedia(MOBILE, selector), selector).toContain('grid-column: 1 / -1')
+    expect(inMedia(MOBILE, '.site-footer__mark')).toContain('justify-content: space-between')
+    expect(inMedia(MOBILE, '.site-footer__mark')).toContain('align-items: flex-end')
   })
 
-  it('no mobile tudo fica empilhado, numa coluna só', () => {
-    const body = baseOf('.site-footer__main')
-    expect(body).toContain('grid-template-columns: minmax(0, 1fr)')
-    expect(body).toContain('gap: var(--space-5)')
-    expect(css).not.toMatch(/grid-column:\s*1 \/ -1/)
-  })
-
-  it('no mobile a tagline, a ficha, o japonês e o sol continuam, só empilhados', () => {
-    for (const selector of ['.site-footer__tagline', '.site-footer__meta', '.site-footer__mark']) {
-      expect(baseOf(selector), selector).not.toContain('display: none')
-      expect(inMedia(FOOTER_TABLET, selector).trim(), selector).toBe('')
-    }
-    expect(baseOf('.site-footer__mark')).toContain('display: flex')
-  })
-
-  it('a marca tem 24 px, o texto 14 px com 1,5 de entrelinha e as colunas têm um passo da escala entre os links', () => {
-    expect(baseOf('.site-footer__name')).toContain('font-size: 1.5rem')
+  it('a marca tem 26 px com a bolinha de 20 px, e o texto 14 px com 1,5 de entrelinha', () => {
+    expect(baseOf('.site-footer__name')).toContain('font-size: 1.625rem')
+    const dot = baseOf('.site-footer__dot')
+    expect(dot).toMatch(/width:\s*20px/)
+    expect(dot).toContain('background: var(--accent)')
     const tagline = baseOf('.site-footer__tagline')
     expect(tagline).toContain('font-size: var(--fs-sm)')
     expect(tagline).toContain('line-height: 1.5')
     expect(baseOf('.site-footer__list')).toContain('gap: var(--space-2)')
   })
 
-  it('os títulos e a ficha têm 11 px e os links 13 px, sem altura mínima de 44', () => {
+  it('os títulos e a ficha têm 11 px e os links 14 px em mono, sem altura mínima de 44 com ponteiro fino', () => {
     expect(baseOf('.site-footer__heading')).toContain('font-size: var(--fs-caption)')
+    expect(baseOf('.site-footer__heading')).toContain('color: var(--accent-text)')
     expect(baseOf('.site-footer__meta')).toContain('font-size: var(--fs-caption)')
     const link = baseOf('.site-footer__link')
-    expect(link).toContain('font-size: 0.8125rem')
+    expect(link).toContain('font-size: var(--fs-sm)')
+    expect(link).toContain('font-family: var(--font-mono)')
     expect(link).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('o japonês não fixa família: a fonte vem da regra de :lang(ja) do site', () => {
+  it('o japonês tem 36 px no desktop e 30 px no mobile, e o sol 120 e 96 px', () => {
     expect(baseOf('.site-footer__jp')).not.toContain('font-family')
     expect(baseOf('.site-footer__jp')).toContain('writing-mode: vertical-rl')
+    expect(baseOf('.site-footer__jp')).toContain('font-size: 2.25rem')
+    expect(inMedia(MOBILE, '.site-footer__jp')).toContain('font-size: 1.875rem')
+    expect(baseOf('.site-footer__sun')).toMatch(/width:\s*120px/)
+    expect(inMedia(MOBILE, '.site-footer__sun')).toMatch(/width:\s*96px/)
   })
 
-  it('a faixa final vai de uma borda a outra e o conteúdo fica no contêiner', () => {
+  it('a faixa final vai de uma borda a outra, com 56 px e o texto no contêiner', () => {
     const bar = baseOf('.site-footer__bottom')
     expect(bar).toContain('border-top: 1px solid var(--divider)')
-    expect(bar).not.toContain('min-height')
     const inner = baseOf('.site-footer__bottom-inner')
-    expect(inner).toMatch(/min-height:\s*55px/)
+    expect(inner).toMatch(/min-height:\s*56px/)
     expect(inner).toContain('justify-content: space-between')
   })
 
-  it('a faixa final tem 11 px em mono, maiúsculas e 0,06em', () => {
+  it('a faixa final tem 11 px em mono, maiúsculas e o espaçamento de botão, em --text-2', () => {
     const inner = baseOf('.site-footer__bottom-inner')
     expect(inner).toContain('font-size: var(--fs-caption)')
-    expect(inner).toContain('letter-spacing: 0.06em')
+    expect(inner).toContain('letter-spacing: var(--ls-button)')
     expect(inner).toContain('text-transform: uppercase')
+    expect(inner).toContain('color: var(--text-2)')
   })
 
-  it('o texto do tema some no mobile, que mostra só os direitos e os idiomas', () => {
-    expect(baseOf('.site-footer__note')).toContain('display: none')
-    expect(inMedia(FOOTER_TABLET, '.site-footer__note')).toMatch(/display:\s*inline/)
+  it('no mobile a faixa final empilha as três linhas, inclusive a do tema', () => {
+    const inner = inMedia(MOBILE, '.site-footer__bottom-inner')
+    expect(inner).toContain('flex-direction: column')
+    expect(inner).toContain('align-items: flex-start')
+    expect(css).not.toContain('.site-footer__note')
   })
 })
 
@@ -326,7 +345,6 @@ describe('estados', () => {
   it('o link ativo do menu e o idioma ativo têm estilo próprio', () => {
     expect(css).toMatch(/\.site-nav__link\[aria-current=["']page["']\]/)
     expect(css).toMatch(/\.lang-switch__link\[aria-current=["']true["']\]/)
-    expect(css).toMatch(/\.site-cta\[aria-current=["']page["']\]/)
   })
 
   it('todo elemento interativo tem foco visível com o token de foco', () => {
@@ -345,22 +363,33 @@ describe('só tokens', () => {
   })
 })
 
-describe('botão de voltar ao topo', () => {
+describe('botão de voltar ao topo, do artboard Fab', () => {
   const body = bodiesOf('.scroll-top')
+  const button = bodiesOf('.scroll-top__button')
 
-  const button = bodiesOf('.scroll-top .ui-icon-button')
-
-  it('segue o IconButton, com fundo da página e a sombra dura do sistema, porque flutua sobre o conteúdo', () => {
-    expect(button).toContain('background: var(--bg)')
-    expect(button).toContain('box-shadow: var(--shadow-1)')
-    expect(button).not.toMatch(/border:/)
-    expect(css).not.toMatch(/\.scroll-top:hover/)
+  it('é laranja, com borda de 2 px na cor da página e sombra dura de 4 px na cor do texto', () => {
+    expect(button).toContain('background: var(--accent)')
+    expect(button).toContain('color: var(--on-accent)')
+    expect(button).toContain('border: var(--bw) solid var(--bg)')
+    expect(button).toContain('box-shadow: 4px 4px 0 var(--text)')
+    expect(button).toContain('font-family: var(--font-mono)')
   })
 
-  it('tem alvo de 44 px também com ponteiro fino e fica fixo no canto', () => {
+  it('no hover sobe 2 px na diagonal e a sombra vai a 6 px, só com mouse', () => {
+    const hover = inMedia('(hover: hover)', '.scroll-top__button:hover')
+    expect(hover).toContain('transform: translate(-2px, -2px)')
+    expect(hover).toContain('box-shadow: 6px 6px 0 var(--text)')
+  })
+
+  it('tem 44 px e fica fixo a 24 px do canto, 16 px no mobile', () => {
     expect(button).toMatch(/min-width:\s*44px/)
     expect(button).toMatch(/min-height:\s*44px/)
     expect(body).toContain('position: fixed')
+    expect(body).toContain('right: var(--space-4)')
+    expect(body).toContain('bottom: var(--space-4)')
+    const mobile = inMedia('(max-width: 767.98px)', '.scroll-top')
+    expect(mobile).toContain('right: var(--space-3)')
+    expect(mobile).toContain('bottom: var(--space-3)')
   })
 
   it('escondido não é focável nem clicável', () => {
@@ -370,20 +399,25 @@ describe('botão de voltar ao topo', () => {
     expect(hidden).toContain('pointer-events: none')
   })
 
-  it('fica a 16 px da base, dentro da faixa final do rodapé, que dá 60 px de folga ao texto do canto', () => {
-    expect(body).toMatch(/bottom:\s*var\(--space-3\)/)
+  it('a faixa final do rodapé reserva espaço para o botão no canto', () => {
     const inner = bodiesOf('.site-footer__bottom-inner')
     const reserved = /padding-inline-end:\s*(\d+)px/.exec(inner)
-    expect(reserved).not.toBeNull()
     expect(Number(reserved?.[1])).toBeGreaterThanOrEqual(44 + 16)
   })
 
-  it('tem foco visível pelo token e respeita reduzir movimento', () => {
-    const iconButton = readFileSync('src/ui/icon-button.css', 'utf8')
-    expect(iconButton).toMatch(/\.ui-icon-button:focus-visible\s*\{[^}]*3px solid var\(--focus\)/)
-    expect(css).not.toMatch(/\.scroll-top:focus-visible/)
-    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
-    expect(reduced).toContain('.scroll-top')
+  it('tem foco visível pelo token', () => {
+    expect(bodiesOf('.scroll-top__button:focus-visible')).toContain('3px solid var(--focus)')
+  })
+
+  it('com movimento reduzido, pelo sistema ou pela pausa, não anima nem se desloca', () => {
+    const reduced = inMedia('(prefers-reduced-motion: reduce)', '.scroll-top__button')
+    expect(reduced).toContain('transition: none')
+    expect(inMedia('(prefers-reduced-motion: reduce)', '.scroll-top__button:hover')).toContain(
+      'transform: none',
+    )
+    expect(bodiesOf('html[data-motion="reduced"] .scroll-top__button:hover')).toContain(
+      'transform: none',
+    )
   })
 })
 
@@ -448,18 +482,6 @@ describe('cortina de página', () => {
   })
 })
 
-describe('foco do seletor de idioma', () => {
-  it('o anel fica por dentro, para não encostar no chip vizinho preenchido', () => {
-    expect(bodiesOf('.lang-switch__link:focus-visible')).toMatch(/outline-offset:\s*-3px/)
-  })
-
-  it('no chip preenchido, o anel usa a cor do fundo da página, que contrasta com o preenchimento', () => {
-    expect(bodiesOf('.lang-switch__link[aria-current="true"]:focus-visible')).toContain(
-      'outline-color: var(--bg)',
-    )
-  })
-})
-
 describe('fonte do corpo da página', () => {
   it('o texto sem família própria usa a fonte do corpo do design, não uma herdada do html', () => {
     expect(baseOf('body')).toContain('font-family: var(--font-body)')
@@ -497,8 +519,19 @@ describe('cores do corpo da página seguem o tema', () => {
   })
 })
 
-describe('CTA do header com movimento reduzido', () => {
-  it('não se desloca no hover com as animações paradas pelo botão do site', () => {
-    expect(bodiesOf('html[data-motion="reduced"] .site-cta:hover')).toContain('transform: none')
+describe('layout: robustez a texto maior e a telas estreitas', () => {
+  it('a barra do topo cresce em vez de estourar quando falta espaço', () => {
+    const bar = bodiesOf('.site-header__bar')
+    expect(bar).toMatch(/min-height:\s*68px/)
+    expect(bar).toMatch(/flex-wrap:\s*wrap/)
+    expect(bar).not.toMatch(/(^|[;\s])height:/)
+  })
+
+  it('o e-mail do rodapé quebra dentro da coluna em telas estreitas', () => {
+    expect(bodiesOf('.site-footer__link')).toMatch(/overflow-wrap:\s*anywhere/)
+  })
+
+  it('o link ativo da navegação tem uma marca além da cor', () => {
+    expect(bodiesOf('.site-nav__link[aria-current="page"]')).toMatch(/font-weight:\s*700/)
   })
 })

@@ -26,6 +26,12 @@ describe('ThemeToggle renderizado no servidor', () => {
     expect(render('en')).toContain('aria-pressed="true"')
   })
 
+  it('usa o ícone de círculo meio preenchido do desenho', () => {
+    const html = render('en')
+    expect(html).toContain('<circle cx="12" cy="12" r="8"')
+    expect(html).toContain('d="M12 4a8 8 0 0 1 0 16z"')
+  })
+
   it('o ícone é decorativo', () => {
     expect(render('en')).toMatch(/<svg[^>]*aria-hidden="true"/)
   })
@@ -43,30 +49,20 @@ describe('mensagens do botão', () => {
 describe('estilo do botão', () => {
   const css = readFileSync('src/theme/theme-toggle.css', 'utf8')
 
-  it('tem 32 por 28 px com ponteiro fino, como o design, e 44 px em tela de toque', () => {
-    const base = /\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(base).toMatch(/min-width:\s*32px/)
-    expect(base).toMatch(/min-height:\s*28px/)
-    const coarse =
-      /@media \(pointer: coarse\)\s*\{[\s\S]*?\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(coarse).toMatch(/min-width:\s*44px/)
-    expect(coarse).toMatch(/min-height:\s*44px/)
+  it('é o IconButton dos componentes base, marcado como botão de tema', () => {
+    const html = render('pt')
+    expect(html).toContain('class="ui-icon-button"')
+    expect(html).toContain('data-toggle="theme"')
+    expect(html).toContain('title="Tema escuro"')
   })
 
-  it('é quadrado, com borda de 2 px na cor da borda do tema, como o design', () => {
-    const base = /\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
-    expect(base).not.toContain('border-radius')
-    expect(base).toContain('color: var(--text)')
-  })
-
-  it('o ícone tem 16 px', () => {
-    expect(css).toMatch(/\.theme-toggle svg\s*\{[^}]*width:\s*16px[^}]*height:\s*16px/)
-  })
-
-  it('tem foco visível, com a cor de foco do token', () => {
-    expect(css).toContain(':focus-visible')
-    expect(css).toContain('var(--focus)')
+  it('o estado do tema não pinta o botão: o ícone já mostra o tema, como no artboard', () => {
+    const pressed =
+      /\.ui-icon-button\[data-toggle="theme"\]\[aria-pressed="true"\]\s*\{([^}]*)\}/.exec(
+        css,
+      )?.[1] ?? ''
+    expect(pressed).toContain('background: var(--surface)')
+    expect(pressed).toContain('color: var(--text)')
   })
 
   it('só usa cores dos tokens', () => {
@@ -75,10 +71,11 @@ describe('estilo do botão', () => {
 })
 
 describe('onde o botão aparece', () => {
-  it('o cabeçalho mostra o botão ao lado do seletor de idioma', () => {
-    const source = readFileSync('src/layout/SiteHeaderView.tsx', 'utf8')
+  it('o nav do cabeçalho mostra o botão depois do seletor de idioma e antes do de pausa', () => {
+    const source = readFileSync('src/layout/PrimaryNav.tsx', 'utf8')
     expect(source).toContain('<ThemeToggle />')
     expect(source.indexOf('<LanguageSwitch')).toBeGreaterThan(-1)
     expect(source.indexOf('<LanguageSwitch')).toBeLessThan(source.indexOf('<ThemeToggle />'))
+    expect(source.indexOf('<ThemeToggle />')).toBeLessThan(source.indexOf('<MotionToggle />'))
   })
 })
