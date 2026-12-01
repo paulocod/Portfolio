@@ -142,6 +142,16 @@ describe('índice', () => {
   })
 })
 
+describe('toque no índice lateral', () => {
+  it('com ponteiro grosso o link do índice tem 44 px, e a regra vem depois da do índice lateral', () => {
+    const link = bodyOf('.about-nav__link', '@media (pointer: coarse)')
+    expect(link).toContain('min-height: 44px')
+    expect(link).toContain('display: flex')
+    expect(link).toContain('align-items: center')
+    expect(css.indexOf('@media (pointer: coarse)')).toBeGreaterThan(css.indexOf(WIDE))
+  })
+})
+
 describe('seções', () => {
   it('no mobile cada seção é separada pela divisória; no desktop ficam empilhadas sem linha', () => {
     expect(bodyOf('.about-block')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)

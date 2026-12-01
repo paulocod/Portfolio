@@ -682,4 +682,10 @@
   .about-stack__item {
     min-height: 44px;
   }
+
+  .about-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
