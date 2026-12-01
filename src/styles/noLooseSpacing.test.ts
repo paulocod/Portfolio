@@ -3,6 +3,7 @@ import { join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const ROOT = 'src'
+const TOKENS = 'src/styles/tokens.css'
 const LEGACY = [
   'src/about/about.css',
   'src/case/case.css',
@@ -17,7 +18,7 @@ const LEGACY = [
   'src/projects/projects.css',
 ]
 
-const SOURCE = /\.(tsx|css)$/
+const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/
 
 const files = (dir: string): string[] =>
@@ -28,7 +29,7 @@ const files = (dir: string): string[] =>
 
 const sources = files(ROOT)
   .map((path) => relative('.', path).split(sep).join('/'))
-  .filter((path) => SOURCE.test(path) && !TEST.test(path))
+  .filter((path) => SOURCE.test(path) && !TEST.test(path) && path !== TOKENS)
 
 const LOOSE = '(?<![\\d.])(?:6|10|12|14|18|20|22)px\\b'
 
@@ -45,7 +46,9 @@ const PATTERNS: [string, RegExp][] = [
   ],
   [
     'estilo inline',
-    new RegExp(`\\b(?:padding|margin|gap|rowGap|columnGap)\\w*\\s*:\\s*['"\`][^'"\`]*${LOOSE}`),
+    new RegExp(
+      `\\b(?:padding|margin|gap|rowGap|columnGap)\\w*\\s*:\\s*(?:['"\`][^'"\`]*${LOOSE}|-?(?:6|10|12|14|18|20|22)(?![\\w.]))`,
+    ),
   ],
   ['Tailwind', new RegExp(`(?<![\\w-])${UTILITY}-\\[-?${LOOSE}\\]`)],
   ['Tailwind da escala', new RegExp(`(?<![\\w-])-?${UTILITY}-${SCALE_STEP}(?![\\w.])`)],
@@ -61,6 +64,12 @@ const caught = (sample: string): string[] =>
 
 describe('o que conta como espaçamento solto', () => {
   it.each([
+    ['CSS', 'padding: 0 10px;'],
+    ['estilo inline', "style={{ paddingTop: '10px' }}"],
+    ['estilo inline', 'style={{ padding: 12 }}'],
+    ['estilo inline', '{ gap: 10, rowGap: 22 }'],
+    ['estilo inline', '{ marginTop: -6 }'],
+    ['Tailwind', 'className="p-[10px]"'],
     ['Tailwind da escala', 'className="p-3"'],
     ['Tailwind da escala', 'className="px-1.5 py-2.5"'],
     ['Tailwind da escala', 'className="md:-mt-3.5"'],
@@ -77,12 +86,23 @@ describe('o que conta como espaçamento solto', () => {
     'className="mt-8 -mx-6"',
     'className="p-0.5 top-3 step-3"',
     'className="p-30 gap-50"',
+    'style={{ padding: 16, gap: 8 }}',
+    '{ marginTop: 120, gap: 12.5 }',
   ])('%s passa', (sample) => {
     expect(caught(sample)).toEqual([])
   })
 })
 
 describe('espaçamento vem da escala --space-*', () => {
+  it('confere .ts, .tsx e .css, sem os testes', () => {
+    for (const extension of ['.ts', '.tsx', '.css'])
+      expect(
+        sources.some((path) => path.endsWith(extension)),
+        extension,
+      ).toBe(true)
+    expect(sources.filter((path) => TEST.test(path))).toEqual([])
+  })
+
   it.each(PATTERNS)(
     'nenhum arquivo fora da lista de legados usa 6, 10, 12, 14, 18, 20 ou 22 px em padding, margin ou gap (%s)',
     (_label, pattern) => {
