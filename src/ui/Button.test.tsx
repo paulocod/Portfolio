@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import Button, { buttonClassName } from './Button'
@@ -5,7 +6,7 @@ import { cssBody, cssOrder } from './cssRules'
 
 const body = cssBody('src/ui/button.css')
 const order = cssOrder('src/ui/button.css')
-const ENABLED_HOVER = '.ui-button:hover:not(:disabled, [aria-disabled="true"])'
+const ENABLED_HOVER = '.ui-button:hover:not(:disabled)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 
 describe('Button renderizado no servidor', () => {
@@ -58,7 +59,7 @@ describe('estilo do botão', () => {
   })
 
   it('pressionado volta ao lugar e perde a sombra', () => {
-    const active = body('.ui-button:active:not(:disabled, [aria-disabled="true"])')
+    const active = body('.ui-button:active:not(:disabled)')
     expect(active).toContain('transform: none')
     expect(active).toContain('box-shadow: none')
   })
@@ -67,13 +68,15 @@ describe('estilo do botão', () => {
     expect(body('.ui-button:focus-visible')).toMatch(/outline:\s*3px solid var\(--focus\)/)
   })
 
-  it('desabilitado tem contorno pontilhado, sem preenchimento, e vale para link com aria-disabled', () => {
-    for (const selector of ['.ui-button:disabled', '.ui-button[aria-disabled="true"]']) {
-      const disabled = body(selector)
-      expect(disabled, selector).toContain('border-style: dotted')
-      expect(disabled, selector).toContain('background: transparent')
-      expect(disabled, selector).toContain('cursor: not-allowed')
-    }
+  it('desabilitado tem contorno pontilhado e sem preenchimento', () => {
+    const disabled = body('.ui-button:disabled')
+    expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('background: transparent')
+    expect(disabled).toContain('cursor: not-allowed')
+  })
+
+  it('o desabilitado é só o disabled nativo, sem regra de aria-disabled', () => {
+    expect(readFileSync('src/ui/button.css', 'utf8')).not.toContain('aria-disabled')
   })
 
   it('tem alvo de 44 px em tela de toque', () => {
@@ -95,7 +98,7 @@ describe('ordem da cascata do botão', () => {
   })
 
   it('o pressionado vem depois do hover, para ganhar com a mesma especificidade', () => {
-    expect(order('.ui-button:active:not(:disabled, [aria-disabled="true"])')).toBeGreaterThan(hover)
+    expect(order('.ui-button:active:not(:disabled)')).toBeGreaterThan(hover)
   })
 
   it('o movimento reduzido vem depois do hover, pelo sistema e pelo botão do site', () => {

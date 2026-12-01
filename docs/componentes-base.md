@@ -16,7 +16,7 @@ A troca dos estilos soltos de cada página por estes componentes é feita na iss
 | `SearchField` | `@/ui/SearchField` | `label` + `input type="search"`                   | `label`, `hideLabel`, `id`, e os atributos de `input`                                 |
 | `IconButton`  | `@/ui/IconButton`  | `button` com `aria-label`                         | `label`, `icon`, `onClick`, `disabled`                                                |
 
-Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Button` com `disabled` e sem `href`, então clique e Enter não navegam e o controle sai da ordem de tabulação. Ativo, o `prefetch` vem desligado, como nos outros links do site; passe `prefetch` para mudar. Não use `aria-disabled` num `Link` com `href`: o link continua navegando. `buttonClassName(variant)`, exportado de `@/ui/Button`, fica para o `ButtonLink` e para casos sem estado desabilitado.
+Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Button` com `disabled` e sem `href`, então clique e Enter não navegam e o controle sai da ordem de tabulação. Ativo, o `prefetch` vem desligado, como nos outros links do site; passe `prefetch` para mudar. `buttonClassName(variant)`, exportado de `@/ui/Button`, fica para o `ButtonLink` e para casos sem estado desabilitado.
 
 `FilterChip`, `ViewToggle` e `IconButton` recebem função por prop, então quem os usa é um componente cliente. `Tag`, `Button` sem `onClick` e `SearchField` sem `onChange` funcionam também no servidor. Os ícones vêm de `@phosphor-icons/react/ssr`, que roda nos dois lados.
 
