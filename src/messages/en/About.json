@@ -18,6 +18,62 @@
       "label": "tech lead"
     }
   ],
+  "Photo": {
+    "Alt": "Portrait of Paulo Campos",
+    "Placeholder": "[PHOTO]"
+  },
+  "NavLabel": "On this page",
+  "Areas": {
+    "Title": "What I do",
+    "Items": [
+      {
+        "title": "Backend and APIs",
+        "text": "Services with clear contracts and well-modelled databases."
+      },
+      {
+        "title": "Distributed architecture",
+        "text": "Boundaries between services, events and contracts that can grow."
+      },
+      {
+        "title": "Cloud and infrastructure",
+        "text": "Infrastructure as code, pipelines and observability."
+      },
+      {
+        "title": "IoT and devices",
+        "text": "From firmware to backend: identity, sync and updates."
+      },
+      {
+        "title": "Technical leadership",
+        "text": "Review, planning and mentoring so the team delivers well."
+      }
+    ]
+  },
+  "Stack": {
+    "Title": "Stack",
+    "LevelsLabel": "Levels",
+    "Levels": {
+      "daily": "Use every day",
+      "production": "Shipped to production",
+      "familiar": "Familiar"
+    },
+    "ProjectsLabel": "Projects with {name}",
+    "Groups": {
+      "languages": "Languages",
+      "data": "Data and events",
+      "cloud": "Cloud and delivery",
+      "devices": "IoT and edge"
+    },
+    "Items": {
+      "typescript": "TypeScript",
+      "postgres": "Postgres",
+      "events": "Events",
+      "aws": "AWS",
+      "terraform": "Terraform",
+      "cicd": "CI/CD",
+      "iot": "IoT",
+      "edge": "Edge"
+    }
+  },
   "Philosophy": {
     "Title": "Engineering philosophy",
     "Meta": "Four rules · sample text",

@@ -18,6 +18,62 @@
       "label": "tech lead"
     }
   ],
+  "Photo": {
+    "Alt": "Retrato de Paulo Campos",
+    "Placeholder": "[FOTO]"
+  },
+  "NavLabel": "Nesta página",
+  "Areas": {
+    "Title": "O que eu faço",
+    "Items": [
+      {
+        "title": "Backend e APIs",
+        "text": "Serviços com contratos claros e bancos bem modelados."
+      },
+      {
+        "title": "Arquitetura distribuída",
+        "text": "Fronteiras entre serviços, eventos e contratos que aguentam crescer."
+      },
+      {
+        "title": "Nuvem e infraestrutura",
+        "text": "Infra como código, pipelines e observabilidade."
+      },
+      {
+        "title": "IoT e dispositivos",
+        "text": "Do firmware ao backend: identidade, sincronização e atualização."
+      },
+      {
+        "title": "Liderança técnica",
+        "text": "Revisão, planejamento e mentoria para o time entregar bem."
+      }
+    ]
+  },
+  "Stack": {
+    "Title": "Stack",
+    "LevelsLabel": "Níveis",
+    "Levels": {
+      "daily": "Uso todo dia",
+      "production": "Já levei para produção",
+      "familiar": "Conheço"
+    },
+    "ProjectsLabel": "Projetos com {name}",
+    "Groups": {
+      "languages": "Linguagens",
+      "data": "Dados e eventos",
+      "cloud": "Nuvem e entrega",
+      "devices": "IoT e borda"
+    },
+    "Items": {
+      "typescript": "TypeScript",
+      "postgres": "Postgres",
+      "events": "Eventos",
+      "aws": "AWS",
+      "terraform": "Terraform",
+      "cicd": "CI/CD",
+      "iot": "IoT",
+      "edge": "Edge"
+    }
+  },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
     "Meta": "Quatro regras · texto de exemplo",

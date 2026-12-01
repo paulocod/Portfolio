@@ -41,7 +41,7 @@ describe('fundo do tema', () => {
 })
 
 describe('cabeçalho', () => {
-  it('tem fundo pontilhado, borda de 2 px e 520 px no desktop, com grade 7 por 5 e 48 px entre as colunas', () => {
+  it('tem fundo pontilhado, borda de 2 px e 520 px no desktop, com grade 7 por 5 e --space-6 entre as colunas', () => {
     expect(bodyOf('.about-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
@@ -50,7 +50,7 @@ describe('cabeçalho', () => {
     expect(bodyOf('.about-hero__inner', DESKTOP)).toContain('min-height: 518px')
     const inner = bodyOf('.about-hero__inner', DESKTOP)
     expect(inner).toContain('grid-template-columns: minmax(0, 7fr) minmax(0, 5fr)')
-    expect(inner).toContain('column-gap: 48px')
+    expect(inner).toContain('column-gap: var(--space-6)')
   })
 
   it('o título sobe de 84 para 136 px, com entrelinha 0,86 e -0,055em, e a segunda palavra é contorno', () => {
@@ -71,10 +71,10 @@ describe('cabeçalho', () => {
     expect(bodyOf('.about-hero__lead', DESKTOP)).toContain('font-size: 1.1875rem')
   })
 
-  it('os marcos são mono maiúsculo, em coluna no mobile e em linha com 32 px no desktop, com o valor laranja', () => {
+  it('os marcos são mono maiúsculo, em coluna no mobile e em linha com --space-5 no desktop, com o valor laranja', () => {
     expect(bodyOf('.about-hero__milestones')).toContain('flex-direction: column')
     expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('flex-direction: row')
-    expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('gap: 32px')
+    expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('gap: var(--space-5)')
     expect(bodyOf('.about-hero__milestones b')).toContain('color: var(--accent-text)')
   })
 })
@@ -106,29 +106,33 @@ describe('planos 2.5D', () => {
     expect(wide('.about-layer--grid')).toContain('width: 380px')
     expect(wide('.about-layer--grid')).toContain('height: 340px')
     expect(wide('.about-layer--shapes')).toContain('left: 60px')
-    expect(wide('.about-layer--art')).toContain('width: 340px')
-    expect(wide('.about-layer--art')).toContain('box-shadow: 8px 8px 0 var(--text)')
+    expect(wide('.about-layer--photo')).toContain('width: 340px')
+    expect(wide('.about-layer--photo')).toContain('box-shadow: 8px 8px 0 var(--text)')
     expect(wide('.about-layers')).toContain('height: 420px')
     expect(bodyOf('.about-layer--grid', DESKTOP)).toBe('')
     expect(bodyOf('.about-layers', DESKTOP)).not.toContain('height: 420px')
   })
 
-  it('o desenho do plano 3 tem 120 px até 1365 px e 190 px na composição larga', () => {
-    expect(bodyOf('.about-layer--art svg')).toContain('width: 120px')
-    expect(bodyOf('.about-layer--art svg', WIDE)).toContain('width: 190px')
+  it('a foto cobre o plano 3 sem distorcer, e o marcador sem foto é rótulo mono escuro sobre o laranja', () => {
+    expect(bodyOf('.about-photo__image')).toContain('object-fit: cover')
+    const placeholder = bodyOf('.about-photo__placeholder')
+    expect(placeholder).toContain('color: var(--on-accent)')
+    expect(placeholder).toContain('font-family: var(--font-mono)')
+    expect(css).not.toContain('about-layer--art')
+    expect(css).not.toContain('svg')
   })
 
   it('no mobile são 250x220, 250x210 e 240x200 numa caixa de 300 px', () => {
     expect(bodyOf('.about-layers')).toContain('height: 300px')
     expect(bodyOf('.about-layer--grid')).toContain('width: 250px')
     expect(bodyOf('.about-layer--shapes')).toContain('height: 210px')
-    expect(bodyOf('.about-layer--art')).toContain('box-shadow: 6px 6px 0 var(--text)')
+    expect(bodyOf('.about-layer--photo')).toContain('box-shadow: 6px 6px 0 var(--text)')
   })
 
   it('as cores vêm dos tokens: elevado com borda divisória, azul secundário e laranja de destaque', () => {
     expect(bodyOf('.about-layer--grid')).toContain('background: var(--elevated)')
     expect(bodyOf('.about-layer--shapes')).toContain('background: var(--secondary)')
-    expect(bodyOf('.about-layer--art')).toContain('background: var(--accent)')
+    expect(bodyOf('.about-layer--photo')).toContain('background: var(--accent)')
   })
 })
 
@@ -176,27 +180,19 @@ describe('títulos de seção', () => {
 })
 
 describe('planos no tema claro', () => {
-  it('as bordas dos planos de formas e de ilustração são escuras nos dois temas', () => {
+  it('as bordas dos planos de formas e da foto são escuras nos dois temas', () => {
     expect(bodyOf('.about-layer--shapes')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
-    expect(bodyOf('.about-layer--art')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
-  })
-
-  it('o círculo central continua claro no tema claro', () => {
-    expect(bodyOf('.about-layer__core')).toContain('fill: var(--text)')
-    expect(css).toMatch(
-      /:root\[data-theme="light"\] \.about-layer__core\s*\{[^}]*fill:\s*var\(--bg\)/,
-    )
-    expect(bodyOf('.about-layer__ring')).toContain('fill: var(--on-accent)')
+    expect(bodyOf('.about-layer--photo')).toMatch(/border:\s*2px solid var\(--on-accent\)/)
   })
 })
 
 describe('interesses', () => {
-  it('os chips têm 12 px e 9 px por 12 px no mobile, e 15 px e 12 px por 18 px no desktop', () => {
+  it('os chips têm 12 px e 8 por 16 px no mobile, e 15 px e 16 px no desktop, pela escala de espaço', () => {
     const chip = bodyOf('.about-chip')
     expect(chip).toContain('font-size: 0.75rem')
-    expect(chip).toContain('padding: 9px 12px')
+    expect(chip).toContain('padding: var(--space-2) var(--space-3)')
     expect(bodyOf('.about-chip', DESKTOP)).toContain('font-size: 0.9375rem')
-    expect(bodyOf('.about-chip', DESKTOP)).toContain('padding: 12px 18px')
+    expect(bodyOf('.about-chip', DESKTOP)).toContain('padding: var(--space-3)')
   })
 
   it('todos os chips têm 2 px de borda, para terem a mesma altura', () => {
@@ -223,13 +219,13 @@ describe('método', () => {
     expect(bodyOf('.about-step', DESKTOP)).toContain(
       'grid-template-columns: 56px 180px minmax(0, 1fr)',
     )
-    expect(bodyOf('.about-step', DESKTOP)).toContain('column-gap: 16px')
+    expect(bodyOf('.about-step', DESKTOP)).toContain('column-gap: var(--space-3)')
   })
 
-  it('a grade do método é 5 por 7 com 48 px no desktop', () => {
+  it('a grade do método é 5 por 7 com --space-6 no desktop', () => {
     const grid = bodyOf('.about-method__inner', DESKTOP)
     expect(grid).toContain('grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)')
-    expect(grid).toContain('column-gap: 48px')
+    expect(grid).toContain('column-gap: var(--space-6)')
   })
 
   it('a primeira linha tem borda de 2 px, as outras 1 px, e a última fecha com 2 px', () => {
@@ -251,5 +247,92 @@ describe('tokens', () => {
 
   it('tablet não tem regra própria que quebre o mobile', () => {
     expect(css.includes(TABLET)).toBe(false)
+  })
+})
+
+describe('o que eu faço', () => {
+  it('a linha tem número de 40 px no mobile e 56 / 5fr / 7fr no desktop, com espaço da escala', () => {
+    expect(bodyOf('.about-area')).toContain('grid-template-columns: 40px minmax(0, 1fr)')
+    expect(bodyOf('.about-area')).toContain('column-gap: var(--space-3)')
+    expect(bodyOf('.about-area')).toContain('padding-block: var(--space-3)')
+    expect(bodyOf('.about-area', DESKTOP)).toContain(
+      'grid-template-columns: 56px minmax(0, 5fr) minmax(0, 7fr)',
+    )
+  })
+
+  it('linhas separadas pela divisória, número laranja em mono e título em display', () => {
+    expect(bodyOf('.about-area')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-area:last-child')).toMatch(/border-bottom:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-area__number')).toContain('color: var(--accent-text)')
+    expect(bodyOf('.about-area__number')).toContain('font-family: var(--font-mono)')
+    expect(bodyOf('.about-area__title')).toContain('font-family: var(--font-display)')
+    expect(bodyOf('.about-area__text')).toContain('color: var(--text-2)')
+  })
+})
+
+describe('stack', () => {
+  it('os grupos ficam em uma coluna no mobile e em duas no desktop, com espaço da escala', () => {
+    expect(bodyOf('.about-stack__groups')).toContain('gap: var(--space-5)')
+    expect(bodyOf('.about-stack__groups', DESKTOP)).toContain(
+      'grid-template-columns: repeat(2, minmax(0, 1fr))',
+    )
+  })
+
+  it('cada item tem nome, nível e projetos, com linha divisória', () => {
+    expect(bodyOf('.about-stack__item')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
+    expect(bodyOf('.about-stack__item')).toContain('padding-block: var(--space-3)')
+    expect(bodyOf('.about-stack__name')).toContain('font-family: var(--font-display)')
+    expect(bodyOf('.about-stack__group-title')).toContain('font-family: var(--font-mono)')
+  })
+
+  it('o link do projeto tem foco visível e alvo de 44 px no toque', () => {
+    expect(bodyOf('.about-stack__link')).toContain('color: var(--accent-text)')
+    expect(css).toMatch(
+      /\.about-stack__link:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/,
+    )
+    expect(bodyOf('.about-stack__link', '@media (pointer: coarse)')).toContain('min-height: 44px')
+  })
+})
+
+describe('índice e seletor de seção', () => {
+  it('no mobile é uma faixa fixa no topo com rolagem lateral e alvos de 44 px', () => {
+    expect(bodyOf('.about-nav')).toContain('position: sticky')
+    expect(bodyOf('.about-nav')).toContain('background: var(--bg)')
+    expect(bodyOf('.about-nav__list')).toContain('overflow-x: auto')
+    expect(bodyOf('.about-nav__link')).toContain('min-height: 44px')
+  })
+
+  it('a seção atual é marcada pela cor, e o foco é visível', () => {
+    expect(css).toMatch(
+      /\.about-nav__link\[aria-current="location"\]\s*\{[^}]*background: var\(--text\)/,
+    )
+    expect(css).toMatch(
+      /\.about-nav__link:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/,
+    )
+  })
+
+  it('só vira coluna lateral a partir de 1366 px, para a filosofia e o método não apertarem entre 1024 e 1365', () => {
+    expect(bodyOf('.about-body', WIDE)).toContain('grid-template-columns: 200px minmax(0, 1fr)')
+    expect(bodyOf('.about-nav', WIDE)).toContain('top: var(--space-4)')
+    expect(bodyOf('.about-nav__list', WIDE)).toContain('flex-direction: column')
+    for (const selector of ['.about-body', '.about-nav', '.about-nav__list', '.about-nav__link'])
+      expect(bodyOf(selector, DESKTOP), selector).toBe('')
+  })
+})
+
+describe('foco e âncora abaixo da faixa fixa', () => {
+  it('abaixo de 1366 px a página da Sobre reserva no topo a altura da faixa, para nada focado ficar atrás dela', () => {
+    expect(bodyOf('html:has(.about-nav)', '@media (max-width: 1365px)')).toContain(
+      'scroll-padding-top: var(--space-8)',
+    )
+    expect(bodyOf('html:has(.about-nav)')).toBe('')
+    expect(bodyOf('.about-content > section')).toBe('')
+  })
+})
+
+describe('toque no índice lateral', () => {
+  it('com ponteiro grosso o link do índice mantém 44 px, e a regra vem depois da do índice lateral', () => {
+    expect(bodyOf('.about-nav__link', '@media (pointer: coarse)')).toContain('min-height: 44px')
+    expect(css.indexOf('@media (pointer: coarse)')).toBeGreaterThan(css.indexOf(WIDE))
   })
 })

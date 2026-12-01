@@ -41,3 +41,18 @@ describe('activeSection', () => {
     expect(activeSection([], viewport, false)).toBe(-1)
   })
 })
+
+describe('activeSection com deslocamento de âncora', () => {
+  it('sem deslocamento, no fim da página continua valendo a última seção, como no estudo de caso', () => {
+    expect(activeSection([-500, 0, 300], 900, true)).toBe(2)
+  })
+
+  it('com deslocamento, a seção ancorada nele vence o fim da página, como a âncora clicada', () => {
+    expect(activeSection([-500, 96, 300], 900, true, 96)).toBe(1)
+    expect(activeSection([-500, 97, 300], 900, true, 96)).toBe(1)
+  })
+
+  it('com deslocamento e nenhuma seção ancorada, o fim da página ainda dá a última', () => {
+    expect(activeSection([-500, 40, 300], 900, true, 96)).toBe(2)
+  })
+})
