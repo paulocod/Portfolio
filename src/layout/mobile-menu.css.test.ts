@@ -45,30 +45,27 @@ const desktop = (selector: string): string => bodyIn(blockAfter(css, DESKTOP), s
 const mobile = (selector: string): string => bodyIn(blockAfter(css, MOBILE_ONLY), selector)
 
 describe('cabeçalho no mobile', () => {
-  it('abaixo de 1024 px a barra superior e o nav horizontal somem, e a barra tem 64 px com a borda', () => {
-    expect(mobile('.site-header .site-header__top')).toContain('display: none')
+  it('abaixo de 1024 px o nav horizontal some e a barra tem 64 px com a borda', () => {
     expect(mobile('.site-header .site-nav')).toContain('display: none')
-    expect(mobile('.site-header .site-header__bar')).toMatch(/min-height:\s*62px/)
+    expect(mobile('.site-header .site-header__bar')).toMatch(/(?:^|[;\s])height:\s*62px/)
+    expect(css).not.toContain('site-header__top')
   })
 
-  it('o logo do cabeçalho tem 17 px e um passo da escala entre a bolinha e o texto no mobile', () => {
-    expect(mobile('.site-header .site-logo')).toContain('font-size: 1.0625rem')
-    expect(mobile('.site-header .site-logo')).toContain('gap: var(--space-2)')
-    expect(bodyIn(css, '.mobile-menu__bar .site-logo')).toContain('gap: var(--space-2)')
+  it('o logo do mobile é o mesmo do desktop: bolinha de 16 px e nome de 22 px', () => {
+    expect(mobile('.site-header .site-logo')).toBe('')
+    expect(mobile('.site-header .site-logo__mark')).toBe('')
+    expect(bodyIn(css, '.mobile-menu__bar .site-logo')).toMatch(/min-height:\s*44px/)
+    expect(bodyIn(css, '.mobile-menu__bar .site-logo')).not.toContain('font-size')
   })
 
-  it('o ícone do botão tem 22 px e traço de 1,5 como no artboard', () => {
-    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle svg')).toMatch(/width:\s*22px/)
-    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle svg')).toMatch(/height:\s*22px/)
-    expect(bodyIn(css, '.mobile-menu__opener .menu-toggle__bar')).toContain('stroke-width: 1.5')
-  })
-
-  it('o botão de abrir tem 44 px, borda de 2 px e sem sombra, como no artboard', () => {
-    const button = bodyIn(css, '.mobile-menu__opener .menu-toggle')
-    expect(button).toMatch(/width:\s*44px/)
-    expect(button).toMatch(/height:\s*44px/)
-    expect(button).toContain('box-shadow: none')
-    expect(button).toContain('background: transparent')
+  it('o botão de abrir é o IconButton de 44 px, com o ícone de 22 px', () => {
+    const button = bodyIn(css, '.mobile-menu__opener .ui-icon-button')
+    expect(button).toMatch(/min-width:\s*44px/)
+    expect(button).toMatch(/min-height:\s*44px/)
+    const icon = bodyIn(css, '.mobile-menu__opener .ui-icon-button__icon svg')
+    expect(icon).toMatch(/width:\s*22px/)
+    expect(icon).toMatch(/height:\s*22px/)
+    expect(css).not.toContain('menu-toggle')
   })
 
   it('no desktop o botão e o painel nunca aparecem', () => {
@@ -119,6 +116,8 @@ describe('painel aberto', () => {
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
     expect(baseOf('.mobile-menu__dots')).toContain('pointer-events: none')
+    expect(baseOf('.mobile-menu__dots')).toContain('opacity: 0.6')
+    expect(baseOf('.mobile-menu__sun')).toMatch(/bottom:\s*90px/)
     expect(baseOf('.mobile-menu__sun')).toContain('pointer-events: none')
     expect(baseOf('.mobile-menu__sun')).toMatch(/width:\s*260px/)
     expect(baseOf('.mobile-menu__sun')).toContain('display: none')
@@ -128,14 +127,14 @@ describe('painel aberto', () => {
 })
 
 describe('itens do menu', () => {
-  it('cada item tem 76 px, número de 13 px e título de 44 px em caixa alta', () => {
+  it('cada item tem 76 px, número de 14 px e título de 44 px em caixa alta', () => {
     const link = baseOf('.mobile-menu__link')
     expect(link).toMatch(/min-height:\s*76px/)
     expect(link).toContain('box-sizing: border-box')
     expect(link).toContain('gap: var(--space-3)')
     expect(link).toMatch(/border-bottom:\s*1px solid var\(--divider\)/)
     expect(baseOf('.mobile-menu__number')).toMatch(/width:\s*28px/)
-    expect(baseOf('.mobile-menu__number')).toContain('font-size: 0.8125rem')
+    expect(baseOf('.mobile-menu__number')).toContain('font-size: var(--fs-sm)')
     expect(baseOf('.mobile-menu__number')).toContain('color: var(--accent-text)')
     const label = baseOf('.mobile-menu__label')
     expect(label).toMatch(/font-size:\s*min\(2\.75rem,\s*11.3vw\)/)
@@ -162,7 +161,7 @@ describe('itens do menu', () => {
     expect(cta).toContain('color: var(--on-accent)')
     expect(cta).toMatch(/margin-inline:\s*calc\(-1 \* var\(--page-margin\)\)/)
     expect(cta).toMatch(/padding-inline:\s*var\(--page-margin\)/)
-    expect(cta).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
+    expect(cta).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--border\)/)
     expect(baseOf('.mobile-menu__cta .mobile-menu__number')).toContain('color: var(--on-accent)')
   })
 
@@ -184,15 +183,12 @@ describe('rodapé do painel', () => {
     expect(footer).toContain('justify-content: space-between')
     expect(footer).toContain('padding: var(--space-3) var(--page-margin)')
     expect(baseOf('.mobile-menu__nav')).toContain('padding: var(--space-3) var(--page-margin) 0')
-    expect(bodyIn(css, '.mobile-menu__footer .lang-switch')).toContain('font-size: 0.8125rem')
+    expect(bodyIn(css, '.mobile-menu__footer .lang-switch')).toContain('font-size: var(--fs-sm)')
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-height:\s*44px/)
     expect(bodyIn(css, '.mobile-menu__footer .lang-switch__link')).toMatch(/min-width:\s*44px/)
-    const motion = bodyIn(css, '.mobile-menu__footer .motion-toggle')
-    expect(motion).toMatch(/min-width:\s*44px/)
-    expect(motion).toMatch(/min-height:\s*44px/)
-    const theme = bodyIn(css, '.mobile-menu__footer .theme-toggle')
-    expect(theme).toMatch(/min-width:\s*44px/)
-    expect(theme).toMatch(/min-height:\s*44px/)
+    const buttons = bodyIn(css, '.mobile-menu__footer .ui-icon-button')
+    expect(buttons).toMatch(/min-width:\s*44px/)
+    expect(buttons).toMatch(/min-height:\s*44px/)
   })
 
   it('o painel sempre fica atrás do rodapé de controles: o rodapé empurra para o fim', () => {
@@ -201,8 +197,8 @@ describe('rodapé do painel', () => {
 })
 
 describe('texto japonês', () => {
-  it('não fixa família: a fonte vem da regra de :lang(ja) do site', () => {
-    expect(baseOf('.mobile-menu__jp')).not.toContain('font-family')
+  it('não está no menu aberto, como no artboard MenuM', () => {
+    expect(css).not.toContain('mobile-menu__jp')
   })
 })
 

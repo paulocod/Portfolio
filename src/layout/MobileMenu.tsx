@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '../i18n/routing'
-import MenuToggle from '../motion/MenuToggle'
 import MotionToggle from '../motion/MotionToggle'
 import ThemeToggle from '../theme/ThemeToggle'
+import IconButton from '../ui/IconButton'
 import { LanguageSwitch } from './LanguageSwitch'
 import {
   focusTargetOnTab,
@@ -24,6 +24,20 @@ interface MobileMenuProps {
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
+
+const MenuIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="square"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+)
 
 export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   const t = useTranslations('Layout')
@@ -93,11 +107,12 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   return (
     <div className="mobile-menu">
       <div ref={opener} className="mobile-menu__opener">
-        <MenuToggle
+        <IconButton
           label={t('MenuOpen')}
-          open={open}
-          controls={MENU_ID}
-          onToggle={() => setOpen(true)}
+          icon={<MenuIcon />}
+          aria-expanded={open}
+          aria-controls={MENU_ID}
+          onClick={() => setOpen(true)}
         />
       </div>
       <div
@@ -170,10 +185,9 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
         </nav>
         <div className="mobile-menu__footer">
           <LanguageSwitch locale={locale} pathname={pathname} />
-          <ThemeToggle />
-          <MotionToggle />
-          <span className="mobile-menu__jp" lang="ja" aria-hidden="true">
-            作品集
+          <span className="mobile-menu__tools">
+            <ThemeToggle />
+            <MotionToggle />
           </span>
         </div>
       </div>

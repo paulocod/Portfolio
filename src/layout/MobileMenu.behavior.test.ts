@@ -7,7 +7,7 @@ const header = readFileSync('src/layout/SiteHeaderView.tsx', 'utf8')
 describe('abrir e fechar', () => {
   it('é um componente de cliente e o botão só abre; o fechar fica no painel', () => {
     expect(source.startsWith("'use client'")).toBe(true)
-    expect(source).toContain('onToggle={() => setOpen(true)}')
+    expect(source).toContain('onClick={() => setOpen(true)}')
     expect(source).toContain('onClick={() => close(true)}')
   })
 

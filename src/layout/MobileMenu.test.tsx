@@ -31,6 +31,12 @@ describe('botão que abre o menu', () => {
     expect(html).toMatch(/<button[^>]*aria-controls="menu-principal"/)
   })
 
+  it('é o IconButton dos componentes base, com o ícone de três linhas', () => {
+    const opener = /<div class="mobile-menu__opener">([\s\S]*?)<\/button>/.exec(html)?.[1] ?? ''
+    expect(opener).toContain('class="ui-icon-button"')
+    expect(opener).toContain('d="M4 7h16M4 12h16M4 17h16"')
+  })
+
   it('o nome segue o idioma', () => {
     expect(render('en', '/en')).toMatch(/<button[^>]*aria-label="Open menu"/)
   })
@@ -119,10 +125,8 @@ describe('rodapé do painel', () => {
     expect(panel.indexOf('data-toggle="theme"')).toBeLessThan(panel.indexOf('data-toggle="motion"'))
   })
 
-  it('o texto japonês e o sol são decorativos, e o japonês declara o idioma', () => {
-    expect(panelOf(html)).toMatch(
-      /<span[^>]*lang="ja"[^>]*aria-hidden="true"[^>]*>作品集<\/span>|<span[^>]*aria-hidden="true"[^>]*lang="ja"[^>]*>作品集<\/span>/,
-    )
+  it('o sol é decorativo e o japonês não aparece, como no artboard MenuM', () => {
+    expect(panelOf(html)).not.toContain('作品集')
     expect(panelOf(html)).toMatch(
       /<svg[^>]*aria-hidden="true"[^>]*class="mobile-menu__sun"|<svg[^>]*class="mobile-menu__sun"[^>]*aria-hidden="true"/,
     )

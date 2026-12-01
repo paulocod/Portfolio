@@ -6,7 +6,7 @@ const LINES: [string, string, string, string][] = [
   ['src/layout/layout.css', '.site-header', 'border-bottom', '--divider'],
   ['src/layout/layout.css', '.site-footer__rule', 'border-block', '--border'],
   ['src/layout/mobile-menu.css', '.mobile-menu__bar', 'border-bottom', '--divider'],
-  ['src/layout/mobile-menu.css', '.mobile-menu__cta', 'border-bottom', '--divider'],
+  ['src/layout/mobile-menu.css', '.mobile-menu__cta', 'border-bottom', '--border'],
   ['src/layout/mobile-menu.css', '.mobile-menu__footer', 'border-top', '--divider'],
   ['src/home/hero.css', '.hero', 'border-bottom', '--divider'],
   ['src/home/home-section.css', '.home-section', 'border-bottom', '--divider'],
