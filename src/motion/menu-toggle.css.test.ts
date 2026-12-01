@@ -28,7 +28,7 @@ describe('botão do menu', () => {
     const body = bodyOf('.menu-toggle')
     expect(body).toContain('background: var(--surface)')
     expect(body).toContain('color: var(--text)')
-    expect(body).toMatch(/border:\s*2px solid var\(--border\)/)
+    expect(body).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
   })
 
   it('o foco visível usa o token --focus com 3 px', () => {

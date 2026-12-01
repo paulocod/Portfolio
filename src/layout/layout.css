@@ -83,7 +83,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  border-bottom: 2px solid var(--border);
+  border-bottom: var(--bw) solid var(--border);
 }
 
 .site-header__top {
@@ -219,7 +219,7 @@ body {
 
 .lang-switch {
   display: inline-flex;
-  border: 2px solid var(--border);
+  border: var(--bw) solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 700;
@@ -247,7 +247,7 @@ body {
 
 .site-footer__rule {
   height: 6px;
-  border-block: 2px solid var(--border);
+  border-block: var(--bw) solid var(--border);
 }
 
 .site-footer__main {

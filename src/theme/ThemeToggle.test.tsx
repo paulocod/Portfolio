@@ -56,7 +56,7 @@ describe('estilo do botão', () => {
 
   it('é quadrado, com borda de 2 px na cor da borda do tema, como o design', () => {
     const base = /\.theme-toggle\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(base).toMatch(/border:\s*2px solid var\(--border\)/)
+    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
     expect(base).not.toContain('border-radius')
     expect(base).toContain('color: var(--text)')
   })

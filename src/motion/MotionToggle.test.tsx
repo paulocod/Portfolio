@@ -92,7 +92,7 @@ describe('estilo', () => {
 
   it('é quadrado, com borda de 2 px, e o ícone tem 16 px', () => {
     const base = bodyOf('.motion-toggle')
-    expect(base).toMatch(/border:\s*2px solid var\(--border\)/)
+    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
     expect(base).not.toContain('border-radius')
     expect(bodyOf('.motion-toggle svg')).toMatch(/width:\s*16px/)
     expect(bodyOf('.motion-toggle svg')).toMatch(/height:\s*16px/)
