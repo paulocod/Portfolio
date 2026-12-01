@@ -114,6 +114,65 @@ A escolhida zera o CLS do `/pt/contato` e deixa o FCP 8% abaixo da linha de base
 - SVGs em uso: `src/app/icon.svg` (ícone da aba) já é mínimo, com um círculo e um retângulo; `grid-home.svg` e `grid-footer.svg` são exportações de editor sem metadados, só linhas e traços. Os 11 arquivos novos com SVG usam desenhos inline pequenos, com `aria-hidden`. Nada para otimizar sem trocar o desenho.
 - A Rubik Glitch da 404 pesa 73 KB (72 992 B) para renderizar só o numeral "404". Não foi alterada aqui.
 
+## Noto Sans JP (#143)
+
+Os rótulos em japonês (`<span lang="ja">`) usam a Noto Sans JP num subset local, carregado por `next/font/local` em `src/app/[locale]/layout.tsx`. O `next/font/google` foi descartado: mediu 189 KB de CSS (66 KB gzip) bloqueando a renderização em todas as páginas.
+
+### O que fica no repositório
+
+- `src/fonts/NotoSansJP-subset.woff2`: o subset, um arquivo variável com o eixo de peso cortado em 400 a 700 (o peso 400 nos eyebrows, o 700 no 作品集 do rodapé e do menu).
+- `src/fonts/noto-sans-jp.txt`: os caracteres do subset, tirados do código.
+- `src/fonts/NotoSansJP-OFL.txt`: a licença da fonte (SIL Open Font License 1.1).
+- `scripts/subset-fonte-jp.mjs`: gera os dois primeiros a partir do código e da fonte original.
+- `src/fonts/notoSansJp.ts`: a busca dos caracteres japoneses (Han, hiragana, katakana e pontuação japonesa) em `src`, fora dos testes, em `.ts`, `.tsx`, `.json`, `.css` e `.mdx`. Inclui as mensagens de `src/messages`.
+
+### Regenerar
+
+Quando um rótulo em japonês muda, o teste `src/fonts/notoSansJp.test.ts` falha. Para atualizar:
+
+1. Baixar a fonte variável original, fora do repositório: `https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf` (versão 2.004, 9,6 MB; sha256 `c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f` em 2026-12-01).
+2. Ter o fontTools com Brotli num ambiente Python separado: `python3 -m venv <pasta>/venv && <pasta>/venv/bin/pip install fonttools brotli` (usado: fonttools 4.69.1, brotli 1.2.1).
+3. Rodar `PATH=<pasta>/venv/bin:$PATH npm run fonte:jp -- --fonte <caminho do .ttf>`.
+4. Rodar `npm test` e commitar o `.woff2` e o `.txt` junto com o rótulo novo.
+
+O script corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e gera o woff2 com `pyftsubset` numa pasta temporária, mantendo na tabela `name` o aviso de licença. Só depois que os dois comandos terminam sem erro ele grava o woff2 e a lista de caracteres em `src/fonts/`; se o fontTools falhar, nenhum dos dois muda. Com `SOURCE_DATE_EPOCH=0` fixo no script, a mesma fonte e o mesmo código dão o mesmo arquivo, byte a byte.
+
+### O que o teste garante
+
+`src/fonts/notoSansJp.test.ts` falha se um caractere japonês do código ou das mensagens `pt` e `en` não estiver no subset, se o subset tiver caractere que o código não usa, ou se o `cmap` do woff2 versionado não for exatamente a lista do `.txt`. O woff2 é lido no próprio teste (`src/fonts/woff2Cmap.ts`), sem fontTools.
+
+### Medido em 2026-12-01
+
+- Subset: 15 caracteres (介作品実己歴紙紹経絡自表連集験), 16 glifos, 5 188 B. Dois arquivos estáticos (400 e 700) dariam 3,7 KB cada, em duas requisições; o variável fica num arquivo só, e toda página usa os dois pesos (eyebrow e rodapé).
+- CSS a mais no build de produção (`next build --webpack`): 291 B, 72 B com gzip, no mesmo arquivo de CSS do layout. São o `@font-face`, a classe com `--font-noto-sans-jp`, o token `--font-jp` e a regra `:root :lang(ja)`. Sem fonte de reserva gerada (`adjustFontFallback: false`): a métrica da Arial não serve para kanji.
+- Sem pré-carregamento: o cabeçalho `Link` de `/pt` continua só com a Space Grotesk. O woff2 é baixado quando um trecho `lang="ja"` aparece, isto é, em toda página (o 作品集 do rodapé).
+- No navegador (Chromium do Playwright, build de produção), em `/pt`, `/pt/sobre`, `/pt/projetos`, `/pt/projetos/plataforma-de-servicos`, `/pt/experiencia`, `/pt/lab`, `/pt/contato`, `/en` e na 404: todo `[lang="ja"]` tem `notoSansJp` como primeira família, `document.fonts` mostra a face `notoSansJp 400 700` carregada, e nenhum elemento fora de `[lang="ja"]` usa a fonte.
+
+`npm run medir:vitals` no build desta issue (commit `d29c3a9`, 5 rodadas, mediana; bruto em `docs/perf/2026-12-01-noto-sans-jp.json`):
+
+| Página                              | Perfil  | FCP    | LCP          | CLS          | INP               |
+| ----------------------------------- | ------- | ------ | ------------ | ------------ | ----------------- |
+| /pt                                 | mobile  | 784 ms | 784 ms (bom) | 0,0000 (bom) | 264 ms (melhorar) |
+| /pt/sobre                           | mobile  | 624 ms | 624 ms (bom) | 0,0015 (bom) | 552 ms (ruim)     |
+| /pt/projetos                        | mobile  | 748 ms | 748 ms (bom) | 0,0000 (bom) | 408 ms (melhorar) |
+| /pt/projetos/plataforma-de-servicos | mobile  | 676 ms | 676 ms (bom) | 0,0000 (bom) | 248 ms (melhorar) |
+| /pt/experiencia                     | mobile  | 596 ms | 596 ms (bom) | 0,0002 (bom) | 168 ms (bom)      |
+| /pt/lab                             | mobile  | 612 ms | 612 ms (bom) | 0,0006 (bom) | 152 ms (bom)      |
+| /pt/contato                         | mobile  | 616 ms | 616 ms (bom) | 0,0000 (bom) | 136 ms (bom)      |
+| /pt/nao-existe                      | mobile  | 600 ms | 600 ms (bom) | 0,0026 (bom) | 152 ms (bom)      |
+| /en                                 | mobile  | 664 ms | 664 ms (bom) | 0,0000 (bom) | 200 ms (bom)      |
+| /pt                                 | desktop | 312 ms | 312 ms (bom) | 0,0004 (bom) | 152 ms (bom)      |
+| /pt/sobre                           | desktop | 236 ms | 236 ms (bom) | 0,0002 (bom) | 48 ms (bom)       |
+| /pt/projetos                        | desktop | 212 ms | 212 ms (bom) | 0,0002 (bom) | 56 ms (bom)       |
+| /pt/projetos/plataforma-de-servicos | desktop | 212 ms | 212 ms (bom) | 0,0002 (bom) | 72 ms (bom)       |
+| /pt/experiencia                     | desktop | 204 ms | 204 ms (bom) | 0,0003 (bom) | 40 ms (bom)       |
+| /pt/lab                             | desktop | 204 ms | 204 ms (bom) | 0,0003 (bom) | 40 ms (bom)       |
+| /pt/contato                         | desktop | 236 ms | 236 ms (bom) | 0,0003 (bom) | 48 ms (bom)       |
+| /pt/nao-existe                      | desktop | 192 ms | 192 ms (bom) | 0,0103 (bom) | 48 ms (bom)       |
+| /en                                 | desktop | 236 ms | 236 ms (bom) | 0,0004 (bom) | 96 ms (bom)       |
+
+Sem linha de base da `dev` medida na mesma hora: esta tabela não prova "sem piora". O INP no mobile de 136 a 552 ms, contra 48 a 112 ms em 2026-11-30, indica máquina carregada durante a medição; FCP e LCP também saíram acima dos de 2026-11-30 em parte das páginas. Para validar: medir a `dev` e esta branch em seguida, na mesma máquina ociosa. O CLS ficou "bom" em todas as páginas. O da 404 no desktop (0,0103, contra 0,0044 em 2026-11-30) vem quase todo de um deslocamento de 0,0100 no `p.notfound__numeral` aos cerca de 440 ms, a troca da Rubik Glitch, e não dos rótulos em japonês.
+
 ## Speed Insights
 
 - O componente `<SpeedInsights />` e o pacote `@vercel/speed-insights` já estão no layout raiz (`src/app/[locale]/layout.tsx`). Fora da Vercel o script `/_vercel/speed-insights/script.js` devolve 404, e isso é esperado.

@@ -146,15 +146,16 @@ describe('fontes do site', () => {
   const block = (name: string) =>
     new RegExp(`const ${name} = \\w+\\(\\{([\\s\\S]*?)\\}\\)`).exec(layout)?.[1] ?? ''
 
-  it('só as três famílias do design, sem a JetBrains Mono do site antigo', () => {
+  it('as três famílias do design pelo Google e a Noto Sans JP local, sem a JetBrains Mono do site antigo', () => {
     expect(layout).toContain("import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'")
+    expect(layout).toContain("import localFont from 'next/font/local'")
     expect(layout).not.toContain('JetBrains')
     expect(layout).not.toContain('jetBrains')
   })
 
   it('o html leva só as variáveis das fontes, sem classe de fonte que carregue outra por padrão', () => {
     expect(layout).toMatch(
-      /className=\{`\$\{spaceGrotesk\.variable\} \$\{spaceMono\.variable\} \$\{inter\.variable\}`\}/,
+      /className=\{`\$\{spaceGrotesk\.variable\} \$\{spaceMono\.variable\} \$\{inter\.variable\} \$\{notoSansJp\.variable\}`\}/,
     )
     expect(layout).not.toContain('.className')
   })
@@ -174,5 +175,6 @@ describe('fontes do site', () => {
     expect(block('spaceGrotesk')).not.toContain('preload')
     expect(block('spaceMono')).toContain('preload: false')
     expect(block('inter')).toContain('preload: false')
+    expect(block('notoSansJp')).toContain('preload: false')
   })
 })
