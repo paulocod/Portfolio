@@ -1,6 +1,5 @@
 import { createTranslator } from 'next-intl'
-import en from '../messages/en.json'
-import pt from '../messages/pt.json'
+import { messages as catalogs } from '../messages'
 import type { Locale } from './routing'
 
 export const TITLE_KEYS = [
@@ -17,8 +16,6 @@ export const TITLE_KEYS = [
 export type TitleKey = (typeof TITLE_KEYS)[number]
 
 export type TitleSpec = { key: Exclude<TitleKey, 'case'> } | { key: 'case'; slug: string }
-
-const catalogs = { pt, en }
 
 export const pageTitle = (locale: Locale, spec: TitleSpec): string => {
   const messages = catalogs[locale]

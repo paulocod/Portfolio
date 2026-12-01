@@ -57,3 +57,14 @@ describe('mensagens por namespace', () => {
     }
   })
 })
+
+describe('carregamento das mensagens', () => {
+  it.each(['src/i18n/request.ts', 'src/i18n/titles.ts'])(
+    '%s lê o objeto juntado, sem importar um JSON de idioma',
+    (path) => {
+      const source = readFileSync(path, 'utf8')
+      expect(source).toMatch(/from '\.\.\/messages'/)
+      expect(source).not.toMatch(/messages\/[^']*\.json/)
+    },
+  )
+})
