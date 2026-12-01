@@ -59,3 +59,12 @@ describe('estilo da página do post', () => {
     expect(css('html[data-motion="reduced"] .post-video__play')).toContain('transition: none')
   })
 })
+
+describe('texto ampliado nos links do post', () => {
+  it('o domínio encolhe e quebra em vez de empurrar a linha para fora', () => {
+    const host = css('.post-links__host')
+    expect(host).not.toContain('white-space: nowrap')
+    expect(host).not.toContain('flex: none')
+    expect(host).toContain('min-width: 0')
+  })
+})

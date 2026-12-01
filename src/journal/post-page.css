@@ -342,11 +342,10 @@
 }
 
 .post-links__host {
-  flex: none;
+  min-width: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  white-space: nowrap;
 }
 
 .post-share {
