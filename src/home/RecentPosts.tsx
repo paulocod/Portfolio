@@ -8,7 +8,6 @@ import { getPosts, type PostSummary } from '../journal/posts'
 import { localizedHref } from '../layout/nav'
 import { buttonClassName } from '../ui/Button'
 import SectionHead from './SectionHead'
-import '../journal/journal.css'
 import './home-posts.css'
 
 const RECENT = 2

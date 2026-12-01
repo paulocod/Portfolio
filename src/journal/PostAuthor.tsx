@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { getAuthor } from './authors'
+import './post-parts.css'
 
 const PostAuthor = ({ id }: { id: string }) => {
   const author = getAuthor(id)
