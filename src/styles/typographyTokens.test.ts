@@ -19,9 +19,9 @@ const SCALE: Style[] = [
   { name: 'display-xl', min: 72, max: 170, leading: '0.86', weight: '700', tracking: '-0.05em' },
   { name: 'display-l', min: 52, max: 150, leading: '0.9', weight: '700', tracking: '-0.04em' },
   { name: 'h1', min: 44, max: 64, leading: '0.95', weight: '700', tracking: '-0.03em' },
-  { name: 'h2', min: 28, max: 48, leading: '1.05', weight: '700', tracking: '-0.02em' },
-  { name: 'h3', min: 20, max: 28, leading: '1.15', weight: '500', tracking: '-0.01em' },
-  { name: 'body-l', min: 17, max: 20, leading: '1.5', weight: '400', tracking: '0' },
+  { name: 'h2', min: 28, max: 44, leading: '1.05', weight: '700', tracking: '-0.02em' },
+  { name: 'h3', min: 20, max: 26, leading: '1.15', weight: '500', tracking: '-0.01em' },
+  { name: 'body-l', min: 17, max: 19, leading: '1.5', weight: '400', tracking: '0' },
   { name: 'body', min: 15, max: 16, leading: '1.55', weight: '400', tracking: '0' },
   { name: 'label', min: 11, max: 12, leading: '1.4', weight: '700', tracking: '0.08em' },
   { name: 'caption', min: 11, max: 11, leading: '1.4', weight: '400', tracking: '0.04em' },
@@ -132,5 +132,24 @@ describe('texto de botão e de campo', () => {
 
   it('--ls-button vale 0,06em', () => {
     expect(base['ls-button']).toBe('0.06em')
+  })
+})
+
+describe('corpo de leitura de artigo', () => {
+  it('--fs-reading vai de 17 a 20 px entre 390 e 1440, em rem', () => {
+    const value = base['fs-reading']
+    expect(value).toMatch(/^clamp\(/)
+    expect(sizeAt(value, MIN_VIEWPORT)).toBe(17)
+    expect(sizeAt(value, MAX_VIEWPORT)).toBe(20)
+    expect(sizeAt(value, 320)).toBe(17)
+    expect(sizeAt(value, 2560)).toBe(20)
+  })
+
+  it('--lh-reading é 1,75', () => {
+    expect(base['lh-reading']).toBe('1.75')
+  })
+
+  it('--measure-reading limita a coluna a 740 px', () => {
+    expect(base['measure-reading']).toBe('740px')
   })
 })
