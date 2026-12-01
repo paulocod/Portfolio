@@ -136,3 +136,14 @@ describe('autor e assuntos', () => {
     expect(subjectLabel('arquitetura', 'en')).toBe('Architecture')
   })
 })
+
+describe('cabeçalho executável', () => {
+  it('recusa cabeçalho ---js sem executar o código, no carregador e na lista do build', async () => {
+    const { publishedJournalSlugs } = await import('../../journal.config.mjs')
+    const scope = globalThis as { __journalJs?: string }
+    delete scope.__journalJs
+    expect(() => createJournal(fixtures('engine-js')).getPosts('pt')).toThrow(/só aceita YAML/)
+    expect(() => publishedJournalSlugs(fixtures('engine-js'))).toThrow(/só aceita YAML/)
+    expect(scope.__journalJs).toBeUndefined()
+  })
+})

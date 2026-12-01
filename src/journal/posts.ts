@@ -19,6 +19,12 @@ export type Neighbors = { newer?: PostSummary; older?: PostSummary }
 
 const WORDS_PER_MINUTE = 200
 
+const refuse = (): never => {
+  throw new Error('Journal: o cabeçalho só aceita YAML (---); ---js não é permitido')
+}
+
+const MATTER_OPTIONS = { engines: { js: refuse, javascript: refuse } }
+
 const FILE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([a-z]{2})\.mdx$/
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -46,7 +52,7 @@ export const createJournal = (dir: string) => {
       const [, slug, locale] = match
       if (!routing.locales.includes(locale as Locale))
         throw new Error(`Journal: ${name}: idioma "${locale}" não existe`)
-      const { data, content } = matter(readFileSync(join(dir, name), 'utf8'))
+      const { data, content } = matter(readFileSync(join(dir, name), 'utf8'), MATTER_OPTIONS)
       return {
         meta: { ...parseFrontmatter(name, data), slug, locale: locale as Locale },
         body: content,
