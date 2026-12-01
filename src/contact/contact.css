@@ -26,14 +26,14 @@
 
 .contact-hero__inner {
   position: relative;
-  padding-top: 32px;
+  padding-top: var(--space-5);
 }
 
 .contact-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-bottom: 28px;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
 }
 
 .contact-hero__eyebrow {
@@ -75,8 +75,9 @@
 
 .contact-hero__channels {
   margin: 0 calc(-1 * var(--page-margin));
-  padding: 8px var(--page-margin) 24px;
+  padding: var(--space-2) var(--page-margin) var(--space-4);
   border-top: 2px solid var(--rule);
+  border-bottom: var(--bw) solid var(--rule);
   background: var(--bg);
 }
 
@@ -134,17 +135,17 @@
 .contact-row__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-block: 6px;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
 }
 
 .contact-row__chip,
 .contact-row__download {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-height: 44px;
-  padding-inline: 12px;
+  padding-inline: var(--space-3);
   border: 2px solid var(--text);
   color: var(--text);
   font-family: var(--font-mono);
@@ -163,7 +164,107 @@
   outline-offset: 3px;
 }
 
+.contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: var(--bw) solid var(--rule);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--accent);
+  color: var(--text);
+}
+
+.contact-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.contact-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.contact-card__tag,
+.contact-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-card__tag {
+  display: none;
+  color: var(--text-2);
+}
+
+.contact-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.contact-card__email {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw);
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease-out;
+}
+
+.contact-card__email:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.contact-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.contact-copy {
+  display: none;
+}
+
+.js .contact-copy {
+  display: block;
+}
+
+.contact-copy__button {
+  width: 100%;
+  min-width: calc(18ch + 18 * var(--ls-button) + 2 * var(--space-4) + 2 * var(--bw));
+}
+
+.contact-card__reply {
+  margin: 0;
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 @media (hover: hover) {
+  .contact-card__email:hover {
+    color: var(--accent-text);
+  }
+
   .contact-row__link:hover .contact-row__value,
   .contact-row__link:hover .contact-row__icon {
     color: var(--accent-text);
@@ -190,12 +291,12 @@
   .contact-hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: 64px;
-    row-gap: 28px;
+    column-gap: var(--space-7);
+    row-gap: var(--space-5);
     align-content: center;
     align-items: center;
     min-height: 826px;
-    padding-block: 80px;
+    padding-block: var(--page-margin);
   }
 
   .contact-hero__title {
@@ -204,7 +305,7 @@
 
   .contact-hero__copy {
     grid-column: 1;
-    gap: 28px;
+    gap: var(--space-5);
     padding-bottom: 0;
   }
 
@@ -227,6 +328,7 @@
     margin: 0;
     padding: 0;
     border-top: 0;
+    border-bottom: 0;
     background: transparent;
   }
 
@@ -267,9 +369,36 @@
   .contact-row__download {
     font-size: 0.75rem;
   }
+
+  .contact-card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-block: 0;
+    padding: var(--space-5);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+
+  .contact-card__title {
+    font-size: 1.75rem;
+  }
+
+  .contact-card__tag {
+    display: inline;
+  }
+
+  .contact-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .contact-copy__button {
+    width: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .contact-card__email,
   .contact-row__value,
   .contact-row__icon,
   .contact-row__chip,

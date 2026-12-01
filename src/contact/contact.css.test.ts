@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { en, pt } from '../messages'
 
 const css = readFileSync('src/contact/contact.css', 'utf8')
 
@@ -97,18 +98,18 @@ describe('título', () => {
 })
 
 describe('layout', () => {
-  it('no desktop o conteúdo ocupa 6 de 11 partes, com 64 px até a coluna vazia', () => {
+  it('no desktop o conteúdo ocupa 6 de 11 partes, com --space-7 até a outra coluna', () => {
     const inner = bodyOf('.contact-hero__inner', DESKTOP)
     expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('grid-column: 1')
     expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('grid-column: 1')
     expect(inner).toContain('grid-template-columns: minmax(0, 6fr) minmax(0, 5fr)')
-    expect(inner).toContain('column-gap: 64px')
+    expect(inner).toContain('column-gap: var(--space-7)')
     expect(inner).toContain('align-items: center')
   })
 
-  it('o gap do texto é 14 px no mobile e 28 px no desktop', () => {
-    expect(bodyOf('.contact-hero__copy')).toContain('gap: 14px')
-    expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('gap: 28px')
+  it('o gap do texto é --space-3 no mobile e --space-5 no desktop', () => {
+    expect(bodyOf('.contact-hero__copy')).toContain('gap: var(--space-3)')
+    expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('gap: var(--space-5)')
   })
 })
 
@@ -205,5 +206,96 @@ describe('movimento e tokens', () => {
 
   it('só usa cores dos tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+  })
+})
+
+describe('ficha de contato', () => {
+  it('é o cartão do desenho: borda de 2 px, fundo de superfície e sombra dura laranja', () => {
+    const card = bodyOf('.contact-card')
+    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(card).toContain('background: var(--surface)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('box-shadow: 10px 10px 0 var(--accent)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('padding: var(--space-5)')
+  })
+
+  it('no desktop ocupa a coluna de 5 partes, ao lado do texto e da lista', () => {
+    const card = bodyOf('.contact-card', DESKTOP)
+    expect(card).toContain('grid-column: 2')
+    expect(card).toContain('grid-row: 1 / span 2')
+  })
+
+  it('o e-mail é display, quebra no meio se não cabe, fica laranja no hover e tem anel de foco', () => {
+    const email = bodyOf('.contact-card__email')
+    expect(email).toContain('font-family: var(--font-display)')
+    expect(email).toContain('overflow-wrap: anywhere')
+    expect(bodyOf('.contact-card__email:focus-visible')).toMatch(
+      /outline:\s*3px solid var\(--focus\)/,
+    )
+    expect(bodyOf('.contact-card__email:hover', '@media (hover: hover)')).toContain(
+      'color: var(--accent-text)',
+    )
+    expect(mediaBody('@media (prefers-reduced-motion: reduce)')).toContain('.contact-card__email')
+  })
+
+  it('o prazo de resposta é texto de apoio', () => {
+    expect(bodyOf('.contact-card__reply')).toContain('color: var(--text-2)')
+  })
+})
+
+describe('botão de copiar', () => {
+  it('sem JavaScript fica fora da tela e da árvore de acessibilidade; com JavaScript aparece', () => {
+    expect(bodyOf('.contact-copy')).toContain('display: none')
+    expect(bodyOf('.js .contact-copy')).toContain('display: block')
+  })
+})
+
+describe('ficha de contato no mobile', () => {
+  it('a faixa de canais fecha com linha de 2 px embaixo, que some no desktop', () => {
+    expect(bodyOf('.contact-hero__channels')).toMatch(
+      /border-bottom:\s*var\(--bw\) solid var\(--rule\)/,
+    )
+    expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('border-bottom: 0')
+  })
+
+  it('o cartão fica a --space-4 da faixa e do fim da seção, com sombra de 6 px', () => {
+    const card = bodyOf('.contact-card')
+    expect(card).toContain('margin-block: var(--space-4)')
+    expect(card).toContain('box-shadow: 6px 6px 0 var(--accent)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('margin-block: 0')
+  })
+
+  it('o botão ocupa a largura toda com o prazo embaixo; no desktop ficam lado a lado', () => {
+    const actions = bodyOf('.contact-card__actions')
+    expect(actions).toContain('flex-direction: column')
+    expect(actions).toContain('align-items: stretch')
+    expect(bodyOf('.contact-copy__button')).toContain('width: 100%')
+    expect(bodyOf('.contact-card__actions', DESKTOP)).toContain('flex-direction: row')
+    expect(bodyOf('.contact-card__actions', DESKTOP)).toContain('align-items: center')
+    expect(bodyOf('.contact-copy__button', DESKTOP)).toContain('width: auto')
+  })
+
+  it('o rótulo "Ficha de contato" só aparece no desktop, como no desenho', () => {
+    expect(bodyOf('.contact-card__tag')).toContain('display: none')
+    expect(bodyOf('.contact-card__tag', DESKTOP)).toContain('display: inline')
+  })
+})
+
+describe('largura do botão de copiar', () => {
+  it('tem largura mínima do rótulo mais longo, para o prazo ao lado não andar quando o rótulo muda', () => {
+    const longest = Math.max(
+      ...[pt, en].flatMap((messages) =>
+        [messages.Contact.Copy, messages.Contact.Copied, messages.Contact.CopyFailed].map(
+          (label) => [...label].length,
+        ),
+      ),
+    )
+    const button = bodyOf('.contact-copy__button')
+    const match =
+      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\) \+ 2 \* var\(--bw\)\)/.exec(
+        button,
+      )
+    expect(match).not.toBeNull()
+    expect(Number(match?.[1])).toBe(longest)
+    expect(Number(match?.[2])).toBe(longest)
   })
 })

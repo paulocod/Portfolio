@@ -20,6 +20,9 @@ export const otherNetworks = [
   { name: 'TabNews', href: contactLinks.tabnews },
 ] as const
 
+export const withData = <T extends { href: string }>(items: readonly T[]): T[] =>
+  items.filter((item) => item.href.trim() !== '')
+
 const isDomain = (hostname: string, domain: string) =>
   hostname === domain || hostname.endsWith(`.${domain}`)
 
