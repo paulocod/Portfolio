@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { en, pt } from '../messages'
 
 const css = readFileSync('src/contact/contact.css', 'utf8')
 
@@ -276,5 +277,25 @@ describe('ficha de contato no mobile', () => {
   it('o rótulo "Ficha de contato" só aparece no desktop, como no desenho', () => {
     expect(bodyOf('.contact-card__tag')).toContain('display: none')
     expect(bodyOf('.contact-card__tag', DESKTOP)).toContain('display: inline')
+  })
+})
+
+describe('largura do botão de copiar', () => {
+  it('tem largura mínima do rótulo mais longo, para o prazo ao lado não andar quando o rótulo muda', () => {
+    const longest = Math.max(
+      ...[pt, en].flatMap((messages) =>
+        [messages.Contact.Copy, messages.Contact.Copied, messages.Contact.CopyFailed].map(
+          (label) => [...label].length,
+        ),
+      ),
+    )
+    const button = bodyOf('.contact-copy__button')
+    const match =
+      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\) \+ 2 \* var\(--bw\)\)/.exec(
+        button,
+      )
+    expect(match).not.toBeNull()
+    expect(Number(match?.[1])).toBe(longest)
+    expect(Number(match?.[2])).toBe(longest)
   })
 })
