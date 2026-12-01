@@ -198,6 +198,7 @@ describe('mensagens', () => {
 
   it('não sobram chaves da página antiga', () => {
     for (const key of [
+      'Email',
       'Lead',
       'ListLabel',
       'Others',

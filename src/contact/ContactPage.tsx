@@ -9,7 +9,7 @@ const ContactPage = () => {
   const layout = useTranslations('Layout')
   const rows = withData(channels)
   const email = rows.find((channel) => channel.key === 'email')
-  const links = rows.filter((channel) => channel.key !== 'email')
+  const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
 
   return (
     <section className="contact-hero" aria-labelledby="contact-title">

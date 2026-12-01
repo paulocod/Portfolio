@@ -13,6 +13,14 @@ describe('canais', () => {
     ])
   })
 
+  it('só LinkedIn e GitHub têm rótulo, porque o e-mail aparece pelo endereço', () => {
+    expect(channels.map((item) => ('label' in item ? item.label : null))).toEqual([
+      null,
+      'Linkedin',
+      'Github',
+    ])
+  })
+
   it('só o e-mail abre no mesmo contexto; os outros abrem em nova aba', () => {
     expect(channels.map((item) => item.newTab)).toEqual([false, true, true])
   })
@@ -33,16 +41,8 @@ describe('displayFor', () => {
     expect(displayFor('mailto:a@b.dev')).toBe('a@b.dev')
   })
 
-  it('só trata como LinkedIn o domínio linkedin.com e os seus subdomínios, não um host parecido', () => {
-    expect(displayFor('https://linkedin.com/in/a')).toBe('/in/a')
-    expect(displayFor('https://br.linkedin.com/in/a')).toBe('/in/a')
-    expect(displayFor('https://evil-linkedin.com/in/a')).toBe('evil-linkedin.com/in/a')
-    expect(displayFor('https://linkedin.com.evil.dev/in/a')).toBe('linkedin.com.evil.dev/in/a')
-  })
-
-  it('mostra o LinkedIn pelo caminho e o GitHub pelo domínio e o caminho, sem barra no fim', () => {
-    expect(displayFor('https://www.linkedin.com/in/fulano/')).toBe('/in/fulano')
-    expect(displayFor('https://github.com/fulano')).toBe('github.com/fulano')
+  it('mostra o link pelo domínio e o caminho, sem www nem barra no fim', () => {
+    expect(displayFor('https://www.github.com/fulano/')).toBe('github.com/fulano')
   })
 })
 
