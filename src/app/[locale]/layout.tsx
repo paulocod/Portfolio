@@ -56,30 +56,8 @@ const notoSansJp = localFont({
 })
 
 export const metadata: Metadata = {
-  description: 'Welcome to my portfolio',
   metadataBase: new URL(siteUrl),
   manifest: '/manifest.json',
-  openGraph: {
-    title: 'Paulo Campos',
-    description: 'Welcome to my portfolio',
-    type: 'website',
-    siteName: 'Paulo Campos Portfolio',
-    url: siteUrl,
-    images: [
-      {
-        url: `${siteUrl}/imgs/grid-home.svg`,
-        width: 1200,
-        height: 630,
-        alt: 'Portfolio Paulo Campos',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Paulo Campos',
-    description: 'Welcome to my portfolio',
-    images: [`${siteUrl}/imgs/grid-home.svg`],
-  },
 }
 
 export default async function RootLayout({

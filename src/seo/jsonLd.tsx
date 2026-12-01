@@ -1,0 +1,82 @@
+import { contactLinks } from '../data/contactLinks'
+import { HREFLANG, localizedUrl } from '../i18n/alternates'
+import type { Locale } from '../i18n/routing'
+import { getAuthor } from '../journal/authors'
+import type { PostSummary } from '../journal/posts'
+import { messages } from '../messages'
+import { siteUrl } from '../utils/siteUrl'
+import { notAfterToday } from './notAfterToday'
+
+type JsonLdData = Record<string, unknown>
+
+const UNSAFE: Record<string, string> = {
+  '<': '\\u003c',
+  '>': '\\u003e',
+  '&': '\\u0026',
+  '\u2028': '\\u2028',
+  '\u2029': '\\u2029',
+}
+
+export const serializeJsonLd = (data: JsonLdData): string =>
+  JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (char) => UNSAFE[char])
+
+const JsonLd = ({ data }: { data: JsonLdData }) => (
+  <script
+    type="application/ld+json"
+    // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD serializado com < > & escapados
+    dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
+  />
+)
+
+export default JsonLd
+
+const CONTEXT = 'https://schema.org'
+
+const person = (locale: Locale, name = messages[locale].Seo.SiteName) => ({
+  '@type': 'Person',
+  name,
+  url: localizedUrl(siteUrl, locale),
+})
+
+export const personJsonLd = (locale: Locale): JsonLdData => ({
+  '@context': CONTEXT,
+  ...person(locale),
+  jobTitle: messages[locale].Seo.Og.Role,
+  description: messages[locale].Seo.Descriptions.home,
+  image: `${siteUrl.replace(/\/+$/, '')}/imgs/profile-pic-lg.jpeg`,
+  sameAs: [contactLinks.linkedin, contactLinks.medium, contactLinks.devto, contactLinks.tabnews],
+})
+
+export const postJsonLd = (
+  locale: Locale,
+  post: PostSummary,
+  today: Date = new Date(),
+): JsonLdData => {
+  const published = notAfterToday(post.date, today)
+  const url = localizedUrl(siteUrl, locale, `/journal/${post.slug}`)
+  const image = `${url}/opengraph-image`
+  const shared = {
+    '@context': CONTEXT,
+    url,
+    description: post.summary,
+    datePublished: published,
+    inLanguage: HREFLANG[locale],
+    author: person(locale, getAuthor(post.author).name),
+  }
+  if (post.type === 'video' && post.video)
+    return {
+      ...shared,
+      '@type': 'VideoObject',
+      name: post.title,
+      uploadDate: published,
+      thumbnailUrl: [image],
+      embedUrl: `https://www.youtube.com/embed/${post.video.id}`,
+    }
+  return {
+    ...shared,
+    '@type': 'BlogPosting',
+    headline: post.title,
+    image,
+    mainEntityOfPage: url,
+  }
+}

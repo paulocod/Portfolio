@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { siteUrl } from '../utils/siteUrl'
 import { buildAlternates } from './alternates'
 import { localizedMetadata } from './localizedMetadata'
-import { routing } from './routing'
 
 const SITE = 'https://exemplo.dev'
 
@@ -15,9 +14,9 @@ describe('buildAlternates', () => {
 
   it('há um hreflang para cada idioma e um x-default no idioma padrão', () => {
     const { languages } = buildAlternates(SITE, 'pt')
-    expect(Object.keys(languages).sort()).toEqual([...routing.locales, 'x-default'].sort())
+    expect(Object.keys(languages).sort()).toEqual(['en', 'pt-BR', 'x-default'])
     expect(languages.en).toBe('https://exemplo.dev/en')
-    expect(languages.pt).toBe('https://exemplo.dev/pt')
+    expect(languages['pt-BR']).toBe('https://exemplo.dev/pt')
     expect(languages['x-default']).toBe('https://exemplo.dev/en')
   })
 

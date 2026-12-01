@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
 import { requireLocale } from '@/i18n/requireLocale'
 import { routing } from '@/i18n/routing'
+import { getAuthor } from '@/journal/authors'
 import PostPage from '@/journal/PostPage'
 import { getNeighbors, getPost, getPostSlugs } from '@/journal/posts'
 
@@ -17,11 +18,15 @@ export const generateMetadata = async ({ params }: { params: Params }): Promise<
   const { locale, slug } = await params
   const post = await getPost(requireLocale(locale), slug)
   if (!post) notFound()
-  const metadata = await localizedMetadata(params, `/journal/${slug}`, {
-    key: 'post',
-    title: post.title,
-  })
-  return { ...metadata, description: post.summary }
+  return localizedMetadata(
+    params,
+    `/journal/${slug}`,
+    { key: 'post', title: post.title },
+    {
+      description: post.summary,
+      article: { publishedTime: post.date, authors: [getAuthor(post.author).name] },
+    },
+  )
 }
 
 export default async function JournalPost({ params }: { params: Params }) {
