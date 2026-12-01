@@ -41,7 +41,7 @@ Ficam como estavam: `--shadow` (`#0C0E10`, alimenta `--shadow-1/2/3` do botão d
 
 Contraste conferido em `colorTokens.test.ts`: `--text` 17,19:1, `--text-2` 7,64:1, `--accent-text` 5,99:1 e `--focus` 6,92:1 sobre `--bg`; sobre `--elevated` o pior caso de texto é `--accent-text` com 4,75:1; `--border` fica em 3,27:1 sobre `--elevated` e `--rule` acima de 3:1 nos três fundos dos dois temas.
 
-Também da #150: botões com sombra dura deslocada de 4px (`docs/componentes-base.md`) e `--fs-display-xl` de 84 a 196 px, os tamanhos do título do hero em HomeM e Home (antes 72 a 170 px, do mapa de tokens).
+Também da #150: botões com sombra dura deslocada de 4px (`docs/componentes-base.md`). O artboard da Home no desktop usa 5px nos botões do hero e 6px no "Escrever" do bloco de contato (4px no header e no HomeM); a issue fixou 4px para todos e `--fs-display-xl` de 84 a 196 px, os tamanhos do título do hero em HomeM e Home (antes 72 a 170 px, do mapa de tokens).
 
 ## Cores
 
