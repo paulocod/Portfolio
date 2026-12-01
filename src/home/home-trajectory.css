@@ -147,6 +147,21 @@
   }
 }
 
+@media (768px <= width < 1024px) {
+  .trajectory__line {
+    display: none;
+  }
+
+  .trajectory__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .trajectory__stop {
+    padding-bottom: 0;
+  }
+}
+
 @media (min-width: 1024px) {
   .trajectory__line {
     top: calc(var(--dot) / 2 - var(--bw) / 2);

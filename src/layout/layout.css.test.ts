@@ -531,6 +531,13 @@ describe('layout: robustez a texto maior e a telas estreitas', () => {
     expect(bodiesOf('.site-footer__link')).toMatch(/overflow-wrap:\s*anywhere/)
   })
 
+  it('o endereço do e-mail quebra de preferência no @ e só usa a quebra em qualquer ponto como reserva', () => {
+    const address = bodiesOf('.site-footer__address')
+    expect(address).toMatch(/min-width:\s*0/)
+    expect(address).not.toMatch(/white-space:\s*nowrap/)
+    expect(address).toMatch(/overflow-wrap:\s*anywhere/)
+  })
+
   it('o link ativo da navegação tem uma marca além da cor', () => {
     expect(bodiesOf('.site-nav__link[aria-current="page"]')).toMatch(/font-weight:\s*700/)
   })

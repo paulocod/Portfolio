@@ -102,13 +102,18 @@ describe('estilo dos posts', () => {
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
 
-  it('uma coluna no celular e duas no desktop, com cartões de borda e sombra dura', () => {
+  it('uma coluna no celular e duas a partir do tablet, com cartões de borda e sombra dura', () => {
     expect(body('.posts__list')).toContain('grid-template-columns: minmax(0, 1fr)')
-    expect(body('.posts__list', '@media (min-width: 1024px)')).toContain(
+    expect(body('.posts__list', '@media (min-width: 768px)')).toContain(
       'grid-template-columns: repeat(2, minmax(0, 1fr))',
     )
     expect(body('.posts__link')).toContain('box-shadow: var(--shadow-2)')
     expect(body('.posts__media')).toContain('aspect-ratio: 16 / 8')
+  })
+
+  it('a imagem pede meia largura a partir do mesmo ponto em que a grade passa a duas colunas', () => {
+    const source = readFileSync('src/home/RecentPosts.tsx', 'utf8')
+    expect(source).toContain('sizes="(min-width: 768px) 50vw, 100vw"')
   })
 
   it('só usa tokens e a escala de espaço', () => {

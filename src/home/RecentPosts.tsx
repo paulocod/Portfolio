@@ -42,7 +42,7 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
                   <PostMedia
                     post={post}
                     className="posts__media"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 768px) 50vw, 100vw"
                   />
                   <div className="posts__body">
                     <PostMeta post={post} minutes className="post-meta" />
