@@ -1,0 +1,70 @@
+{
+  "HeroLead": "Engenheiro de software backend e tech lead.",
+  "HeroSceneLabel": "Cena isométrica: um computador, uma torre e um cassete sobre uma plataforma, com o sol atrás.",
+  "HeroEyebrow": "01 — Home",
+  "HeroBody": "Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.",
+  "HeroCtaProjects": "Ver projetos",
+  "HeroCtaContact": "Falar comigo",
+  "HeroStatus": "Aberto a conversas",
+  "MarqueeWords": ["Backend", "Serviços", "Nuvem", "Dispositivos"],
+  "SpecialtiesTitle": "O que eu faço",
+  "SpecialtiesMeta": "Especialidades · {count}",
+  "Specialties": [
+    {
+      "name": "Backend e APIs",
+      "text": "Serviços com contratos claros e bancos bem modelados.",
+      "tags": ["TypeScript", "Postgres"]
+    },
+    {
+      "name": "Arquitetura distribuída",
+      "text": "Fronteiras entre serviços, eventos e contratos que aguentam crescer.",
+      "tags": ["Eventos", "Contratos"]
+    },
+    {
+      "name": "Nuvem e infraestrutura",
+      "text": "Infra como código, pipelines e observabilidade.",
+      "tags": ["AWS", "Terraform"]
+    },
+    {
+      "name": "IoT e dispositivos",
+      "text": "Do firmware ao backend: identidade, sincronização e atualização.",
+      "tags": ["Edge", "Firmware"]
+    },
+    {
+      "name": "Liderança técnica",
+      "text": "Revisão, planejamento e mentoria para o time entregar bem.",
+      "tags": ["Time", "Processo"]
+    }
+  ],
+  "FeaturedTitleA": "Projetos em",
+  "FeaturedTitleB": "destaque",
+  "FeaturedEyebrow": "03 — Projetos ·",
+  "FeaturedAll": "Ver todos",
+  "FeaturedProjects": [
+    {
+      "code": "[AAAA]",
+      "name": "Plataforma de serviços",
+      "tags": "Backend · Eventos"
+    },
+    {
+      "code": "[AAAA]",
+      "name": "Rede de máquinas",
+      "tags": "IoT · Nuvem"
+    },
+    {
+      "code": "[AAAA]",
+      "name": "Pagamentos e cobrança",
+      "tags": "Backend · Segurança"
+    },
+    {
+      "code": "[AAAA]",
+      "name": "Infra como código",
+      "tags": "AWS · Terraform"
+    }
+  ],
+  "ContactEyebrow": "06 — Contato ·",
+  "ContactTitleA": "Vamos",
+  "ContactTitleB": "conversar?",
+  "ContactCta": "Escrever",
+  "ContactNote": "resposta em até 2 dias úteis"
+}
