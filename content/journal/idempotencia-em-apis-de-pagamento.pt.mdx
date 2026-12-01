@@ -5,10 +5,17 @@ date: "2026-12-10"
 author: paulo
 title: "Idempotência em APIs de pagamento"
 summary: "Como uma chave de idempotência evita cobrança em dobro quando o cliente repete a chamada."
+links:
+  - label: "Requisições idempotentes na Stripe"
+    url: https://docs.stripe.com/api/idempotent_requests
+  - label: "Rascunho do cabeçalho Idempotency-Key"
+    url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
 draft: false
 ---
 
 Texto de exemplo. Este post veio do antigo Lab e segura o lugar até o conteúdo de verdade chegar.
+
+<Figure src="/imgs/journal/idempotencia-fluxo.svg" width={1600} height={800} alt="O cliente manda a chave de idempotência à API, que repassa uma única cobrança" caption="o caminho da chave" />
 
 ## O problema
 
@@ -17,3 +24,8 @@ Um parágrafo curto que diz o que o texto responde e por que vale a leitura.
 ## O que fiz
 
 Outro parágrafo com a decisão, o custo e o que ficou de fora.
+
+```ts
+const chave = pedido.id
+await registrar(chave)
+```

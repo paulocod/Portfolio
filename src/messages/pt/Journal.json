@@ -40,6 +40,25 @@
     "Description": "Artigos e vídeos sobre backend, arquitetura e infra."
   },
   "Post": {
-    "Back": "Voltar ao Journal"
+    "Back": "Voltar ao Journal",
+    "Toc": "Neste texto",
+    "Chapters": "Capítulos",
+    "Links": "Links citados",
+    "Share": "Compartilhar",
+    "CopyLink": "Copiar link",
+    "Copied": "Link copiado",
+    "CopyFailed": "Não deu para copiar",
+    "LinkedIn": "LinkedIn",
+    "LinkedInLabel": "Compartilhar no LinkedIn (abre em nova aba)",
+    "Talk": "Gostou? Vamos conversar",
+    "Contact": "Falar comigo",
+    "Neighbors": "Outros posts",
+    "Previous": "Anterior",
+    "Next": "Próximo",
+    "VideoText": "Texto do vídeo",
+    "Play": "Assistir ao vídeo: {title}",
+    "Player": "Vídeo: {title}",
+    "VideoBadge": "Vídeo do YouTube",
+    "Figure": "Figura {number}"
   }
 }

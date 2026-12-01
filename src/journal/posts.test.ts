@@ -6,6 +6,9 @@ import { createJournal, readingMinutes } from './posts'
 import { parseFrontmatter } from './schema'
 import { SUBJECTS, subjectLabel } from './subjects'
 
+const NumberedFigure = ({ number, caption }: { number: string; caption: string }) =>
+  createElement('figure', null, `${number}:${caption}`)
+
 const fixtures = (name: string) => `src/journal/fixtures/${name}`
 
 describe('carregador do Journal', () => {
@@ -68,6 +71,30 @@ describe('carregador do Journal', () => {
     expect(html).toContain('<strong>negrito</strong>')
   })
 
+  it('getPost extrai os títulos h2 para o índice, com ids estáveis e únicos no HTML', async () => {
+    const post = await journal.getPost('pt', 'primeiro')
+    expect(post?.headings).toEqual([
+      { id: 'o-problema', text: 'O problema' },
+      { id: 'por-que-a-chave-importa', text: 'Por que a chave importa' },
+      { id: 'o-problema-2', text: 'O problema' },
+    ])
+    const html = renderToString(createElement(post?.Body ?? 'div'))
+    expect(html).toContain('<h2 id="o-problema">')
+    expect(html).toContain('<h2 id="por-que-a-chave-importa">')
+    expect(html).toContain('<h2 id="o-problema-2">')
+  })
+
+  it('getPost numera as figuras na ordem do texto', async () => {
+    const post = await journal.getPost('en', 'primeiro')
+    if (!post) throw new Error('post')
+    const html = renderToString(
+      createElement(post.Body, { components: { Figure: NumberedFigure } }),
+    )
+    expect(html).toContain('<figure>1:First figure</figure>')
+    expect(html).toContain('<figure>2:Second figure</figure>')
+    expect(post.headings).toEqual([])
+  })
+
   it('getPost devolve null para slug inexistente ou rascunho', async () => {
     expect(await journal.getPost('pt', 'nao-existe')).toBeNull()
     expect(await journal.getPost('pt', 'rascunho')).toBeNull()
@@ -115,6 +142,33 @@ describe('validação', () => {
     expect(() =>
       parseFrontmatter('x.pt.mdx', { ...base, subject: 'infra', author: 'outro' }),
     ).toThrow(/author/)
+  })
+
+  it('artigo aceita links citados com título e URL https; o vídeo os tira de video.links', () => {
+    const base = {
+      type: 'article',
+      subject: 'infra',
+      author: 'paulo',
+      title: 'T',
+      summary: 'R',
+      date: '2026-02-03',
+    }
+    const links = [{ label: 'RFC', url: 'https://example.com/rfc' }]
+    expect(parseFrontmatter('x.pt.mdx', { ...base, links }).links).toEqual(links)
+    expect(parseFrontmatter('x.pt.mdx', base).links).toEqual([])
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'RFC', url: 'http://x.com' }] }),
+    ).toThrow(/links\[0\]\.url.*https/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, links: 'x' })).toThrow(/links/)
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'R', url: 'https://' }] }),
+    ).toThrow(/x\.pt\.mdx.*links\[0\]\.url/)
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, links: [{ label: 'R', url: 'https ://x.com' }] }),
+    ).toThrow(/links\[0\]\.url/)
+    const video = { ...base, type: 'video', video: { id: 'dQw4w9WgXcQ', links } }
+    expect(parseFrontmatter('x.pt.mdx', video).links).toEqual(links)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...video, links })).toThrow(/video\.links/)
   })
 
   it('vídeo sem id do YouTube não passa', () => {

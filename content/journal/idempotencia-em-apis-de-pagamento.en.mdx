@@ -5,10 +5,17 @@ date: "2026-12-10"
 author: paulo
 title: "Idempotency in payment APIs"
 summary: "How an idempotency key prevents double charges when the client retries the call."
+links:
+  - label: "Idempotent requests at Stripe"
+    url: https://docs.stripe.com/api/idempotent_requests
+  - label: "Idempotency-Key header draft"
+    url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
 draft: false
 ---
 
 Sample text. This post came from the old Lab and holds the place until the real content arrives.
+
+<Figure src="/imgs/journal/idempotencia-fluxo.svg" width={1600} height={800} alt="The client sends the idempotency key to the API, which passes on a single charge" caption="the path of the key" />
 
 ## The problem
 
@@ -17,3 +24,8 @@ A short paragraph that says what the text answers and why it is worth reading.
 ## What I did
 
 Another paragraph with the decision, the cost and what was left out.
+
+```ts
+const key = order.id
+await record(key)
+```
