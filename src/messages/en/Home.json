@@ -27,35 +27,6 @@
       "outline": true
     }
   ],
-  "SpecialtiesTitle": "What I do",
-  "SpecialtiesMeta": "Specialties · {count}",
-  "Specialties": [
-    {
-      "name": "Backend and APIs",
-      "text": "Services with clear contracts and well-modeled databases.",
-      "tags": ["TypeScript", "Postgres"]
-    },
-    {
-      "name": "Distributed architecture",
-      "text": "Boundaries between services, events and contracts built to scale.",
-      "tags": ["Events", "Contracts"]
-    },
-    {
-      "name": "Cloud and infrastructure",
-      "text": "Infrastructure as code, pipelines and observability.",
-      "tags": ["AWS", "Terraform"]
-    },
-    {
-      "name": "IoT and devices",
-      "text": "From firmware to backend: identity, sync and updates.",
-      "tags": ["Edge", "Firmware"]
-    },
-    {
-      "name": "Technical leadership",
-      "text": "Review, planning and mentoring so the team delivers well.",
-      "tags": ["Team", "Process"]
-    }
-  ],
   "ContactEyebrow": "06 — Contact ·",
   "ContactTitleA": "Let’s",
   "ContactTitleB": "talk?",

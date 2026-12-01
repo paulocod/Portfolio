@@ -1,7 +1,8 @@
-import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { contactLinks } from '../data/contactLinks'
 import { localizedHref } from '../layout/nav'
+import ButtonLink from '../ui/ButtonLink'
+import './home-contact.css'
 
 const ContactCta = () => {
   const t = useTranslations('Home')
@@ -23,13 +24,9 @@ const ContactCta = () => {
           </h2>
         </div>
         <div className="contact-cta__action">
-          <Link
-            className="contact-cta__button"
-            href={localizedHref(locale, '/contato')}
-            prefetch={false}
-          >
+          <ButtonLink className="contact-cta__button" href={localizedHref(locale, '/contato')}>
             {t('ContactCta')} <span aria-hidden="true">→</span>
-          </Link>
+          </ButtonLink>
           <p className="contact-cta__note">
             {email} · {t('ContactNote')}
           </p>

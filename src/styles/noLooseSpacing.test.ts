@@ -8,7 +8,6 @@ const LEGACY = [
   'src/case/case.css',
   'src/contact/contact.css',
   'src/experience/experience.css',
-  'src/home/home-sections.css',
   'src/lab/lab.css',
   'src/layout/layout.css',
   'src/notfound/notfound.css',
