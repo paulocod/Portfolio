@@ -32,6 +32,10 @@ const sources = files(ROOT)
 
 const LOOSE = '(?<![\\d.])(?:6|10|12|14|18|20|22)px\\b'
 
+const UTILITY =
+  '(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)'
+const SCALE_STEP = '(?:1\\.5|2\\.5|3|3\\.5|4\\.5|5|5\\.5)'
+
 const PATTERNS: [string, RegExp][] = [
   [
     'CSS',
@@ -43,18 +47,40 @@ const PATTERNS: [string, RegExp][] = [
     'estilo inline',
     new RegExp(`\\b(?:padding|margin|gap|rowGap|columnGap)\\w*\\s*:\\s*['"\`][^'"\`]*${LOOSE}`),
   ],
-  [
-    'Tailwind',
-    new RegExp(
-      `(?<![\\w-])(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-\\[-?${LOOSE}\\]`,
-    ),
-  ],
+  ['Tailwind', new RegExp(`(?<![\\w-])${UTILITY}-\\[-?${LOOSE}\\]`)],
+  ['Tailwind da escala', new RegExp(`(?<![\\w-])-?${UTILITY}-${SCALE_STEP}(?![\\w.])`)],
 ]
 
 const loose = (path: string): boolean => {
   const content = readFileSync(path, 'utf8')
   return PATTERNS.some(([, pattern]) => pattern.test(content))
 }
+
+const caught = (sample: string): string[] =>
+  PATTERNS.filter(([, pattern]) => pattern.test(sample)).map(([label]) => label)
+
+describe('o que conta como espaçamento solto', () => {
+  it.each([
+    ['Tailwind da escala', 'className="p-3"'],
+    ['Tailwind da escala', 'className="px-1.5 py-2.5"'],
+    ['Tailwind da escala', 'className="md:-mt-3.5"'],
+    ['Tailwind da escala', 'className="gap-x-5"'],
+    ['Tailwind da escala', 'className="space-y-5.5"'],
+    ['Tailwind da escala', 'className="mb-4.5"'],
+  ])('%s pega %s', (label, sample) => {
+    expect(caught(sample)).toContain(label)
+  })
+
+  it.each([
+    'className="p-4"',
+    'className="gap-2"',
+    'className="mt-8 -mx-6"',
+    'className="p-0.5 top-3 step-3"',
+    'className="p-30 gap-50"',
+  ])('%s passa', (sample) => {
+    expect(caught(sample)).toEqual([])
+  })
+})
 
 describe('espaçamento vem da escala --space-*', () => {
   it.each(PATTERNS)(
