@@ -26,14 +26,14 @@
 
 .contact-hero__inner {
   position: relative;
-  padding-top: 32px;
+  padding-top: var(--space-5);
 }
 
 .contact-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-bottom: 28px;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
 }
 
 .contact-hero__eyebrow {
@@ -75,7 +75,7 @@
 
 .contact-hero__channels {
   margin: 0 calc(-1 * var(--page-margin));
-  padding: 8px var(--page-margin) 24px;
+  padding: var(--space-2) var(--page-margin) var(--space-4);
   border-top: 2px solid var(--rule);
   background: var(--bg);
 }
@@ -134,17 +134,17 @@
 .contact-row__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-block: 6px;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
 }
 
 .contact-row__chip,
 .contact-row__download {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   min-height: 44px;
-  padding-inline: 12px;
+  padding-inline: var(--space-3);
   border: 2px solid var(--text);
   color: var(--text);
   font-family: var(--font-mono);
@@ -190,12 +190,12 @@
   .contact-hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: 64px;
-    row-gap: 28px;
+    column-gap: var(--space-7);
+    row-gap: var(--space-5);
     align-content: center;
     align-items: center;
     min-height: 826px;
-    padding-block: 80px;
+    padding-block: var(--page-margin);
   }
 
   .contact-hero__title {
@@ -204,7 +204,7 @@
 
   .contact-hero__copy {
     grid-column: 1;
-    gap: 28px;
+    gap: var(--space-5);
     padding-bottom: 0;
   }
 

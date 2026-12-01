@@ -97,18 +97,18 @@ describe('título', () => {
 })
 
 describe('layout', () => {
-  it('no desktop o conteúdo ocupa 6 de 11 partes, com 64 px até a coluna vazia', () => {
+  it('no desktop o conteúdo ocupa 6 de 11 partes, com --space-7 até a outra coluna', () => {
     const inner = bodyOf('.contact-hero__inner', DESKTOP)
     expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('grid-column: 1')
     expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('grid-column: 1')
     expect(inner).toContain('grid-template-columns: minmax(0, 6fr) minmax(0, 5fr)')
-    expect(inner).toContain('column-gap: 64px')
+    expect(inner).toContain('column-gap: var(--space-7)')
     expect(inner).toContain('align-items: center')
   })
 
-  it('o gap do texto é 14 px no mobile e 28 px no desktop', () => {
-    expect(bodyOf('.contact-hero__copy')).toContain('gap: 14px')
-    expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('gap: 28px')
+  it('o gap do texto é --space-3 no mobile e --space-5 no desktop', () => {
+    expect(bodyOf('.contact-hero__copy')).toContain('gap: var(--space-3)')
+    expect(bodyOf('.contact-hero__copy', DESKTOP)).toContain('gap: var(--space-5)')
   })
 })
 

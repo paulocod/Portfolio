@@ -6,7 +6,6 @@ const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
 const LEGACY = [
   'src/case/case.css',
-  'src/contact/contact.css',
   'src/experience/experience.css',
   'src/lab/lab.css',
   'src/layout/layout.css',
