@@ -66,6 +66,10 @@ describe('seção', () => {
     expect(bodyOf('.notfound__wireframe .wireframe')).toContain('width: 100%')
   })
 
+  it('o traço do wireframe engrossa na escala do círculo, como no desenho', () => {
+    expect(bodyOf('.notfound__wireframe .wireframe path')).toContain('stroke-width: 3.5px')
+  })
+
   it('o texto fica acima da órbita', () => {
     expect(bodyOf('.notfound__inner')).toContain('position: relative')
     expect(bodyOf('.notfound__inner')).toContain('z-index: 1')

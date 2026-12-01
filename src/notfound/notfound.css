@@ -41,6 +41,10 @@
   height: 100%;
 }
 
+.notfound__wireframe .wireframe path {
+  stroke-width: 3.5px;
+}
+
 .notfound__inner {
   position: relative;
   z-index: 1;
