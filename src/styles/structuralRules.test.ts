@@ -11,8 +11,6 @@ const LINES: [string, string, string, string][] = [
   ['src/home/hero.css', '.hero', 'border-bottom', '--divider'],
   ['src/home/home-section.css', '.home-section', 'border-bottom', '--divider'],
   ['src/home/home-marquee.css', '.home-marquee', 'border-bottom', '--divider'],
-  ['src/home/home-trajectory.css', '.trajectory__list', 'border-top', '--divider'],
-  ['src/home/home-trajectory.css', '.trajectory__stop', 'border-top', '--divider'],
   ['src/home/home-featured.css', '.featured__list', 'border-bottom', '--divider'],
   ['src/home/home-featured.css', '.featured__row', 'border-top', '--divider'],
   ['src/about/about.css', '.about-hero', 'border-bottom', '--divider'],
