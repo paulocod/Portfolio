@@ -124,3 +124,11 @@ A página segue os artboards `ContatoFinal` e `ContatoM` do design final: sobret
 - "Copiar e-mail" é o único componente de cliente da página (`CopyEmail.tsx`). Sem JavaScript ele não aparece: `.contact-copy` só ganha `display: block` com a classe `js` que o script de boot põe no `html` antes da pintura, então não há salto de layout. O e-mail continua legível e clicável pelo `mailto:`.
 - Depois do clique, o botão mostra "Copiado ✓" por 2 s no estilo fantasma, como no artboard `EstadosPagina`, e um `<output aria-live="polite">` escondido anuncia "E-mail copiado.". Se a Clipboard API falhar ou não existir, o e-mail em destaque fica selecionado, o botão mostra "E-mail selecionado" e a região anuncia que dá para copiar com a seleção. Clique repetido reinicia os 2 s; desmontar limpa o timer (`copyFeedback.ts`).
 - O botão de copiar tem a largura do rótulo mais longo, para a fileira centrada não andar quando o rótulo muda; por isso fica um pouco mais largo que no desenho.
+
+## Sobre (#157)
+
+A página segue os artboards `SobreFinal` e `SobreM`, com a seção "Filosofia de engenharia" entre Stack e "Como penso e trabalho", como nos dois artboards. A foto continua no terceiro plano 2.5D, à direita do texto.
+
+- A stack vem do modelo de conteúdo (`src/content/stack.ts`): 24 itens em 4 categorias e 3 níveis. O nível aparece como ponto (cheio, metade, vazio) em `--accent-text`, para ter contraste nos dois temas, e o nome acessível de cada item diz o nível e o destino.
+- Não existe filtro por stack em /projetos. Até existir, `src/about/stackHref.ts` escolhe o destino: com um estudo de caso só, o caso; com vários projetos do mesmo tema, `/projetos?tema=<tema>`; com temas misturados (hoje AWS e CloudWatch), a lista inteira. Um teste garante que o destino mostra todos os projetos que usam o item. Um filtro `?stack=<id>` em /projetos deixaria o destino exato para todo item.
+- O invariante "o destino cita o item" ainda não vale: a página do caso lista uma stack fixa (`Case.Stack.Items`) e os cartões de /projetos mostram as tags de `Projects.json`. Ele só passa a valer quando a #125 (caso) e a #158 (projetos) lerem a stack de `getProject(...).stack`; o `it.todo` em `src/about/stackHref.test.ts` marca essa condição.
