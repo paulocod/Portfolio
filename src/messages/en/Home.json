@@ -120,5 +120,23 @@
         "tags": ["Backend", "Security"]
       }
     ]
+  },
+  "Posts": {
+    "Title": "Recent posts",
+    "Eyebrow": "05 — Writing and Lab ·",
+    "All": "See all",
+    "Read": "Read",
+    "Empty": "No posts published yet.",
+    "Item": {
+      "title": "[Post title]",
+      "date": "[DD mmm YYYY]"
+    },
+    "Tags": {
+      "arquitetura": "architecture",
+      "infra": "infra",
+      "ia": "ai",
+      "carreira": "career",
+      "dados": "data"
+    }
   }
 }

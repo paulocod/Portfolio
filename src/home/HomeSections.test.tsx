@@ -24,7 +24,7 @@ describe('seções da Home em português', () => {
 
   it('tem quatro blocos depois do hero, sem h1: cada seção é nomeada pelo seu h2', () => {
     expect(html).not.toContain('<h1')
-    expect(html.match(/<h2[\s>]/g)).toHaveLength(4)
+    expect(html.match(/<h2[\s>]/g)).toHaveLength(5)
     for (const id of ['specialties-title', 'featured-title']) {
       expect(html).toMatch(new RegExp(`<section[^>]*aria-labelledby="${id}"`))
       expect(html).toContain(`id="${id}"`)
@@ -88,7 +88,8 @@ describe('seções da Home em inglês', () => {
     expect(text).toContain('What I do')
     expect(text).toContain('Featured projects')
     expect(text).toContain('Let’s talk?')
-    for (const item of anchors(html)) expect(item.href).toMatch(/^\/en\//)
+    for (const item of anchors(html).filter((link) => link.href.startsWith('/')))
+      expect(item.href).toMatch(/^\/en\//)
   })
 
   it('mantém cinco especialidades e quatro projetos', () => {
