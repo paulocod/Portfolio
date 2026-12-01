@@ -51,7 +51,7 @@ const PATTERNS: [string, RegExp][] = [
       `\\b(?:padding|margin|gap|rowGap|columnGap)\\w*\\s*:\\s*(?:['"\`][^'"\`]*${LOOSE}|-?(?:6|10|12|14|18|20|22)(?![\\w.]))`,
     ),
   ],
-  ['Tailwind', new RegExp(`(?<![\\w-])${UTILITY}-\\[-?${LOOSE}\\]`)],
+  ['Tailwind', new RegExp(`(?<![\\w-])-?${UTILITY}-\\[[^\\]\\s'"\`]*?${LOOSE}[^\\]\\s'"\`]*\\]`)],
   ['Tailwind da escala', new RegExp(`(?<![\\w-])-?${UTILITY}-${SCALE_STEP}(?![\\w.])`)],
 ]
 
@@ -71,6 +71,10 @@ describe('o que conta como espaçamento solto', () => {
     ['CSS', 'padding-inline: 1.25rem;'],
     ['estilo inline', "style={{ padding: '0.625rem' }}"],
     ['Tailwind', 'className="p-[0.875rem]"'],
+    ['Tailwind', 'className="p-[calc(100%-10px)]"'],
+    ['Tailwind', 'className="px-[16px_12px]"'],
+    ['Tailwind', 'className="-mt-[10px]"'],
+    ['Tailwind', 'className="md:gap-[var(--x)_1.25rem]"'],
     ['estilo inline', "style={{ paddingTop: '10px' }}"],
     ['estilo inline', 'style={{ padding: 12 }}'],
     ['estilo inline', '{ gap: 10, rowGap: 22 }'],
@@ -94,6 +98,7 @@ describe('o que conta como espaçamento solto', () => {
     'className="p-30 gap-50"',
     'style={{ padding: 16, gap: 8 }}',
     'padding: 1rem 0.5rem; margin: 10.75rem; gap: 2.25rem;',
+    'className="p-[16px] gap-[calc(100%-24px)] top-[10px] w-[10px]"',
     '{ marginTop: 120, gap: 12.5 }',
   ])('%s passa', (sample) => {
     expect(caught(sample)).toEqual([])
