@@ -26,11 +26,10 @@ describe('ThemeToggle renderizado no servidor', () => {
     expect(render('en')).toContain('aria-pressed="true"')
   })
 
-  it('usa o ícone de círculo meio preenchido do desenho, igual nos dois temas', () => {
-    const source = readFileSync(new URL('./ThemeToggle.tsx', import.meta.url), 'utf8')
-    expect(source).toContain("import { ThemeIcon } from '../ui/icons'")
-    expect(source).not.toContain('Moon')
-    expect(source).not.toContain('Sun')
+  it('usa o ícone de círculo meio preenchido do desenho', () => {
+    const html = render('en')
+    expect(html).toContain('<circle cx="12" cy="12" r="8"')
+    expect(html).toContain('d="M12 4a8 8 0 0 1 0 16z"')
   })
 
   it('o ícone é decorativo', () => {
