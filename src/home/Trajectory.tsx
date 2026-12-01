@@ -3,6 +3,7 @@ import { getRoles } from '../content/roles'
 import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
 import SectionHead from './SectionHead'
+import TrajectoryTrack from './TrajectoryTrack'
 import './home-trajectory.css'
 
 const STOPS = 4
@@ -23,7 +24,7 @@ const Trajectory = () => {
           href={localizedHref(locale, '/experiencia')}
           linkLabel={t('Trajectory.All')}
         />
-        <div className="trajectory__track">
+        <TrajectoryTrack>
           <span className="trajectory__line trajectory__rail" aria-hidden="true" />
           <span className="trajectory__line trajectory__fill" aria-hidden="true" />
           <ol className="trajectory__list">
@@ -44,7 +45,7 @@ const Trajectory = () => {
               </li>
             ))}
           </ol>
-        </div>
+        </TrajectoryTrack>
       </div>
     </section>
   )

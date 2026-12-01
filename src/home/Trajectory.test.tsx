@@ -79,6 +79,10 @@ describe('trajetória na Home', () => {
     expect(render('en')).toMatch(/<a [^>]*href="\/en\/experiencia"[^>]*>[\s\S]*?See details/)
   })
 
+  it('a trilha nasce pendente no servidor', () => {
+    expect(html).toMatch(/<div class="trajectory__track" data-state="pending">/)
+  })
+
   it('não guarda mais as paradas nas mensagens', () => {
     expect(JSON.stringify(pt.Home)).not.toContain('Stops')
     expect(JSON.stringify(en.Home)).not.toContain('Stops')
@@ -125,24 +129,55 @@ describe('estilo da trajetória', () => {
     expect(current).toMatch(/box-shadow:\s*0 0 0 4px var\(--bg\),\s*0 0 0 6px var\(--accent\)/)
   })
 
-  it('o preenchimento laranja some em 75% e cresce em 1800 ms a partir do primeiro ponto', () => {
+  it('sem JavaScript a linha já vem cheia, sem animação', () => {
     const fill = body('.trajectory__fill')
     expect(fill).toContain('linear-gradient(180deg, var(--accent) 0%, var(--accent-clear) 75%)')
-    expect(fill).toContain(
+    expect(fill).not.toContain('animation')
+    expect(fill).not.toContain('scale')
+  })
+
+  it('com JavaScript a linha espera vazia até a trilha entrar na tela, com rede de segurança', () => {
+    const waiting = body('.js .trajectory__track[data-state="pending"] .trajectory__fill')
+    expect(waiting).toContain('transform: scaleY(0)')
+    expect(waiting).toContain('animation: trajectory-failsafe 0s 3s forwards')
+    expect(body('.trajectory__track[data-state="armed"] .trajectory__fill')).toContain(
+      'transform: scaleY(0)',
+    )
+    expect(
+      body('.js .trajectory__track[data-state="pending"] .trajectory__fill', DESKTOP),
+    ).toContain('transform: scaleX(0)')
+    expect(body('.trajectory__track[data-state="armed"] .trajectory__fill', DESKTOP)).toContain(
+      'transform: scaleX(0)',
+    )
+  })
+
+  it('ao entrar na tela o laranja some em 75% e cresce em 1800 ms a partir do primeiro ponto', () => {
+    const shown = body('.trajectory__track[data-state="shown"] .trajectory__fill')
+    expect(shown).toContain(
       'animation: trajectory-fill-y 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both',
     )
-    const wide = body('.trajectory__fill', DESKTOP)
-    expect(wide).toContain('linear-gradient(90deg, var(--accent) 0%, var(--accent-clear) 75%)')
-    expect(wide).toContain('animation-name: trajectory-fill-x')
+    expect(body('.trajectory__fill', DESKTOP)).toContain(
+      'linear-gradient(90deg, var(--accent) 0%, var(--accent-clear) 75%)',
+    )
+    expect(body('.trajectory__track[data-state="shown"] .trajectory__fill', DESKTOP)).toContain(
+      'animation-name: trajectory-fill-x',
+    )
     expect(css).toMatch(/@keyframes trajectory-fill-x\s*\{\s*from\s*\{\s*transform:\s*scaleX\(0\)/)
     expect(css).toMatch(/@keyframes trajectory-fill-y\s*\{\s*from\s*\{\s*transform:\s*scaleY\(0\)/)
   })
 
-  it('para com reduzir movimento do sistema e com a pausa do site', () => {
-    expect(body('.trajectory__fill', '@media (prefers-reduced-motion: reduce)')).toContain(
-      'animation: none',
+  it('com reduzir movimento do sistema ou a pausa do site a linha fica cheia e parada', () => {
+    const system = body(
+      '.js .trajectory__track[data-state] .trajectory__fill',
+      '@media (prefers-reduced-motion: reduce)',
     )
-    expect(body('html[data-motion="reduced"] .trajectory__fill')).toContain('animation: none')
+    expect(system).toContain('animation: none')
+    expect(system).toContain('transform: none')
+    const site = body(
+      'html[data-motion="reduced"] .trajectory__track[data-state] .trajectory__fill',
+    )
+    expect(site).toContain('animation: none')
+    expect(site).toContain('transform: none')
   })
 
   it('só usa tokens, com espaço da escala', () => {
