@@ -5,6 +5,7 @@ import { isLocale } from '../i18n/routing'
 import { buttonClassName } from '../ui/Button'
 import Tag from '../ui/Tag'
 import { getResumePath } from '../utils/helpers'
+import RoleDisclosure from './RoleDisclosure'
 import './experience.css'
 
 const keyed = (items: readonly string[]) => {
@@ -36,57 +37,54 @@ export const RoleItem = ({ role }: { role: Role }) => {
               })}
         </span>
       </p>
-      <details className="experience-role__details" open={role.current}>
-        <summary className="experience-role__summary">
-          <h2 className="experience-role__company">{role.company}</h2>
-          <span className="experience-role__title">{role.title}</span>
-          <span className="experience-role__toggle" aria-hidden="true" />
-        </summary>
-        <div
-          className={
-            role.image
-              ? 'experience-role__body experience-role__body--with-image'
-              : 'experience-role__body'
-          }
-        >
-          <div className="experience-role__text">
-            <div className="experience-role__block">
-              <h3 className="experience-role__label">{t('Responsibilities')}</h3>
-              <ul className="experience-role__list">
-                {keyed(role.responsibilities).map((item) => (
-                  <li key={item.key}>{item.text}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="experience-role__block">
-              <h3 className="experience-role__label">{t('Contributions')}</h3>
-              {keyed(role.contributions).map((item) => (
-                <p key={item.key} className="experience-role__paragraph">
-                  {item.text}
-                </p>
-              ))}
-            </div>
-            <ul className="experience-role__stack">
-              {keyed(role.stack.map((item) => item.name)).map((item) => (
-                <li key={item.key}>
-                  <Tag>{item.text}</Tag>
-                </li>
+      <RoleDisclosure
+        id={`experience-role-${role.slug}`}
+        company={role.company}
+        title={role.title}
+        open={Boolean(role.current)}
+        bodyClassName={
+          role.image
+            ? 'experience-role__body experience-role__body--with-image'
+            : 'experience-role__body'
+        }
+      >
+        <div className="experience-role__text">
+          <div className="experience-role__block">
+            <h3 className="experience-role__label">{t('Responsibilities')}</h3>
+            <ul className="experience-role__list">
+              {keyed(role.responsibilities).map((item) => (
+                <li key={item.key}>{item.text}</li>
               ))}
             </ul>
           </div>
-          {role.image ? (
-            <figure className="experience-role__figure">
-              <Image
-                src={role.image.src}
-                width={role.image.width}
-                height={role.image.height}
-                alt={role.image.alt}
-                sizes="(min-width: 1024px) 340px, 100vw"
-              />
-            </figure>
-          ) : null}
+          <div className="experience-role__block">
+            <h3 className="experience-role__label">{t('Contributions')}</h3>
+            {keyed(role.contributions).map((item) => (
+              <p key={item.key} className="experience-role__paragraph">
+                {item.text}
+              </p>
+            ))}
+          </div>
+          <ul className="experience-role__stack">
+            {keyed(role.stack.map((item) => item.name)).map((item) => (
+              <li key={item.key}>
+                <Tag>{item.text}</Tag>
+              </li>
+            ))}
+          </ul>
         </div>
-      </details>
+        {role.image ? (
+          <figure className="experience-role__figure">
+            <Image
+              src={role.image.src}
+              width={role.image.width}
+              height={role.image.height}
+              alt={role.image.alt}
+              sizes="(min-width: 1024px) 340px, 100vw"
+            />
+          </figure>
+        ) : null}
+      </RoleDisclosure>
     </li>
   )
 }
