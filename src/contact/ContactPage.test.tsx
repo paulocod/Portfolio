@@ -157,6 +157,10 @@ describe('componentes', () => {
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 
+  it('a nova aba de cada canal vem do campo newTab de channels.ts', () => {
+    expect(page).toContain('channel.newTab')
+  })
+
   it('a variante do botão em cada estado vem da função pura do controlador', () => {
     expect(client).toContain('variant={feedbackVariant(view.state)}')
   })

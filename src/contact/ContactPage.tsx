@@ -45,11 +45,10 @@ const ContactPage = () => {
               key={channel.key}
               className={`${buttonClassName('secondary')} contact-hero__link`}
               href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(channel.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               {t(channel.label)}
-              <span className="visually-hidden"> {layout('NewTab')}</span>
+              {channel.newTab ? <span className="visually-hidden"> {layout('NewTab')}</span> : null}
             </a>
           ))}
         </div>
