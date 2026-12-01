@@ -2,16 +2,16 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { getFeaturedProjects } from '../content/projects'
+import { getFeaturedProjects, getProjects, type Project } from '../content/projects'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
 import FeaturedProjects from './FeaturedProjects'
 
-const render = (locale: 'en' | 'pt') =>
+const render = (locale: 'en' | 'pt', projects?: readonly Project[]) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <FeaturedProjects />
+      <FeaturedProjects projects={projects} />
     </NextIntlClientProvider>,
   )
 
@@ -94,6 +94,22 @@ describe('projetos em destaque', () => {
 })
 
 describe('fonte dos dados', () => {
+  it('um projeto open source marcado como destaque não vira caso nem link de caso', () => {
+    const open = getProjects('pt').find((project) => project.kind === 'open')
+    if (!open) throw new Error('falta projeto open nos dados')
+    const html = render('pt', [{ ...open, featured: true }, ...featured])
+    const card = /<article class="featured__card"[\s\S]*?<\/article>/.exec(html)?.[0] ?? ''
+    expect(card).toContain(featured[0].title)
+    expect(html).not.toContain(`/pt/projetos/${open.slug}`)
+  })
+
+  it('sem nenhum caso em destaque a seção não monta o cartão nem a lista', () => {
+    const html = render('pt', [])
+    expect(html).not.toContain('featured__card')
+    expect(html).not.toContain('featured__row')
+    expect(html).toContain('href="/pt/projetos"')
+  })
+
   it('as mensagens não copiam mais os itens de projeto', () => {
     for (const messages of [pt, en]) {
       expect(messages.Projects).not.toHaveProperty('Items')
