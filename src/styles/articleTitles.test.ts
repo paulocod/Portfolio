@@ -35,4 +35,35 @@ describe('títulos de artigo e de post', () => {
       .map(({ path, selector }) => `${path} ${selector}`)
     expect(offenders).toEqual([])
   })
+
+  const ANCESTORS: [string, string[]][] = [
+    ['.lab-featured__title', ['.lab-featured', '.lab-featured__main']],
+    ['.lab-article__title', ['.lab-article', '.lab-article__link']],
+  ]
+
+  const targets = (selector: string, element: string): boolean =>
+    selector
+      .split(',')
+      .map((part) => part.trim())
+      .some((part) => part === element || part.startsWith(`${element}:`))
+
+  it.each(ANCESTORS)(
+    '%s não herda maiúsculas dos ancestrais, ou anula com text-transform: none',
+    (title, ancestors) => {
+      for (const ancestor of ancestors)
+        expect(
+          rules.some(({ selector }) => targets(selector, ancestor)),
+          `${ancestor} sem regra`,
+        ).toBe(true)
+      const resets = rules.some(
+        ({ selector, body }) => targets(selector, title) && /text-transform\s*:\s*none/.test(body),
+      )
+      if (resets) return
+      const inherited = rules
+        .filter(({ selector }) => ancestors.some((ancestor) => targets(selector, ancestor)))
+        .filter(({ body }) => /text-transform\s*:\s*(?:uppercase|capitalize)/.test(body))
+        .map(({ path, selector }) => `${path} ${selector}`)
+      expect(inherited).toEqual([])
+    },
+  )
 })
