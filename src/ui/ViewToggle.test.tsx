@@ -1,0 +1,118 @@
+import type { ReactElement } from 'react'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { cssBody } from './cssRules'
+import ViewToggle from './ViewToggle'
+
+const body = cssBody('src/ui/view-toggle.css')
+
+const render = (value: 'grid' | 'list', disabled = false) =>
+  renderToString(
+    <ViewToggle
+      value={value}
+      onChange={() => undefined}
+      label="Vista"
+      gridLabel="Grade"
+      listLabel="Lista"
+      disabled={disabled}
+    />,
+  )
+
+const buttons = (html: string): string[] => html.match(/<button[^>]*>/g) ?? []
+
+describe('ViewToggle renderizado no servidor', () => {
+  it('é um fieldset com o rótulo das props e dois button que não enviam formulário', () => {
+    const html = render('grid')
+    expect(html).toMatch(/^<fieldset aria-label="Vista" class="ui-view-toggle">/)
+    expect(buttons(html)).toHaveLength(2)
+    for (const button of buttons(html)) expect(button).toContain('type="button"')
+  })
+
+  it('cada botão tem o rótulo das props e informa a vista atual em aria-pressed', () => {
+    const [grid, list] = buttons(render('grid'))
+    expect(grid).toContain('aria-label="Grade"')
+    expect(grid).toContain('aria-pressed="true"')
+    expect(list).toContain('aria-label="Lista"')
+    expect(list).toContain('aria-pressed="false"')
+    const [gridOff, listOn] = buttons(render('list'))
+    expect(gridOff).toContain('aria-pressed="false"')
+    expect(listOn).toContain('aria-pressed="true"')
+  })
+
+  it('os ícones são decorativos', () => {
+    expect(render('grid').match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(2)
+  })
+
+  it('desabilitado vale para os dois botões', () => {
+    for (const button of buttons(render('grid', true))) expect(button).toContain('disabled=""')
+  })
+})
+
+describe('troca de vista', () => {
+  it('o clique em cada botão chama onChange com a vista dele', () => {
+    const chosen: string[] = []
+    const group = ViewToggle({
+      value: 'grid',
+      onChange: (view) => chosen.push(view),
+      label: 'Vista',
+      gridLabel: 'Grade',
+      listLabel: 'Lista',
+    }) as ReactElement<{ children: ReactElement<{ onClick: () => void }>[] }>
+    for (const button of group.props.children) button.props.onClick()
+    expect(chosen).toEqual(['grid', 'list'])
+  })
+})
+
+describe('estilo do botão de vista', () => {
+  it('o fieldset do grupo não tem borda nem recuo próprios', () => {
+    const group = body('.ui-view-toggle')
+    expect(group).toContain('border: 0')
+    expect(group).toContain('padding: 0')
+    expect(group).toContain('margin: 0')
+  })
+
+  const BUTTON = '.ui-view-toggle__button'
+
+  it('usa a borda de controle e o texto do tema', () => {
+    expect(body(BUTTON)).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
+    expect(body(BUTTON)).toContain('color: var(--text)')
+  })
+
+  it('a vista atual fica preenchida com o texto do tema', () => {
+    const pressed = body(`${BUTTON}[aria-pressed="true"]`)
+    expect(pressed).toContain('background: var(--text)')
+    expect(pressed).toContain('color: var(--bg)')
+  })
+
+  it('no hover a borda vai para a cor do texto', () => {
+    expect(
+      body(`${BUTTON}:hover:not(:disabled, [aria-pressed="true"])`, '@media (hover: hover)'),
+    ).toContain('border-color: var(--text)')
+  })
+
+  it('pressionado com o ponteiro ganha a superfície', () => {
+    expect(body(`${BUTTON}:active:not(:disabled, [aria-pressed="true"])`)).toContain(
+      'background: var(--surface)',
+    )
+  })
+
+  it('tem foco visível com a cor de foco do token', () => {
+    expect(body(`${BUTTON}:focus-visible`)).toMatch(/outline:\s*3px solid var\(--focus\)/)
+  })
+
+  it('desabilitado tem contorno pontilhado', () => {
+    const disabled = body(`${BUTTON}:disabled`)
+    expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('cursor: not-allowed')
+  })
+
+  it('tem alvo de 44 por 44 px em tela de toque', () => {
+    const coarse = body(BUTTON, '@media (pointer: coarse)')
+    expect(coarse).toMatch(/min-width:\s*44px/)
+    expect(coarse).toMatch(/min-height:\s*44px/)
+  })
+
+  it('sem transição com movimento reduzido', () => {
+    expect(body(BUTTON, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+  })
+})
