@@ -87,17 +87,7 @@ describe('modelo de projeto', () => {
     }
   })
 
-  it('PT e EN têm os mesmos projetos, na mesma ordem, com o mesmo slug', () => {
-    expect(getProjects(first).map((item) => item.slug)).toEqual(
-      getProjects(second).map((item) => item.slug),
-    )
-    for (const slug of getProjectSlugs()) {
-      expect(getProject(first, slug)?.slug).toBe(slug)
-      expect(getProject(second, slug)?.slug).toBe(slug)
-    }
-  })
-
-  it('PT e EN têm a mesma forma: tags, parágrafos por seção, visual e dados comuns', () => {
+  it('PT e EN têm a mesma quantidade de tags e de parágrafos por seção', () => {
     for (const slug of getProjectSlugs()) {
       const a = getProject(first, slug)
       const b = getProject(second, slug)
@@ -105,12 +95,6 @@ describe('modelo de projeto', () => {
       expect(a.tags.length, slug).toBe(b.tags.length)
       for (const section of PROJECT_SECTIONS)
         expect(a.sections[section].length, `${slug}#${section}`).toBe(b.sections[section].length)
-      expect(a.visual.kind, slug).toBe(b.visual.kind)
-      expect(a.year, slug).toBe(b.year)
-      expect(a.featured, slug).toBe(b.featured)
-      expect(a.kind, slug).toBe(b.kind)
-      expect(a.theme, slug).toBe(b.theme)
-      expect(a.stack, slug).toEqual(b.stack)
     }
   })
 

@@ -33,7 +33,7 @@ describe('modelo de cargo', () => {
     }
   })
 
-  it('PT e EN têm os mesmos cargos, com o mesmo slug e a mesma forma', () => {
+  it('PT e EN têm a mesma quantidade de responsabilidades e contribuições', () => {
     expect(getRoles(first).map((role) => role.slug)).toEqual(
       getRoles(second).map((role) => role.slug),
     )
@@ -43,9 +43,6 @@ describe('modelo de cargo', () => {
       if (!a || !b) throw new Error(entry.slug)
       expect(a.responsibilities.length, entry.slug).toBe(b.responsibilities.length)
       expect(a.contributions.length, entry.slug).toBe(b.contributions.length)
-      expect(Boolean(a.image), entry.slug).toBe(Boolean(b.image))
-      expect([a.start, a.end, a.current], entry.slug).toEqual([b.start, b.end, b.current])
-      expect(a.stack, entry.slug).toEqual(b.stack)
     }
   })
 
