@@ -18,8 +18,16 @@ const writeStored = (storage: StorageLike, theme: Theme) => {
   }
 }
 
-export const createThemeStore = (storage: StorageLike, doc: Document) => {
-  let current: Theme = resolveTheme(readStored(storage))
+interface ThemeStoreOptions {
+  prefersLight?: () => boolean
+}
+
+export const createThemeStore = (
+  storage: StorageLike,
+  doc: Document,
+  { prefersLight = () => false }: ThemeStoreOptions = {},
+) => {
+  let current: Theme = resolveTheme(readStored(storage), prefersLight())
   const listeners = new Set<() => void>()
 
   return {

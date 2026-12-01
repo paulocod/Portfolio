@@ -16,6 +16,30 @@ describe('createThemeStore', () => {
     expect(createThemeStore(createFakeStorage(), createFakeDocument()).get()).toBe('dark')
   })
 
+  it('sem valor salvo, começa no claro quando o sistema prefere o claro', () => {
+    const store = createThemeStore(createFakeStorage(), createFakeDocument(), {
+      prefersLight: () => true,
+    })
+    expect(store.get()).toBe('light')
+  })
+
+  it('a escolha salva vence a preferência do sistema', () => {
+    const store = createThemeStore(
+      createFakeStorage({ [THEME_KEY]: 'dark' }),
+      createFakeDocument(),
+      { prefersLight: () => true },
+    )
+    expect(store.get()).toBe('dark')
+  })
+
+  it('partindo do claro do sistema, a primeira troca vai para o escuro e fica salva', () => {
+    const storage = createFakeStorage()
+    const store = createThemeStore(storage, createFakeDocument(), { prefersLight: () => true })
+    store.toggle()
+    expect(store.get()).toBe('dark')
+    expect(storage.getItem(THEME_KEY)).toBe('dark')
+  })
+
   it('alterna, grava e aplica no documento', () => {
     const storage = createFakeStorage()
     const doc = createFakeDocument()
