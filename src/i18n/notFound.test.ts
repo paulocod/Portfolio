@@ -21,7 +21,12 @@ describe('requireLocale', () => {
 
 describe('matcher do proxy', () => {
   const source = readFileSync('src/proxy.ts', 'utf8')
-  const pattern = new RegExp(`^${config.matcher[0]}$`)
+  const [everything, localized] = config.matcher
+  const patterns = [
+    new RegExp(`^${everything}$`),
+    new RegExp(`^${localized.replace('/:path*', '(?:/.*)?')}$`),
+  ]
+  const handled = (pathname: string) => patterns.some((pattern) => pattern.test(pathname))
 
   it.each([
     '/',
@@ -33,8 +38,15 @@ describe('matcher do proxy', () => {
     '/pt/xx/yy',
     '/pt/projetos/inexistente',
   ])('trata %s', (pathname) => {
-    expect(pathname).toMatch(pattern)
+    expect(handled(pathname)).toBe(true)
   })
+
+  it.each(['/pt/xx.php', '/en/a.b/c', '/pt/sobre.', '/pt/projetos/foo.bar', '/en/wp-login.php'])(
+    'trata %s, porque abaixo do prefixo de idioma só existe página ou 404',
+    (pathname) => {
+      expect(handled(pathname)).toBe(true)
+    },
+  )
 
   it.each([
     '/_next/image',
@@ -48,7 +60,7 @@ describe('matcher do proxy', () => {
     '/favicon.ico',
     '/imgs/grid-home.svg',
   ])('deixa %s de fora', (pathname) => {
-    expect(pathname).not.toMatch(pattern)
+    expect(handled(pathname)).toBe(false)
   })
 
   it('o matcher é um literal, porque o Next não aceita valor importado', () => {

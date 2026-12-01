@@ -27,13 +27,15 @@ Toda 404 saía como o "casco de erro" do Next: `<html id="__next_error__">`, sem
 ## Como funciona
 
 - `src/i18n/knownRoutes.ts`: `notFoundTarget(pathname)` devolve `null` se a rota existe, ou o caminho da 404 do idioma.
-- `src/proxy.ts`: o matcher cobre toda rota de página (fora `_next`, `_vercel` e arquivos com ponto). Rota que existe vai para o next-intl; rota que não existe recebe `NextResponse.rewrite(..., { status: 404 })` com `x-robots-tag: noindex`.
+- `src/proxy.ts`: o matcher cobre toda rota de página (fora `_next`, `_vercel` e arquivos com ponto) e tudo sob `/en` e `/pt`. Rota que existe vai para o next-intl; rota que não existe recebe `NextResponse.rewrite(..., { status: 404 })` com `x-robots-tag: noindex`.
 - `src/app/[locale]/nao-encontrada/page.tsx`: fixa o idioma com `setRequestLocale` e mostra `NotFoundPage`. O título vem do `<title>` da própria página, porque a resposta reescrita com status 404 não aplica `generateMetadata`.
 - Não há catch-all nem `not-found.tsx` de rota. `/pt/nao-encontrada` digitado direto também responde 404.
 
 ## Manutenção
 
-A tabela de rotas vem de `navItems` (`src/layout/nav.ts`), de `CASE_SLUGS` e das pastas de `src/app/[locale]`. O teste `knownRoutes.test.ts` falha se uma pasta nova de página não estiver no menu, ou se o catch-all voltar. Ao criar uma rota nova, ela entra em `navItems` (ou em `exists`, em `knownRoutes.ts`).
+A tabela de rotas vem de `navItems` (`src/layout/nav.ts`), de `CASE_SLUGS` e da função `exists` em `knownRoutes.ts`. O teste `knownRoutes.test.ts` percorre todas as pastas de `src/app/[locale]`, inclusive as aninhadas, monta uma URL concreta para cada `page.tsx` (os segmentos dinâmicos recebem o primeiro slug de caso) e exige que o proxy a reconheça. Uma página nova que não esteja na tabela falha o teste. Ao criar uma rota, ela entra em `navItems` ou em `exists`.
+
+O matcher do proxy tem dois itens: toda rota de página sem ponto, fora `_next` e `_vercel`, e tudo sob `/en` e `/pt`, mesmo com ponto, porque abaixo do prefixo de idioma só existe página ou 404 (por exemplo `/pt/xx.php`).
 
 ## Resultado
 
