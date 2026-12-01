@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { activeSection } from './spy'
+import '../motion/side-index.css'
 
 type Item = { id: string; number: string; label: string }
 
