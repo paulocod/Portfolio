@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { cssBody } from '../ui/cssRules'
 
@@ -21,11 +22,14 @@ describe('estilo da página do post', () => {
     expect(side).toMatch(/top: var\(--space-(6|7|8)\)/)
   })
 
-  it('no celular não há índice e a lateral entra no fluxo do texto', () => {
-    expect(css('.post-toc')).toContain('display: none')
+  it('no celular a lateral some e as cópias no fluxo do texto aparecem, sem reordenar por CSS', () => {
+    expect(css('.post-page__side')).toContain('display: none')
+    expect(css('.post-page__side', DESKTOP)).toContain('display: flex')
+    expect(css('.post-page__inline', DESKTOP)).toContain('display: none')
     expect(css('.post-toc', DESKTOP)).toContain('display: flex')
-    expect(css('.post-page__side')).toContain('display: contents')
-    expect(css('.post-chapters')).toMatch(/order: \d/)
+    expect(readFileSync('src/journal/post-page.css', 'utf8')).not.toMatch(
+      /\border:|display: contents/,
+    )
   })
 
   it('a figura reserva a moldura e mostra o texto alternativo por baixo da imagem', () => {

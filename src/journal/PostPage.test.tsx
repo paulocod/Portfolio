@@ -200,6 +200,30 @@ describe('artigo em vídeo', () => {
   })
 })
 
+describe('ordem de leitura', () => {
+  it('no fluxo do texto, o DOM segue a ordem do celular e os ids não se repetem', async () => {
+    const { html } = await render('pt', VIDEO)
+    const main = section(html, 'post-page__main')
+    const marks = [
+      'class="post-video',
+      'class="post-chapters',
+      'Texto do vídeo',
+      'class="post-body',
+      'class="post-links',
+      'class="post-share',
+      'class="post-cta',
+      'class="post-neighbors',
+    ].map((mark) => main.indexOf(mark))
+    expect(marks.every((index) => index >= 0)).toBe(true)
+    expect([...marks].sort((a, b) => a - b)).toEqual(marks)
+    expect(section(main.slice(main.indexOf('class="post-body')), 'post-page__inline')).toContain(
+      'class="post-links',
+    )
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1])
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})
+
 describe('hidratação', () => {
   const client = (name: string) =>
     readFileSync(`src/journal/${name}.tsx`, 'utf8').startsWith("'use client'")

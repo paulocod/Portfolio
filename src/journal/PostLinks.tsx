@@ -3,11 +3,13 @@ import type { CitedLink } from './schema'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
-const PostLinks = ({ links }: { links: readonly CitedLink[] }) => {
+type Props = { links: readonly CitedLink[]; titleId: string }
+
+const PostLinks = ({ links, titleId }: Props) => {
   const t = useTranslations('Journal.Post')
   return (
-    <section className="post-links" aria-labelledby="post-links-title">
-      <h2 id="post-links-title" className="post-links__label">
+    <section className="post-links" aria-labelledby={titleId}>
+      <h2 id={titleId} className="post-links__label">
         {t('Links')}
       </h2>
       <ul className="post-links__list">

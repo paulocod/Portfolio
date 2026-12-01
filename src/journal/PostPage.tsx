@@ -27,6 +27,18 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
   const { Body, video } = post
+  const chapters = video && video.chapters.length > 0 && (
+    <PostChapters
+      id={video.id}
+      title={t('Post.Chapters')}
+      chapters={video.chapters.map((chapter) => ({
+        ...chapter,
+        seconds: toSeconds(chapter.time),
+      }))}
+    />
+  )
+  const links = (titleId: string) =>
+    post.links.length > 0 && <PostLinks links={post.links} titleId={titleId} />
 
   return (
     <article className="post-page" aria-labelledby="post-title">
@@ -81,9 +93,14 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
                 )}
               </PostVideo>
             )}
+            {chapters && <div className="post-page__inline">{chapters}</div>}
             {video && <p className="post-page__label">{t('Post.VideoText')}</p>}
             <div className="post-body">
               <Body components={components} />
+            </div>
+            <div className="post-page__inline">
+              {links('post-links-title-inline')}
+              <PostShare slug={post.slug} />
             </div>
             <div className="post-cta">
               <p className="post-cta__text">{t('Post.Talk')}</p>
@@ -95,17 +112,8 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           </div>
           <aside className="post-page__side">
             {post.headings.length > 0 && <PostToc items={post.headings} title={t('Post.Toc')} />}
-            {video && video.chapters.length > 0 && (
-              <PostChapters
-                id={video.id}
-                title={t('Post.Chapters')}
-                chapters={video.chapters.map((chapter) => ({
-                  ...chapter,
-                  seconds: toSeconds(chapter.time),
-                }))}
-              />
-            )}
-            {post.links.length > 0 && <PostLinks links={post.links} />}
+            {chapters}
+            {links('post-links-title')}
             <PostShare slug={post.slug} />
           </aside>
         </div>

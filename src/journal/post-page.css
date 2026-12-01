@@ -88,40 +88,14 @@
 }
 
 .post-page__main,
+.post-page__inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .post-page__side {
-  display: contents;
-}
-
-.post-video {
-  order: 1;
-}
-
-.post-chapters {
-  order: 2;
-}
-
-.post-page__label {
-  order: 3;
-}
-
-.post-body {
-  order: 4;
-}
-
-.post-links {
-  order: 5;
-}
-
-.post-share {
-  order: 6;
-}
-
-.post-cta {
-  order: 7;
-}
-
-.post-neighbors {
-  order: 8;
+  display: none;
 }
 
 .post-toc {
@@ -534,10 +508,11 @@
   }
 
   .post-page__main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
     min-width: 0;
+  }
+
+  .post-page__inline {
+    display: none;
   }
 
   .post-page__side {
