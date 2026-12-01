@@ -45,11 +45,13 @@ describe('estilo da página do post', () => {
     expect(css('.post-figure__frame')).toContain('position: relative')
     expect(css('.post-figure__img')).toContain('position: absolute')
     expect(css('.post-figure__fallback')).toContain('place-items: center')
+    expect(css('.post-figure__img')).toContain('background: var(--surface)')
   })
 
   it('o player tem proporção 16:9 e o iframe ocupa a moldura', () => {
     expect(css('.post-video')).toContain('aspect-ratio: 16 / 9')
     expect(css('.post-video__frame')).toContain('inset: 0')
+    expect(css('.post-video__badge', DESKTOP)).toMatch(/background: var\(--(bg|surface)\)/)
   })
 
   it('sem movimento no hover com movimento reduzido ou pausado', () => {
