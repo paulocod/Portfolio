@@ -1,18 +1,13 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import en from '../messages/en.json'
 import pt from '../messages/pt.json'
 
-const getLocale = vi.fn<() => Promise<string>>()
-
-vi.mock('next-intl/server', () => ({ getLocale: () => getLocale() }))
 vi.mock('@/notfound/rubik', () => ({ rubikGlitch: { className: 'rubik' } }))
 
-const { generateMetadata } = await import('../app/[locale]/not-found')
+const { generateMetadata } = await import('../app/[locale]/nao-encontrada/page')
 const { default: NotFoundPage } = await import('./NotFoundPage')
-const { routing } = await import('../i18n/routing')
-const { pageTitle } = await import('../i18n/titles')
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -21,30 +16,33 @@ const render = (locale: 'en' | 'pt') =>
     </NextIntlClientProvider>,
   )
 
-describe('título da 404 dentro da página', () => {
-  it('a página leva o próprio título, junto do generateMetadata', () => {
-    expect(render('pt')).toContain('<title>Página não encontrada · Paulo Campos</title>')
-    expect(render('en')).toContain('<title>Page not found · Paulo Campos</title>')
-  })
-})
+const metadata = (locale: string) => generateMetadata({ params: Promise.resolve({ locale }) })
 
 describe('título da 404', () => {
-  beforeEach(() => getLocale.mockReset())
+  it('a página não leva um <title> próprio: o título vem só dos metadados, sem duplicata', () => {
+    expect(render('pt')).not.toContain('<title>')
+    expect(render('en')).not.toContain('<title>')
+  })
 
   it('em português, diz que a página não foi encontrada', async () => {
-    getLocale.mockResolvedValue('pt')
-    expect((await generateMetadata()).title).toBe('Página não encontrada · Paulo Campos')
+    expect((await metadata('pt')).title).toBe('Página não encontrada · Paulo Campos')
   })
 
   it('em inglês, o mesmo em inglês', async () => {
-    getLocale.mockResolvedValue('en')
-    expect((await generateMetadata()).title).toBe('Page not found · Paulo Campos')
+    expect((await metadata('en')).title).toBe('Page not found · Paulo Campos')
   })
 
-  it('com um idioma desconhecido, cai no padrão do site', async () => {
-    getLocale.mockResolvedValue('xx')
-    expect((await generateMetadata()).title).toBe(
-      pageTitle(routing.defaultLocale, { key: 'notFound' }),
-    )
+  it('não é indexada', async () => {
+    expect((await metadata('pt')).robots).toEqual({ index: false, follow: false })
+  })
+
+  it('com um idioma inválido, responde 404 em vez de inventar um título', async () => {
+    let error: { digest?: string } | undefined
+    try {
+      await metadata('xx')
+    } catch (caught) {
+      error = caught as { digest?: string }
+    }
+    expect(error?.digest).toContain('404')
   })
 })
