@@ -31,7 +31,8 @@ const sources = files(ROOT)
   .map((path) => relative('.', path).split(sep).join('/'))
   .filter((path) => SOURCE.test(path) && !TEST.test(path) && path !== TOKENS)
 
-const LOOSE = '(?<![\\d.])(?:6|10|12|14|18|20|22)px\\b'
+const LOOSE =
+  '(?<![\\d.])(?:(?:6|10|12|14|18|20|22)px|(?:0?\\.(?:375|625|75|875)|1\\.(?:125|25|375))rem)\\b'
 
 const UTILITY =
   '(?:p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)'
@@ -65,6 +66,11 @@ const caught = (sample: string): string[] =>
 describe('o que conta como espaçamento solto', () => {
   it.each([
     ['CSS', 'padding: 0 10px;'],
+    ['CSS', 'margin-top: 0.75rem;'],
+    ['CSS', 'gap: .375rem 1.375rem;'],
+    ['CSS', 'padding-inline: 1.25rem;'],
+    ['estilo inline', "style={{ padding: '0.625rem' }}"],
+    ['Tailwind', 'className="p-[0.875rem]"'],
     ['estilo inline', "style={{ paddingTop: '10px' }}"],
     ['estilo inline', 'style={{ padding: 12 }}'],
     ['estilo inline', '{ gap: 10, rowGap: 22 }'],
@@ -87,6 +93,7 @@ describe('o que conta como espaçamento solto', () => {
     'className="p-0.5 top-3 step-3"',
     'className="p-30 gap-50"',
     'style={{ padding: 16, gap: 8 }}',
+    'padding: 1rem 0.5rem; margin: 10.75rem; gap: 2.25rem;',
     '{ marginTop: 120, gap: 12.5 }',
   ])('%s passa', (sample) => {
     expect(caught(sample)).toEqual([])
@@ -104,7 +111,7 @@ describe('espaçamento vem da escala --space-*', () => {
   })
 
   it.each(PATTERNS)(
-    'nenhum arquivo fora da lista de legados usa 6, 10, 12, 14, 18, 20 ou 22 px em padding, margin ou gap (%s)',
+    'nenhum arquivo fora da lista de legados usa 6, 10, 12, 14, 18, 20 ou 22 px, ou o mesmo em rem, em padding, margin ou gap (%s)',
     (_label, pattern) => {
       const offenders = sources
         .filter((path) => !LEGACY.includes(path))
