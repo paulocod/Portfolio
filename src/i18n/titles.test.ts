@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CASE_SLUGS } from '../case/caseData'
-import en from '../messages/en.json'
-import pt from '../messages/pt.json'
+import { en, pt } from '../messages'
 import { localizedMetadata } from './localizedMetadata'
 import { pageTitle, TITLE_KEYS } from './titles'
 

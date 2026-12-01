@@ -1,0 +1,77 @@
+{
+  "Eyebrow": "02 — About ·",
+  "TitleA": "About",
+  "TitleB": "me",
+  "Lead": "I am a software engineer focused on backend and I now lead a team technically. I started [AAAA] in [AREA] and kept ending up with the problems nobody wanted: what breaks, what scales and what needs explaining.",
+  "MilestonesLabel": "Career milestones",
+  "Milestones": [
+    {
+      "value": "[AAAA]",
+      "label": "start"
+    },
+    {
+      "value": "[AAAA]",
+      "label": "first team"
+    },
+    {
+      "value": "[AAAA]",
+      "label": "tech lead"
+    }
+  ],
+  "Philosophy": {
+    "Title": "Engineering philosophy",
+    "Meta": "Four rules · sample text",
+    "Items": [
+      {
+        "title": "Simple first",
+        "text": "The most boring solution that works is usually the right one. Complexity comes in when the data asks for it."
+      },
+      {
+        "title": "Written decisions",
+        "text": "Every weighty choice is recorded with the reason and what was left out."
+      },
+      {
+        "title": "Failure is expected",
+        "text": "I design for what goes wrong: retry, degrade gracefully, tell whoever needs to know."
+      },
+      {
+        "title": "Team before tools",
+        "text": "Code the team does not understand is debt. Review and documentation are part of the delivery."
+      }
+    ]
+  },
+  "Interests": {
+    "Title": "Technical interests",
+    "Meta": "Outside work hours too",
+    "Items": [
+      "Distributed systems",
+      "Events and queues",
+      "Infrastructure as code",
+      "Firmware and IoT",
+      "AI in the workflow",
+      "Self-hosting",
+      "Retro hardware"
+    ]
+  },
+  "Method": {
+    "Title": "How I think and work",
+    "Items": [
+      {
+        "title": "Close the scope",
+        "text": "Questions until the problem is small and clear."
+      },
+      {
+        "title": "Short plan",
+        "text": "Approved before writing code."
+      },
+      {
+        "title": "Test first",
+        "text": "A red test for each acceptance criterion."
+      },
+      {
+        "title": "Outside review",
+        "text": "Whoever wrote it does not review it. Green only with the command output."
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "Eyebrow": "02 — Sobre ·",
+  "TitleA": "Sobre",
+  "TitleB": "mim",
+  "Lead": "Sou engenheiro de software com foco em backend e hoje lidero tecnicamente um time. Comecei [AAAA] em [ÁREA] e fui ficando com os problemas que ninguém queria pegar: o que quebra, o que escala e o que precisa ser explicado.",
+  "MilestonesLabel": "Marcos da carreira",
+  "Milestones": [
+    {
+      "value": "[AAAA]",
+      "label": "começo"
+    },
+    {
+      "value": "[AAAA]",
+      "label": "primeiro time"
+    },
+    {
+      "value": "[AAAA]",
+      "label": "tech lead"
+    }
+  ],
+  "Philosophy": {
+    "Title": "Filosofia de engenharia",
+    "Meta": "Quatro regras · texto de exemplo",
+    "Items": [
+      {
+        "title": "O simples primeiro",
+        "text": "A solução mais chata que resolve costuma ser a certa. Complexidade entra quando o dado pede."
+      },
+      {
+        "title": "Decisão escrita",
+        "text": "Toda escolha de peso fica registrada com o motivo e o que ficou de fora."
+      },
+      {
+        "title": "Falha é esperada",
+        "text": "Desenho para o que dá errado: tentar de novo, degradar com calma, avisar quem precisa."
+      },
+      {
+        "title": "Time antes de ferramenta",
+        "text": "Código que o time não entende é dívida. Revisão e documentação são parte da entrega."
+      }
+    ]
+  },
+  "Interests": {
+    "Title": "Interesses técnicos",
+    "Meta": "Fora do expediente também",
+    "Items": [
+      "Sistemas distribuídos",
+      "Eventos e filas",
+      "Infra como código",
+      "Firmware e IoT",
+      "IA no fluxo de trabalho",
+      "Self-hosting",
+      "Hardware retrô"
+    ]
+  },
+  "Method": {
+    "Title": "Como penso e trabalho",
+    "Items": [
+      {
+        "title": "Fecho o escopo",
+        "text": "Perguntas até o problema ficar pequeno e claro."
+      },
+      {
+        "title": "Plano curto",
+        "text": "Aprovado antes de escrever código."
+      },
+      {
+        "title": "Teste primeiro",
+        "text": "Um teste vermelho para cada critério de aceite."
+      },
+      {
+        "title": "Revisão de fora",
+        "text": "Quem escreveu não revisa. Verde só com a saída do comando."
+      }
+    ]
+  }
+}

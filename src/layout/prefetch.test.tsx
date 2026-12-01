@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import en from '../messages/en.json'
+import { en } from '../messages'
 import { PrimaryNav } from './PrimaryNav'
 import SiteFooter from './SiteFooter'
 
