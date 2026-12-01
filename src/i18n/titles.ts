@@ -7,7 +7,6 @@ export const TITLE_KEYS = [
   'about',
   'projects',
   'experience',
-  'lab',
   'journal',
   'contact',
   'notFound',

@@ -25,8 +25,6 @@ const LINES: [string, string, string, string][] = [
   ['src/case/case.css', '.case-facts', 'border', '--divider'],
   ['src/case/case.css', '.case-section', 'border-top', '--divider'],
   ['src/case/case.css', '.case-pager', 'border-top', '--divider'],
-  ['src/lab/lab.css', '.lab-hero', 'border-bottom', '--divider'],
-  ['src/lab/lab.css', '.lab-section', 'border-bottom', '--divider'],
   ['src/projects/projects.css', '.projects-hero', 'border-bottom', '--divider'],
   ['src/projects/projects.css', '.projects__band', 'border-bottom', '--divider'],
   ['src/experience/experience.css', '.experience-hero', 'border-bottom', '--divider'],

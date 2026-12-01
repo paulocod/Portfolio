@@ -18,7 +18,7 @@ describe('rotas que existem', () => {
     '/en/sobre',
     '/pt/projetos',
     '/pt/experiencia',
-    '/en/lab',
+    '/en/journal',
     '/pt/contato',
     '/pt/contato/',
     `/pt/projetos/${slug}`,
@@ -97,16 +97,15 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     for (const item of navItems) expect(folders, item.href).toContain(item.href.slice(1))
   })
 
-  it('a tabela de rotas não depende do menu: /lab segue existindo fora dele', () => {
-    expect(navItems.map((item) => item.href)).not.toContain('/lab')
-    expect(notFoundTarget('/pt/lab')).toBeNull()
+  it('o Lab saiu da tabela: /lab é redirecionado antes do proxy', () => {
+    expect(notFoundTarget('/pt/lab')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
   })
 
   it('cada rota da tabela tem a pasta em app/[locale], inclusive as que ficam fora do menu', () => {
     const source = readFileSync('src/i18n/knownRoutes.ts', 'utf8')
     const list = /const topLevel = new Set\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? ''
     const entries = [...list.matchAll(/'([^']+)'/g)].map(([, name]) => name)
-    expect(entries).toContain('lab')
+    expect(entries).toContain('journal')
     const folders = readdirSync(root)
     for (const entry of entries) expect(folders, entry).toContain(entry)
   })

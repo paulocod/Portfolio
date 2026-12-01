@@ -6,7 +6,6 @@ import enFooter from './en/Footer.json'
 import enHome from './en/Home.json'
 import enInfoText from './en/InfoText.json'
 import enJournal from './en/Journal.json'
-import enLab from './en/Lab.json'
 import enLayout from './en/Layout.json'
 import enMotion from './en/Motion.json'
 import enNotFound from './en/NotFound.json'
@@ -21,7 +20,6 @@ import ptFooter from './pt/Footer.json'
 import ptHome from './pt/Home.json'
 import ptInfoText from './pt/InfoText.json'
 import ptJournal from './pt/Journal.json'
-import ptLab from './pt/Lab.json'
 import ptLayout from './pt/Layout.json'
 import ptMotion from './pt/Motion.json'
 import ptNotFound from './pt/NotFound.json'
@@ -42,7 +40,6 @@ export const en = {
   Contact: enContact,
   About: enAbout,
   Experience: enExperience,
-  Lab: enLab,
   Journal: enJournal,
   Titles: enTitles,
 }
@@ -62,7 +59,6 @@ export const pt: Messages = {
   Contact: ptContact,
   About: ptAbout,
   Experience: ptExperience,
-  Lab: ptLab,
   Journal: ptJournal,
   Titles: ptTitles,
 }
