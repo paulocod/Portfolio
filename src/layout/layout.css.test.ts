@@ -201,7 +201,14 @@ describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
 const LOOSE_SPACING =
   /(?<![\w-])(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z-]+)?\s*:[^;{}]*(?<![\d.])(?:(?:6|10|12|14|18|20|22)px|(?:0?\.(?:375|625|75|875)|1\.(?:125|25|375))rem)\b/
 
-const SHELL = ['.site-header', '.site-logo', '.site-nav', '.site-cta', '.lang-switch']
+const SHELL = [
+  '.site-header',
+  '.site-logo',
+  '.site-nav',
+  '.site-cta',
+  '.lang-switch',
+  '.site-footer',
+]
 
 describe('espaçamento do cabeçalho, do rodapé e do botão de topo', () => {
   const rules = [...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].filter(([, raw]) =>
@@ -230,41 +237,54 @@ describe('rodapé nas medidas do design', () => {
     expect(baseOf('.site-footer__rule')).toMatch(/height:\s*6px/)
   })
 
-  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1 com 32 px de intervalo e 40 px em cima', () => {
+  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1 com intervalo e topo da escala', () => {
     const body = inMedia(FOOTER_WIDE, '.site-footer__main')
     expect(body).toContain('grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr))')
-    expect(body).toContain('column-gap: 32px')
-    expect(body).toContain('padding-top: 40px')
+    expect(body).toContain('column-gap: var(--space-5)')
+    expect(body).toContain('padding-top: var(--space-6)')
     expect(body).toMatch(/min-height:\s*298px/)
   })
 
-  it('no mobile são duas colunas com 28 px e 16 px de intervalo e a marca ocupa a linha toda', () => {
-    const body = baseOf('.site-footer__main')
-    expect(body).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
-    expect(body).toContain('gap: 28px 16px')
-    expect(baseOf('.site-footer__brand')).toContain('grid-column: 1 / -1')
+  it('no tablet são duas colunas', () => {
+    expect(inMedia(FOOTER_TABLET, '.site-footer__main')).toContain(
+      'grid-template-columns: repeat(2, minmax(0, 1fr))',
+    )
   })
 
-  it('a marca tem 24 px, o texto 14 px com 1,5 de entrelinha e as colunas têm 10 px entre os links', () => {
+  it('no mobile tudo fica empilhado, numa coluna só', () => {
+    const body = baseOf('.site-footer__main')
+    expect(body).toContain('grid-template-columns: minmax(0, 1fr)')
+    expect(body).toContain('gap: var(--space-5)')
+    expect(css).not.toMatch(/grid-column:\s*1 \/ -1/)
+  })
+
+  it('no mobile a tagline, a ficha, o japonês e o sol continuam, só empilhados', () => {
+    for (const selector of ['.site-footer__tagline', '.site-footer__meta', '.site-footer__mark']) {
+      expect(baseOf(selector), selector).not.toContain('display: none')
+      expect(inMedia(FOOTER_TABLET, selector).trim(), selector).toBe('')
+    }
+    expect(baseOf('.site-footer__mark')).toContain('display: flex')
+  })
+
+  it('a marca tem 24 px, o texto 14 px com 1,5 de entrelinha e as colunas têm um passo da escala entre os links', () => {
     expect(baseOf('.site-footer__name')).toContain('font-size: 1.5rem')
     const tagline = baseOf('.site-footer__tagline')
-    expect(tagline).toContain('font-size: 0.875rem')
+    expect(tagline).toContain('font-size: var(--fs-sm)')
     expect(tagline).toContain('line-height: 1.5')
-    expect(baseOf('.site-footer__list')).toMatch(/gap:\s*10px/)
+    expect(baseOf('.site-footer__list')).toContain('gap: var(--space-2)')
   })
 
   it('os títulos e a ficha têm 11 px e os links 13 px, sem altura mínima de 44', () => {
-    expect(baseOf('.site-footer__heading')).toContain('font-size: 0.6875rem')
+    expect(baseOf('.site-footer__heading')).toContain('font-size: var(--fs-caption)')
+    expect(baseOf('.site-footer__meta')).toContain('font-size: var(--fs-caption)')
     const link = baseOf('.site-footer__link')
     expect(link).toContain('font-size: 0.8125rem')
     expect(link).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('no mobile só ficam a marca, as colunas e a faixa final: tagline, ficha e marca japonesa somem', () => {
-    for (const selector of ['.site-footer__tagline', '.site-footer__meta', '.site-footer__mark']) {
-      expect(baseOf(selector), selector).toContain('display: none')
-      expect(inMedia(FOOTER_TABLET, selector), selector).toMatch(/display:\s*(block|flex)/)
-    }
+  it('o japonês não fixa família: a fonte vem da regra de :lang(ja) do site', () => {
+    expect(baseOf('.site-footer__jp')).not.toContain('font-family')
+    expect(baseOf('.site-footer__jp')).toContain('writing-mode: vertical-rl')
   })
 
   it('a faixa final vai de uma borda a outra e o conteúdo fica no contêiner', () => {
