@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { getResumePath } from '../utils/helpers'
-import { channels, displayFor, otherNetworks } from './channels'
+import { channels, displayFor, otherNetworks, withData } from './channels'
 import './contact.css'
 
 const ArrowUpRight = () => (
@@ -22,6 +22,9 @@ const ContactPage = () => {
   const t = useTranslations('Contact')
   const layout = useTranslations('Layout')
   const newTab = <span className="visually-hidden"> {layout('NewTab')}</span>
+  const rows = withData(channels)
+  const networks = withData(otherNetworks)
+  const email = rows.find((channel) => channel.key === 'email')
 
   return (
     <section className="contact-hero" aria-labelledby="contact-title">
@@ -41,7 +44,7 @@ const ContactPage = () => {
         </div>
         <div className="contact-hero__channels">
           <ul className="contact-list" aria-label={t('ListLabel')}>
-            {channels.map((channel) => (
+            {rows.map((channel) => (
               <li key={channel.key} className="contact-row">
                 <a
                   className="contact-row__link"
@@ -55,23 +58,25 @@ const ContactPage = () => {
                 </a>
               </li>
             ))}
-            <li className="contact-row contact-row--multi">
-              <span className="contact-row__label">{t('Others')}</span>
-              <span className="contact-row__chips">
-                {otherNetworks.map((network) => (
-                  <a
-                    key={network.name}
-                    className="contact-row__chip"
-                    href={network.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {network.name} <span aria-hidden="true">↗</span>
-                    {newTab}
-                  </a>
-                ))}
-              </span>
-            </li>
+            {networks.length > 0 ? (
+              <li className="contact-row contact-row--multi">
+                <span className="contact-row__label">{t('Others')}</span>
+                <span className="contact-row__chips">
+                  {networks.map((network) => (
+                    <a
+                      key={network.name}
+                      className="contact-row__chip"
+                      href={network.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {network.name} <span aria-hidden="true">↗</span>
+                      {newTab}
+                    </a>
+                  ))}
+                </span>
+              </li>
+            ) : null}
             <li className="contact-row contact-row--multi">
               <span className="contact-row__label">{t('Resume')}</span>
               <span className="contact-row__chips">
@@ -92,6 +97,25 @@ const ContactPage = () => {
               </span>
             </li>
           </ul>
+        </div>
+        <div className="contact-card">
+          <div className="contact-card__head">
+            <h2 id="contact-card-title" className="contact-card__title">
+              {t('CardTitle')}
+            </h2>
+            <span className="contact-card__tag">{t('CardTag')}</span>
+          </div>
+          {email ? (
+            <p className="contact-card__field">
+              <span className="contact-card__label">{t('Email')}</span>
+              <a className="contact-card__email" href={email.href}>
+                <span id="contact-card-email">{displayFor(email.href)}</span>
+              </a>
+            </p>
+          ) : null}
+          <div className="contact-card__actions">
+            <p className="contact-card__reply">{t('Reply')}</p>
+          </div>
         </div>
       </div>
     </section>

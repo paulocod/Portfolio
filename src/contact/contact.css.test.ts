@@ -207,3 +207,36 @@ describe('movimento e tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
   })
 })
+
+describe('ficha de contato', () => {
+  it('é o cartão do desenho: borda de 2 px, fundo de superfície e sombra dura laranja', () => {
+    const card = bodyOf('.contact-card')
+    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(card).toContain('background: var(--surface)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('box-shadow: 10px 10px 0 var(--accent)')
+    expect(bodyOf('.contact-card', DESKTOP)).toContain('padding: var(--space-5)')
+  })
+
+  it('no desktop ocupa a coluna de 5 partes, ao lado do texto e da lista', () => {
+    const card = bodyOf('.contact-card', DESKTOP)
+    expect(card).toContain('grid-column: 2')
+    expect(card).toContain('grid-row: 1 / span 2')
+  })
+
+  it('o e-mail é display, quebra no meio se não cabe, fica laranja no hover e tem anel de foco', () => {
+    const email = bodyOf('.contact-card__email')
+    expect(email).toContain('font-family: var(--font-display)')
+    expect(email).toContain('overflow-wrap: anywhere')
+    expect(bodyOf('.contact-card__email:focus-visible')).toMatch(
+      /outline:\s*3px solid var\(--focus\)/,
+    )
+    expect(bodyOf('.contact-card__email:hover', '@media (hover: hover)')).toContain(
+      'color: var(--accent-text)',
+    )
+    expect(mediaBody('@media (prefers-reduced-motion: reduce)')).toContain('.contact-card__email')
+  })
+
+  it('o prazo de resposta é texto de apoio', () => {
+    expect(bodyOf('.contact-card__reply')).toContain('color: var(--text-2)')
+  })
+})

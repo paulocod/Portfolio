@@ -136,6 +136,38 @@ describe('página de contato em português', () => {
   })
 })
 
+describe('ficha de contato', () => {
+  const html = render('pt')
+  const card = /<div class="contact-card"[\s\S]*$/.exec(html)?.[0] ?? ''
+
+  it('vem depois da lista de canais, com título e rótulo do desenho', () => {
+    expect(html.indexOf('contact-hero__channels')).toBeLessThan(html.indexOf('contact-card'))
+    expect(card).toMatch(
+      /<h2 id="contact-card-title" class="contact-card__title">Escreva aqui<\/h2>/,
+    )
+    expect(card).toContain('<span class="contact-card__tag">Ficha de contato</span>')
+  })
+
+  it('mostra o e-mail em destaque como link mailto, legível sem JavaScript', () => {
+    const email = anchors(card).find((item) => item.attributes.includes('contact-card__email'))
+    expect(email?.href).toBe('mailto:paulo.campos.dev@gmail.com')
+    expect(email?.text).toBe('paulo.campos.dev@gmail.com')
+    expect(email?.attributes).not.toContain('target=')
+    expect(card).toMatch(/<span id="contact-card-email">paulo\.campos\.dev@gmail\.com<\/span>/)
+  })
+
+  it('diz em quanto tempo responde', () => {
+    expect(visibleText(card)).toContain('Resposta em até 2 dias úteis.')
+  })
+
+  it('em inglês traduz título, rótulo e prazo', () => {
+    const text = visibleText(render('en'))
+    expect(text).toContain('Write here')
+    expect(text).toContain('Contact card')
+    expect(text).toContain('Reply within 2 business days.')
+  })
+})
+
 describe('página de contato em inglês', () => {
   const html = render('en')
 
