@@ -5,6 +5,7 @@ import { getAuthor } from '../journal/authors'
 import type { PostSummary } from '../journal/posts'
 import { messages } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
+import { notAfterToday } from './notAfterToday'
 
 type JsonLdData = Record<string, unknown>
 
@@ -46,14 +47,19 @@ export const personJsonLd = (locale: Locale): JsonLdData => ({
   sameAs: [contactLinks.linkedin, contactLinks.medium, contactLinks.devto, contactLinks.tabnews],
 })
 
-export const postJsonLd = (locale: Locale, post: PostSummary): JsonLdData => {
+export const postJsonLd = (
+  locale: Locale,
+  post: PostSummary,
+  today: Date = new Date(),
+): JsonLdData => {
+  const published = notAfterToday(post.date, today)
   const url = localizedUrl(siteUrl, locale, `/journal/${post.slug}`)
   const image = `${url}/opengraph-image`
   const shared = {
     '@context': CONTEXT,
     url,
     description: post.summary,
-    datePublished: post.date,
+    datePublished: published,
     inLanguage: HREFLANG[locale],
     author: person(locale, getAuthor(post.author).name),
   }
@@ -62,7 +68,7 @@ export const postJsonLd = (locale: Locale, post: PostSummary): JsonLdData => {
       ...shared,
       '@type': 'VideoObject',
       name: post.title,
-      uploadDate: post.date,
+      uploadDate: published,
       thumbnailUrl: [image],
       embedUrl: `https://www.youtube.com/embed/${post.video.id}`,
     }

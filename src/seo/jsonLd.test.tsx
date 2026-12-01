@@ -7,6 +7,7 @@ import { getNeighbors, getPost, getPosts } from '../journal/posts'
 import { en, pt } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
 import JsonLd, { personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
+import { notAfterToday } from './notAfterToday'
 
 const base = siteUrl.replace(/\/+$/, '')
 const ATTACK = '</script><script>alert(1)</script><!-- \u2028 & >'
@@ -57,7 +58,7 @@ describe('dados estruturados do post', () => {
         '@context': 'https://schema.org',
         url,
         description: post.summary,
-        datePublished: post.date,
+        datePublished: notAfterToday(post.date),
         inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
         author: { '@type': 'Person', name: 'Paulo Campos', url: `${base}/${locale}` },
       }
@@ -74,7 +75,7 @@ describe('dados estruturados do post', () => {
           ...shared,
           '@type': 'VideoObject',
           name: post.title,
-          uploadDate: post.date,
+          uploadDate: notAfterToday(post.date),
           thumbnailUrl: [`${url}/opengraph-image`],
           embedUrl: `https://www.youtube.com/embed/${post.video?.id}`,
         })

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { buildAlternates } from '../i18n/alternates'
 import { routing } from '../i18n/routing'
 import type { PostSummary } from '../journal/posts'
+import { notAfterToday } from './notAfterToday'
 
 const PAGES = ['', '/sobre', '/projetos', '/experiencia', '/contato', '/journal']
 
@@ -15,8 +16,11 @@ export const buildSitemap = (
   siteUrl: string,
   caseSlugs: readonly string[],
   posts: readonly PostSummary[],
+  today: Date = new Date(),
 ): MetadataRoute.Sitemap => [
   ...PAGES.flatMap((path) => entriesFor(siteUrl, path)),
   ...caseSlugs.flatMap((slug) => entriesFor(siteUrl, `/projetos/${slug}`)),
-  ...posts.flatMap((post) => entriesFor(siteUrl, `/journal/${post.slug}`, post.date)),
+  ...posts.flatMap((post) =>
+    entriesFor(siteUrl, `/journal/${post.slug}`, notAfterToday(post.date, today)),
+  ),
 ]

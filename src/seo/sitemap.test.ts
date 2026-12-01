@@ -4,6 +4,7 @@ import sitemap from '../app/sitemap'
 import { getCaseSlugs } from '../content/projects'
 import { createJournal } from '../journal/posts'
 import { siteUrl } from '../utils/siteUrl'
+import { notAfterToday } from './notAfterToday'
 import { buildSitemap } from './sitemap'
 
 const SITE = 'https://exemplo.dev'
@@ -36,10 +37,10 @@ describe('buildSitemap', () => {
     })
   })
 
-  it('o post leva a data dele como última modificação', () => {
+  it('o post leva a data dele como última modificação, limitada a hoje', () => {
     const post = fixture.getPosts('pt').find((item) => item.slug === 'primeiro')
     const entry = entries.find((item) => item.url === `${SITE}/pt/journal/primeiro`)
-    expect(entry?.lastModified).toBe(post?.date)
+    expect(entry?.lastModified).toBe(notAfterToday(post?.date ?? ''))
   })
 })
 
