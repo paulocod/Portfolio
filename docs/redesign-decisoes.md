@@ -141,3 +141,8 @@ A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `Proje
 - Destaque da grade: o primeiro estudo de caso marcado com `featured` no filtro atual; sem nenhum marcado, o primeiro caso do filtro. Os demais viram cartões em 2 colunas.
 - A figura do destaque tem 380 px de altura mínima reservada, o texto alternativo e a legenda vêm de `visual`, e o wireframe animado fica no quadrado de 44 px do canto superior direito.
 - Abaixo de 768 px a vista é sempre lista e o botão de vista some: com `?vista=grade` a página entrega a grade e a lista compacta, e o CSS mostra só a lista no celular. O contador "N projetos" só aparece no celular, como no desenho.
+
+## Journal (#127)
+
+- Sem esqueleto de carregamento na listagem. O artboard `EstadosPagina` mostra um esqueleto para a lista de posts, mas `/journal` é dinâmica por causa da busca e dos filtros na URL; com `loading.tsx` o Next manda a lista escondida (`<div hidden>`) atrás do esqueleto e só a mostra depois do script, o que quebra o uso sem JavaScript. Como em Projetos, a lista vem pronta no HTML. Um teste barra `loading.tsx` em `src/app/[locale]/journal` e em `journal/[slug]`.
+- `JOURNAL_SLUGS` é calculada pelo `next.config.mjs` (`journal.config.mjs`) quando o servidor sobe, e o proxy usa essa lista para saber quais posts existem. Post novo, ou rascunho publicado, exige reiniciar o `next dev`; no deploy o build recalcula sozinho.

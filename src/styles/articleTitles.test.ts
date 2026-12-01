@@ -8,7 +8,7 @@ const files = (dir: string): string[] =>
     return statSync(path).isDirectory() ? files(path) : [path]
   })
 
-const ARTICLE_TITLE = /\.(?:[\w-]*(?:article|post)[\w-]*|lab-featured)__title\b/
+const ARTICLE_TITLE = /\.(?:[\w-]*(?:article|post)[\w-]*)__title\b/
 
 const rules = files('src')
   .filter((path) => path.endsWith('.css'))
@@ -25,7 +25,7 @@ const titleRules = rules.filter(({ selector }) => ARTICLE_TITLE.test(selector))
 describe('títulos de artigo e de post', () => {
   it('existem regras de título de artigo para conferir', () => {
     expect(titleRules.map(({ selector }) => selector)).toEqual(
-      expect.arrayContaining(['.lab-featured__title', '.lab-article__title']),
+      expect.arrayContaining(['.post-feature__title', '.post-card__title', '.post-row__title']),
     )
   })
 
@@ -37,8 +37,9 @@ describe('títulos de artigo e de post', () => {
   })
 
   const ANCESTORS: [string, string[]][] = [
-    ['.lab-featured__title', ['.lab-featured', '.lab-featured__main']],
-    ['.lab-article__title', ['.lab-article', '.lab-article__link']],
+    ['.post-feature__title', ['.post-feature__link', '.post-feature__body']],
+    ['.post-card__title', ['.post-card__link', '.post-card__body']],
+    ['.post-row__title', ['.post-row__link', '.post-row__body']],
   ]
 
   const targets = (selector: string, element: string): boolean =>

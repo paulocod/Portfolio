@@ -1,0 +1,149 @@
+import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { getAuthor } from './authors'
+import { createJournal, readingMinutes } from './posts'
+import { parseFrontmatter } from './schema'
+import { SUBJECTS, subjectLabel } from './subjects'
+
+const fixtures = (name: string) => `src/journal/fixtures/${name}`
+
+describe('carregador do Journal', () => {
+  const journal = createJournal(fixtures('ok'))
+
+  it('lista os posts publicados do idioma, do mais novo para o mais velho, sem rascunho', () => {
+    expect(journal.getPosts('pt').map((post) => post.slug)).toEqual(['primeiro', 'video'])
+    expect(journal.getPosts('en').map((post) => post.title)).toEqual(['First post', 'A video'])
+  })
+
+  it('getPostSlugs devolve só os slugs publicados', () => {
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+  })
+
+  it('lê o cabeçalho de artigo com assunto, data ISO, autor, resumo e figura opcional', () => {
+    const [first] = journal.getPosts('pt')
+    expect(first).toMatchObject({
+      slug: 'primeiro',
+      locale: 'pt',
+      type: 'article',
+      subject: 'arquitetura',
+      date: '2026-12-10',
+      author: 'paulo',
+      title: 'Primeiro post',
+      summary: 'Resumo do primeiro.',
+      cover: {
+        src: '/imgs/journal/capa.svg',
+        width: 1600,
+        height: 800,
+        alt: 'Diagrama do primeiro',
+      },
+    })
+    expect(journal.getPosts('en')[0].cover).toBeUndefined()
+  })
+
+  it('no vídeo, lê o id do YouTube, os capítulos e os links, e aceita data sem aspas', () => {
+    const video = journal.getPosts('pt')[1]
+    expect(video.type).toBe('video')
+    expect(video.date).toBe('2026-11-03')
+    expect(video.video).toEqual({
+      id: 'dQw4w9WgXcQ',
+      chapters: [
+        { time: '00:00', title: 'Abertura' },
+        { time: '02:15', title: 'Demonstração' },
+      ],
+      links: [{ label: 'Repositório', url: 'https://github.com/exemplo/repo' }],
+    })
+  })
+
+  it('calcula o tempo de leitura do texto, com mínimo de um minuto', () => {
+    expect(readingMinutes('palavra '.repeat(10))).toBe(1)
+    expect(readingMinutes('palavra '.repeat(401))).toBe(3)
+    expect(journal.getPosts('pt')[0].readingMinutes).toBe(1)
+  })
+
+  it('getPost compila o MDX e devolve o corpo renderizável', async () => {
+    const post = await journal.getPost('pt', 'primeiro')
+    expect(post?.title).toBe('Primeiro post')
+    const html = renderToString(createElement(post?.Body ?? 'div'))
+    expect(html).toContain('<strong>negrito</strong>')
+  })
+
+  it('getPost devolve null para slug inexistente ou rascunho', async () => {
+    expect(await journal.getPost('pt', 'nao-existe')).toBeNull()
+    expect(await journal.getPost('pt', 'rascunho')).toBeNull()
+    expect(await journal.getPost('pt', '../fora')).toBeNull()
+  })
+
+  it('vizinhos: o mais novo e o mais velho em volta do post', () => {
+    expect(journal.getNeighbors('pt', 'primeiro')).toMatchObject({
+      newer: undefined,
+      older: { slug: 'video' },
+    })
+    expect(journal.getNeighbors('pt', 'video')).toMatchObject({
+      newer: { slug: 'primeiro' },
+      older: undefined,
+    })
+  })
+})
+
+describe('validação', () => {
+  it('falha quando falta o par em um idioma', () => {
+    expect(() => createJournal(fixtures('sem-par')).getPosts('pt')).toThrow(
+      /sozinho.*sozinho\.en\.mdx/,
+    )
+  })
+
+  it('falha com cabeçalho inválido, nomeando o arquivo e o campo', () => {
+    const journal = createJournal(fixtures('cabecalho-invalido'))
+    expect(() => journal.getPosts('pt')).toThrow(/ruim\.(pt|en)\.mdx.*type/)
+  })
+
+  it('falha com data que não é ISO', () => {
+    const base = { type: 'article', subject: 'infra', author: 'paulo', title: 'T', summary: 'R' }
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, date: 'ontem' })).toThrow(
+      /x\.pt\.mdx.*date/,
+    )
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, date: '2026-02-30x' })).toThrow(/date/)
+    expect(parseFrontmatter('x.pt.mdx', { ...base, date: '2026-02-03' }).draft).toBe(false)
+  })
+
+  it('assunto e autor fora dos arquivos de dados não passam', () => {
+    const base = { type: 'article', date: '2026-02-03', title: 'T', summary: 'R' }
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, subject: 'lab', author: 'paulo' }),
+    ).toThrow(/subject/)
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, subject: 'infra', author: 'outro' }),
+    ).toThrow(/author/)
+  })
+
+  it('vídeo sem id do YouTube não passa', () => {
+    expect(() => createJournal(fixtures('video-invalido')).getPosts('pt')).toThrow(/video\.id/)
+  })
+})
+
+describe('autor e assuntos', () => {
+  it('o autor tem nome e foto', () => {
+    expect(getAuthor('paulo')).toMatchObject({ name: 'Paulo Campos' })
+    expect(getAuthor('paulo').photo).toMatch(/^\/imgs\//)
+  })
+
+  it('os assuntos vêm de um arquivo de dados com rótulo nos dois idiomas', () => {
+    expect(SUBJECTS.map((subject) => subject.id)).toEqual(
+      expect.arrayContaining(['arquitetura', 'infra', 'backend']),
+    )
+    expect(subjectLabel('arquitetura', 'pt')).toBe('Arquitetura')
+    expect(subjectLabel('arquitetura', 'en')).toBe('Architecture')
+  })
+})
+
+describe('cabeçalho executável', () => {
+  it('recusa cabeçalho ---js sem executar o código, no carregador e na lista do build', async () => {
+    const { publishedJournalSlugs } = await import('../../journal.config.mjs')
+    const scope = globalThis as { __journalJs?: string }
+    delete scope.__journalJs
+    expect(() => createJournal(fixtures('engine-js')).getPosts('pt')).toThrow(/só aceita YAML/)
+    expect(() => publishedJournalSlugs(fixtures('engine-js'))).toThrow(/só aceita YAML/)
+    expect(scope.__journalJs).toBeUndefined()
+  })
+})

@@ -204,8 +204,8 @@ describe('voltar durante a entrada', () => {
     curtain.abort()
     release()
     await first
-    const second = curtain.go('/pt/lab')
-    await vi.waitFor(() => expect(log).toContain('push:/pt/lab'))
+    const second = curtain.go('/pt/journal')
+    await vi.waitFor(() => expect(log).toContain('push:/pt/journal'))
     release()
     expect(await second).toBe(true)
   })
@@ -221,7 +221,7 @@ describe('clique repetido', () => {
   it('um segundo go durante a transição não navega de novo', async () => {
     const { curtain, log } = setup()
     const first = curtain.go('/pt/sobre')
-    const second = await curtain.go('/pt/lab')
+    const second = await curtain.go('/pt/journal')
     await first
     expect(second).toBe(false)
     expect(log.filter((entry) => entry.startsWith('push:'))).toEqual(['push:/pt/sobre'])

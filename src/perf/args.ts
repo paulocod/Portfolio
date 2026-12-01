@@ -4,7 +4,7 @@ export const DEFAULT_PAGES = [
   '/pt/projetos',
   '/pt/projetos/plataforma-de-servicos',
   '/pt/experiencia',
-  '/pt/lab',
+  '/pt/journal',
   '/pt/contato',
   '/pt/nao-existe',
   '/en',

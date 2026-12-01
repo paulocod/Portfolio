@@ -1,0 +1,5 @@
+[
+  { "id": "arquitetura", "pt": "Arquitetura", "en": "Architecture" },
+  { "id": "infra", "pt": "Infra", "en": "Infra" },
+  { "id": "backend", "pt": "Backend", "en": "Backend" }
+]

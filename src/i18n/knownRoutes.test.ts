@@ -1,10 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getCaseSlugs } from '../content/projects'
+import { getPostSlugs } from '../journal/posts'
 import { navItems } from '../layout/nav'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
 const slug = getCaseSlugs()[0]
+
+const post = getPostSlugs()[0]
 
 describe('rotas que existem', () => {
   it.each([
@@ -15,11 +18,16 @@ describe('rotas que existem', () => {
     '/en/sobre',
     '/pt/projetos',
     '/pt/experiencia',
-    '/en/lab',
+    '/en/journal',
     '/pt/contato',
     '/pt/contato/',
     `/pt/projetos/${slug}`,
     `/en/projetos/${slug}/`,
+    '/pt/journal',
+    `/pt/journal/${post}`,
+    `/en/journal/${post}/`,
+    '/pt/journal/feed.xml',
+    '/en/journal/feed.xml',
   ])('%s segue para a página', (pathname) => {
     expect(notFoundTarget(pathname)).toBeNull()
   })
@@ -39,6 +47,9 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     ['/pt/projetos/inexistente', 'pt'],
     [`/en/projetos/${slug}/extra`, 'en'],
     ['/pt/projetos/a/b', 'pt'],
+    ['/pt/journal/nao-existe', 'pt'],
+    [`/en/journal/${post}/extra`, 'en'],
+    ['/en/journal/feed.json', 'en'],
   ])('%s', (pathname, locale) => {
     expect(notFoundTarget(pathname)).toBe(`/${locale}/${NOT_FOUND_SEGMENT}`)
   })
@@ -61,7 +72,9 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
   const concrete = (route: string) =>
     route
       .split('/')
-      .map((segment) => (segment.startsWith('[') ? slug : segment))
+      .map((segment, index, all) =>
+        segment.startsWith('[') ? (all[index - 1] === 'journal' ? post : slug) : segment,
+      )
       .join('/')
 
   const pages = pagesUnder(root)
@@ -79,34 +92,20 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     }
   })
 
-  const PENDING_PAGES = ['journal']
-
-  it('cada item do menu tem a pasta correspondente, menos os que ainda não têm página', () => {
+  it('cada item do menu tem a pasta correspondente', () => {
     const folders = readdirSync(root)
-    for (const item of navItems) {
-      const folder = item.href.slice(1)
-      if (PENDING_PAGES.includes(folder)) continue
-      expect(folders, item.href).toContain(folder)
-    }
+    for (const item of navItems) expect(folders, item.href).toContain(item.href.slice(1))
   })
 
-  it.each(PENDING_PAGES)(
-    'a página %s ainda não existe; quando a #127 criar a pasta, tire-a da exceção do teste "cada item do menu tem a pasta correspondente"',
-    (folder) => {
-      expect(readdirSync(root)).not.toContain(folder)
-    },
-  )
-
-  it('a tabela de rotas não depende do menu: /lab segue existindo fora dele', () => {
-    expect(navItems.map((item) => item.href)).not.toContain('/lab')
-    expect(notFoundTarget('/pt/lab')).toBeNull()
+  it('o Lab saiu da tabela: /lab é redirecionado antes do proxy', () => {
+    expect(notFoundTarget('/pt/lab')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
   })
 
   it('cada rota da tabela tem a pasta em app/[locale], inclusive as que ficam fora do menu', () => {
     const source = readFileSync('src/i18n/knownRoutes.ts', 'utf8')
     const list = /const topLevel = new Set\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? ''
     const entries = [...list.matchAll(/'([^']+)'/g)].map(([, name]) => name)
-    expect(entries).toContain('lab')
+    expect(entries).toContain('journal')
     const folders = readdirSync(root)
     for (const entry of entries) expect(folders, entry).toContain(entry)
   })

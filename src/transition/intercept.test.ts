@@ -43,8 +43,8 @@ describe('transitionPath', () => {
 
   it('mantém a query e o hash do destino', () => {
     expect(
-      transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt/lab?x=1#topo' }), here),
-    ).toBe('/pt/lab?x=1#topo')
+      transitionPath(anchor({ href: 'https://paulocampos.dev.br/pt/journal?x=1#topo' }), here),
+    ).toBe('/pt/journal?x=1#topo')
   })
 
   it('aceita target _self', () => {
@@ -113,7 +113,7 @@ describe('transitionPath', () => {
     expect(transitionPath(anchor({ href }), here)).toBeNull()
   })
 
-  it.each(['/en', '/en/lab', '/pt/', '/pt/projetos/caso-1'])(
+  it.each(['/en', '/en/journal', '/pt/', '/pt/projetos/caso-1'])(
     'intercepta a rota do app %s',
     (path) => {
       expect(
