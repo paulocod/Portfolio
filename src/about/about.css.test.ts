@@ -41,7 +41,7 @@ describe('fundo do tema', () => {
 })
 
 describe('cabeçalho', () => {
-  it('tem fundo pontilhado, borda de 2 px e 520 px no desktop, com grade 7 por 5 e 48 px entre as colunas', () => {
+  it('tem fundo pontilhado, borda de 2 px e 520 px no desktop, com grade 7 por 5 e --space-6 entre as colunas', () => {
     expect(bodyOf('.about-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
@@ -50,7 +50,7 @@ describe('cabeçalho', () => {
     expect(bodyOf('.about-hero__inner', DESKTOP)).toContain('min-height: 518px')
     const inner = bodyOf('.about-hero__inner', DESKTOP)
     expect(inner).toContain('grid-template-columns: minmax(0, 7fr) minmax(0, 5fr)')
-    expect(inner).toContain('column-gap: 48px')
+    expect(inner).toContain('column-gap: var(--space-6)')
   })
 
   it('o título sobe de 84 para 136 px, com entrelinha 0,86 e -0,055em, e a segunda palavra é contorno', () => {
@@ -71,10 +71,10 @@ describe('cabeçalho', () => {
     expect(bodyOf('.about-hero__lead', DESKTOP)).toContain('font-size: 1.1875rem')
   })
 
-  it('os marcos são mono maiúsculo, em coluna no mobile e em linha com 32 px no desktop, com o valor laranja', () => {
+  it('os marcos são mono maiúsculo, em coluna no mobile e em linha com --space-5 no desktop, com o valor laranja', () => {
     expect(bodyOf('.about-hero__milestones')).toContain('flex-direction: column')
     expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('flex-direction: row')
-    expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('gap: 32px')
+    expect(bodyOf('.about-hero__milestones', DESKTOP)).toContain('gap: var(--space-5)')
     expect(bodyOf('.about-hero__milestones b')).toContain('color: var(--accent-text)')
   })
 })
@@ -191,12 +191,12 @@ describe('planos no tema claro', () => {
 })
 
 describe('interesses', () => {
-  it('os chips têm 12 px e 9 px por 12 px no mobile, e 15 px e 12 px por 18 px no desktop', () => {
+  it('os chips têm 12 px e 8 por 16 px no mobile, e 15 px e 16 px no desktop, pela escala de espaço', () => {
     const chip = bodyOf('.about-chip')
     expect(chip).toContain('font-size: 0.75rem')
-    expect(chip).toContain('padding: 9px 12px')
+    expect(chip).toContain('padding: var(--space-2) var(--space-3)')
     expect(bodyOf('.about-chip', DESKTOP)).toContain('font-size: 0.9375rem')
-    expect(bodyOf('.about-chip', DESKTOP)).toContain('padding: 12px 18px')
+    expect(bodyOf('.about-chip', DESKTOP)).toContain('padding: var(--space-3)')
   })
 
   it('todos os chips têm 2 px de borda, para terem a mesma altura', () => {
@@ -223,13 +223,13 @@ describe('método', () => {
     expect(bodyOf('.about-step', DESKTOP)).toContain(
       'grid-template-columns: 56px 180px minmax(0, 1fr)',
     )
-    expect(bodyOf('.about-step', DESKTOP)).toContain('column-gap: 16px')
+    expect(bodyOf('.about-step', DESKTOP)).toContain('column-gap: var(--space-3)')
   })
 
-  it('a grade do método é 5 por 7 com 48 px no desktop', () => {
+  it('a grade do método é 5 por 7 com --space-6 no desktop', () => {
     const grid = bodyOf('.about-method__inner', DESKTOP)
     expect(grid).toContain('grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)')
-    expect(grid).toContain('column-gap: 48px')
+    expect(grid).toContain('column-gap: var(--space-6)')
   })
 
   it('a primeira linha tem borda de 2 px, as outras 1 px, e a última fecha com 2 px', () => {

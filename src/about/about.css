@@ -22,14 +22,14 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-block: 28px 32px;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
 }
 
 .about-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .about-hero__eyebrow {
@@ -72,7 +72,7 @@
 .about-hero__milestones {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   color: var(--text-2);
@@ -91,7 +91,7 @@
   --plane-range: 100px;
   position: relative;
   height: 300px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 .about-layer {
@@ -148,15 +148,15 @@
 }
 
 .about-block {
-  padding-block: 32px;
+  padding-block: var(--space-5);
   border-bottom: 2px solid var(--text);
 }
 
 .about-block__head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 16px;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
 }
 
 .about-block__title {
@@ -191,8 +191,8 @@
 .about-rule {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  column-gap: 12px;
-  padding-block: 14px;
+  column-gap: var(--space-3);
+  padding-block: var(--space-3);
   border-top: 1px solid var(--divider);
 }
 
@@ -220,7 +220,7 @@
 .about-rule__text {
   max-width: 54ch;
   margin: 0;
-  padding-top: 4px;
+  padding-top: var(--space-1);
   color: var(--text-2);
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -230,11 +230,11 @@
 .about-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .about-chip {
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
   border: 2px solid transparent;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -267,8 +267,8 @@
 .about-step {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
-  column-gap: 10px;
-  padding-block: 12px;
+  column-gap: var(--space-2);
+  padding-block: var(--space-3);
   border-top: 1px solid var(--divider);
 }
 
@@ -297,7 +297,7 @@
   grid-column: 2;
   max-width: 54ch;
   margin: 0;
-  padding-top: 2px;
+  padding-top: var(--space-1);
   color: var(--text-2);
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -322,14 +322,14 @@
   .about-hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: 48px;
+    column-gap: var(--space-6);
     align-items: center;
     min-height: 518px;
     padding-block: 0;
   }
 
   .about-hero__copy {
-    gap: 20px;
+    gap: var(--space-4);
   }
 
   .about-hero__eyebrow {
@@ -346,7 +346,7 @@
 
   .about-hero__milestones {
     flex-direction: row;
-    gap: 32px;
+    gap: var(--space-5);
     font-size: 0.75rem;
   }
 
@@ -363,7 +363,7 @@
     align-items: flex-end;
     justify-content: space-between;
     min-height: 150px;
-    padding-bottom: 24px;
+    padding-bottom: var(--space-4);
   }
 
   .about-block__title {
@@ -391,8 +391,8 @@
   .about-rule {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 24px;
+    gap: var(--space-3);
+    padding: var(--space-4);
     border-top: 0;
     border-right: 1px solid var(--divider);
   }
@@ -429,7 +429,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 24px;
+    gap: var(--space-4);
     min-height: 358px;
   }
 
@@ -439,27 +439,27 @@
   }
 
   .about-chips {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .about-chip {
-    padding: 12px 18px;
+    padding: var(--space-3);
     font-size: 0.9375rem;
   }
 
   .about-method__inner {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: 48px;
+    column-gap: var(--space-6);
     align-items: center;
     min-height: 398px;
   }
 
   .about-step {
     grid-template-columns: 56px 180px minmax(0, 1fr);
-    column-gap: 16px;
+    column-gap: var(--space-3);
     align-items: center;
-    padding-block: 14px;
+    padding-block: var(--space-3);
   }
 
   .about-step__title {
