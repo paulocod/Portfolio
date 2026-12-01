@@ -149,6 +149,32 @@ describe('wireframe', () => {
   })
 })
 
+describe('destaque', () => {
+  it('a moldura reserva o espaço pela proporção, com borda, e não depende do conteúdo para ter altura', () => {
+    const media = bodyOf('.project-card__media')
+    expect(media).toContain('aspect-ratio: 4 / 3')
+    expect(media).toMatch(/border:\s*var\(--bw\) solid var\(--divider\)/)
+    expect(media).toContain('background: var(--elevated)')
+    expect(media).toContain('overflow: hidden')
+    expect(media).toContain('color: var(--text-2)')
+  })
+
+  it('o desenho ocupa a moldura', () => {
+    const wire = bodyOf('.project-card__media .wireframe')
+    expect(wire).toContain('width: 50%')
+    expect(wire).toContain('height: 100%')
+  })
+
+  it('no desktop, texto à esquerda e moldura à direita, na largura inteira', () => {
+    const featured = bodyOf('.project-card--featured', DESKTOP)
+    expect(featured).toContain('display: grid')
+    expect(featured).toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)')
+    expect(bodyOf('.project-card--featured .project-card__media', DESKTOP)).toContain(
+      'grid-area: media',
+    )
+  })
+})
+
 describe('cabeçalho da página', () => {
   it('o título sobe de 72 para 200 px, com entrelinha 0,82 e -0,06em', () => {
     const title = bodyOf('.projects-hero__title')

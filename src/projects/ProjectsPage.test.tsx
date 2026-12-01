@@ -266,6 +266,21 @@ describe('vista em grade', () => {
     expect(infra.map((item) => item.href)).toEqual(['/pt/projetos/infra-como-codigo'])
   })
 
+  it('o destaque leva o desenho numa moldura decorativa de tamanho reservado, e não no canto', () => {
+    const html = render('pt')
+    const card = /<a class="project-card project-card--featured"[\s\S]*?<\/a>/.exec(html)?.[0] ?? ''
+    const top =
+      /<span class="project-card__top">[\s\S]*?<\/span><\/span>|<span class="project-card__top">[\s\S]*?<h2/.exec(
+        card,
+      )?.[0] ?? ''
+    expect(top).not.toContain('class="wireframe"')
+    expect(card).toMatch(
+      /<span class="project-card__media" aria-hidden="true"><svg class="wireframe"/,
+    )
+    expect(html.match(/class="project-card__media"/g)).toHaveLength(1)
+    expect(html.match(/class="wireframe"/g)).toHaveLength(5)
+  })
+
   it('o open source nunca é destaque', () => {
     expect(render('pt', { view: 'grade', theme: 'open-source' })).not.toContain(
       'project-card--featured',

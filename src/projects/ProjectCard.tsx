@@ -33,9 +33,14 @@ const ProjectCard = ({ project, position, variant = 'card' }: Props) => {
         {project.kind === 'open' ? (
           <span className="project-card__badge">{t('OpenSource')}</span>
         ) : (
-          variant !== 'row' && <Wireframe />
+          variant === 'card' && <Wireframe />
         )}
       </span>
+      {variant === 'featured' && (
+        <span className="project-card__media" aria-hidden="true">
+          <Wireframe />
+        </span>
+      )}
       <h2 id={titleId} className="project-card__title">
         {t(`${base}.title`)}
       </h2>
