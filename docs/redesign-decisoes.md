@@ -54,7 +54,9 @@ Decisão do Paulo em 2026-12-01: o tema claro segue o artboard `TemaClaro` (lara
 Tokens que o desenho não nomeia, no claro:
 
 - `--accent-text` `#C2410C`, igual ao `--accent`, porque o desenho usa o mesmo laranja para texto e preenchimento.
-- `--accent-hover`, `--secondary`, `--secondary-text`, `--on-secondary`, `--warning` e `--error` ficam como estavam: o mapa de tokens os marca "sem uso no desenho, manter para estados futuros", e nenhum CSS os usa hoje, exceto `--error` na borda do compartilhar que falhou. O `--accent-hover` do claro (`#FF7A45`) era da família do laranja vivo com texto escuro; com texto branco ele dá 2,5:1, então precisa ser revisto antes do primeiro uso.
+- `--accent-hover`, `--secondary`, `--secondary-text`, `--on-secondary`, `--warning` e `--error` ficam como estavam: o mapa de tokens os marca "sem uso no desenho, manter para estados futuros", e nenhum CSS os usa hoje, exceto `--error` na borda do compartilhar que falhou. O `--accent-hover` do claro (`#FF7A45`) era da família do laranja vivo com texto escuro; com texto branco ele dá 2,59:1, então precisa ser revisto antes do primeiro uso.
+
+O favicon (`src/app/icon.svg`, `favicon.ico` e `apple-icon.png`) continua em `#FF4D00` com o traço `#080909`, porque o Paulo ainda não decidiu alinhá-lo ao laranja do desenho, e alinhar exige regenerar os três arquivos; `icons.test.ts` fixa essas duas cores sem depender do tema.
 
 Contraste medido (`colorTokens.test.ts`), no claro: `--accent-text` sobre `--bg` 4,55:1, sobre `--surface` 4,96:1 e sobre `--elevated` 4,08:1; `--on-accent` sobre `--accent` 5,18:1; `--success` sobre `--elevated` 4,14:1 (só ponto e borda, acima de 3:1).
 
@@ -63,7 +65,7 @@ Exceção conhecida, à espera de decisão do Paulo: `--accent-text` sobre `--el
 - Home, faixa corrida (`.home-marquee__cross`): o ✕ de 30 a 44 px bold, texto grande, passa em 3:1.
 - Sobre, Stack, a partir de 1024 px: os pontos de nível em `--accent-text` sobre o item em `--elevated`, componente, passam em 3:1.
 
-Texto laranja pequeno novo sobre `--elevated` (por exemplo, rótulo dentro de tag, faixa ou CTA em `--elevated`) reprovaria o AA.
+Regra até a decisão do Paulo: nenhum texto pequeno em `--accent-text` sobre `--elevated`. Texto grande (24 px, ou 18,66 px em bold) e componente podem. `accentOnElevated.test.ts` varre os CSS de `src` e falha se uma mesma regra tiver fundo `var(--elevated)`, cor `var(--accent-text)` e fonte que não seja grande; o caso de texto laranja dentro de um ancestral em `--elevated`, em outra regra, não é pego e fica para a revisão. `--accent` e `--error` sobre os três fundos também são testados com 3:1 de componente, para o caso de `--accent` e `--accent-text` voltarem a ter valores diferentes no claro.
 
 ## Fontes
 
