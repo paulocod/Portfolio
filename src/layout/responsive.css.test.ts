@@ -1,0 +1,65 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { cssBody, rulesOf } from '../ui/cssRules'
+
+const TABLET = '@media (min-width: 768px)'
+const LAPTOP = '@media (min-width: 1024px)'
+const BELOW_LAPTOP = '@media (max-width: 1023.98px)'
+
+const columnsOutside = (path: string, selector: string, allowed: string[]): string[] =>
+  rulesOf(readFileSync(path, 'utf8'))
+    .filter((rule) => rule.selectors.includes(selector))
+    .filter((rule) => /grid-template-columns:/.test(rule.body))
+    .map((rule) => rule.media ?? 'base')
+    .filter((media) => !allowed.includes(media))
+
+describe('navegação entre o tablet e o laptop', () => {
+  const menu = cssBody('src/layout/mobile-menu.css')
+
+  it('o menu cheio aparece a partir de 1024 px e o botão de menu fica abaixo disso', () => {
+    expect(menu('.site-header .site-nav', BELOW_LAPTOP)).toContain('display: none')
+    expect(menu('.mobile-menu', LAPTOP)).toContain('display: none')
+  })
+})
+
+describe('grades que descem de colunas', () => {
+  it('o Journal em grade vai de 3 colunas no laptop para 2 no tablet, e no celular só há lista', () => {
+    const journal = cssBody('src/journal/journal.css')
+    expect(journal('.journal__grid')).toContain('repeat(2, minmax(0, 1fr))')
+    expect(journal('.journal__grid', LAPTOP)).toContain('repeat(3, minmax(0, 1fr))')
+    expect(journal('.journal__grid-view')).toContain('display: none')
+    expect(journal('.journal__grid-view', TABLET)).toContain('display: flex')
+    expect(journal('.journal__view')).toContain('display: none')
+  })
+
+  it('Projetos em grade tem 2 colunas a partir do tablet, e no celular só há lista, sem botão de vista', () => {
+    const projects = cssBody('src/projects/projects.css')
+    expect(projects('.projects__grid', TABLET)).toContain('repeat(2, minmax(0, 1fr))')
+    expect(projects('.projects__grid-view')).toContain('display: none')
+    expect(projects('.projects__view')).toContain('display: none')
+    expect(projects('.projects__view', TABLET)).toContain('display: flex')
+  })
+
+  it('o rodapé tem 4 colunas só a partir de 1024 px e 2 abaixo disso', () => {
+    const footer = cssBody('src/layout/layout.css')
+    expect(footer('.site-footer__main')).toContain('repeat(2, minmax(0, 1fr))')
+    expect(footer('.site-footer__main', LAPTOP)).toContain('repeat(3, minmax(0, 1fr))')
+  })
+})
+
+describe('páginas em coluna única abaixo de 1024 px', () => {
+  it.each([
+    ['src/about/about.css', '.about-hero__inner', [LAPTOP]],
+    ['src/about/about.css', '.about-body', ['@media (min-width: 1366px)']],
+    ['src/experience/experience.css', '.experience-role__body--with-image', [LAPTOP]],
+    ['src/case/case.css', '.case__layout', [LAPTOP]],
+    ['src/journal/post-page.css', '.post-page__layout', [LAPTOP]],
+  ])('%s: %s só divide em colunas a partir do laptop', (path, selector, allowed) => {
+    expect(columnsOutside(path, selector, allowed)).toEqual([])
+    expect(
+      rulesOf(readFileSync(path, 'utf8')).some(
+        (rule) => rule.selectors.includes(selector) && /grid-template-columns:/.test(rule.body),
+      ),
+    ).toBe(true)
+  })
+})
