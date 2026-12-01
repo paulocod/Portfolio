@@ -134,8 +134,11 @@ describe('ações', () => {
     expect(actions).toContain('align-items: center')
   })
 
-  it('o link da Home é mono, maiúsculo e sublinhado pela borda laranja, como o "ou fale comigo" do hero', () => {
+  it('o link da Home repete o .home-head__link: alvo de 44 px, mono, maiúsculo e sublinhado laranja no texto', () => {
     const home = bodyOf('.notfound__home')
+    expect(home).toContain('display: inline-flex')
+    expect(home).toContain('align-items: center')
+    expect(home).toContain('min-height: 44px')
     expect(home).toContain('font-family: var(--font-mono)')
     expect(home).toContain('font-weight: 700')
     expect(home).toContain('font-size: 0.8125rem')
@@ -143,7 +146,20 @@ describe('ações', () => {
     expect(home).toContain('letter-spacing: var(--ls-button)')
     expect(home).toContain('color: var(--text)')
     expect(home).toContain('text-decoration: none')
-    expect(home).toContain('border-bottom: var(--bw) solid var(--accent)')
+    expect(home).not.toContain('border-bottom')
+    const text = bodyOf('.notfound__home-text')
+    expect(text).toContain('padding-bottom: var(--space-1)')
+    expect(text).toContain('border-bottom: var(--bw) solid var(--accent)')
+  })
+
+  it('no hover o sublinhado troca de cor, só em quem tem hover', () => {
+    expect(bodyOf('.notfound__home:hover .notfound__home-text', '@media (hover: hover)')).toContain(
+      'border-bottom-color: var(--text)',
+    )
+  })
+
+  it('nenhum espaço solto fora da escala', () => {
+    expect(css).not.toMatch(/(?:padding|margin|gap)[\w-]*:\s*[^;]*\b2px/)
   })
 })
 

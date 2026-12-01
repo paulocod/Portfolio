@@ -99,8 +99,9 @@
 }
 
 .notfound__home {
-  padding-bottom: 2px;
-  border-bottom: var(--bw) solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -110,9 +111,20 @@
   text-transform: uppercase;
 }
 
+.notfound__home-text {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--bw) solid var(--accent);
+}
+
 .notfound__home:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .notfound__home:hover .notfound__home-text {
+    border-bottom-color: var(--text);
+  }
 }
 
 @media (min-width: 600px) and (max-width: 1023px) {

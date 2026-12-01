@@ -52,7 +52,7 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
             {t('Projects')} <span aria-hidden="true">→</span>
           </ButtonLink>
           <Link className="notfound__home" href={`/${locale}`} prefetch={false}>
-            {t('Home')}
+            <span className="notfound__home-text">{t('Home')}</span>
           </Link>
         </div>
       </div>

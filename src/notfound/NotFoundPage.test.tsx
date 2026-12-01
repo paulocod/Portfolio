@@ -49,6 +49,7 @@ describe('página 404 em português', () => {
     expect(actions.map((item) => item.text)).toEqual(['Ver projetos →', 'ou voltar à Home'])
     expect(actions[0].attributes).toMatch(/class="ui-button ui-button--primary"/)
     expect(actions[1].attributes).toMatch(/class="notfound__home"/)
+    expect(html).toMatch(/<a [^>]*class="notfound__home"[^>]*><span class="notfound__home-text">/)
   })
 
   it('o círculo e o wireframe ficam juntos na órbita decorativa', () => {
