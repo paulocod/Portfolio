@@ -35,7 +35,7 @@ describe('seção', () => {
     expect(hero).toContain('background: var(--bg)')
     expect(hero).toContain('color: var(--text)')
     expect(hero).toContain('overflow: hidden')
-    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
+    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
   })
 
   it('tem fundo pontilhado de 24 px a 35% e 828 px de altura mínima no desktop', () => {
@@ -117,7 +117,7 @@ describe('lista de canais', () => {
   it('no mobile fica numa faixa de largura total, com fundo opaco e borda de 2 px em cima', () => {
     const list = bodyOf('.contact-hero__channels')
     expect(list).toContain('background: var(--bg)')
-    expect(list).toMatch(/border-top:\s*2px solid var\(--rule\)/)
+    expect(list).toMatch(/border-top:\s*2px solid var\(--divider\)/)
     expect(list).toContain('margin: 0 calc(-1 * var(--page-margin))')
   })
 
@@ -137,7 +137,7 @@ describe('lista de canais', () => {
   it('no mobile a última linha mantém 1 px, porque a seção já fecha com 2 px; no desktop fecha com 2 px', () => {
     expect(bodyOf('.contact-row:last-child')).not.toMatch(/border-bottom:\s*2px/)
     expect(bodyOf('.contact-row:last-child', DESKTOP)).toMatch(
-      /border-bottom:\s*2px solid var\(--rule\)/,
+      /border-bottom:\s*2px solid var\(--divider\)/,
     )
   })
 
@@ -212,7 +212,7 @@ describe('movimento e tokens', () => {
 describe('ficha de contato', () => {
   it('é o cartão do desenho: borda de 2 px, fundo de superfície e sombra dura laranja', () => {
     const card = bodyOf('.contact-card')
-    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--divider\)/)
     expect(card).toContain('background: var(--surface)')
     expect(bodyOf('.contact-card', DESKTOP)).toContain('box-shadow: 10px 10px 0 var(--accent)')
     expect(bodyOf('.contact-card', DESKTOP)).toContain('padding: var(--space-5)')
@@ -252,7 +252,7 @@ describe('botão de copiar', () => {
 describe('ficha de contato no mobile', () => {
   it('a faixa de canais fecha com linha de 2 px embaixo, que some no desktop', () => {
     expect(bodyOf('.contact-hero__channels')).toMatch(
-      /border-bottom:\s*var\(--bw\) solid var\(--rule\)/,
+      /border-bottom:\s*var\(--bw\) solid var\(--divider\)/,
     )
     expect(bodyOf('.contact-hero__channels', DESKTOP)).toContain('border-bottom: 0')
   })
@@ -291,7 +291,7 @@ describe('largura do botão de copiar', () => {
     )
     const button = bodyOf('.contact-copy__button')
     const match =
-      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\) \+ 2 \* var\(--bw\)\)/.exec(
+      /min-width:\s*calc\((\d+)ch \+ (\d+) \* var\(--ls-button\) \+ 2 \* var\(--space-4\)\)/.exec(
         button,
       )
     expect(match).not.toBeNull()

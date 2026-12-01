@@ -97,7 +97,7 @@ describe('estilo do "Vamos conversar?"', () => {
     const button = body('.contact-cta .contact-cta__button')
     expect(button).toContain('position: relative')
     expect(button).toContain('z-index: 1')
-    expect(button).toContain('border-color: var(--bg)')
+    expect(button).not.toContain('border-color')
     expect(button).toContain('background: var(--bg)')
     expect(button).toContain('color: var(--text)')
   })

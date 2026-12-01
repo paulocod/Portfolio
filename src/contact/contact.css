@@ -1,7 +1,7 @@
 .contact-hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--rule);
+  border-bottom: 2px solid var(--divider);
   background: var(--bg);
   color: var(--text);
 }
@@ -76,8 +76,8 @@
 .contact-hero__channels {
   margin: 0 calc(-1 * var(--page-margin));
   padding: var(--space-2) var(--page-margin) var(--space-4);
-  border-top: 2px solid var(--rule);
-  border-bottom: var(--bw) solid var(--rule);
+  border-top: 2px solid var(--divider);
+  border-bottom: var(--bw) solid var(--divider);
   background: var(--bg);
 }
 
@@ -171,7 +171,7 @@
   gap: var(--space-3);
   margin-block: var(--space-4);
   padding: var(--space-4);
-  border: var(--bw) solid var(--rule);
+  border: var(--bw) solid var(--divider);
   background: var(--surface);
   box-shadow: 6px 6px 0 var(--accent);
   color: var(--text);
@@ -249,7 +249,7 @@
 
 .contact-copy__button {
   width: 100%;
-  min-width: calc(18ch + 18 * var(--ls-button) + 2 * var(--space-4) + 2 * var(--bw));
+  min-width: calc(18ch + 18 * var(--ls-button) + 2 * var(--space-4));
 }
 
 .contact-card__reply {
@@ -333,7 +333,7 @@
   }
 
   .contact-list {
-    border-top: 2px solid var(--rule);
+    border-top: 2px solid var(--divider);
   }
 
   .contact-row {
@@ -341,7 +341,7 @@
   }
 
   .contact-row:last-child {
-    border-bottom: 2px solid var(--rule);
+    border-bottom: 2px solid var(--divider);
   }
 
   .contact-row__link {

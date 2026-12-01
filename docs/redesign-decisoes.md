@@ -16,36 +16,15 @@ Resultado da #115. Fonte do desenho: artifact privado "Portfólio, decisões fin
 
 Efeito nas issues já criadas: onde elas dizem `/blog` (por exemplo #71, #72, #113, #127 e #128) o texto precisa passar para `/journal`. A edição no GitHub só sai com o "pode" do Paulo.
 
-## Reversão da paleta Conforto B no tema escuro (#150)
+## Reversão da #150 (#154)
 
-Decisão do Paulo em 2026-12-01: as páginas implementadas destoavam do artifact de design; vale o que está nos artboards (Header, Footer, Home, HomeM, Sobre, MenuM), inclusive fundo e cores do tema escuro. A paleta Conforto B (#115/#116) fica revertida onde divergia. Nenhum valor de token do tema claro muda, mas o claro muda na tela em dois pontos, descritos abaixo da tabela.
+Decisão do Paulo em 2026-12-01: a #150 foi revertida porque usou o artifact antigo do design ("Portfólio Paulo Campos", fundo `#080909` e texto `#F0EEE9`). O artifact vigente é "Portfólio, decisões finais" (https://claude.ai/artifact/Lpt5Pqjbtho7ur7t7i1hmJ), com a paleta Conforto B. Voltam os tokens da #115/#116 (fundo `#14171A`, laranja `#FF5A1A`, cena do Cena.dc, `--fs-display-xl` de 72 a 170 px, do mapa de tokens) e sai o token `--rule`, que não existe no design final: linha estrutural de 2px usa `--divider` e a faixa dupla do rodapé usa `--border`. Os componentes de `src/ui` seguem o artboard "Componentes, estados" (`docs/componentes-base.md`).
 
-| Token (escuro)              | Antes (Conforto B)                      | Depois (artboard)             | Uso no artboard                                                                                                                                                                        |
-| --------------------------- | --------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--bg`                      | `#14171A`                               | `#080909`                     | Fundo de todas as telas.                                                                                                                                                               |
-| `--surface`                 | `#1C2024`                               | `#181B1D`                     | Face esquerda da plataforma da cena.                                                                                                                                                   |
-| `--elevated`                | `#252A2F`                               | `#202326`                     | Topo da plataforma e plano de trás da foto do Sobre.                                                                                                                                   |
-| `--text`                    | `#DCD9D2`                               | `#F0EEE9`                     | Texto, contorno de título e sombra do botão principal.                                                                                                                                 |
-| `--text-2`                  | `#A3AAAF`                               | `#9BA1A6`                     | Texto de apoio, rótulos e menu inativo.                                                                                                                                                |
-| `--divider`                 | `#3B4248`                               | `#4B5156`                     | Linha fina de 1px, pontilhado do fundo.                                                                                                                                                |
-| `--rule` (novo)             | (não havia)                             | `#F0EEE9`                     | Linha estrutural de 2px: header, faixas de seção, faixa de palavras, rodapé, menu do celular.                                                                                          |
-| `--accent`, `--accent-text` | `#FF5A1A`                               | `#FF4D00`                     | Laranja da marca, em fundo e em texto (5,99:1 sobre `--bg`).                                                                                                                           |
-| `--on-accent`               | `#14100C`                               | `#080909`                     | Texto e contorno sobre o laranja.                                                                                                                                                      |
-| `--success`                 | `#5FCB91`                               | `#4CC38A`                     | Selo "Aberto a conversas".                                                                                                                                                             |
-| `--iso-*`                   | tons de `#14171A`, `#FF5A1A`, `#DCD9D2` | valores da cena dos artboards | Plataforma `#202326`/`#181B1D`/`#121415`, torre `#4B5156`/`#353A3E`/`#2A2E31`, laranja `#FF4D00`/`#D63F00`/`#A83000`, off-white `#F0EEE9`/`#CFCCC5`/`#A9A69F`, traço e tela `#080909`. |
-
-Ficam como estavam: `--shadow` (`#0C0E10`, alimenta `--shadow-1/2/3` do botão de menu, do voltar ao topo e do cartão de projeto, que no artboard não têm essa sombra; a sombra neutra do botão secundário usa `--divider`, `#4B5156`), `--border` (`#6B7379`, só borda de controle; os controles do artboard têm borda `#F0EEE9`, mas com `--border` igual a `--text` o hover de chip, vista e busca, que passa a borda para `--text`, deixaria de aparecer), `--focus` (`#6F93FF`, azul, o mesmo do artboard), `--secondary`, `--secondary-text`, `--on-secondary`, `--accent-hover`, `--warning` e `--error`. O que muda no tema claro:
-
-- Linhas: `--rule` no claro é `#1C1F22`, o mesmo `--text` do claro, que já era a cor das linhas de seção. Cinco bordas de 2px que usavam `--border` (`#6F777D`) passam a `--rule`: `.site-header` (borda de baixo), `.site-footer__rule` (as duas linhas), `.mobile-menu__bar` (baixo), `.mobile-menu__cta` (baixo) e `.mobile-menu__footer` (cima).
-- Botões: o principal passa a ter contorno `--on-accent` (`#080909`) no lugar de `--accent` e sombra dura de 4px em `--text` (`#1C1F22`); o secundário passa a ter borda `--text` (`#1C1F22`) no lugar de `--border` e sombra dura de 4px em `--divider` (`#CDC8BC`).
-
-Contraste conferido em `colorTokens.test.ts`: `--text` 17,19:1, `--text-2` 7,64:1, `--accent-text` 5,99:1 e `--focus` 6,92:1 sobre `--bg`; sobre `--elevated` o pior caso de texto é `--accent-text` com 4,75:1; `--border` fica em 3,27:1 sobre `--elevated` e `--rule` acima de 3:1 nos três fundos dos dois temas.
-
-Também da #150: botões com sombra dura deslocada de 4px (`docs/componentes-base.md`). O artboard da Home no desktop usa 5px nos botões do hero e 6px no "Escrever" do bloco de contato (4px no header e no HomeM); a issue fixou 4px para todos e `--fs-display-xl` de 84 a 196 px, os tamanhos do título do hero em HomeM e Home (antes 72 a 170 px, do mapa de tokens).
+Do mesmo artifact: o item de menu é "Journal", no lugar de "Blog", e a Filosofia continua na Sobre, por decisão do Paulo.
 
 ## Cores
 
-Escuro: valores do desenho. Claro: neutros do desenho, destaque e papéis do código. A coluna Escuro abaixo é a da #116; os valores atuais estão na seção acima (#150).
+Escuro: valores do desenho. Claro: neutros do desenho, destaque e papéis do código.
 
 | Token do código                          | Escuro                                                              | Claro     | Observação                                                                                                                                                                                                 |
 | ---------------------------------------- | ------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -128,7 +107,7 @@ Devem precisar de ajuste na #116 (hipótese pelo nome, não lidos): `colorTokens
 
 ## Contato sem formulário (#129)
 
-O artboard de Contato (Contato e ContatoM) tem um formulário "Escreva aqui" com nome, e-mail, assunto, mensagem e "Enviar". O site não tem backend de envio, então a #129 não pede formulário. No lugar dele fica uma ficha de contato com o mesmo cartão do desenho (borda de 2 px em `--rule` e sombra dura laranja de 10 px no desktop e 6 px no celular): o título "Escreva aqui", o e-mail em destaque como link `mailto:`, o botão "Copiar e-mail" e o prazo de resposta. O fundo do cartão é `--surface`; o `#121415` do desenho só existe em `--iso-platform-right`, que é da cena.
+O artboard de Contato (Contato e ContatoM) tem um formulário "Escreva aqui" com nome, e-mail, assunto, mensagem e "Enviar". O site não tem backend de envio, então a #129 não pede formulário. No lugar dele fica uma ficha de contato com o mesmo cartão do desenho (borda de 2 px em `--divider` e sombra dura laranja de 10 px no desktop e 6 px no celular): o título "Escreva aqui", o e-mail em destaque como link `mailto:`, o botão "Copiar e-mail" e o prazo de resposta. O fundo do cartão é `--surface`; o `#121415` do desenho só existe em `--iso-platform-right`, que é da cena.
 
 - As linhas de canais saem de `src/contact/channels.ts`; canal sem endereço não vira linha (`withData`). Os placeholders do desenho (`[seu@email]`, `[rede]: @[usuário]`) não entram.
 - "Copiar e-mail" é o único componente de cliente da página (`CopyEmail.tsx`). Sem JavaScript ele não aparece: `.contact-copy` só ganha `display: block` com a classe `js` que o script de boot põe no `html` antes da pintura, então não há salto de layout. O e-mail continua legível e clicável pelo `mailto:`.

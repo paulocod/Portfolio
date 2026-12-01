@@ -59,7 +59,7 @@ describe('estilo da faixa', () => {
     const band = body('.home-marquee')
     expect(band).toContain('background: var(--bg)')
     expect(band).toContain('color: var(--text)')
-    expect(band).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(band).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
     expect(band).toContain('overflow: hidden')
     expect(band).toContain('white-space: nowrap')
   })

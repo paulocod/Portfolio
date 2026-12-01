@@ -2,12 +2,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 40px;
+  min-height: 40px;
   padding: 0;
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-0);
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
   cursor: pointer;
   transition:
@@ -20,8 +20,8 @@
 }
 
 .ui-icon-button__icon svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .ui-icon-button:disabled {
@@ -37,15 +37,15 @@
 }
 
 @media (hover: hover) {
-  .ui-icon-button:hover:not(:disabled) {
-    background: var(--text);
-    color: var(--bg);
+  .ui-icon-button:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--elevated);
   }
 }
 
+.ui-icon-button[aria-pressed="true"],
 .ui-icon-button:active:not(:disabled) {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--text);
+  color: var(--bg);
 }
 
 @media (pointer: coarse) {

@@ -3,11 +3,12 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: var(--bw) solid var(--on-accent);
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 0;
   border-radius: var(--radius-0);
   background: var(--accent);
-  box-shadow: 4px 4px 0 var(--text);
+  box-shadow: var(--shadow-2);
   color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: var(--fs-button);
@@ -17,24 +18,21 @@
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
-  transition:
-    transform 160ms ease-out,
-    box-shadow 160ms ease-out;
+  transition: transform 160ms ease-out;
 }
 
 .ui-button--secondary {
-  border-color: var(--text);
-  background: transparent;
-  box-shadow: 4px 4px 0 var(--divider);
+  border: var(--bw) solid var(--border);
+  background: var(--surface);
   color: var(--text);
 }
 
 .ui-button:disabled {
-  border-color: var(--border);
-  border-style: dotted;
+  border: var(--bw) dotted var(--border);
   background: transparent;
   box-shadow: none;
   color: var(--text-2);
+  transform: none;
   cursor: not-allowed;
 }
 
@@ -45,19 +43,13 @@
 
 @media (hover: hover) {
   .ui-button:hover:not(:disabled) {
-    transform: translateY(-4px);
+    transform: translate(-4px, -4px);
   }
 }
 
 .ui-button:active:not(:disabled) {
-  transform: none;
+  transform: translate(4px, 4px);
   box-shadow: none;
-}
-
-@media (pointer: coarse) {
-  .ui-button {
-    min-height: 44px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,11 +57,13 @@
     transition: none;
   }
 
-  .ui-button:hover:not(:disabled) {
+  .ui-button:hover:not(:disabled),
+  .ui-button:active:not(:disabled) {
     transform: none;
   }
 }
 
-html[data-motion="reduced"] .ui-button:hover:not(:disabled) {
+html[data-motion="reduced"] .ui-button:hover:not(:disabled),
+html[data-motion="reduced"] .ui-button:active:not(:disabled) {
   transform: none;
 }

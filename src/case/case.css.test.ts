@@ -43,7 +43,7 @@ describe('fundo do tema', () => {
 describe('cabeçalho do caso', () => {
   it('tem fundo pontilhado e borda de 2 px, e pinta o fundo do tema', () => {
     const hero = bodyOf('.case-hero')
-    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
+    expect(hero).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
     expect(hero).toContain('background: var(--bg)')
     expect(bodyOf('.case-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
@@ -101,7 +101,7 @@ describe('título 3D', () => {
 describe('ficha', () => {
   it('são duas colunas no mobile e quatro no desktop, com borda de cima de 2 px', () => {
     expect(bodyOf('.case-meta')).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
-    expect(bodyOf('.case-meta')).toMatch(/border-top:\s*2px solid var\(--rule\)/)
+    expect(bodyOf('.case-meta')).toMatch(/border-top:\s*2px solid var\(--divider\)/)
     expect(bodyOf('.case-meta', DESKTOP)).toContain(
       'grid-template-columns: repeat(4, minmax(0, 1fr))',
     )
@@ -149,7 +149,7 @@ describe('mobile e foco', () => {
       /border-bottom:\s*1px solid var\(--divider\)/,
     )
     expect(bodyOf('.case-meta > div')).not.toContain('border-bottom')
-    expect(bodyOf('.case-nav')).toMatch(/border-bottom:\s*2px solid var\(--rule\)/)
+    expect(bodyOf('.case-nav')).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
   })
 
   it('o pager tem divisória de 1 px entre anterior e próximo no mobile', () => {
@@ -250,7 +250,7 @@ describe('links e navegação', () => {
   })
 
   it('anterior e próximo têm borda dupla e 160 px no desktop', () => {
-    expect(bodyOf('.case-pager')).toMatch(/border-block:\s*2px solid var\(--rule\)/)
+    expect(bodyOf('.case-pager')).toMatch(/border-block:\s*2px solid var\(--divider\)/)
     expect(bodyOf('.case-pager__inner', DESKTOP)).toContain('min-height: 156px')
   })
 })

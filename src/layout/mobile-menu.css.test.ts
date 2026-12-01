@@ -103,7 +103,9 @@ describe('painel aberto', () => {
 
   it('a barra do painel tem 64 px, borda de 2 px e o botão de fechar de 44 px cheio', () => {
     expect(baseOf('.mobile-menu__bar')).toMatch(/height:\s*64px/)
-    expect(baseOf('.mobile-menu__bar')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(baseOf('.mobile-menu__bar')).toMatch(
+      /border-bottom:\s*var\(--bw\) solid var\(--divider\)/,
+    )
     expect(bodyIn(css, '.mobile-menu__bar .site-logo')).toMatch(/min-height:\s*44px/)
     const close = baseOf('.mobile-menu__close')
     expect(close).toMatch(/width:\s*44px/)
@@ -160,7 +162,7 @@ describe('itens do menu', () => {
     expect(cta).toContain('color: var(--on-accent)')
     expect(cta).toMatch(/margin-inline:\s*calc\(-1 \* var\(--page-margin\)\)/)
     expect(cta).toMatch(/padding-inline:\s*var\(--page-margin\)/)
-    expect(cta).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(cta).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
     expect(baseOf('.mobile-menu__cta .mobile-menu__number')).toContain('color: var(--on-accent)')
   })
 
@@ -178,7 +180,7 @@ describe('itens do menu', () => {
 describe('rodapé do painel', () => {
   it('tem borda de 2 px em cima, 16 px de respiro e itens de 44 px', () => {
     const footer = baseOf('.mobile-menu__footer')
-    expect(footer).toMatch(/border-top:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(footer).toMatch(/border-top:\s*var\(--bw\) solid var\(--divider\)/)
     expect(footer).toContain('justify-content: space-between')
     expect(footer).toContain('padding: var(--space-3) var(--page-margin)')
     expect(baseOf('.mobile-menu__nav')).toContain('padding: var(--space-3) var(--page-margin) 0')

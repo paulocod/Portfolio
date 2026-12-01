@@ -65,7 +65,6 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  border-color: var(--bg);
   background: var(--bg);
   box-shadow: 4px 4px 0 var(--accent);
   color: var(--text);

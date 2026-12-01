@@ -12,7 +12,7 @@ describe('seção', () => {
   it('tem 760 px no desktop, borda na cor da linha estrutural, corta o que sobra e isola as camadas', () => {
     expect(body('.hero', DESKTOP)).toContain('min-height: 760px')
     const base = body('.hero')
-    expect(base).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--rule\)/)
+    expect(base).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--divider\)/)
     expect(base).toContain('overflow: hidden')
     expect(base).toContain('position: relative')
     expect(base).toContain('isolation: isolate')

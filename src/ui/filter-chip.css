@@ -10,14 +10,12 @@
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: var(--fw-label);
-  letter-spacing: var(--ls-label);
+  font-weight: 700;
   line-height: var(--lh-label);
   text-transform: uppercase;
   cursor: pointer;
   transition:
     background-color 160ms ease-out,
-    border-color 160ms ease-out,
     color 160ms ease-out;
 }
 
@@ -46,7 +44,7 @@
 
 @media (hover: hover) {
   .ui-chip:hover:not(:disabled, [aria-pressed="true"]) {
-    border-color: var(--text);
+    background: var(--elevated);
   }
 }
 
