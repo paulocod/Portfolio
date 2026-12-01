@@ -11,10 +11,10 @@ interface SiteFooterProps {
 
 const SiteFooter = ({ locale }: SiteFooterProps) => {
   const t = useTranslations('Layout')
-  const f = useTranslations('Layout.Footer')
+  const f = useTranslations('Footer')
 
   const external = [
-    { label: 'E-mail', href: footerLinks.email, newTab: false },
+    { label: footerLinks.email.replace(/^mailto:/, ''), href: footerLinks.email, newTab: false },
     { label: 'LinkedIn', href: footerLinks.linkedin, newTab: true },
     { label: 'GitHub', href: footerLinks.github, newTab: true },
   ]
@@ -25,7 +25,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
       <div className="page-container site-footer__main">
         <div className="site-footer__brand">
           <div className="site-footer__name">
-            <span className="site-logo__mark" aria-hidden="true" />
+            <span className="site-footer__dot" aria-hidden="true" />
             {t('Home')}
           </div>
           <p className="site-footer__tagline">{f('Tagline')}</p>
@@ -101,7 +101,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
         <div className="page-container site-footer__bottom-inner">
           <span>{f('Rights')}</span>
           <span>{f('Bilingual')}</span>
-          <span className="site-footer__note">{f('ThemeNote')}</span>
+          <span>{f('ThemeNote')}</span>
         </div>
       </div>
     </footer>

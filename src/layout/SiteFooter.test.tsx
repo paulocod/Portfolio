@@ -41,8 +41,19 @@ describe('landmark do rodapé', () => {
     )
   })
 
-  it('o texto do tema tem classe própria, para sumir no mobile', () => {
-    expect(html).toMatch(/<span class="site-footer__note">/)
+  it('os textos vêm do namespace próprio do rodapé', () => {
+    const source = readFileSync('src/layout/SiteFooter.tsx', 'utf8')
+    expect(source).toContain("useTranslations('Footer')")
+    expect(source).not.toContain("'Layout.Footer'")
+    expect(pt.Footer.Navigate).toBe('Navegar')
+    expect(en.Footer.Navigate).toBe('Navigate')
+  })
+
+  it('a faixa dupla vem antes da grade, com a marca de bolinha e nome', () => {
+    expect(html.indexOf('site-footer__rule')).toBeLessThan(html.indexOf('site-footer__main'))
+    expect(html).toMatch(
+      /class="site-footer__name"><span class="site-footer__dot" aria-hidden="true"><\/span>Paulo Campos/,
+    )
   })
 })
 
@@ -79,6 +90,15 @@ describe('links externos', () => {
   const html = render('pt')
   const external = anchors(html).filter((item) => /^(https?:|mailto:)/.test(item.href))
 
+  it('o e-mail aparece pelo endereço, como no artboard, e todos levam a seta de saída', () => {
+    const address = footerLinks.email.replace(/^mailto:/, '')
+    expect(external[0].text).toBe(`${address} ↗`)
+    expect(external.slice(1).map((item) => item.text)).toEqual([
+      'LinkedIn ↗ (abre em nova aba)',
+      'GitHub ↗ (abre em nova aba)',
+    ])
+  })
+
   it('traz e-mail, LinkedIn e GitHub', () => {
     expect(external.map((item) => item.href)).toEqual([
       footerLinks.email,
@@ -113,12 +133,12 @@ describe('currículo', () => {
     }
   })
 
-  it('o rótulo diz o formato e o idioma, abre em nova aba e avisa o leitor de tela', () => {
+  it('o rótulo é o do artboard no idioma da página, abre em nova aba e avisa o leitor de tela', () => {
     const [portuguese] = resumes('pt')
-    expect(portuguese.text).toBe('PDF em português ↓ (abre em nova aba)')
+    expect(portuguese.text).toBe('Currículo (PDF) ↓ (abre em nova aba)')
     expect(portuguese.attributes).toContain('target="_blank"')
     expect(portuguese.attributes).toContain('rel="noopener noreferrer"')
-    expect(resumes('en')[0].text).toBe('PDF in English ↓ (opens in a new tab)')
+    expect(resumes('en')[0].text).toBe('Resume (PDF) ↓ (opens in a new tab)')
   })
 
   it('os arquivos existem em public/files', () => {

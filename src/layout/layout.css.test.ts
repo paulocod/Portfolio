@@ -82,8 +82,6 @@ const COARSE = '(pointer: coarse)'
 
 const FOOTER_WIDE = '(min-width: 1024px)'
 
-const FOOTER_TABLET = '(min-width: 768px)'
-
 describe('container e grade', () => {
   it('o conteúdo tem no máximo 1280 px e fica centralizado', () => {
     const body = bodiesOf('.page-container')
@@ -247,84 +245,88 @@ describe('espaçamento do cabeçalho, do rodapé e do botão de topo', () => {
   })
 })
 
-describe('rodapé nas medidas do design', () => {
+describe('rodapé nas medidas dos artboards Footer e FooterM', () => {
+  const MOBILE = '(max-width: 1023.98px)'
+
   it('não tem margem em cima: o espaço entre a página e o rodapé é da página', () => {
     expect(baseOf('.site-footer')).not.toContain('margin-top')
   })
 
-  it('a faixa dupla de 6 px continua separando o rodapé', () => {
-    expect(baseOf('.site-footer__rule')).toMatch(/height:\s*6px/)
+  it('a faixa dupla tem 6 px, com as bordas de 2 px em --border', () => {
+    const rule = baseOf('.site-footer__rule')
+    expect(rule).toMatch(/height:\s*6px/)
+    expect(rule).toContain('border-block: var(--bw) solid var(--border)')
   })
 
-  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1 com intervalo e topo da escala', () => {
+  it('no desktop são quatro colunas de 1,2 / 1 / 1 / 1, com 48 em cima e 32 embaixo', () => {
     const body = inMedia(FOOTER_WIDE, '.site-footer__main')
     expect(body).toContain('grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr))')
     expect(body).toContain('column-gap: var(--space-5)')
-    expect(body).toContain('padding-top: var(--space-6)')
-    expect(body).toMatch(/min-height:\s*298px/)
+    expect(body).toContain('padding-block: var(--space-6) var(--space-5)')
   })
 
-  it('no tablet são duas colunas', () => {
-    expect(inMedia(FOOTER_TABLET, '.site-footer__main')).toContain(
-      'grid-template-columns: repeat(2, minmax(0, 1fr))',
-    )
+  it('no mobile a marca e o sol ocupam a largura e as duas colunas de links ficam lado a lado', () => {
+    const base = baseOf('.site-footer__main')
+    expect(base).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(base).toContain('gap: var(--space-4)')
+    expect(base).toContain('padding-block: var(--space-5) var(--space-4)')
+    for (const selector of ['.site-footer__brand', '.site-footer__mark'])
+      expect(inMedia(MOBILE, selector), selector).toContain('grid-column: 1 / -1')
+    expect(inMedia(MOBILE, '.site-footer__mark')).toContain('justify-content: space-between')
+    expect(inMedia(MOBILE, '.site-footer__mark')).toContain('align-items: flex-end')
   })
 
-  it('no mobile tudo fica empilhado, numa coluna só', () => {
-    const body = baseOf('.site-footer__main')
-    expect(body).toContain('grid-template-columns: minmax(0, 1fr)')
-    expect(body).toContain('gap: var(--space-5)')
-    expect(css).not.toMatch(/grid-column:\s*1 \/ -1/)
-  })
-
-  it('no mobile a tagline, a ficha, o japonês e o sol continuam, só empilhados', () => {
-    for (const selector of ['.site-footer__tagline', '.site-footer__meta', '.site-footer__mark']) {
-      expect(baseOf(selector), selector).not.toContain('display: none')
-      expect(inMedia(FOOTER_TABLET, selector).trim(), selector).toBe('')
-    }
-    expect(baseOf('.site-footer__mark')).toContain('display: flex')
-  })
-
-  it('a marca tem 24 px, o texto 14 px com 1,5 de entrelinha e as colunas têm um passo da escala entre os links', () => {
-    expect(baseOf('.site-footer__name')).toContain('font-size: 1.5rem')
+  it('a marca tem 26 px com a bolinha de 20 px, e o texto 14 px com 1,5 de entrelinha', () => {
+    expect(baseOf('.site-footer__name')).toContain('font-size: 1.625rem')
+    const dot = baseOf('.site-footer__dot')
+    expect(dot).toMatch(/width:\s*20px/)
+    expect(dot).toContain('background: var(--accent)')
     const tagline = baseOf('.site-footer__tagline')
     expect(tagline).toContain('font-size: var(--fs-sm)')
     expect(tagline).toContain('line-height: 1.5')
     expect(baseOf('.site-footer__list')).toContain('gap: var(--space-2)')
   })
 
-  it('os títulos e a ficha têm 11 px e os links 13 px, sem altura mínima de 44', () => {
+  it('os títulos e a ficha têm 11 px e os links 14 px em mono, sem altura mínima de 44 com ponteiro fino', () => {
     expect(baseOf('.site-footer__heading')).toContain('font-size: var(--fs-caption)')
+    expect(baseOf('.site-footer__heading')).toContain('color: var(--accent-text)')
     expect(baseOf('.site-footer__meta')).toContain('font-size: var(--fs-caption)')
     const link = baseOf('.site-footer__link')
-    expect(link).toContain('font-size: 0.8125rem')
+    expect(link).toContain('font-size: var(--fs-sm)')
+    expect(link).toContain('font-family: var(--font-mono)')
     expect(link).not.toMatch(/min-height:\s*44px/)
   })
 
-  it('o japonês não fixa família: a fonte vem da regra de :lang(ja) do site', () => {
+  it('o japonês tem 36 px no desktop e 30 px no mobile, e o sol 120 e 96 px', () => {
     expect(baseOf('.site-footer__jp')).not.toContain('font-family')
     expect(baseOf('.site-footer__jp')).toContain('writing-mode: vertical-rl')
+    expect(baseOf('.site-footer__jp')).toContain('font-size: 2.25rem')
+    expect(inMedia(MOBILE, '.site-footer__jp')).toContain('font-size: 1.875rem')
+    expect(baseOf('.site-footer__sun')).toMatch(/width:\s*120px/)
+    expect(inMedia(MOBILE, '.site-footer__sun')).toMatch(/width:\s*96px/)
   })
 
-  it('a faixa final vai de uma borda a outra e o conteúdo fica no contêiner', () => {
+  it('a faixa final vai de uma borda a outra, com 56 px e o texto no contêiner', () => {
     const bar = baseOf('.site-footer__bottom')
     expect(bar).toContain('border-top: 1px solid var(--divider)')
-    expect(bar).not.toContain('min-height')
     const inner = baseOf('.site-footer__bottom-inner')
-    expect(inner).toMatch(/min-height:\s*55px/)
+    expect(inner).toMatch(/min-height:\s*56px/)
     expect(inner).toContain('justify-content: space-between')
   })
 
-  it('a faixa final tem 11 px em mono, maiúsculas e 0,06em', () => {
+  it('a faixa final tem 11 px em mono, maiúsculas e o espaçamento de botão, em --text-2', () => {
     const inner = baseOf('.site-footer__bottom-inner')
     expect(inner).toContain('font-size: var(--fs-caption)')
-    expect(inner).toContain('letter-spacing: 0.06em')
+    expect(inner).toContain('letter-spacing: var(--ls-button)')
     expect(inner).toContain('text-transform: uppercase')
+    expect(inner).toContain('color: var(--text-2)')
   })
 
-  it('o texto do tema some no mobile, que mostra só os direitos e os idiomas', () => {
-    expect(baseOf('.site-footer__note')).toContain('display: none')
-    expect(inMedia(FOOTER_TABLET, '.site-footer__note')).toMatch(/display:\s*inline/)
+  it('no mobile a faixa final empilha as três linhas, inclusive a do tema', () => {
+    const inner = inMedia(MOBILE, '.site-footer__bottom-inner')
+    expect(inner).toContain('flex-direction: column')
+    expect(inner).toContain('align-items: flex-start')
+    expect(css).not.toContain('.site-footer__note')
   })
 })
 
