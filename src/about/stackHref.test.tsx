@@ -1,7 +1,12 @@
+import { NextIntlClientProvider } from 'next-intl'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import CasePage from '../case/CasePage'
 import { getProjects } from '../content/projects'
 import { STACK } from '../content/stack'
 import { getStackUsage } from '../content/usage'
+import { visibleText } from '../layout/testHtml'
+import { pt } from '../messages'
 import { filterProjects, PROJECT_THEMES, type ProjectsFilter } from '../projects/projectsQuery'
 import { stackHref } from './stackHref'
 
@@ -50,7 +55,23 @@ describe('link de cada item da stack', () => {
     }
   })
 
+  it('quando o destino é um caso, a página do caso lista o item', () => {
+    const cases = STACK.map((item) => ({ item, href: stackHref('pt', item.id) })).filter(
+      ({ href }) => /^\/pt\/projetos\/[a-z0-9-]+$/.test(href),
+    )
+    expect(cases.length).toBeGreaterThan(0)
+    for (const { item, href } of cases) {
+      const slug = href.split('/').pop() ?? ''
+      const html = renderToString(
+        <NextIntlClientProvider locale="pt" messages={pt}>
+          <CasePage slug={slug} />
+        </NextIntlClientProvider>,
+      )
+      expect(visibleText(html), `${item.id} → ${slug}`).toContain(item.name)
+    }
+  })
+
   it.todo(
-    'o destino de cada item cita o item: só passa a valer quando a página do caso (#125) e os cartões de /projetos (#158) lerem a stack de getProject(...).stack, em vez de Case.Stack.Items e das tags de Projects.json',
+    'quando o destino é a lista (/projetos), o destino cita o item: só vale para casos até os cartões de /projetos (#158) lerem a stack de getProject(...).stack em vez das tags de Projects.json',
   )
 })

@@ -33,7 +33,7 @@ Toda 404 saía como o "casco de erro" do Next: `<html id="__next_error__">`, sem
 
 ## Manutenção
 
-A tabela de rotas vem de `navItems` (`src/layout/nav.ts`), de `CASE_SLUGS` e da função `exists` em `knownRoutes.ts`. O teste `knownRoutes.test.ts` percorre todas as pastas de `src/app/[locale]`, inclusive as aninhadas, monta uma URL concreta para cada `page.tsx` (os segmentos dinâmicos recebem o primeiro slug de caso) e exige que o proxy a reconheça. Uma página nova que não esteja na tabela falha o teste. Ao criar uma rota, ela entra em `navItems` ou em `exists`.
+A tabela de rotas vem de `navItems` (`src/layout/nav.ts`), de `getCaseSlugs` (`src/content/projects.ts`) e da função `exists` em `knownRoutes.ts`. O teste `knownRoutes.test.ts` percorre todas as pastas de `src/app/[locale]`, inclusive as aninhadas, monta uma URL concreta para cada `page.tsx` (os segmentos dinâmicos recebem o primeiro slug de caso) e exige que o proxy a reconheça. Uma página nova que não esteja na tabela falha o teste. Ao criar uma rota, ela entra em `navItems` ou em `exists`.
 
 O matcher do proxy tem dois itens: toda rota de página sem ponto, fora `_next` e `_vercel`, e tudo sob `/en` e `/pt`, mesmo com ponto, porque abaixo do prefixo de idioma só existe página ou 404 (por exemplo `/pt/xx.php`).
 
