@@ -542,3 +542,9 @@ describe('layout: robustez a texto maior e a telas estreitas', () => {
     expect(bodiesOf('.site-nav__link[aria-current="page"]')).toMatch(/font-weight:\s*700/)
   })
 })
+
+describe('texto ampliado não abre rolagem horizontal', () => {
+  it('palavra mais larga que a coluna quebra em vez de vazar', () => {
+    expect(baseOf('body')).toContain('overflow-wrap: anywhere')
+  })
+})
