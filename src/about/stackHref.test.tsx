@@ -67,7 +67,9 @@ describe('link de cada item da stack', () => {
           <CasePage slug={slug} />
         </NextIntlClientProvider>,
       )
-      expect(visibleText(html), `${item.id} → ${slug}`).toContain(item.name)
+      const facts = /<dl class="case-facts">([\s\S]*?)<\/dl>/.exec(html)?.[1] ?? ''
+      const stack = /<dt[^>]*>Stack<\/dt><dd[^>]*>([\s\S]*?)<\/dd>/.exec(facts)?.[1] ?? ''
+      expect(visibleText(stack).split(' · '), `${item.id} → ${slug}`).toContain(item.name)
     }
   })
 
