@@ -1,0 +1,150 @@
+import { describe, expect, it } from 'vitest'
+import { FEATURED_SLUGS } from '../home/featured'
+import { routing } from '../i18n/routing'
+import { projects as currentProjects } from '../projects/projects'
+import {
+  getAdjacentProjects,
+  getFeaturedProjects,
+  getProject,
+  getProjectSlugs,
+  getProjects,
+  PROJECT_CONTENT,
+  PROJECT_SECTIONS,
+  PROJECT_VISUALS,
+} from './projects'
+import { isStackId } from './stack'
+
+const [first, second] = routing.locales
+
+describe('modelo de projeto', () => {
+  it('tem as 8 seções do CasoFinal, na ordem', () => {
+    expect(PROJECT_SECTIONS).toEqual([
+      'context',
+      'problem',
+      'constraints',
+      'architecture',
+      'decisions',
+      'result',
+      'out-of-scope',
+      'learnings',
+    ])
+  })
+
+  it('o visual é diagrama, captura ou nenhum', () => {
+    expect(PROJECT_VISUALS).toEqual(['diagram', 'screenshot', 'none'])
+    for (const entry of PROJECT_CONTENT) expect(PROJECT_VISUALS).toContain(entry.visual.kind)
+  })
+
+  it.each(routing.locales)('em %s, todo projeto tem os campos preenchidos', (locale) => {
+    expect(getProjects(locale).length).toBeGreaterThanOrEqual(3)
+    for (const project of getProjects(locale)) {
+      const where = `${locale}/${project.slug}`
+      expect(project.title.trim(), where).not.toBe('')
+      expect(project.summary.trim(), where).not.toBe('')
+      expect(project.year.trim(), where).not.toBe('')
+      expect(project.role.trim(), where).not.toBe('')
+      expect(project.period.trim(), where).not.toBe('')
+      expect(project.outcome.trim(), where).not.toBe('')
+      expect(typeof project.featured, where).toBe('boolean')
+      expect(project.tags.length, where).toBeGreaterThan(0)
+      for (const tag of project.tags) expect(tag.trim(), where).not.toBe('')
+      for (const line of Object.values(project.highlight)) expect(line.trim(), where).not.toBe('')
+      expect(Object.keys(project.sections), where).toEqual([...PROJECT_SECTIONS])
+      for (const section of PROJECT_SECTIONS) {
+        expect(project.sections[section].length, `${where}#${section}`).toBeGreaterThan(0)
+        for (const paragraph of project.sections[section])
+          expect(paragraph.trim(), `${where}#${section}`).not.toBe('')
+      }
+      if (project.visual.kind !== 'none') {
+        expect(project.visual.alt.trim(), where).not.toBe('')
+        expect(project.visual.caption.trim(), where).not.toBe('')
+      }
+    }
+  })
+
+  it('PT e EN têm os mesmos projetos, na mesma ordem, com o mesmo slug', () => {
+    expect(getProjects(first).map((item) => item.slug)).toEqual(
+      getProjects(second).map((item) => item.slug),
+    )
+    for (const slug of getProjectSlugs()) {
+      expect(getProject(first, slug)?.slug).toBe(slug)
+      expect(getProject(second, slug)?.slug).toBe(slug)
+    }
+  })
+
+  it('PT e EN têm a mesma forma: tags, parágrafos por seção, visual e dados comuns', () => {
+    for (const slug of getProjectSlugs()) {
+      const a = getProject(first, slug)
+      const b = getProject(second, slug)
+      if (!a || !b) throw new Error(slug)
+      expect(a.tags.length, slug).toBe(b.tags.length)
+      for (const section of PROJECT_SECTIONS)
+        expect(a.sections[section].length, `${slug}#${section}`).toBe(b.sections[section].length)
+      expect(a.visual.kind, slug).toBe(b.visual.kind)
+      expect(a.year, slug).toBe(b.year)
+      expect(a.featured, slug).toBe(b.featured)
+      expect(a.kind, slug).toBe(b.kind)
+      expect(a.theme, slug).toBe(b.theme)
+      expect(a.stack, slug).toEqual(b.stack)
+    }
+  })
+
+  it('slugs únicos, em minúsculas e com hífen', () => {
+    const slugs = getProjectSlugs()
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  })
+
+  it('todo item de stack de um projeto existe', () => {
+    for (const entry of PROJECT_CONTENT) {
+      expect(entry.stack.length, entry.slug).toBeGreaterThan(0)
+      for (const id of entry.stack) expect(isStackId(id), `${entry.slug} → ${id}`).toBe(true)
+    }
+    const project = getProject(first, getProjectSlugs()[0])
+    expect(project?.stack[0]).toMatchObject({ id: expect.any(String), name: expect.any(String) })
+  })
+
+  it('os dados de exemplo seguem os projetos que as páginas já usam', () => {
+    expect(PROJECT_CONTENT.map(({ slug, kind, theme }) => ({ slug, kind, theme }))).toEqual(
+      currentProjects.map(({ slug, kind, theme }) => ({ slug, kind, theme })),
+    )
+  })
+})
+
+describe('leitura de projetos', () => {
+  it('lista na ordem dos dados, já no idioma pedido', () => {
+    const pt = getProjects('pt')
+    const en = getProjects('en')
+    expect(pt.map((item) => item.slug)).toEqual(PROJECT_CONTENT.map((item) => item.slug))
+    expect(pt[0].title).toBe('Plataforma de serviços')
+    expect(en[0].title).toBe('Services platform')
+  })
+
+  it('acha por slug e devolve undefined para slug que não existe', () => {
+    expect(getProject('pt', 'rede-de-maquinas')?.title).toBe('Rede de máquinas conectadas')
+    expect(getProject('en', 'rede-de-maquinas')?.title).toBe('Connected machine network')
+    expect(getProject('pt', 'nao-existe')).toBeUndefined()
+  })
+
+  it('destaques: o grande primeiro e mais dois, os mesmos da Home atual', () => {
+    for (const locale of routing.locales) {
+      const featured = getFeaturedProjects(locale)
+      expect(featured.map((item) => item.slug)).toEqual([...FEATURED_SLUGS])
+      for (const item of featured) expect(item.featured).toBe(true)
+    }
+    expect(getProjects('pt').filter((item) => item.featured)).toHaveLength(3)
+  })
+
+  it('anterior e próximo seguem a lista e dão a volta nas pontas', () => {
+    const slugs = getProjectSlugs()
+    expect(slugs.length).toBeGreaterThanOrEqual(3)
+    const last = slugs.length - 1
+    const middle = getAdjacentProjects('pt', slugs[1])
+    expect(middle?.previous.slug).toBe(slugs[0])
+    expect(middle?.next.slug).toBe(slugs[2])
+    expect(getAdjacentProjects('pt', slugs[0])?.previous.slug).toBe(slugs[last])
+    expect(getAdjacentProjects('en', slugs[last])?.next.slug).toBe(slugs[0])
+    expect(getAdjacentProjects('en', slugs[0])?.next.title).toBe(getProject('en', slugs[1])?.title)
+    expect(getAdjacentProjects('pt', 'nao-existe')).toBeUndefined()
+  })
+})
