@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { routing } from '../i18n/routing'
 import { getPostSlugs, getPosts } from '../journal/posts'
 import { subjectLabel } from '../journal/subjects'
@@ -133,12 +133,22 @@ describe('rotas de imagem', () => {
     for (const { slug } of params) expect(getPostSlugs()).toContain(slug)
   })
 
-  it('post que não existe ou é rascunho responde 404', async () => {
-    const route = await import('../app/[locale]/journal/[slug]/opengraph-image')
-    await expect(
-      route.default({ params: Promise.resolve({ locale: 'pt', slug: 'rascunho' }) }),
-    ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
-  })
+  it.each(['rascunho', 'nao-existe'])(
+    'o post %s da fixture responde 404 e fica fora dos params',
+    async (slug) => {
+      vi.resetModules()
+      const { createJournal } = await import('../journal/posts')
+      vi.doMock('../journal/posts', () => createJournal('src/journal/fixtures/ok'))
+      const route = await import('../app/[locale]/journal/[slug]/opengraph-image')
+      expect(route.generateStaticParams().map((item) => item.slug)).not.toContain(slug)
+      expect(route.generateStaticParams().map((item) => item.slug)).toContain('primeiro')
+      await expect(
+        route.default({ params: Promise.resolve({ locale: 'pt', slug }) }),
+      ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
+      vi.doUnmock('../journal/posts')
+      vi.resetModules()
+    },
+  )
 })
 
 describe('espaçamento da imagem', () => {

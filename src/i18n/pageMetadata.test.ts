@@ -1,11 +1,17 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { getProject } from '../content/projects'
 import { getPost, getPostSlugs } from '../journal/posts'
 import { en, pt } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
 import { pageDescription } from './descriptions'
 import { localizedMetadata } from './localizedMetadata'
+
+vi.mock('next/font/google', () => {
+  const font = () => ({ variable: 'fonte' })
+  return { Inter: font, Space_Grotesk: font, Space_Mono: font }
+})
+
+vi.mock('next/font/local', () => ({ default: () => ({ variable: 'fonte' }) }))
 
 const base = siteUrl.replace(/\/+$/, '')
 const params = (locale: string) => Promise.resolve({ locale })
@@ -144,11 +150,11 @@ describe('metadata do post', () => {
 })
 
 describe('layout', () => {
-  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-
-  it('não traz mais a descrição e a imagem antigas fixas em inglês', () => {
-    expect(layout).not.toContain('Welcome to my portfolio')
-    expect(layout).not.toContain('grid-home.svg')
-    expect(layout).toContain('metadataBase: new URL(siteUrl)')
+  it('não traz descrição nem imagem fixas e usa a URL do site como base', async () => {
+    const { metadata } = await import('../app/[locale]/layout')
+    expect(metadata.openGraph).toBeUndefined()
+    expect(metadata.twitter).toBeUndefined()
+    expect(metadata.description).toBeUndefined()
+    expect(metadata.metadataBase).toEqual(new URL(siteUrl))
   })
 })

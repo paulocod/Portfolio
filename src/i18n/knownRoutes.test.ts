@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { publishedJournalSlugs } from '../../journal.config.mjs'
 import { getCaseSlugs } from '../content/projects'
 import { getPostSlugs } from '../journal/posts'
 import { navItems } from '../layout/nav'
@@ -56,7 +57,6 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     ['/en/journal/feed.json', 'en'],
     ['/pt/sobre/opengraph-image', 'pt'],
     ['/pt/journal/nao-existe/opengraph-image', 'pt'],
-    ['/pt/journal/rascunho/opengraph-image', 'pt'],
     [`/en/journal/${post}/opengraph-image/extra`, 'en'],
   ])('%s', (pathname, locale) => {
     expect(notFoundTarget(pathname)).toBe(`/${locale}/${NOT_FOUND_SEGMENT}`)
@@ -120,5 +120,15 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
 
   it('não existe catch-all: a 404 é decidida antes, no proxy', () => {
     expect(readdirSync(root)).not.toContain('[...rest]')
+  })
+})
+
+describe('imagem de compartilhamento de rascunho', () => {
+  it('o rascunho da fixture dá 404 e o publicado passa', () => {
+    vi.stubEnv('JOURNAL_SLUGS', publishedJournalSlugs('src/journal/fixtures/ok').join(','))
+    expect(notFoundTarget('/pt/journal/rascunho/opengraph-image')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    expect(notFoundTarget('/pt/journal/rascunho')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    expect(notFoundTarget('/en/journal/primeiro/opengraph-image')).toBeNull()
+    vi.unstubAllEnvs()
   })
 })
