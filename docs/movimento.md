@@ -46,5 +46,27 @@ Limite: com recarga, os itens que saem não somem em fade antes de a lista fecha
 
 ## Fora desta tabela
 
+Não implementados (aguardam decisão do Paulo):
+
+- Morphing do ícone do menu em X e sol da cortina de transição virando quadrado (artboard: 240 ms, ease-in-out): não existem no código. O menu abre um painel em tela cheia com botão de fechar próprio, e a cortina não tem sol.
+- Fundo pontilhado andando a 5% do scroll: não existe; os pontos são estáticos.
+- Saída em fade dos itens ao filtrar: a troca é por recarga do formulário GET, então só a lista nova entra em fade; os itens que saem não somem antes.
 - Esqueleto de carregamento (artboard: 1400 ms, linear, "Listas de posts"): não é usado. A listagem do Journal é renderizada no servidor e o `loading.tsx` quebraria o uso sem JavaScript (decisão da #172).
+
+Divergência de tempo:
+
+- Linha do tempo: o artboard pede 1100 ms para "desenha". O trilho da Experiência usa 1100 ms, mas o preenchimento laranja da Trajetória (Home) e da Experiência usa 1800 ms com atraso de 250 ms (#156, #126).
+
+Casos de borda cosméticos do fade da lista (a âncora fica na URL depois de enviar o formulário):
+
+- URL compartilhada com a âncora: quem abre faz o fade na primeira carga.
+- Recarga da página com a âncora: o fade se repete.
+- Clique no mesmo chip vindo de `/projetos?tema=X`: a lista é a mesma e mesmo assim faz o fade.
+
+Garantia da versão sem animação:
+
+- Toda folha que anima tem o bloco `@media (prefers-reduced-motion: reduce)` ou só anima dentro de `no-preference` (checado em `src/motion/animatedProperties.test.ts`), o que vale sem JavaScript. A pausa do site vem de `src/motion/motion-off.css`, que zera transição e animação de tudo sob `html[data-motion="reduced"]`.
+
+Medição:
+
 - CLS medido: fica para o M10 (#135). O teste de propriedades animadas garante que nada novo anima layout.
