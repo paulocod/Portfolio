@@ -23,4 +23,14 @@ describe('índice do post', () => {
       expect(ids).not.toContain(reserved)
     expect(ids[0]).toBe('passo')
   })
+
+  it('numera a figura em bloco e a figura dentro de parágrafo, na ordem do texto', () => {
+    const figure = (type: string) => ({ type, name: 'Figure', attributes: [] as object[] })
+    const block = figure('mdxJsxFlowElement')
+    const inline = figure('mdxJsxTextElement')
+    outline([block, { type: 'paragraph', children: [inline] }])
+    const number = (node: { attributes: object[] }) =>
+      (node.attributes as { name: string; value: string }[]).find((a) => a.name === 'number')?.value
+    expect([number(block), number(inline)]).toEqual(['1', '2'])
+  })
 })

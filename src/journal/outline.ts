@@ -28,6 +28,8 @@ export const slugify = (text: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'secao'
 
+const JSX_ELEMENTS = new Set(['mdxJsxFlowElement', 'mdxJsxTextElement'])
+
 const RESERVED_IDS = [
   'main-content',
   'menu-principal',
@@ -53,7 +55,7 @@ export const remarkOutline = (headings: Heading[]) => () => (tree: Node) => {
       node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } }
       headings.push({ id, text })
     }
-    if (node.type === 'mdxJsxFlowElement' && node.name === 'Figure') {
+    if (JSX_ELEMENTS.has(node.type) && node.name === 'Figure') {
       figures += 1
       node.attributes = [
         ...(node.attributes ?? []).filter((attribute) => attribute.name !== 'number'),
