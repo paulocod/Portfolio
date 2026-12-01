@@ -329,3 +329,10 @@ describe('foco e âncora abaixo da faixa fixa', () => {
     expect(bodyOf('.about-content > section')).toBe('')
   })
 })
+
+describe('toque no índice lateral', () => {
+  it('com ponteiro grosso o link do índice mantém 44 px, e a regra vem depois da do índice lateral', () => {
+    expect(bodyOf('.about-nav__link', '@media (pointer: coarse)')).toContain('min-height: 44px')
+    expect(css.indexOf('@media (pointer: coarse)')).toBeGreaterThan(css.indexOf(WIDE))
+  })
+})

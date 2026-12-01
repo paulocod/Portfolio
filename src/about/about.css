@@ -743,7 +743,8 @@
 }
 
 @media (pointer: coarse) {
-  .about-stack__link {
+  .about-stack__link,
+  .about-nav__link {
     min-height: 44px;
   }
 }
