@@ -71,45 +71,32 @@ describe('hero no HTML do servidor', () => {
   })
 })
 
-describe('botões', () => {
+describe('botão e selo', () => {
   const html = render('pt')
+  const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
 
-  it('são dois links para as páginas do idioma: projetos em destaque e contato como secundário', () => {
-    const links = [...html.matchAll(/<a [^>]*class="hero__cta[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map(
-      (m) => m[0],
-    )
-    expect(links).toHaveLength(2)
+  it('tem um botão só, o principal do componente base, para os projetos do idioma', () => {
+    expect(links).toHaveLength(1)
     expect(links[0]).toContain('href="/pt/projetos"')
-    expect(links[0]).toContain('hero__cta--primary')
+    expect(links[0]).toMatch(/class="ui-button ui-button--primary hero__cta"/)
     expect(visibleText(links[0])).toBe('Ver projetos →')
-    expect(links[1]).toContain('href="/pt/contato"')
-    expect(links[1]).toContain('hero__cta--secondary')
-    expect(visibleText(links[1])).toBe('Falar comigo')
+    expect(html).not.toContain('/pt/contato')
   })
 
-  it('em inglês os links levam a /en e o texto está traduzido', () => {
+  it('em inglês o link leva a /en e o texto está traduzido', () => {
     const english = render('en')
     expect(english).toContain('href="/en/projetos"')
-    expect(english).toContain('href="/en/contato"')
     expect(english).toContain('See projects')
-    expect(english).toContain('Talk to me')
   })
 
-  it('a seta é decorativa e ambos os botões são magnéticos', () => {
+  it('a seta é decorativa e o botão é magnético', () => {
     expect(html).toMatch(/<span aria-hidden="true">→<\/span>/)
-    expect(html.match(/class="magnetic"/g)).toHaveLength(2)
+    expect(html.match(/class="magnetic"/g)).toHaveLength(1)
   })
 
   it('o selo de status traz o texto e o ponto decorativo', () => {
-    expect(
-      textOf(
-        html,
-        /<span class="hero__status"[\s\S]*?<\/span><\/span>|<p class="hero__status"[\s\S]*?<\/p>/,
-      ),
-    ).toContain('Aberto a conversas')
-    expect(html).toMatch(
-      /class="hero__status-dot"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="hero__status-dot"/,
-    )
+    expect(textOf(html, /<p class="hero__status"[\s\S]*?<\/p>/)).toBe('Aberto a conversas')
+    expect(html).toMatch(/class="hero__status-dot"[^>]*aria-hidden="true"/)
     expect(render('en')).toContain('Open to conversations')
   })
 })
