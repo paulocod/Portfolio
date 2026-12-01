@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { X } from '@phosphor-icons/react/ssr'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -31,24 +32,25 @@ describe('IconButton renderizado no servidor', () => {
 })
 
 describe('estilo do botão de ícone', () => {
-  it('é quadrado, com a borda de controle e o texto do tema', () => {
+  it('é quadrado de 40 px, na superfície, com a borda de controle e o texto do tema', () => {
     const base = body(BUTTON)
     expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
+    expect(base).toContain('background: var(--surface)')
     expect(base).toContain('color: var(--text)')
-    expect(base).toMatch(/min-width:\s*36px/)
-    expect(base).toMatch(/min-height:\s*36px/)
+    expect(base).toMatch(/min-width:\s*40px/)
+    expect(base).toMatch(/min-height:\s*40px/)
   })
 
-  it('no hover inverte as cores', () => {
+  it('no hover ganha o fundo elevado', () => {
     const hover = body(`${BUTTON}:hover:not(:disabled)`, '@media (hover: hover)')
-    expect(hover).toContain('background: var(--text)')
-    expect(hover).toContain('color: var(--bg)')
+    expect(hover).toContain('background: var(--elevated)')
   })
 
-  it('pressionado fica no laranja', () => {
-    const active = body(`${BUTTON}:active:not(:disabled)`)
-    expect(active).toContain('background: var(--accent)')
-    expect(active).toContain('color: var(--on-accent)')
+  it('pressionado e ligado ficam preenchidos com o texto do tema', () => {
+    for (const selector of [`${BUTTON}:active:not(:disabled)`, `${BUTTON}[aria-pressed="true"]`]) {
+      expect(body(selector), selector).toContain('background: var(--text)')
+      expect(body(selector), selector).toContain('color: var(--bg)')
+    }
   })
 
   it('tem foco visível com a cor de foco do token', () => {
@@ -58,6 +60,8 @@ describe('estilo do botão de ícone', () => {
   it('desabilitado tem contorno pontilhado', () => {
     const disabled = body(`${BUTTON}:disabled`)
     expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('background: transparent')
+    expect(disabled).toContain('color: var(--text-2)')
     expect(disabled).toContain('cursor: not-allowed')
   })
 
@@ -67,8 +71,11 @@ describe('estilo do botão de ícone', () => {
     expect(coarse).toMatch(/min-height:\s*44px/)
   })
 
-  it('sem transição com movimento reduzido', () => {
+  it('sem transição com movimento reduzido, pelo sistema ou pelo botão do site', () => {
     expect(body(BUTTON, '@media (prefers-reduced-motion: reduce)')).toContain('transition: none')
+    expect(readFileSync('src/motion/motion-off.css', 'utf8')).toMatch(
+      /html\[data-motion="reduced"\] \*[^{]*\{[^}]*transition-duration: 0\.01ms !important/,
+    )
   })
 })
 
