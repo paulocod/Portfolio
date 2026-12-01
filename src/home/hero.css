@@ -196,6 +196,7 @@
 
   .hero__title {
     margin-left: calc(-1 * var(--space-2));
+    font-size: min(12.25rem, 13.6vw);
     line-height: 0.84;
   }
 
