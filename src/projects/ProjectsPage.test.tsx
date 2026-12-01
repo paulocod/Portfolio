@@ -277,8 +277,12 @@ describe('vista em grade', () => {
     expect(html).not.toContain('<h3')
   })
 
-  it('as etiquetas usam o Tag de src/ui', () => {
-    expect(html).toContain('<span class="ui-tag">TypeScript</span>')
+  it('as etiquetas do destaque e da grade usam o Tag de src/ui, uma por etiqueta do modelo', () => {
+    const tagCount = all.reduce((sum, project) => sum + project.tags.length, 0)
+    const view = `${featured}${gridOf(html)}`
+    expect(view.match(/<span class="ui-tag">/g)).toHaveLength(tagCount)
+    expect(featured.match(/<span class="ui-tag">/g)).toHaveLength(all[0].tags.length)
+    expect(html).not.toMatch(/class="[^"]*(?:project-card__tag|project-tag)[\s"]/)
   })
 
   it('a lista para o celular vem junto, sem destaque, e o CSS escolhe qual aparece', () => {
