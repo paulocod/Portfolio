@@ -48,6 +48,7 @@ describe('página mínima do post', () => {
     expect(page).toContain('generateStaticParams')
     expect(page).toContain('getPostSlugs()')
     expect(page).toContain('notFound()')
+    expect(page).toMatch(/key: 'post',\s*title: post.title/)
     expect(page).toContain('export const dynamicParams = false')
   })
 })

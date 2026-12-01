@@ -11,7 +11,14 @@ describe('títulos por página', () => {
     'em %s, cada página tem um título próprio, com o nome no fim ou no começo',
     (locale) => {
       const titles = TITLE_KEYS.map((key) =>
-        pageTitle(locale, key === 'case' ? { key, slug: getCaseSlugs()[0] } : { key }),
+        pageTitle(
+          locale,
+          key === 'case'
+            ? { key, slug: getCaseSlugs()[0] }
+            : key === 'post'
+              ? { key, title: 'Filas' }
+              : { key },
+        ),
       )
       expect(new Set(titles).size).toBe(titles.length)
       for (const title of titles) expect(title).toContain('Paulo Campos')
@@ -23,6 +30,8 @@ describe('títulos por página', () => {
     expect(pageTitle('pt', { key: 'about' })).toBe('Sobre · Paulo Campos')
     expect(pageTitle('pt', { key: 'projects' })).toBe('Projetos · Paulo Campos')
     expect(pageTitle('pt', { key: 'experience' })).toBe('Experiência · Paulo Campos')
+    expect(pageTitle('pt', { key: 'journal' })).toBe('Journal · Paulo Campos')
+    expect(pageTitle('pt', { key: 'post', title: 'Filas' })).toBe('Filas · Journal · Paulo Campos')
     expect(pageTitle('pt', { key: 'contact' })).toBe('Contato · Paulo Campos')
     expect(pageTitle('pt', { key: 'notFound' })).toBe('Página não encontrada · Paulo Campos')
   })
@@ -32,6 +41,10 @@ describe('títulos por página', () => {
     expect(pageTitle('en', { key: 'about' })).toBe('About · Paulo Campos')
     expect(pageTitle('en', { key: 'projects' })).toBe('Projects · Paulo Campos')
     expect(pageTitle('en', { key: 'experience' })).toBe('Experience · Paulo Campos')
+    expect(pageTitle('en', { key: 'journal' })).toBe('Journal · Paulo Campos')
+    expect(pageTitle('en', { key: 'post', title: 'Queues' })).toBe(
+      'Queues · Journal · Paulo Campos',
+    )
     expect(pageTitle('en', { key: 'contact' })).toBe('Contact · Paulo Campos')
     expect(pageTitle('en', { key: 'notFound' })).toBe('Page not found · Paulo Campos')
   })

@@ -146,9 +146,7 @@ const JournalPage = ({ query, posts }: Props) => {
                 </span>
               </fieldset>
             </div>
-            <p className="journal__count">
-              {t('Count', { count: visible.length })}
-            </p>
+            <p className="journal__count">{t('Count', { count: visible.length })}</p>
           </form>
           {visible.length === 0 ? (
             <>
