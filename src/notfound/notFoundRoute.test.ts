@@ -18,6 +18,14 @@ describe('página de 404 do idioma', () => {
     expect(page).not.toContain('getLocale')
   })
 
+  it('fixa o idioma da URL dentro da própria página, porque o proxy reescrito não manda o cabeçalho do next-intl', () => {
+    const validated = page.indexOf('requireLocale(')
+    const fixed = page.indexOf('setRequestLocale(locale)')
+    expect(validated).toBeGreaterThan(-1)
+    expect(fixed).toBeGreaterThan(validated)
+    expect(page).toContain('await params')
+  })
+
   it('a fonte experimental é carregada só aqui, sem preload', () => {
     const font = readFileSync('src/notfound/rubik.ts', 'utf8')
     expect(font).toContain("from 'next/font/google'")
