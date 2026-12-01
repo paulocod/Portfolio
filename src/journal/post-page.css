@@ -77,6 +77,6 @@
 
 @media (hover: hover) {
   .post-page__back:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
