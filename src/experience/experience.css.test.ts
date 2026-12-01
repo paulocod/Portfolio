@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync('src/experience/experience.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
+const REDUCE = '@media (prefers-reduced-motion: reduce)'
+const HOVER = '@media (hover: hover)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -18,186 +20,166 @@ const mediaBody = (media: string): string => {
   return ''
 }
 
+const topLevel = (): string => {
+  let out = ''
+  let depth = 0
+  let inMedia = false
+  for (let index = 0; index < css.length; index += 1) {
+    if (css.startsWith('@media', index) && depth === 0) inMedia = true
+    const char = css[index]
+    if (!inMedia) out += char
+    if (char === '{') depth += 1
+    if (char === '}') {
+      depth -= 1
+      if (depth === 0 && inMedia) inMedia = false
+    }
+  }
+  return out
+}
+
 const bodyOf = (selector: string, media?: string): string => {
-  const source = media ? mediaBody(media) : (css.split('@media')[0] ?? '')
+  const source = media ? mediaBody(media) : topLevel()
   return [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
     .filter((match) =>
       match[1].split(',').some((part) => part.replace(/\s+/g, ' ').trim() === selector),
     )
-    .map((match) => match[2])
+    .map((match) => match[2].replace(/\s+/g, ' ').replace(/\(\s/g, '(').replace(/\s\)/g, ')'))
     .join('\n')
 }
 
-describe('fundo do tema', () => {
-  it.each(['.experience-hero', '.experience-job'])(
-    '%s pinta o fundo e o texto do tema',
-    (selector) => {
-      const body = bodyOf(selector)
-      expect(body).toContain('background: var(--bg)')
-      expect(body).toContain('color: var(--text)')
-    },
-  )
-})
-
 describe('cabeçalho', () => {
-  it('tem pontilhado, borda de 2 px e 320 px no desktop', () => {
+  it('título de exibição, pontilhado só no desktop e botão de currículo', () => {
+    expect(bodyOf('.experience-hero__title')).toContain('font-size: var(--fs-display-l)')
+    expect(bodyOf('.experience-hero__dots')).toContain('display: none')
+    expect(bodyOf('.experience-hero__dots', DESKTOP)).toContain('display: block')
     expect(bodyOf('.experience-hero__dots')).toContain(
       'radial-gradient(circle, var(--divider) 1px, transparent 1.5px)',
     )
-    expect(bodyOf('.experience-hero')).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
-    expect(bodyOf('.experience-hero', DESKTOP)).toContain('min-height: 320px')
   })
+})
 
-  it('o título sobe de 56 para 150 px, com entrelinha 0,86 e depois 0,82 e -0,06em', () => {
-    const title = bodyOf('.experience-hero__title')
-    expect(title).toContain('letter-spacing: -0.06em')
-    expect(title).toContain('line-height: 0.86')
-    expect(title).toMatch(/font-size:\s*min\(clamp\(3\.5rem,[^;]*9\.375rem\),\s*14\.4vw\)/)
-    expect(title).toContain('calc(3.5rem + 94 * ((100vw - 390px) / 1050))')
-    expect(title).toContain('overflow-wrap: anywhere')
-    expect(bodyOf('.experience-hero__title', DESKTOP)).toContain('line-height: 0.82')
-  })
-
-  it('os botões de currículo têm 52 px no mobile, em coluna, e 48 px no desktop, em linha com 16 px', () => {
-    expect(bodyOf('.experience-hero__actions')).toContain('flex-direction: column')
-    expect(bodyOf('.experience-hero__actions', DESKTOP)).toContain('flex-direction: row')
-    expect(bodyOf('.experience-hero__actions', DESKTOP)).toContain('gap: 16px')
-    expect(bodyOf('.experience-hero__button')).toContain('min-height: 52px')
-    expect(bodyOf('.experience-hero__button', DESKTOP)).toContain('min-height: 48px')
-    expect(bodyOf('.experience-hero__button')).toContain('gap: 8px')
-  })
-
-  it('o primeiro botão é laranja com sombra de 4 px clara e o segundo é contornado com sombra divisória', () => {
-    expect(bodyOf('.experience-hero__button--primary')).toContain('background: var(--accent)')
-    expect(bodyOf('.experience-hero__button--primary')).toContain(
-      'box-shadow: 4px 4px 0 var(--text)',
-    )
-    expect(bodyOf('.experience-hero__button--secondary')).toContain(
-      'box-shadow: 4px 4px 0 var(--divider)',
+describe('linha do tempo', () => {
+  it('o ano fica à esquerda da linha e a divisória começa à direita dela', () => {
+    const role = bodyOf('.experience-role')
+    expect(role).toContain('grid-template-columns: var(--when-col) var(--rail-col) minmax(0, 1fr)')
+    expect(bodyOf('.experience-timeline')).toContain('--when-col: 60px')
+    expect(bodyOf('.experience-timeline', DESKTOP)).toContain('--when-col: 130px')
+    expect(bodyOf('.experience-role__when')).toContain('text-align: right')
+    expect(bodyOf('.experience-role__when')).toContain('grid-column: 1')
+    expect(bodyOf('.experience-role__details')).toContain('grid-column: 3')
+    expect(bodyOf('.experience-role__details')).toMatch(
+      /border-top:\s*var\(--bw\) solid var\(--divider\)/,
     )
   })
 
-  it('o texto dos botões não quebra em duas linhas', () => {
-    expect(bodyOf('.experience-hero__button')).toContain('white-space: nowrap')
+  it('o traço laranja desce de cima em 1800 ms e some em 75%', () => {
+    const fill = bodyOf('.experience-timeline__fill')
+    expect(fill).toContain('linear-gradient(180deg, var(--accent) 0%, var(--accent-clear) 75%)')
+    expect(fill).toContain('transform-origin: top')
+    expect(fill).toMatch(
+      /animation:\s*experience-draw 1800ms cubic-bezier\(0\.2, 0\.7, 0\.2, 1\) 250ms both/,
+    )
+    expect(bodyOf('.experience-timeline__rail')).toMatch(
+      /animation:\s*experience-draw 1100ms ease-out both/,
+    )
+    expect(css).toMatch(/@keyframes experience-draw\s*\{\s*from\s*\{\s*transform:\s*scaleY\(0\)/)
   })
 
-  it('o foco tem anel de 3 px e o hover só vale com hover', () => {
-    expect(bodyOf('.experience-hero__button:focus-visible')).toMatch(
+  it('o ponto do cargo atual é laranja e pulsa a cada 2400 ms', () => {
+    expect(bodyOf('.experience-role--current .experience-role__dot')).toContain(
+      'background: var(--accent)',
+    )
+    expect(bodyOf('.experience-role--current .experience-role__dot')).toMatch(
+      /animation:\s*experience-pulse 2400ms ease-out infinite/,
+    )
+    expect(css).toContain('@keyframes experience-pulse')
+    expect(css).toContain('var(--accent-glow)')
+  })
+
+  it('no hover o ponto enche e cresce e o ano desliza 6 px, em 200 ms, só com hover', () => {
+    expect(bodyOf('.experience-role__dot')).toContain(
+      'transition: background 200ms ease-out, transform 200ms ease-out',
+    )
+    expect(bodyOf('.experience-role__year')).toContain(
+      'transition: color 200ms ease-out, transform 200ms ease-out',
+    )
+    expect(bodyOf('.experience-role:hover .experience-role__dot', HOVER)).toContain(
+      'transform: scale(1.15)',
+    )
+    expect(bodyOf('.experience-role:hover .experience-role__year', HOVER)).toContain(
+      'transform: translateX(6px)',
+    )
+    expect(topLevel()).not.toContain(':hover')
+  })
+})
+
+describe('linhas que abrem', () => {
+  it('o summary não mostra o marcador nativo e o sinal troca de + para –', () => {
+    expect(bodyOf('.experience-role__summary')).toContain('list-style: none')
+    expect(bodyOf('.experience-role__summary::-webkit-details-marker')).toContain('display: none')
+    expect(bodyOf('.experience-role__toggle::before')).toContain('content: "+"')
+    expect(bodyOf('.experience-role__details[open] .experience-role__toggle::before')).toContain(
+      'content: "–"',
+    )
+  })
+
+  it('o detalhe entra com fade e subida de 10 px em 420 ms', () => {
+    expect(bodyOf('.experience-role__details[open] .experience-role__body')).toMatch(
+      /animation:\s*experience-rise 420ms ease-out both/,
+    )
+    expect(css).toMatch(
+      /@keyframes experience-rise\s*\{\s*from\s*\{\s*opacity:\s*0;\s*transform:\s*translateY\(10px\)/,
+    )
+  })
+
+  it('o foco do summary tem anel visível', () => {
+    expect(bodyOf('.experience-role__summary:focus-visible')).toMatch(
       /outline:\s*3px solid var\(--focus\)/,
     )
-    expect(css.split('@media (hover: hover)')[0]).not.toMatch(/\.experience-hero__button:hover/)
-    expect(bodyOf('.experience-hero__button:hover', '@media (hover: hover)')).toContain(
-      'transform: translate(-3px, -3px)',
+  })
+})
+
+describe('movimento parado', () => {
+  const stopped = [
+    '.experience-timeline__rail',
+    '.experience-timeline__fill',
+    '.experience-role--current .experience-role__dot',
+    '.experience-role__details[open] .experience-role__body',
+  ]
+
+  it.each(stopped)('%s não anima com reduzir movimento', (selector) => {
+    expect(bodyOf(selector, REDUCE)).toContain('animation: none')
+  })
+
+  it.each(stopped)('%s não anima com a pausa do site', (selector) => {
+    const paused = bodyOf(`html[data-motion="reduced"] ${selector}`)
+    expect(paused).toContain('animation: none')
+  })
+
+  it('reduzir movimento e a pausa desligam as transições e o deslize do hover', () => {
+    expect(bodyOf('.experience-role__dot', REDUCE)).toContain('transition: none')
+    expect(bodyOf('.experience-role__year', REDUCE)).toContain('transition: none')
+    expect(bodyOf('html[data-motion="reduced"] .experience-role__dot')).toContain(
+      'transition: none',
+    )
+    expect(bodyOf('html[data-motion="reduced"] .experience-role__year')).toContain(
+      'transition: none',
     )
   })
 })
 
-describe('cargo', () => {
-  it('no mobile é uma coluna com 16 px de intervalo, 28 px de respiro e borda de 2 px; no desktop são três colunas 280 / 1fr / 360 com 40 px', () => {
-    const job = bodyOf('.experience-job__grid')
-    expect(job).toContain('flex-direction: column')
-    expect(job).toContain('gap: 16px')
-    const wide = bodyOf('.experience-job__grid', DESKTOP)
-    expect(wide).toContain('grid-template-columns: 280px minmax(0, 1fr) 360px')
-    expect(wide).toContain('column-gap: 40px')
-    expect(wide).toContain('align-items: center')
-    expect(wide).not.toContain('flex: 1')
-    expect(wide).toContain('width: min(100% - 2 * var(--page-margin), 1280px)')
-    expect(bodyOf('.experience-job')).toMatch(/border-bottom:\s*2px solid var\(--divider\)/)
-    expect(bodyOf('.experience-job', DESKTOP)).toContain('min-height: 400px')
-  })
-
-  it('o ano é contorno de 44 px no mobile e 56 px no desktop: laranja no cargo atual e claro nos outros', () => {
-    const year = bodyOf('.experience-job__year')
-    expect(year).toContain('font-size: 2.75rem')
-    expect(year).toContain('color: transparent')
-    expect(year).toContain('-webkit-text-stroke: 2px var(--text)')
-    expect(bodyOf('.experience-job__year', DESKTOP)).toContain('font-size: 3.5rem')
-    expect(bodyOf('.experience-job--current .experience-job__year')).toContain(
-      '-webkit-text-stroke: 2px var(--accent-text)',
-    )
-  })
-
-  it('a empresa tem 28 px no mobile e 32 px no desktop, com entrelinha 1 e -0,03em', () => {
-    const company = bodyOf('.experience-job__company')
-    expect(company).toContain('font-size: 1.75rem')
-    expect(company).toContain('letter-spacing: -0.03em')
-    expect(company).toContain('line-height: 1')
-    expect(bodyOf('.experience-job__company', DESKTOP)).toContain('font-size: 2rem')
-  })
-
-  it('o rótulo é mono laranja legível de 11 px, maiúsculo', () => {
-    const label = bodyOf('.experience-job__label')
-    expect(label).toContain('color: var(--accent-text)')
-    expect(label).toContain('font-size: 0.6875rem')
-    expect(label).toContain('text-transform: uppercase')
-  })
-
-  it('a lista de responsabilidades tem 14 px (15 no desktop) e linha de 1 px entre os itens', () => {
-    expect(bodyOf('.experience-job__list')).toContain('font-size: 0.875rem')
-    expect(bodyOf('.experience-job__list', DESKTOP)).toContain('font-size: 0.9375rem')
-    expect(bodyOf('.experience-job__list li')).toMatch(/border-top:\s*1px solid var\(--divider\)/)
-    expect(bodyOf('.experience-job__list li:last-child')).toMatch(
-      /border-bottom:\s*1px solid var\(--divider\)/,
-    )
-  })
-
-  it('as contribuições aparecem em todas as larguras, com 14 px no mobile e 15 px no desktop, e no máximo 54ch', () => {
-    expect(bodyOf('.experience-job__contribution')).not.toContain('display: none')
-    expect(bodyOf('.experience-job__contribution p')).toContain('max-width: 54ch')
-    expect(bodyOf('.experience-job__contribution p')).not.toContain('display: none')
-    expect(bodyOf('.experience-job__contribution p', DESKTOP)).not.toContain('display: none')
-    expect(bodyOf('.experience-job__contribution p')).toContain('font-size: 0.875rem')
-    expect(bodyOf('.experience-job__contribution p', DESKTOP)).toContain('font-size: 0.9375rem')
-  })
-
-  it('a linha do título e dos botões quebra em vez de apertar o título até partir a palavra', () => {
-    const row = bodyOf('.experience-hero__row', DESKTOP)
-    expect(row).toContain('flex-wrap: wrap')
-    expect(row).toContain('gap: 14px 24px')
-  })
-
-  it('o cartão de resultados é de superfície, com sombra dura de 5 px no mobile e 6 px no desktop', () => {
-    const card = bodyOf('.experience-job__card')
-    expect(card).toContain('background: var(--surface)')
-    expect(card).toMatch(/border:\s*2px solid var\(--text\)/)
-    expect(card).toContain('box-shadow: 5px 5px 0 var(--divider)')
-    expect(card).toContain('padding: 16px')
-    expect(bodyOf('.experience-job__card', DESKTOP)).toContain(
-      'box-shadow: 6px 6px 0 var(--divider)',
-    )
-    expect(bodyOf('.experience-job__card', DESKTOP)).toContain('padding: 20px')
-  })
-
-  it('o número do resultado tem 36 px no mobile e 44 px no desktop', () => {
-    expect(bodyOf('.experience-job__metric-value')).toContain('font-size: 2.25rem')
-    expect(bodyOf('.experience-job__metric-value', DESKTOP)).toContain('font-size: 2.75rem')
-    expect(bodyOf('.experience-job__metric-value')).toContain('letter-spacing: -0.04em')
-  })
-
-  it('as tecnologias têm 10 px, borda de 2 px e 3 px por 7 px', () => {
-    const tag = bodyOf('.experience-job__tag')
-    expect(tag).toContain('font-size: 0.625rem')
-    expect(tag).toMatch(/border:\s*2px solid var\(--text\)/)
-    expect(tag).toContain('padding: 3px 7px')
-  })
-
-  it('o último cargo não fecha com borda no mobile, e fecha no desktop', () => {
-    expect(bodyOf('.experience-job:last-child')).toContain('border-bottom: 0')
-    expect(bodyOf('.experience-job:last-child', DESKTOP)).toMatch(
-      /border-bottom:\s*2px solid var\(--divider\)/,
-    )
-  })
-})
-
-describe('movimento e tokens', () => {
-  it('reduzir movimento desliga a transição e o deslocamento do botão', () => {
-    const reduce = mediaBody('@media (prefers-reduced-motion: reduce)')
-    expect(reduce).toContain('transition: none')
-    expect(reduce).toContain('transform: none')
-  })
-
+describe('tokens', () => {
   it('só usa cores dos tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+  })
+
+  it('margens, respiros e intervalos vêm da escala de espaço', () => {
+    for (const [, value] of css.matchAll(
+      /(?:^|\s)(?:gap|row-gap|column-gap|padding[a-z-]*|margin[a-z-]*):\s*([^;]+);/g,
+    )) {
+      for (const part of value.split(/\s+/)) {
+        expect(part).toMatch(/^(0|var\(--space-\d+\)|auto|-?var\(--page-margin\))$/)
+      }
+    }
   })
 })
