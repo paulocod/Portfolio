@@ -19,6 +19,7 @@
   position: absolute;
   top: 74px;
   right: var(--space-3);
+  z-index: 2;
   width: 160px;
   aspect-ratio: 1;
   pointer-events: none;
@@ -136,6 +137,7 @@
   .notfound__orbit {
     top: 90px;
     right: max(60px, calc((100% - 1440px) / 2 + 60px));
+    z-index: 0;
     width: clamp(260px, 29.17vw, 420px);
   }
 

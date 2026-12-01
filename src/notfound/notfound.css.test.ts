@@ -157,6 +157,12 @@ describe('o texto de leitura nunca fica sobre o laranja abaixo de 1024 px', () =
     },
   )
 
+  it('a órbita fica por cima do 404 para o wireframe aparecer, e volta para trás do texto no desktop', () => {
+    expect(bodyOf('.notfound__inner')).toContain('z-index: 1')
+    expect(bodyOf('.notfound__orbit')).toContain('z-index: 2')
+    expect(bodyOf('.notfound__orbit', DESKTOP)).toContain('z-index: 0')
+  })
+
   it('a órbita fica centrada na faixa do 404', () => {
     const geometry = mobileGeometry(390)
     const middle = (geometry.numeralTop + geometry.numeralBottom) / 2
