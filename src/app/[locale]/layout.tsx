@@ -99,7 +99,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="bg-zinc-900 text-zinc-50">
+      <body>
         <a className="site-skip-link" href="#main-content">
           {t('SkipLink')}
         </a>

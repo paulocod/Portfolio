@@ -410,3 +410,34 @@ describe('fonte do corpo da página', () => {
     expect(baseOf('body')).toContain('font-family: var(--font-body)')
   })
 })
+
+describe('cores do corpo da página seguem o tema', () => {
+  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+  const globals = readFileSync('src/app/[locale]/globals.css', 'utf8')
+
+  const globalRule = (selector: string): string =>
+    [...globals.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([raw]) => raw.replace(/\s+/g, ' ').trim().startsWith(selector))
+      .map(([, , body]) => body)
+      .join('\n')
+
+  it('o body pinta fundo e texto com os tokens do tema', () => {
+    expect(baseOf('body')).toContain('background: var(--bg)')
+    expect(baseOf('body')).toContain('color: var(--text)')
+  })
+
+  it('o layout raiz não fixa cor no body', () => {
+    const body = /<body([^>]*)>/.exec(layout)?.[1] ?? ''
+    expect(body).not.toMatch(/\b(?:bg|text)-/)
+  })
+
+  it('a barra de rolagem usa a cor de borda do tema', () => {
+    const thumb = globalRule('body::-webkit-scrollbar-thumb')
+    expect(thumb).toContain('background: var(--border)')
+  })
+
+  it('o contorno de foco global de botão e link usa o token de foco', () => {
+    const focus = globalRule('button:focus, a:focus')
+    expect(focus).toContain('outline: 2px solid var(--focus)')
+  })
+})

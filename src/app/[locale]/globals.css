@@ -7,7 +7,7 @@ body::-webkit-scrollbar {
   background: transparent;
 }
 body::-webkit-scrollbar-thumb {
-  background: #a1a1aa;
+  background: var(--border);
   border-radius: 4px;
 }
 
@@ -18,7 +18,7 @@ body::-webkit-scrollbar-thumb {
 
 button:focus,
 a:focus {
-  outline: 2px solid #ea580c;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
