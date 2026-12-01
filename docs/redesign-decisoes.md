@@ -43,7 +43,7 @@ Contraste conferido na #116 (`colorTokens.test.ts`): texto sobre `--bg`, `--surf
 
 ## Fontes
 
-Space Grotesk, Space Mono e Inter ficam. Novo `--font-glitch` (Rubik Glitch), só no numeral da 404 e só na rota dela. O desenho usa Noto Sans JP nos rótulos em japonês. Conferido na #117: o código não a carrega, e os trechos `lang="ja"` usam a fonte do sistema.
+Space Grotesk, Space Mono e Inter ficam. Novo `--font-glitch` (Rubik Glitch), só no numeral da 404 e só na rota dela. O desenho usa Noto Sans JP nos rótulos em japonês. Conferido na #117: o código não a carrega, e os trechos `lang="ja"` usam a fonte do sistema. Resolvido na #143: subset local com só os caracteres dos rótulos, por `next/font/local`, no token `--font-jp` e na regra `:root :lang(ja)` (`docs/performance.md`, seção "Noto Sans JP").
 
 ## Escala tipográfica
 
