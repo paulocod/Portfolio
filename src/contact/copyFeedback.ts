@@ -2,6 +2,23 @@ export type CopyState = 'idle' | 'copied' | 'failed'
 
 export const FEEDBACK_MS = 2000
 
+export type FeedbackLabels = {
+  copy: string
+  copied: string
+  failed: string
+  copiedAnnounce: string
+  failedAnnounce: string
+}
+
+export const feedbackText = (
+  state: CopyState,
+  labels: FeedbackLabels,
+): { label: string; announce: string } => {
+  if (state === 'copied') return { label: labels.copied, announce: labels.copiedAnnounce }
+  if (state === 'failed') return { label: labels.failed, announce: labels.failedAnnounce }
+  return { label: labels.copy, announce: '' }
+}
+
 type Options = {
   write: (text: string) => Promise<void>
   select: () => void

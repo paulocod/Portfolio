@@ -209,6 +209,11 @@ describe('componentes', () => {
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 
+  it('o texto de cada estado vem da função pura do controlador', () => {
+    expect(client).toContain('feedbackText(')
+    expect(client).not.toMatch(/idle:\s*labels\./)
+  })
+
   it('os rótulos e avisos vêm das mensagens', () => {
     for (const key of ['Copy', 'Copied', 'CopyFailed', 'CopiedAnnounce', 'CopyFailedAnnounce']) {
       expect(page).toContain(`t('${key}')`)

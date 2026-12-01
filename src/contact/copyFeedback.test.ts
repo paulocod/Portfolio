@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { clipboardWrite, createCopyFeedback, FEEDBACK_MS, selectContents } from './copyFeedback'
+import {
+  clipboardWrite,
+  createCopyFeedback,
+  FEEDBACK_MS,
+  feedbackText,
+  selectContents,
+} from './copyFeedback'
 
 const setup = (write: (text: string) => Promise<void>) => {
   const onChange = vi.fn()
@@ -136,5 +142,33 @@ describe('selectContents', () => {
     } as unknown as Document
     expect(() => selectContents(doc, 'x')).not.toThrow()
     expect(doc.createRange).not.toHaveBeenCalled()
+  })
+})
+
+describe('feedbackText', () => {
+  const labels = {
+    copy: 'Copiar',
+    copied: 'Copiado',
+    failed: 'Selecionado',
+    copiedAnnounce: 'E-mail copiado.',
+    failedAnnounce: 'Não deu para copiar.',
+  }
+
+  it('em repouso mostra o rótulo original e não anuncia nada', () => {
+    expect(feedbackText('idle', labels)).toEqual({ label: 'Copiar', announce: '' })
+  })
+
+  it('copiado mostra o rótulo e o aviso de cópia', () => {
+    expect(feedbackText('copied', labels)).toEqual({
+      label: 'Copiado',
+      announce: 'E-mail copiado.',
+    })
+  })
+
+  it('falha mostra o rótulo e o aviso de falha', () => {
+    expect(feedbackText('failed', labels)).toEqual({
+      label: 'Selecionado',
+      announce: 'Não deu para copiar.',
+    })
   })
 })

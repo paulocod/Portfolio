@@ -2,20 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Button from '../ui/Button'
-import { type CopyState, clipboardWrite, createCopyFeedback, selectContents } from './copyFeedback'
-
-type Labels = {
-  copy: string
-  copied: string
-  failed: string
-  copiedAnnounce: string
-  failedAnnounce: string
-}
+import {
+  type CopyState,
+  clipboardWrite,
+  createCopyFeedback,
+  type FeedbackLabels,
+  feedbackText,
+  selectContents,
+} from './copyFeedback'
 
 type CopyEmailProps = {
   email: string
   targetId: string
-  labels: Labels
+  labels: FeedbackLabels
 }
 
 const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
@@ -35,8 +34,7 @@ const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
     }
   }, [targetId])
 
-  const label = { idle: labels.copy, copied: labels.copied, failed: labels.failed }[state]
-  const announce = { idle: '', copied: labels.copiedAnnounce, failed: labels.failedAnnounce }[state]
+  const { label, announce } = feedbackText(state, labels)
 
   return (
     <span className="contact-copy">
