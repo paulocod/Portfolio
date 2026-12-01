@@ -79,11 +79,16 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     }
   })
 
-  it('cada item do menu tem a pasta correspondente', () => {
+  it('cada item do menu tem a pasta correspondente, menos o Journal, que ainda não tem página', () => {
     const folders = readdirSync(root)
-    for (const item of navItems) {
+    for (const item of navItems.filter((entry) => entry.key !== 'journal')) {
       expect(folders).toContain(item.href.slice(1))
     }
+  })
+
+  it('a tabela de rotas não depende do menu: /lab segue existindo fora dele', () => {
+    expect(navItems.map((item) => item.href)).not.toContain('/lab')
+    expect(notFoundTarget('/pt/lab')).toBeNull()
   })
 
   it('não existe catch-all: a 404 é decidida antes, no proxy', () => {

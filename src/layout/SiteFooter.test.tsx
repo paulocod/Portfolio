@@ -55,7 +55,7 @@ describe('navegação do rodapé', () => {
       '/pt/sobre',
       '/pt/projetos',
       '/pt/experiencia',
-      '/pt/lab',
+      '/pt/journal',
       '/pt/contato',
     ])
     expect(anchors(nav).map((item) => item.text)).toEqual([
@@ -63,7 +63,7 @@ describe('navegação do rodapé', () => {
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
-      '05 Escrita e Lab',
+      '05 Journal',
       '06 Contato',
     ])
   })
