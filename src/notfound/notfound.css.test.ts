@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { readTokens } from '../styles/parseTokens'
 
 const css = readFileSync('src/notfound/notfound.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
-const TABLET = '@media (min-width: 600px) and (max-width: 1023px)'
 
 const mediaBody = (media: string): string => {
   const start = css.indexOf(`${media} {`)
@@ -46,11 +46,10 @@ describe('seção', () => {
     expect(dots).toContain('opacity: 0.6')
   })
 
-  it('no mobile a órbita tem 260 px, sai pela direita e mostra o wireframe centrado no círculo', () => {
+  it('abaixo de 1024 px a órbita tem 160 px, inteira na tela, com o wireframe centrado no círculo', () => {
     const orbit = bodyOf('.notfound__orbit')
-    expect(orbit).toContain('width: 260px')
-    expect(orbit).toContain('top: 60px')
-    expect(orbit).toContain('right: -70px')
+    expect(orbit).toContain('width: 160px')
+    expect(orbit).toContain('right: var(--space-3)')
     expect(orbit).toContain('pointer-events: none')
     const wire = bodyOf('.notfound__wireframe')
     expect(wire).not.toContain('display: none')
@@ -112,11 +111,56 @@ describe('texto', () => {
   })
 })
 
-describe('o texto não entra no círculo', () => {
-  it('entre 600 e 1023 px o título e o apoio param antes do círculo de 260 px que sai 70 px pela direita', () => {
-    const limit = 'max-width: calc(100% - 190px - var(--space-4))'
-    expect(bodyOf('.notfound__title', TABLET)).toContain(limit)
-    expect(bodyOf('.notfound__lead', TABLET)).toContain(limit)
+const { base } = readTokens()
+const REM = 16
+
+const declaration = (body: string, property: string): string =>
+  new RegExp(`(?:^|[;\\s])${property}:\\s*([^;]+);`).exec(body)?.[1]?.trim() ?? ''
+
+const px = (value: string): number => {
+  const token = /^var\(--([\w-]+)\)$/.exec(value)
+  if (token) return px(base[token[1]] ?? '')
+  if (value.endsWith('rem')) return Number.parseFloat(value) * REM
+  if (value.endsWith('px')) return Number.parseFloat(value)
+  return Number.NaN
+}
+
+const mobileGeometry = (width: number) => {
+  const inner = bodyOf('.notfound__inner')
+  const eyebrow = bodyOf('.notfound__eyebrow')
+  const numeral = bodyOf('.notfound__numeral')
+  const orbit = bodyOf('.notfound__orbit')
+  const gap = px(declaration(inner, 'gap'))
+  const eyebrowTop = px(declaration(inner, 'padding-block'))
+  const eyebrowBottom =
+    eyebrowTop + px(declaration(eyebrow, 'font-size')) * Number(declaration(eyebrow, 'line-height'))
+  const numeralTop = eyebrowBottom + gap
+  const numeralBottom =
+    numeralTop + px(declaration(numeral, 'font-size')) * Number(declaration(numeral, 'line-height'))
+  const titleTop = numeralBottom + gap
+  const size = px(declaration(orbit, 'width'))
+  const top = px(declaration(orbit, 'top'))
+  const left = width - px(declaration(orbit, 'right')) - size
+  return { eyebrowBottom, numeralTop, numeralBottom, titleTop, top, bottom: top + size, left, size }
+}
+
+describe('o texto de leitura nunca fica sobre o laranja abaixo de 1024 px', () => {
+  it.each([360, 390, 600, 768, 1023])(
+    'em %i px o círculo fica entre a etiqueta e o título, só atrás do 404 decorativo',
+    (width) => {
+      const geometry = mobileGeometry(width)
+      expect(Number.isFinite(geometry.titleTop)).toBe(true)
+      expect(geometry.top).toBeGreaterThanOrEqual(geometry.eyebrowBottom + 4)
+      expect(geometry.bottom).toBeLessThanOrEqual(geometry.titleTop - 4)
+      expect(geometry.left).toBeGreaterThanOrEqual(0)
+      expect(geometry.left + geometry.size).toBeLessThanOrEqual(width)
+    },
+  )
+
+  it('a órbita fica centrada na faixa do 404', () => {
+    const geometry = mobileGeometry(390)
+    const middle = (geometry.numeralTop + geometry.numeralBottom) / 2
+    expect(Math.abs((geometry.top + geometry.bottom) / 2 - middle)).toBeLessThanOrEqual(1)
   })
 
   it('a partir de 1024 px o título e o apoio param antes da órbita, sem passar de 640 e 520 px', () => {

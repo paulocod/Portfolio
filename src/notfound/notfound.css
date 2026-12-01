@@ -17,9 +17,9 @@
 
 .notfound__orbit {
   position: absolute;
-  top: 60px;
-  right: -70px;
-  width: 260px;
+  top: 74px;
+  right: var(--space-3);
+  width: 160px;
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -57,6 +57,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: var(--ls-label);
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
@@ -124,13 +125,6 @@
 @media (hover: hover) {
   .notfound__home:hover .notfound__home-text {
     border-bottom-color: var(--text);
-  }
-}
-
-@media (min-width: 600px) and (max-width: 1023px) {
-  .notfound__title,
-  .notfound__lead {
-    max-width: calc(100% - 190px - var(--space-4));
   }
 }
 
