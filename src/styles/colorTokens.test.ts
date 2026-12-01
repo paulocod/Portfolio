@@ -40,6 +40,10 @@ const PAIRS: Pair[] = [
   { theme: 'dark', foreground: 'focus', background: 'bg', minimum: UI },
   { theme: 'dark', foreground: 'focus', background: 'surface', minimum: UI },
   { theme: 'dark', foreground: 'focus', background: 'elevated', minimum: UI },
+  { theme: 'dark', foreground: 'accent', background: 'bg', minimum: UI },
+  { theme: 'dark', foreground: 'accent', background: 'surface', minimum: UI },
+  { theme: 'dark', foreground: 'accent', background: 'elevated', minimum: UI },
+  { theme: 'dark', foreground: 'error', background: 'elevated', minimum: UI },
   { theme: 'light', foreground: 'text', background: 'bg', minimum: TEXT },
   { theme: 'light', foreground: 'text', background: 'surface', minimum: TEXT },
   { theme: 'light', foreground: 'text', background: 'elevated', minimum: TEXT },
@@ -64,6 +68,10 @@ const PAIRS: Pair[] = [
   { theme: 'light', foreground: 'focus', background: 'bg', minimum: UI },
   { theme: 'light', foreground: 'focus', background: 'surface', minimum: UI },
   { theme: 'light', foreground: 'focus', background: 'elevated', minimum: UI },
+  { theme: 'light', foreground: 'accent', background: 'bg', minimum: UI },
+  { theme: 'light', foreground: 'accent', background: 'surface', minimum: UI },
+  { theme: 'light', foreground: 'accent', background: 'elevated', minimum: UI },
+  { theme: 'light', foreground: 'error', background: 'elevated', minimum: UI },
 ]
 
 interface KnownException {
