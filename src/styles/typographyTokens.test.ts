@@ -134,3 +134,22 @@ describe('texto de botão e de campo', () => {
     expect(base['ls-button']).toBe('0.06em')
   })
 })
+
+describe('corpo de leitura de artigo', () => {
+  it('--fs-reading vai de 17 a 20 px entre 390 e 1440, em rem', () => {
+    const value = base['fs-reading']
+    expect(value).toMatch(/^clamp\(/)
+    expect(sizeAt(value, MIN_VIEWPORT)).toBe(17)
+    expect(sizeAt(value, MAX_VIEWPORT)).toBe(20)
+    expect(sizeAt(value, 320)).toBe(17)
+    expect(sizeAt(value, 2560)).toBe(20)
+  })
+
+  it('--lh-reading é 1,75', () => {
+    expect(base['lh-reading']).toBe('1.75')
+  })
+
+  it('--measure-reading limita a coluna a 740 px', () => {
+    expect(base['measure-reading']).toBe('740px')
+  })
+})
