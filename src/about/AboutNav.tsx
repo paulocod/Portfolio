@@ -20,6 +20,10 @@ const AboutNav = ({ items, label }: Props) => {
     let frame = 0
     const update = () => {
       frame = 0
+      const first = document.getElementById(items[0]?.id ?? '')
+      const offset =
+        (Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
+        (first ? Number.parseFloat(getComputedStyle(first).scrollMarginTop) || 0 : 0)
       const tops = items.map(
         (item) =>
           document.getElementById(item.id)?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY,
@@ -27,7 +31,7 @@ const AboutNav = ({ items, label }: Props) => {
       const atBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - BOTTOM_TOLERANCE_PX
-      const index = activeSection(tops, window.innerHeight, atBottom)
+      const index = activeSection(tops, window.innerHeight, atBottom, offset)
       if (index >= 0) setActive(items[index].id)
     }
     const schedule = () => {

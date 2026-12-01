@@ -64,3 +64,18 @@ describe('AboutNav', () => {
     expect(source).toContain("aria-current={active === item.id ? 'location' : undefined}")
   })
 })
+
+describe('deslocamento de âncora no índice', () => {
+  it('a Sobre passa o deslocamento real da âncora, lido do scroll-padding e do scroll-margin', () => {
+    const source = read('src/about/AboutNav.tsx')
+    expect(source).toContain('activeSection(tops, window.innerHeight, atBottom, offset)')
+    expect(source).toContain('scrollPaddingTop')
+    expect(source).toContain('scrollMarginTop')
+  })
+
+  it('o estudo de caso continua sem deslocamento', () => {
+    expect(read('src/case/CaseNav.tsx')).toContain(
+      'activeSection(tops, window.innerHeight, atBottom)',
+    )
+  })
+})
