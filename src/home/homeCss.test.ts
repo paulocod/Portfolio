@@ -39,6 +39,10 @@ describe('regras que seguem do CSS antigo da Home', () => {
     )
   })
 
+  it('contato: o botão não tem cor de borda, porque o principal não tem borda', () => {
+    expect(contact('.contact-cta .contact-cta__button')).not.toContain('border-color')
+  })
+
   it('contato: o foco do botão contrasta com o bloco invertido', () => {
     expect(contact('.contact-cta .contact-cta__button:focus-visible')).toContain(
       'outline-color: var(--bg)',
