@@ -1,14 +1,18 @@
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { type Article, articles } from '../lab/content'
+import { isLocale, routing } from '../i18n/routing'
+import { formatPostDate } from '../journal/format'
+import { getPosts, type PostSummary } from '../journal/posts'
+import { subjectLabel } from '../journal/subjects'
 import { localizedHref } from '../layout/nav'
 import SectionHead from './SectionHead'
 import './home-posts.css'
 
-const RecentPosts = ({ posts = articles.slice(0, 3) }: { posts?: readonly Article[] }) => {
+const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
   const t = useTranslations('Home')
-  const labText = useTranslations('Lab')
-  const layout = useTranslations('Layout')
-  const locale = useLocale()
+  const raw = useLocale()
+  const locale = isLocale(raw) ? raw : routing.defaultLocale
+  const items = posts ?? getPosts(locale).slice(0, 3)
 
   return (
     <section className="home-section posts" aria-labelledby="posts-title">
@@ -18,28 +22,27 @@ const RecentPosts = ({ posts = articles.slice(0, 3) }: { posts?: readonly Articl
           title={t('Posts.Title')}
           eyebrow={t('Posts.Eyebrow')}
           jp="実験"
-          href={localizedHref(locale, '/lab')}
+          href={localizedHref(locale, '/journal')}
           linkLabel={t('Posts.All')}
         />
-        {posts.length > 0 ? (
+        {items.length > 0 ? (
           <ul className="posts__list">
-            {posts.map((post) => (
-              <li key={post.id} className="posts__item">
-                <a
+            {items.map((post) => (
+              <li key={post.slug} className="posts__item">
+                <Link
                   className="posts__link"
-                  href={post.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={localizedHref(locale, `/journal/${post.slug}`)}
+                  prefetch={false}
                 >
                   <span className="posts__meta">
-                    {labText('Articles.Item.date')} · #{labText(`Articles.Tags.${post.tag}`)}
+                    <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time> · #
+                    {subjectLabel(post.subject, locale)}
                   </span>
-                  <span className="posts__title">{labText('Articles.Item.title')}</span>
+                  <span className="posts__title">{post.title}</span>
                   <span className="posts__cta">
-                    {t('Posts.Read')} <span aria-hidden="true">↗</span>
-                    <span className="visually-hidden"> {layout('NewTab')}</span>
+                    {t('Posts.Read')} <span aria-hidden="true">→</span>
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
