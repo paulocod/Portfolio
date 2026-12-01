@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { getStackByCategory, STACK, STACK_LEVELS } from '../content/stack'
 import type { Locale } from '../i18n/routing'
@@ -25,16 +26,17 @@ const AboutStack = () => {
             <ul className="about-stack__items">
               {group.items.map((item) => (
                 <li key={item.id}>
-                  <a
+                  <Link
                     className={`about-stack__item about-stack__item--${item.level}`}
                     href={stackHref(locale, item.id)}
+                    prefetch={false}
                   >
                     <span className="about-stack__dot" aria-hidden="true" />
                     <span className="about-stack__name">{item.name}</span>
                     <span className="visually-hidden">
                       {`, ${t(`Levels.${item.level}`)}. ${t('ItemTarget', { name: item.name })}`}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
