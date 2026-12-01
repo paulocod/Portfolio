@@ -39,11 +39,20 @@ describe('Button renderizado no servidor', () => {
 })
 
 describe('estilo do botão', () => {
-  it('principal no laranja, secundário só com a borda de controle', () => {
-    expect(body('.ui-button')).toContain('background: var(--accent)')
-    expect(body('.ui-button')).toContain('color: var(--on-accent)')
-    expect(body('.ui-button--secondary')).toContain('border-color: var(--border)')
-    expect(body('.ui-button--secondary')).toContain('color: var(--text)')
+  it('principal no laranja, com contorno escuro e sombra dura de 4 px na cor do texto', () => {
+    const base = body('.ui-button')
+    expect(base).toContain('background: var(--accent)')
+    expect(base).toContain('color: var(--on-accent)')
+    expect(base).toContain('border: var(--bw) solid var(--on-accent)')
+    expect(base).toContain('box-shadow: 4px 4px 0 var(--text)')
+  })
+
+  it('secundário transparente, com borda na cor do texto e sombra dura neutra de 4 px', () => {
+    const secondary = body('.ui-button--secondary')
+    expect(secondary).toContain('background: transparent')
+    expect(secondary).toContain('border-color: var(--text)')
+    expect(secondary).toContain('color: var(--text)')
+    expect(secondary).toContain('box-shadow: 4px 4px 0 var(--shadow)')
   })
 
   it('usa a fonte, o tamanho e o espaçamento de letra do botão', () => {
@@ -56,6 +65,10 @@ describe('estilo do botão', () => {
   it('no hover sobe 4 px em 160 ms', () => {
     expect(body(ENABLED_HOVER, '@media (hover: hover)')).toContain('transform: translateY(-4px)')
     expect(body('.ui-button')).toMatch(/transition:[^;]*transform 160ms/)
+  })
+
+  it('no hover a sombra acompanha o botão, sem mudar de tamanho', () => {
+    expect(body(ENABLED_HOVER, '@media (hover: hover)')).not.toContain('box-shadow')
   })
 
   it('pressionado volta ao lugar e perde a sombra', () => {
@@ -73,6 +86,7 @@ describe('estilo do botão', () => {
     expect(disabled).toContain('border-style: dotted')
     expect(disabled).toContain('background: transparent')
     expect(disabled).toContain('cursor: not-allowed')
+    expect(disabled).toContain('box-shadow: none')
   })
 
   it('o desabilitado é só o disabled nativo, sem regra de aria-disabled', () => {
