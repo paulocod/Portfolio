@@ -41,9 +41,9 @@ describe('raio', () => {
 
 describe('elevação por sombra dura', () => {
   it.each([
-    ['shadow-1', '3px 3px 0 var(--accent)'],
-    ['shadow-2', '6px 6px 0 var(--accent)'],
-    ['shadow-3', '10px 10px 0 var(--accent)'],
+    ['shadow-1', '3px 3px 0 var(--shadow)'],
+    ['shadow-2', '6px 6px 0 var(--shadow)'],
+    ['shadow-3', '10px 10px 0 var(--shadow)'],
   ])('--%s é %s', (name, expected) => {
     expect(base[name]).toBe(expected)
   })
@@ -52,6 +52,17 @@ describe('elevação por sombra dura', () => {
     for (const [name, value] of Object.entries(base).filter(([key]) => key.startsWith('shadow-'))) {
       expect(value, `--${name}`).toMatch(/^\d+px \d+px 0 /)
     }
+  })
+})
+
+describe('borda e brilho do destaque', () => {
+  it('--bw é a borda de 2px', () => {
+    expect(base.bw).toBe('2px')
+  })
+
+  it('o brilho do destaque deriva do --accent e o apagado é transparente', () => {
+    expect(base['accent-glow']).toBe('color-mix(in srgb, var(--accent) 55%, transparent)')
+    expect(base['accent-clear']).toBe('transparent')
   })
 })
 

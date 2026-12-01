@@ -6,5 +6,5 @@ import { rubikGlitch } from '@/notfound/rubik'
 export default async function NaoEncontrada({ params }: { params: Promise<{ locale: string }> }) {
   const locale = requireLocale((await params).locale)
   setRequestLocale(locale)
-  return <NotFoundPage numeralClassName={rubikGlitch.className} />
+  return <NotFoundPage glitchClassName={rubikGlitch.variable} />
 }

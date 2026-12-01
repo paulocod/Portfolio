@@ -4,7 +4,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0;
-  border: 2px solid var(--border);
+  border: var(--bw) solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-1);
   color: var(--text);

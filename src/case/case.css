@@ -139,7 +139,7 @@ html[data-motion="reduced"] .case-hero__title {
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
-  border: 2px solid var(--divider);
+  border: var(--bw) solid var(--border);
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.6875rem;

@@ -5,4 +5,5 @@ export const rubikGlitch = Rubik_Glitch({
   weight: '400',
   display: 'swap',
   preload: false,
+  variable: '--font-rubik-glitch',
 })

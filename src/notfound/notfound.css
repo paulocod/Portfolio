@@ -1,4 +1,5 @@
 .notfound {
+  --font-glitch: var(--font-rubik-glitch), system-ui, sans-serif;
   position: relative;
   overflow: hidden;
   background: var(--bg);
@@ -58,6 +59,7 @@
 
 .notfound__numeral {
   margin: 0;
+  font-family: var(--font-glitch);
   color: var(--text);
   font-size: min(clamp(8rem, calc(8rem + 232 * ((100vw - 390px) / 1050)), 22.5rem), 38vw);
   letter-spacing: -0.02em;

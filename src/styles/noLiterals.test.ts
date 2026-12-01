@@ -77,3 +77,14 @@ describe('cor e fonte vêm só dos tokens', () => {
       expect(matches(path), `${path} está limpo; remova da lista`).not.toEqual([])
   })
 })
+
+describe('largura da borda de controle vem do token', () => {
+  const LITERAL_WIDTH = /\b\d+px\s+(?:solid|dashed|dotted)\s+var\(--border\)/
+
+  it('nenhuma regra com --border escreve a largura solta', () => {
+    const offenders = sources
+      .filter((path) => path.endsWith('.css'))
+      .filter((path) => LITERAL_WIDTH.test(readFileSync(path, 'utf8')))
+    expect(offenders).toEqual([])
+  })
+})

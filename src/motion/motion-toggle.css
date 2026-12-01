@@ -5,7 +5,7 @@
   min-width: 32px;
   min-height: 28px;
   padding: 0;
-  border: 2px solid var(--border);
+  border: var(--bw) solid var(--border);
   background: transparent;
   color: var(--text);
   cursor: pointer;

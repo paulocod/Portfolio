@@ -16,9 +16,9 @@ interface Style {
 }
 
 const SCALE: Style[] = [
-  { name: 'display-xl', min: 84, max: 196, leading: '0.86', weight: '700', tracking: '-0.05em' },
-  { name: 'display-l', min: 56, max: 120, leading: '0.9', weight: '700', tracking: '-0.04em' },
-  { name: 'h1', min: 40, max: 80, leading: '0.95', weight: '700', tracking: '-0.03em' },
+  { name: 'display-xl', min: 72, max: 170, leading: '0.86', weight: '700', tracking: '-0.05em' },
+  { name: 'display-l', min: 52, max: 150, leading: '0.9', weight: '700', tracking: '-0.04em' },
+  { name: 'h1', min: 44, max: 64, leading: '0.95', weight: '700', tracking: '-0.03em' },
   { name: 'h2', min: 28, max: 48, leading: '1.05', weight: '700', tracking: '-0.02em' },
   { name: 'h3', min: 20, max: 28, leading: '1.15', weight: '500', tracking: '-0.01em' },
   { name: 'body-l', min: 17, max: 20, leading: '1.5', weight: '400', tracking: '0' },
@@ -92,8 +92,8 @@ describe('escala tipográfica fluida', () => {
 
   it('os limites crescem com o tamanho de fonte do navegador', () => {
     const value = base['fs-h1']
-    expect(sizeAt(value, MIN_VIEWPORT, 20)).toBe(50)
-    expect(sizeAt(value, 2560, 20)).toBe(100)
+    expect(sizeAt(value, MIN_VIEWPORT, 20)).toBe(55)
+    expect(sizeAt(value, 2560, 20)).toBe(80)
   })
 
   it('nenhum tamanho de fonte usa px', () => {
@@ -104,8 +104,8 @@ describe('escala tipográfica fluida', () => {
 
   it('não passa de 1440 nem desce de 390', () => {
     const value = base['fs-display-xl']
-    expect(sizeAt(value, 2560)).toBe(196)
-    expect(sizeAt(value, 320)).toBe(84)
+    expect(sizeAt(value, 2560)).toBe(170)
+    expect(sizeAt(value, 320)).toBe(72)
   })
 })
 
@@ -116,5 +116,21 @@ describe('famílias de fonte', () => {
     ['font-body', 'inter'],
   ])('--%s aponta para a variável de %s com fallback', (name, family) => {
     expect(base[name]).toMatch(new RegExp(`^var\\(--font-${family}\\), `))
+  })
+})
+
+describe('texto de botão e de campo', () => {
+  it('--fs-sm vale 14px, em rem', () => {
+    expect(base['fs-sm']).toBe('0.875rem')
+    expect(sizeAt(base['fs-sm'], MIN_VIEWPORT)).toBe(14)
+    expect(sizeAt(base['fs-sm'], MAX_VIEWPORT)).toBe(14)
+  })
+
+  it('--fs-button usa o --fs-sm', () => {
+    expect(base['fs-button']).toBe('var(--fs-sm)')
+  })
+
+  it('--ls-button vale 0,06em', () => {
+    expect(base['ls-button']).toBe('0.06em')
   })
 })
