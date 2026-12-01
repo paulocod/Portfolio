@@ -77,7 +77,7 @@ describe('localizedMetadata completa', () => {
         url: `${base}/${locale}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: 'Paulo Campos',
+        alt: (locale === 'pt' ? pt : en).Seo.Og.Alt,
         type: 'image/png',
       }
       expect(metadata.openGraph).toHaveProperty('images', [image])

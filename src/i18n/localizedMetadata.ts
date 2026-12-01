@@ -46,7 +46,7 @@ export const localizedMetadata = async (
             url: localizedUrl(siteUrl, locale, '/opengraph-image'),
             width: 1200,
             height: 630,
-            alt: messages[locale].Seo.SiteName,
+            alt: messages[locale].Seo.Og.Alt,
             type: 'image/png',
           },
         ],

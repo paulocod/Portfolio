@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { routing } from '../i18n/routing'
 import { getPostSlugs, getPosts } from '../journal/posts'
 import { subjectLabel } from '../journal/subjects'
+import { en, messages, pt } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
 import { defaultCard, OG_SIZE, postCard } from './ogCard'
 import { OG_FONTS } from './ogFonts'
@@ -100,6 +101,15 @@ describe('rotas de imagem', () => {
     expect(route.contentType).toBe('image/png')
     const response = await route.default({ params: Promise.resolve({ locale }) })
     expect(await pngSize(response)).toEqual(OG_SIZE)
+  })
+
+  it('o alt das imagens vem de Seo.Og, no idioma padrão, porque o alt do arquivo é um só', async () => {
+    const home = await import('../app/[locale]/opengraph-image')
+    const post = await import('../app/[locale]/journal/[slug]/opengraph-image')
+    expect(home.alt).toBe(messages[routing.defaultLocale].Seo.Og.Alt)
+    expect(post.alt).toBe(messages[routing.defaultLocale].Seo.Og.PostAlt)
+    expect(pt.Seo.Og.Alt).not.toBe(en.Seo.Og.Alt)
+    expect(pt.Seo.Og.PostAlt).not.toBe(en.Seo.Og.PostAlt)
   })
 
   it('a imagem padrão é gerada no build para cada idioma', async () => {

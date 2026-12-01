@@ -1,9 +1,10 @@
 import { requireLocale } from '@/i18n/requireLocale'
 import { routing } from '@/i18n/routing'
+import { messages } from '@/messages'
 import { defaultCard } from '@/seo/ogCard'
 import { renderOgImage } from '@/seo/ogImage'
 
-export const alt = 'Paulo Campos'
+export const alt = messages[routing.defaultLocale].Seo.Og.Alt
 
 export const size = { width: 1200, height: 630 }
 
