@@ -25,7 +25,7 @@
 .ui-button--secondary {
   border-color: var(--text);
   background: transparent;
-  box-shadow: 4px 4px 0 var(--shadow);
+  box-shadow: 4px 4px 0 var(--divider);
   color: var(--text);
 }
 

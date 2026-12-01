@@ -52,7 +52,7 @@ describe('estilo do botão', () => {
     expect(secondary).toContain('background: transparent')
     expect(secondary).toContain('border-color: var(--text)')
     expect(secondary).toContain('color: var(--text)')
-    expect(secondary).toContain('box-shadow: 4px 4px 0 var(--shadow)')
+    expect(secondary).toContain('box-shadow: 4px 4px 0 var(--divider)')
   })
 
   it('usa a fonte, o tamanho e o espaçamento de letra do botão', () => {

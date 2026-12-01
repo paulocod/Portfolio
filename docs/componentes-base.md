@@ -22,13 +22,13 @@ Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Butto
 
 ## Estados
 
-| Estado       | Regra                                                                                                                                                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repouso      | `Button` tem sombra dura deslocada de 4px, como no desenho (#150): o principal tem fundo `--accent`, contorno `--on-accent` e sombra `--text`; o secundário tem fundo transparente, borda `--text` e sombra `--shadow`. |
-| Hover        | `Button` sobe 4px em 160ms e a sombra acompanha, sem mudar de tamanho; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                        |
-| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                                          |
-| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.                                |
-| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, sem sombra, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé.             |
+| Estado       | Regra                                                                                                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Repouso      | `Button` tem sombra dura deslocada de 4px, como no desenho (#150): o principal tem fundo `--accent`, contorno `--on-accent` e sombra `--text`; o secundário tem fundo transparente, borda `--text` e sombra `--divider`. |
+| Hover        | `Button` sobe 4px em 160ms e a sombra acompanha, sem mudar de tamanho; chip, vista e busca passam a borda para `--text`; `IconButton` inverte as cores. Só com `(hover: hover)`.                                         |
+| Foco         | `outline: 3px solid var(--focus)` com 3px de afastamento, em `:focus-visible`.                                                                                                                                           |
+| Pressionado  | `Button` volta ao lugar sem sombra; chip e vista ligados (`aria-pressed="true"`) ficam com fundo `--text`; no clique, chip e vista ganham `--surface` e `IconButton` fica no `--accent`.                                 |
+| Desabilitado | Contorno pontilhado (`border-style: dotted`), fundo transparente, sem sombra, texto `--text-2`, cursor `not-allowed`, sem hover. Chip e vista desabilitados e ligados mantêm uma barra de `--text-2` no pé.              |
 
 `Tag` não é controle: não tem hover, foco nem cursor.
 
@@ -39,7 +39,7 @@ Link com cara de botão: use `ButtonLink`. Desabilitado, ele renderiza um `Butto
 
 ## Tokens
 
-Só tokens de `src/styles/tokens.css`: cor, `--bw`, `--radius-0`, fontes e a escala `--space-*`. A sombra do botão é `4px 4px 0` com a cor do token (`--text` ou `--shadow`), como o CTA do header. Nenhum token novo.
+Só tokens de `src/styles/tokens.css`: cor, `--bw`, `--radius-0`, fontes e a escala `--space-*`. A sombra do botão é `4px 4px 0` com a cor do token (`--text` ou `--divider`), como o CTA do header. Nenhum token novo.
 
 ## Testes
 
