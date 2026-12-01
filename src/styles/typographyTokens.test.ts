@@ -16,7 +16,7 @@ interface Style {
 }
 
 const SCALE: Style[] = [
-  { name: 'display-xl', min: 72, max: 170, leading: '0.86', weight: '700', tracking: '-0.05em' },
+  { name: 'display-xl', min: 84, max: 196, leading: '0.86', weight: '700', tracking: '-0.05em' },
   { name: 'display-l', min: 52, max: 150, leading: '0.9', weight: '700', tracking: '-0.04em' },
   { name: 'h1', min: 44, max: 64, leading: '0.95', weight: '700', tracking: '-0.03em' },
   { name: 'h2', min: 28, max: 44, leading: '1.05', weight: '700', tracking: '-0.02em' },
@@ -104,8 +104,8 @@ describe('escala tipográfica fluida', () => {
 
   it('não passa de 1440 nem desce de 390', () => {
     const value = base['fs-display-xl']
-    expect(sizeAt(value, 2560)).toBe(170)
-    expect(sizeAt(value, 320)).toBe(72)
+    expect(sizeAt(value, 2560)).toBe(196)
+    expect(sizeAt(value, 320)).toBe(84)
   })
 })
 
