@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { activeSection } from './spy'
 
 describe('activeSection', () => {
+  it('com a âncora a 24 px do topo, a seção clicada é a ativa, mesmo com a próxima na linha de leitura', () => {
+    expect(activeSection([-126, 24, 174, 324, 474, 624, 774, 924], 900, false, 24)).toBe(1)
+  })
+
+  it('com a âncora a 24 px do topo, a seção clicada perto do fim ganha do fim da página', () => {
+    expect(activeSection([-726, -576, -426, -276, -126, 24, 174, 324], 900, true, 24)).toBe(5)
+  })
+
   const viewport = 1000
 
   it('é a primeira parte quando nenhuma passou da linha de leitura', () => {

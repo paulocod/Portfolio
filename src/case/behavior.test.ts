@@ -17,6 +17,12 @@ describe('CaseNav', () => {
     expect(source).not.toContain('IntersectionObserver')
   })
 
+  it('passa ao spy o deslocamento da âncora, do scroll-padding da página mais o scroll-margin da primeira seção', () => {
+    expect(source).toContain('getComputedStyle(document.documentElement).scrollPaddingTop')
+    expect(source).toContain('getComputedStyle(first).scrollMarginTop')
+    expect(source).toContain('activeSection(tops, window.innerHeight, atBottom, offset)')
+  })
+
   it('lê o topo de cada parte e se a página chegou ao fim', () => {
     expect(source).toContain('getBoundingClientRect().top')
     expect(source).toContain('window.innerHeight')
