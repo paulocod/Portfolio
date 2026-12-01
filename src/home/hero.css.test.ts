@@ -65,15 +65,15 @@ describe('cena', () => {
     expect(body('.hero__scene')).toContain('margin-block: var(--space-1)')
   })
 
-  it('no desktop fica atrás do texto, à direita do contêiner de 1440', () => {
+  it('no desktop fica atrás do texto, a 36 px do topo e 40 px da direita do contêiner de 1440, como no HomeFinal', () => {
     const scene = body('.hero__scene', DESKTOP)
     expect(scene).toContain('position: absolute')
     expect(scene).toMatch(/z-index:\s*0\b/)
-    expect(scene).toContain('top: var(--space-6)')
-    expect(scene).toContain(
-      'right: max(var(--space-6), calc((100% - 1440px) / 2 + var(--space-6)))',
+    expect(scene).toContain('top: calc(var(--space-5) + var(--space-1))')
+    expect(scene.replace(/\s+/g, ' ')).toContain(
+      'right: max( calc(var(--space-5) + var(--space-2)), calc((100% - 1440px) / 2 + var(--space-5) + var(--space-2)) )',
     )
-    expect(scene).toMatch(/width:\s*min\(600px,/)
+    expect(scene).toContain('width: min(600px, 52vw)')
     expect(body('.hero__inner > :not(.hero__scene)')).toMatch(/z-index:\s*1\b/)
   })
 })

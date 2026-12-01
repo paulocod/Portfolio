@@ -56,10 +56,9 @@ describe('trecho preso do hero', () => {
     expect(bodyOf('.home-marquee', base)).toBe('')
   })
 
-  it('a cena preso fica no pé do hero, para o sol se pôr atrás da faixa', () => {
-    const scene = bodyOf(`${GUARD}.hero-story .hero__scene`, pinned)
-    expect(scene).toContain('top: auto')
-    expect(scene).toContain('bottom: 0')
+  it('a cena preso parte da posição do design: o trecho preso não mexe na caixa dela', () => {
+    expect(bodyOf(`${GUARD}.hero-story .hero__scene`, pinned)).toBe('')
+    expect(pinned).not.toMatch(/\.hero__scene/)
   })
 
   it('só usa tokens e variáveis, sem cor fixa', () => {
