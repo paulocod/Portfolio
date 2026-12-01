@@ -37,7 +37,7 @@
 .contact-hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: min(8.75rem, 16vw);
+  font-size: min(8.75rem, 15vw);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.9;

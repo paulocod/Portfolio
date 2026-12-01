@@ -64,12 +64,12 @@ describe('seção', () => {
 })
 
 describe('título', () => {
-  it('é display em caixa alta, 140 px no desktop e encolhe para "conversar?" caber no celular', () => {
+  it('é display em caixa alta, 140 px no desktop e encolhe para "conversar?" caber de 320 px para cima', () => {
     const title = bodyOf('.contact-hero__title')
     expect(title).toContain('font-family: var(--font-display)')
     expect(title).toContain('text-transform: uppercase')
     expect(title).toContain('letter-spacing: -0.04em')
-    expect(title).toContain('font-size: min(8.75rem, 16vw)')
+    expect(title).toContain('font-size: min(8.75rem, 15vw)')
     expect(title).toContain('line-height: 0.9')
     expect(bodyOf('.contact-hero__title', DESKTOP)).toContain('line-height: 0.86')
   })
