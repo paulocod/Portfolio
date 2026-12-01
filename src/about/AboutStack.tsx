@@ -10,7 +10,7 @@ const AboutStack = () => {
   const locale = useLocale()
 
   return (
-    <section className="about-block about-stack" aria-labelledby="stack-title">
+    <section id="stack" className="about-block about-stack" aria-labelledby="stack-title">
       <div className="page-container">
         <div className="about-block__head">
           <h2 id="stack-title" className="about-block__title">

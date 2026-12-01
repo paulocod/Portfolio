@@ -53,3 +53,14 @@ describe('rota /sobre', () => {
     expect(page).toContain('<AboutPage />')
   })
 })
+
+describe('AboutNav', () => {
+  const source = read('src/about/AboutNav.tsx')
+
+  it('acompanha a seção pela mesma regra do índice do estudo de caso, sem bloquear a rolagem', () => {
+    expect(source).toContain("from '../case/spy'")
+    expect(source).toMatch(/addEventListener\('scroll',\s*schedule,\s*\{\s*passive:\s*true\s*\}\)/)
+    expect(source).toContain("removeEventListener('scroll', schedule)")
+    expect(source).toContain("aria-current={active === item.id ? 'location' : undefined}")
+  })
+})

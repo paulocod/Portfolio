@@ -161,6 +161,29 @@ describe('página Sobre em português', () => {
     )
   })
 
+  it('o índice é uma nav com nome, com um link por âncora para cada seção, na ordem da página', () => {
+    expect(html.match(/<nav[\s>]/g)).toHaveLength(1)
+    const nav =
+      /<nav class="about-nav" aria-label="Nesta página">[\s\S]*?<\/nav>/.exec(html)?.[0] ?? ''
+    const links = [
+      ...nav.matchAll(/<a class="about-nav__link" href="#([a-z-]+)"[^>]*>([^<]*)<\/a>/g),
+    ]
+    expect(links.map((m) => [m[1], m[2]])).toEqual([
+      ['o-que-eu-faco', 'O que eu faço'],
+      ['stack', 'Stack'],
+      ['filosofia', 'Filosofia de engenharia'],
+      ['interesses', 'Interesses técnicos'],
+      ['como-trabalho', 'Como penso e trabalho'],
+    ])
+    const sectionIds = [...html.matchAll(/<section id="([a-z-]+)"/g)].map((m) => m[1])
+    expect(sectionIds).toEqual(links.map((m) => m[1]))
+  })
+
+  it('a primeira seção vem marcada como atual no HTML do servidor, e só ela', () => {
+    expect(html.match(/aria-current="location"/g)).toHaveLength(1)
+    expect(html).toMatch(/href="#o-que-eu-faco" aria-current="location"/)
+  })
+
   it('a filosofia tem quatro regras numeradas, em lista ordenada', () => {
     const items = [...html.matchAll(/<li class="about-rule">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
@@ -223,8 +246,7 @@ describe('página Sobre em português', () => {
   })
 
   it('não declara landmarks próprios nem links vazios', () => {
-    for (const tag of ['<main', '<header', '<footer', '<nav', 'href="#"'])
-      expect(html).not.toContain(tag)
+    for (const tag of ['<main', '<header', '<footer', 'href="#"']) expect(html).not.toContain(tag)
   })
 })
 
@@ -235,6 +257,7 @@ describe('página Sobre em inglês', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('About me')
     const text = visibleText(html)
     expect(text).toContain('What I do')
+    expect(html).toContain('<nav class="about-nav" aria-label="On this page">')
     expect(text).toContain('Distributed architecture')
     expect(html.match(/<li class="about-area">/g)).toHaveLength(5)
     expect(html).toContain('href="/en/projetos/plataforma-de-servicos">Services platform</a>')

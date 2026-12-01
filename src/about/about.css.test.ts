@@ -293,3 +293,27 @@ describe('stack', () => {
     expect(bodyOf('.about-stack__link', '@media (pointer: coarse)')).toContain('min-height: 44px')
   })
 })
+
+describe('índice e seletor de seção', () => {
+  it('no mobile é uma faixa fixa no topo com rolagem lateral e alvos de 44 px', () => {
+    expect(bodyOf('.about-nav')).toContain('position: sticky')
+    expect(bodyOf('.about-nav')).toContain('background: var(--bg)')
+    expect(bodyOf('.about-nav__list')).toContain('overflow-x: auto')
+    expect(bodyOf('.about-nav__link')).toContain('min-height: 44px')
+  })
+
+  it('a seção atual é marcada pela cor, e o foco é visível', () => {
+    expect(css).toMatch(
+      /\.about-nav__link\[aria-current="location"\]\s*\{[^}]*background: var\(--text\)/,
+    )
+    expect(css).toMatch(
+      /\.about-nav__link:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--focus\)/,
+    )
+  })
+
+  it('no desktop vira coluna lateral fixa ao lado do conteúdo', () => {
+    expect(bodyOf('.about-body', DESKTOP)).toContain('grid-template-columns: 200px minmax(0, 1fr)')
+    expect(bodyOf('.about-nav', DESKTOP)).toContain('top: var(--space-4)')
+    expect(bodyOf('.about-nav__list', DESKTOP)).toContain('flex-direction: column')
+  })
+})
