@@ -34,6 +34,8 @@
 }
 
 .ui-view-toggle__button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
   border-color: var(--text);
   background: var(--text);
   color: var(--bg);
@@ -49,12 +51,15 @@
 
 .ui-view-toggle__button:focus-visible {
   position: relative;
+  z-index: 2;
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 @media (hover: hover) {
   .ui-view-toggle__button:hover:not(:disabled, [aria-pressed="true"]) {
+    position: relative;
+    z-index: 1;
     border-color: var(--text);
   }
 }

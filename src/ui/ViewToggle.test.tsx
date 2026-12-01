@@ -97,6 +97,23 @@ describe('estilo do botão de vista', () => {
     )
   })
 
+  it('ligado e em hover fica acima do vizinho, para a margem negativa não cortar a borda', () => {
+    for (const [selector, media] of [
+      [`${BUTTON}[aria-pressed="true"]`, null],
+      [`${BUTTON}:hover:not(:disabled, [aria-pressed="true"])`, '@media (hover: hover)'],
+    ] as const) {
+      const rule = body(selector, media)
+      expect(rule, selector).toContain('position: relative')
+      expect(rule, selector).toContain('z-index: 1')
+    }
+  })
+
+  it('em foco fica acima de tudo, para o vizinho ligado não cobrir o contorno', () => {
+    const focus = body(`${BUTTON}:focus-visible`)
+    expect(focus).toContain('position: relative')
+    expect(focus).toContain('z-index: 2')
+  })
+
   it('tem foco visível com a cor de foco do token', () => {
     expect(body(`${BUTTON}:focus-visible`)).toMatch(/outline:\s*3px solid var\(--focus\)/)
   })
