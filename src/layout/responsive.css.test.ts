@@ -6,10 +6,21 @@ const TABLET = '@media (min-width: 768px)'
 const LAPTOP = '@media (min-width: 1024px)'
 const BELOW_LAPTOP = '@media (width < 1024px)'
 
-const columnsOutside = (path: string, selector: string, allowed: string[]): string[] =>
+const COLUMNS = /(?:^|[;\s])grid(?:-template)?(?:-columns)?\s*:/
+
+const mentions = (selectors: string[], selector: string): boolean => {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`(?:^|[\\s>+~])${escaped}(?![\\w-])`)
+  return selectors.some((part) => pattern.test(part))
+}
+
+const columnRules = (path: string, selector: string) =>
   rulesOf(readFileSync(path, 'utf8'))
-    .filter((rule) => rule.selectors.includes(selector))
-    .filter((rule) => /grid-template-columns:/.test(rule.body))
+    .filter((rule) => mentions(rule.selectors, selector))
+    .filter((rule) => COLUMNS.test(rule.body))
+
+const columnsOutside = (path: string, selector: string, allowed: string[]): string[] =>
+  columnRules(path, selector)
     .map((rule) => rule.media ?? 'base')
     .filter((media) => !allowed.includes(media))
 
@@ -42,8 +53,12 @@ describe('grades que descem de colunas', () => {
 
   it('o rodapé tem 4 colunas só a partir de 1024 px e 2 abaixo disso', () => {
     const footer = cssBody('src/layout/layout.css')
-    expect(footer('.site-footer__main')).toContain('repeat(2, minmax(0, 1fr))')
-    expect(footer('.site-footer__main', LAPTOP)).toContain('repeat(3, minmax(0, 1fr))')
+    expect(footer('.site-footer__main')).toContain(
+      'grid-template-columns: repeat(2, minmax(0, 1fr));',
+    )
+    expect(footer('.site-footer__main', LAPTOP)).toContain(
+      'grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));',
+    )
   })
 })
 
@@ -56,10 +71,6 @@ describe('páginas em coluna única abaixo de 1024 px', () => {
     ['src/journal/post-page.css', '.post-page__layout', [LAPTOP]],
   ])('%s: %s só divide em colunas a partir do laptop', (path, selector, allowed) => {
     expect(columnsOutside(path, selector, allowed)).toEqual([])
-    expect(
-      rulesOf(readFileSync(path, 'utf8')).some(
-        (rule) => rule.selectors.includes(selector) && /grid-template-columns:/.test(rule.body),
-      ),
-    ).toBe(true)
+    expect(columnRules(path, selector).length).toBeGreaterThan(0)
   })
 })
