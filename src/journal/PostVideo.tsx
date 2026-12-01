@@ -16,6 +16,14 @@ type Playback = { start: number; take: number }
 const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
   const [playback, setPlayback] = useState<Playback | null>(null)
   const frame = useRef<HTMLDivElement>(null)
+  const player = useRef<HTMLIFrameElement>(null)
+  const focusOnStart = useRef(false)
+
+  useEffect(() => {
+    if (!playback || !focusOnStart.current) return
+    focusOnStart.current = false
+    player.current?.focus()
+  }, [playback])
 
   useEffect(() => {
     const seek = (event: Event) => {
@@ -34,6 +42,7 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
       return
     event.preventDefault()
+    focusOnStart.current = true
     setPlayback({ start: 0, take: 1 })
   }
 
@@ -42,6 +51,7 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
       {playback ? (
         <iframe
           key={playback.take}
+          ref={player}
           className="post-video__frame"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${playback.start}`}
           title={frameTitle}
