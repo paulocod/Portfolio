@@ -69,6 +69,7 @@ const OgScene = ({ colors, width }: { colors: SceneColors; width: number }) => {
   const [sunX, sunY] = sunScreen(DEFAULT_SUN, 1)
   return (
     <svg
+      aria-hidden="true"
       width={width}
       height={(width * SVG_HEIGHT) / SVG_WIDTH}
       viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}

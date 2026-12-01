@@ -69,6 +69,7 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
       }}
     >
       <svg
+        aria-hidden="true"
         width={OG_SIZE.width}
         height={OG_SIZE.height}
         style={{ position: 'absolute', top: 0, left: 0, opacity: 0.6 }}
@@ -87,7 +88,7 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 12,
+          gap: colors.space(3),
           fontFamily: DISPLAY,
           fontWeight: 700,
           fontSize: 26,
@@ -98,13 +99,15 @@ export const renderOgImage = async (card: OgCardData): Promise<ImageResponse> =>
         <div style={{ width: 16, height: 16, borderRadius: 999, background: colors.accent }} />
         <span>{card.brand}</span>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 600 }}>
+      <div
+        style={{ display: 'flex', flexDirection: 'column', gap: colors.space(3), maxWidth: 600 }}
+      >
         <Headline card={card} />
         <div style={{ display: 'flex', fontSize: 22, lineHeight: 1.5, color: colors.text2 }}>
           {card.lead}
         </div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20, maxWidth: 600 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: colors.space(3), maxWidth: 600 }}>
         <span
           style={{
             padding: '1px 8px',

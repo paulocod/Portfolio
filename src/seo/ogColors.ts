@@ -8,6 +8,7 @@ export type OgColors = {
   line: string
   accent: string
   scene: SceneColors
+  space: (step: number) => number
 }
 
 export const readOgColors = (): OgColors => {
@@ -24,6 +25,7 @@ export const readOgColors = (): OgColors => {
     text2: token('text-2'),
     line: token('divider'),
     accent: token('accent'),
+    space: (step: number) => Number.parseInt(token(`space-${step}`), 10),
     scene: readSceneColors({ getPropertyValue: (name) => tokens[name.slice(2)] ?? '' }),
   }
 }

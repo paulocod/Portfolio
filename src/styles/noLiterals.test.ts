@@ -11,6 +11,8 @@ const LEGACY = [
   'src/components/sections/SkillsSection.tsx',
 ]
 
+const SATORI_FONT_FAMILY = ['src/seo/ogImage.tsx']
+
 const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/
 
@@ -63,8 +65,14 @@ describe('cor e fonte vêm só dos tokens', () => {
   it.each(LITERALS)('nenhum arquivo fora da lista de legados usa %s', (_label, pattern) => {
     const offenders = sources
       .filter((path) => !LEGACY.includes(path))
+      .filter((path) => _label !== 'família de fonte' || !SATORI_FONT_FAMILY.includes(path))
       .filter((path) => pattern.test(readFileSync(path, 'utf8')))
     expect(offenders).toEqual([])
+  })
+
+  it('a imagem de compartilhamento só dispensa a família de fonte, que o next/og exige por nome', () => {
+    for (const path of SATORI_FONT_FAMILY)
+      expect(matches(path).filter((label) => label !== 'família de fonte')).toEqual([])
   })
 
   it('todo legado listado ainda existe', () => {
