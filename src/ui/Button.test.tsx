@@ -7,7 +7,9 @@ import { cssBody, cssOrder } from './cssRules'
 const body = cssBody('src/ui/button.css')
 const order = cssOrder('src/ui/button.css')
 const ENABLED_HOVER = '.ui-button:hover:not(:disabled)'
+const ENABLED_ACTIVE = '.ui-button:active:not(:disabled)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
+const PAUSED = 'html[data-motion="reduced"]'
 
 describe('Button renderizado no servidor', () => {
   it('é um button que não envia formulário, com o texto das props', () => {
@@ -39,20 +41,23 @@ describe('Button renderizado no servidor', () => {
 })
 
 describe('estilo do botão', () => {
-  it('principal no laranja, com contorno escuro e sombra dura de 4 px na cor do texto', () => {
+  it('principal sem borda, no laranja, com sombra dura de 6 px na cor de sombra', () => {
     const base = body('.ui-button')
+    expect(base).toContain('border: 0')
     expect(base).toContain('background: var(--accent)')
     expect(base).toContain('color: var(--on-accent)')
-    expect(base).toContain('border: var(--bw) solid var(--on-accent)')
-    expect(base).toContain('box-shadow: 4px 4px 0 var(--text)')
+    expect(base).toContain('box-shadow: var(--shadow-2)')
+    expect(base).toMatch(/min-height:\s*52px/)
+    expect(base).toContain('padding: 0 var(--space-4)')
   })
 
-  it('secundário transparente, com borda na cor do texto e sombra dura neutra de 4 px', () => {
+  it('secundário na superfície, com a borda de controle e a mesma sombra', () => {
     const secondary = body('.ui-button--secondary')
-    expect(secondary).toContain('background: transparent')
-    expect(secondary).toContain('border-color: var(--text)')
+    expect(secondary).toContain('border: var(--bw) solid var(--border)')
+    expect(secondary).toContain('background: var(--surface)')
     expect(secondary).toContain('color: var(--text)')
-    expect(secondary).toContain('box-shadow: 4px 4px 0 var(--divider)')
+    expect(body('.ui-button')).toContain('box-shadow: var(--shadow-2)')
+    expect(secondary).not.toContain('box-shadow')
   })
 
   it('usa a fonte, o tamanho e o espaçamento de letra do botão', () => {
@@ -62,18 +67,16 @@ describe('estilo do botão', () => {
     expect(base).toContain('letter-spacing: var(--ls-button)')
   })
 
-  it('no hover sobe 4 px em 160 ms', () => {
-    expect(body(ENABLED_HOVER, '@media (hover: hover)')).toContain('transform: translateY(-4px)')
+  it('no hover sobe 4 px na diagonal em 160 ms, e a sombra fica', () => {
+    const hover = body(ENABLED_HOVER, '@media (hover: hover)')
+    expect(hover).toContain('transform: translate(-4px, -4px)')
+    expect(hover).not.toContain('box-shadow')
     expect(body('.ui-button')).toMatch(/transition:[^;]*transform 160ms/)
   })
 
-  it('no hover a sombra acompanha o botão, sem mudar de tamanho', () => {
-    expect(body(ENABLED_HOVER, '@media (hover: hover)')).not.toContain('box-shadow')
-  })
-
-  it('pressionado volta ao lugar e perde a sombra', () => {
+  it('pressionado afunda 4 px na diagonal e perde a sombra', () => {
     const active = body('.ui-button:active:not(:disabled)')
-    expect(active).toContain('transform: none')
+    expect(active).toContain('transform: translate(4px, 4px)')
     expect(active).toContain('box-shadow: none')
   })
 
@@ -81,12 +84,14 @@ describe('estilo do botão', () => {
     expect(body('.ui-button:focus-visible')).toMatch(/outline:\s*3px solid var\(--focus\)/)
   })
 
-  it('desabilitado tem contorno pontilhado e sem preenchimento', () => {
+  it('desabilitado perde sombra e cor, com contorno pontilhado da borda de controle', () => {
     const disabled = body('.ui-button:disabled')
-    expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('border: var(--bw) dotted var(--border)')
     expect(disabled).toContain('background: transparent')
-    expect(disabled).toContain('cursor: not-allowed')
+    expect(disabled).toContain('color: var(--text-2)')
     expect(disabled).toContain('box-shadow: none')
+    expect(disabled).toContain('transform: none')
+    expect(disabled).toContain('cursor: not-allowed')
   })
 
   it('o desabilitado é só o disabled nativo, sem regra de aria-disabled', () => {
@@ -94,13 +99,21 @@ describe('estilo do botão', () => {
   })
 
   it('tem alvo de 44 px em tela de toque', () => {
-    expect(body('.ui-button', '@media (pointer: coarse)')).toMatch(/min-height:\s*44px/)
+    expect(body('.ui-button')).toMatch(/min-height:\s*52px/)
   })
 
-  it('sem deslocamento com movimento reduzido, pelo sistema ou pelo botão do site', () => {
-    expect(body(ENABLED_HOVER, REDUCED)).toContain('transform: none')
+  it('sem deslocamento nem transição com movimento reduzido, pelo sistema', () => {
     expect(body('.ui-button', REDUCED)).toContain('transition: none')
-    expect(body(`html[data-motion="reduced"] ${ENABLED_HOVER}`)).toContain('transform: none')
+    expect(body(ENABLED_HOVER, REDUCED)).toContain('transform: none')
+    expect(body(ENABLED_ACTIVE, REDUCED)).toContain('transform: none')
+  })
+
+  it('sem deslocamento nem transição com as animações paradas pelo botão do site', () => {
+    expect(readFileSync('src/motion/motion-off.css', 'utf8')).toMatch(
+      /html\[data-motion="reduced"\] \*[^{]*\{[^}]*transition-duration: 0\.01ms !important/,
+    )
+    expect(body(`${PAUSED} ${ENABLED_HOVER}`)).toContain('transform: none')
+    expect(body(`${PAUSED} ${ENABLED_ACTIVE}`)).toContain('transform: none')
   })
 })
 
@@ -118,6 +131,8 @@ describe('ordem da cascata do botão', () => {
   it('o movimento reduzido vem depois do hover, pelo sistema e pelo botão do site', () => {
     expect(order(ENABLED_HOVER, REDUCED)).toBeGreaterThan(hover)
     expect(order('.ui-button', REDUCED)).toBeGreaterThan(order('.ui-button'))
-    expect(order(`html[data-motion="reduced"] ${ENABLED_HOVER}`)).toBeGreaterThan(hover)
+    expect(order(`${PAUSED} ${ENABLED_HOVER}`)).toBeGreaterThan(hover)
+    expect(order(ENABLED_ACTIVE, REDUCED)).toBeGreaterThan(order(ENABLED_ACTIVE))
+    expect(order(`${PAUSED} ${ENABLED_ACTIVE}`)).toBeGreaterThan(order(ENABLED_ACTIVE))
   })
 })
