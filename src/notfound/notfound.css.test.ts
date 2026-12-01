@@ -45,13 +45,16 @@ describe('seção', () => {
     expect(dots).toContain('opacity: 0.6')
   })
 
-  it('no mobile a órbita tem 260 px, sai pela direita e mostra só o círculo', () => {
+  it('no mobile a órbita tem 260 px, sai pela direita e mostra o wireframe centrado no círculo', () => {
     const orbit = bodyOf('.notfound__orbit')
     expect(orbit).toContain('width: 260px')
     expect(orbit).toContain('top: 60px')
     expect(orbit).toContain('right: -70px')
     expect(orbit).toContain('pointer-events: none')
-    expect(bodyOf('.notfound__wireframe')).toContain('display: none')
+    const wire = bodyOf('.notfound__wireframe')
+    expect(wire).not.toContain('display: none')
+    expect(wire).toContain('position: absolute')
+    expect(wire).toContain('inset: 15%')
     expect(bodyOf('.notfound__sun')).toContain('fill: var(--accent)')
   })
 
@@ -60,14 +63,13 @@ describe('seção', () => {
     expect(orbit).toContain('width: clamp(260px, 29.17vw, 420px)')
     expect(orbit).toContain('top: 90px')
     expect(orbit).toContain('right: max(60px, calc((100% - 1440px) / 2 + 60px))')
-    const wire = bodyOf('.notfound__wireframe', DESKTOP)
-    expect(wire).toContain('display: block')
-    expect(wire).toContain('inset: 15%')
+    expect(bodyOf('.notfound__wireframe', DESKTOP)).toBe('')
     expect(bodyOf('.notfound__wireframe .wireframe')).toContain('width: 100%')
   })
 
   it('o traço do wireframe engrossa na escala do círculo, como no desenho', () => {
-    expect(bodyOf('.notfound__wireframe .wireframe path')).toContain('stroke-width: 3.5px')
+    expect(bodyOf('.notfound__wireframe .wireframe path')).toBe('')
+    expect(bodyOf('.notfound__wireframe .wireframe path', DESKTOP)).toContain('stroke-width: 3.5px')
   })
 
   it('o texto fica acima da órbita', () => {
