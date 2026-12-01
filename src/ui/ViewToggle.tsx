@@ -5,7 +5,9 @@ export type View = 'grid' | 'list'
 
 type ViewToggleProps = {
   value: View
-  onChange: (view: View) => void
+  onChange?: (view: View) => void
+  name?: string
+  values?: Record<View, string>
   label: string
   gridLabel: string
   listLabel: string
@@ -15,28 +17,32 @@ type ViewToggleProps = {
 const ViewToggle = ({
   value,
   onChange,
+  name,
+  values,
   label,
   gridLabel,
   listLabel,
   disabled = false,
 }: ViewToggleProps) => {
   const options = [
-    { view: 'grid', name: gridLabel, Icon: GridFour },
-    { view: 'list', name: listLabel, Icon: Rows },
+    { view: 'grid', text: gridLabel, Icon: GridFour },
+    { view: 'list', text: listLabel, Icon: Rows },
   ] as const
 
   return (
     <fieldset aria-label={label} className="ui-view-toggle">
-      {options.map(({ view, name, Icon }) => (
+      {options.map(({ view, text, Icon }) => (
         <button
           key={view}
-          type="button"
+          type={name ? 'submit' : 'button'}
+          name={name}
+          value={values?.[view] ?? view}
           className="ui-view-toggle__button"
           aria-pressed={value === view}
-          aria-label={name}
-          title={name}
+          aria-label={text}
+          title={text}
           disabled={disabled}
-          onClick={() => onChange(view)}
+          onClick={onChange ? () => onChange(view) : undefined}
         >
           <Icon size={20} aria-hidden="true" />
         </button>

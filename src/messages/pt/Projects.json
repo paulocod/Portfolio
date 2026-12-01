@@ -4,6 +4,17 @@
   "Lead": "Estudos de caso com o problema, a arquitetura, as decisões e o que ficou de fora.",
   "Count": "{count, plural, one {{padded} projeto} other {{padded} projetos}} · mais recentes primeiro",
   "ListLabel": "Lista de projetos",
+  "FiltersLabel": "Filtrar por tema",
+  "Themes": {
+    "all": "Todos",
+    "backend": "Backend",
+    "infra": "Infra",
+    "iot": "IoT",
+    "open-source": "Open source"
+  },
+  "ViewLabel": "Vista",
+  "ViewGrid": "Grade",
+  "ViewList": "Lista",
   "Code": "[AAAA]",
   "ReadCase": "Ler estudo de caso",
   "ViewCode": "Ver código",
