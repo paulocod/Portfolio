@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { cssBody, cssOrder } from './cssRules'
@@ -51,10 +52,17 @@ describe('estilo do chip', () => {
     expect(base).toContain('padding: var(--space-2) var(--space-3)')
   })
 
-  it('no hover a borda vai para a cor do texto', () => {
+  it('no hover ganha o fundo elevado', () => {
     expect(
       body('.ui-chip:hover:not(:disabled, [aria-pressed="true"])', '@media (hover: hover)'),
-    ).toContain('border-color: var(--text)')
+    ).toContain('background: var(--elevated)')
+  })
+
+  it('usa a fonte mono em negrito e caixa alta', () => {
+    const base = body('.ui-chip')
+    expect(base).toContain('font-family: var(--font-mono)')
+    expect(base).toContain('font-weight: 700')
+    expect(base).toContain('text-transform: uppercase')
   })
 
   it('ligado fica preenchido com o texto do tema', () => {
@@ -76,6 +84,8 @@ describe('estilo do chip', () => {
   it('desabilitado tem contorno pontilhado', () => {
     const disabled = body('.ui-chip:disabled')
     expect(disabled).toContain('border-style: dotted')
+    expect(disabled).toContain('background: transparent')
+    expect(disabled).toContain('color: var(--text-2)')
     expect(disabled).toContain('cursor: not-allowed')
   })
 
@@ -89,9 +99,12 @@ describe('estilo do chip', () => {
     expect(body('.ui-chip', '@media (pointer: coarse)')).toMatch(/min-height:\s*44px/)
   })
 
-  it('sem transição com movimento reduzido', () => {
+  it('sem transição com movimento reduzido, pelo sistema ou pelo botão do site', () => {
     expect(body('.ui-chip', '@media (prefers-reduced-motion: reduce)')).toContain(
       'transition: none',
+    )
+    expect(readFileSync('src/motion/motion-off.css', 'utf8')).toMatch(
+      /html\[data-motion="reduced"\] \*[^{]*\{[^}]*transition-duration: 0\.01ms !important/,
     )
   })
 })

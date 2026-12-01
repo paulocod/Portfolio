@@ -3,29 +3,30 @@
   min-inline-size: 0;
   margin: 0;
   padding: 0;
-  border: 0;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-0);
+  box-shadow: var(--shadow-2);
 }
 
 .ui-view-toggle__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border: var(--bw) solid var(--border);
+  border: 0;
   border-radius: var(--radius-0);
-  background: transparent;
+  background: var(--bg);
   color: var(--text);
   cursor: pointer;
   transition:
     background-color 160ms ease-out,
-    border-color 160ms ease-out,
     color 160ms ease-out;
 }
 
 .ui-view-toggle__button + .ui-view-toggle__button {
-  margin-left: calc(var(--bw) * -1);
+  border-left: var(--bw) solid var(--border);
 }
 
 .ui-view-toggle__button svg {
@@ -34,16 +35,16 @@
 }
 
 .ui-view-toggle__button[aria-pressed="true"] {
-  position: relative;
-  z-index: 1;
-  border-color: var(--text);
   background: var(--text);
   color: var(--bg);
 }
 
-.ui-view-toggle__button:disabled {
-  border-color: var(--border);
+.ui-view-toggle:has(.ui-view-toggle__button:disabled) {
   border-style: dotted;
+  box-shadow: none;
+}
+
+.ui-view-toggle__button:disabled {
   background: transparent;
   color: var(--text-2);
   cursor: not-allowed;
@@ -55,28 +56,19 @@
 
 .ui-view-toggle__button:focus-visible {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 @media (hover: hover) {
   .ui-view-toggle__button:hover:not(:disabled, [aria-pressed="true"]) {
-    position: relative;
-    z-index: 1;
-    border-color: var(--text);
+    background: var(--elevated);
   }
 }
 
 .ui-view-toggle__button:active:not(:disabled, [aria-pressed="true"]) {
   background: var(--surface);
-}
-
-@media (pointer: coarse) {
-  .ui-view-toggle__button {
-    min-width: 44px;
-    min-height: 44px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
