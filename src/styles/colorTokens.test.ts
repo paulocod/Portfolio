@@ -110,6 +110,7 @@ const DESIGN: Record<Theme, TokenMap> = {
     secondary: '#4a78ff',
     'secondary-text': '#6f93ff',
     'on-secondary': '#080909',
+    focus: '#6f93ff',
     success: '#5fcb91',
     warning: '#ffb020',
     error: '#ff5c73',
@@ -130,30 +131,20 @@ const DESIGN: Record<Theme, TokenMap> = {
     secondary: '#2750d6',
     'secondary-text': '#2750d6',
     'on-secondary': '#f3f0e9',
+    focus: '#1d4ed8',
     success: '#1b7346',
     warning: '#7a5000',
     error: '#b21b34',
   },
 }
 
-const INFERRED = ['focus']
-
 describe('fidelidade ao mapa de tokens do redesign', () => {
   it.each(['dark', 'light'] as const)(
     'o tema %s tem os hex do design, token por token',
     (theme) => {
-      const { focus: _focus, ...defined } = tokens[theme]
       expect(
-        Object.fromEntries(Object.entries(defined).map(([k, v]) => [k, v.toLowerCase()])),
+        Object.fromEntries(Object.entries(tokens[theme]).map(([k, v]) => [k, v.toLowerCase()])),
       ).toEqual(DESIGN[theme])
     },
   )
-
-  it('só o foco é inferido, porque o mapa de tokens não o define', () => {
-    for (const theme of ['dark', 'light'] as const) {
-      expect(Object.keys(tokens[theme]).filter((name) => !(name in DESIGN[theme]))).toEqual(
-        INFERRED,
-      )
-    }
-  })
 })
