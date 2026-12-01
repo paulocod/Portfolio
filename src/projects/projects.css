@@ -551,6 +551,8 @@ a.project-card:focus-visible {
   }
 }
 
+html[data-motion="reduced"] .project-card,
 html[data-motion="reduced"] .project-card:hover {
+  transition: none;
   transform: none;
 }

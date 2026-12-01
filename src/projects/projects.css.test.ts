@@ -168,8 +168,13 @@ describe('bloco final', () => {
 
 describe('movimento e tokens', () => {
   it('reduzir movimento e a pausa do site desligam deslocamentos', () => {
-    expect(css.split(REDUCED)[1] ?? '').toContain('transform: none')
-    expect(css).toMatch(/html\[data-motion="reduced"\] \.project-card:hover/)
+    const reduced = (css.split(`${REDUCED} {`)[1] ?? '').split(/\n@media|\nhtml\[/)[0]
+    expect(reduced).toContain('transition: none')
+    expect(reduced).toContain('transform: none')
+    const paused =
+      /html\[data-motion="reduced"\] \.project-card:hover\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(paused).toContain('transition: none')
+    expect(paused).toContain('transform: none')
   })
 
   it('só usa cores dos tokens', () => {
