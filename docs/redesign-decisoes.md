@@ -57,9 +57,9 @@ O desenho é a referência. Os três clamps propostos mantêm a fórmula do arqu
 
 Correspondência dos demais tamanhos do desenho (desktop) com os tokens do código: 11 px é `--fs-caption`; 12 px, `--fs-label`; 15 px, `--fs-body`; 19 px, `--fs-body-l`; 22 e 26 px, `--fs-h3`; 30, 36 e 44 px, `--fs-h2`; 52 e 64 px, `--fs-h1`. Os três clamps acima foram aplicados na #116. Os máximos de `--fs-h2` (44 px), `--fs-h3` (26 px) e `--fs-body-l` (19 px) foram ajustados ao desenho na #117.
 
-Corpo de leitura de artigo: `--fs-reading` de 17 a 20 px (390 a 1440), `--lh-reading` 1,75 e coluna de até `--measure-reading` (740 px). O texto corrido de artigo e de post usa esses três tokens, e não o `--fs-body-l`.
+Corpo de leitura de artigo: `--fs-reading` de 17 a 20 px (390 a 1440), `--lh-reading` 1,75 e coluna de até `--measure-reading` (740 px). Ainda não há página de artigo; quando houver, o texto corrido de artigo e de post vai usar esses três tokens, e não o `--fs-body-l`. Os 20 px do máximo são decisão da #117; o desenho tem 19 px no corpo de leitura.
 
-Caixa: títulos de artigo e de post ficam em caixa normal. Maiúsculas só em rótulos (eyebrow, meta, tag, chamada) e em nomes de seção e de página. `articleTitles.test.ts` barra `text-transform: uppercase` nas regras de título de artigo e de post.
+Caixa: títulos de artigo e de post ficam em caixa normal. Maiúsculas só em rótulos (eyebrow, meta, tag, chamada) e em nomes de seção e de página. `articleTitles.test.ts` barra `text-transform: uppercase` nas regras de título de artigo e de post e nos ancestrais conhecidos de cada título (`.lab-featured`, `.lab-featured__main`, `.lab-article`, `.lab-article__link`), a menos que o título declare `text-transform: none`.
 
 Letter-spacing por nível, como no código: `--ls-display-xl` -0,05em, `--ls-display-l` -0,04em, `--ls-h1` -0,03em, `--ls-h2` -0,02em, `--ls-h3` -0,01em. Novos: `--fs-sm` 14 px (botões e campos), `--fs-button` 14 px e `--ls-button` 0,06em. Entrelinha de título entre 0,86 e 0,95.
 
@@ -67,7 +67,9 @@ Letter-spacing por nível, como no código: `--ls-display-xl` -0,05em, `--ls-dis
 
 Regra: o valor do desenho vira o token mais próximo da escala; empate vai para o maior.
 
-No código, padding, margin e gap usam `var(--space-*)`. `noLooseSpacing.test.ts` barra 6, 10, 12, 14, 18, 20 e 22 px nessas propriedades (CSS, estilo inline e valor arbitrário do Tailwind), no mesmo formato do `noLiterals.test.ts`: os CSS de página que ainda têm esses valores estão na lista de legados. Cada issue de página troca os valores do seu CSS pelo token da tabela abaixo e tira o arquivo da lista; o teste falha se um arquivo da lista ficar limpo e continuar nela.
+No código, padding, margin e gap usam `var(--space-*)`. `noLooseSpacing.test.ts` barra 6, 10, 12, 14, 18, 20 e 22 px, e os mesmos valores em rem (0,375, 0,625, 0,75, 0,875, 1,125, 1,25 e 1,375rem), nessas propriedades, em arquivos `.ts`, `.tsx` e `.css`. Pega CSS, estilo inline (com ou sem unidade), valor arbitrário do Tailwind (também composto, com `calc`, `_` e prefixo negativo), os degraus 1.5, 2.5, 3, 3.5, 4.5, 5 e 5.5 da escala do Tailwind e custom property de espaço (nome com `space`, `gap`, `gutter`, `padding`, `pad`, `margin` ou `inset`) declarada fora do `tokens.css`. Segue o formato do `noLiterals.test.ts`: os CSS de página que ainda têm esses valores estão na lista de legados. Cada issue de página troca os valores do seu CSS pelo token da tabela abaixo e tira o arquivo da lista; o teste falha se um arquivo da lista ficar limpo e continuar nela.
+
+Fica fora da regra, por custo: valor em `em`; custom property de nome genérico (por exemplo `--offset: 10px`) usada depois em padding, margin ou gap, porque pegar isso exige seguir o `var()` até a declaração; e classe do Tailwind montada em tempo de execução, por concatenação de string.
 
 | Desenho (px)   | Token                           |
 | -------------- | ------------------------------- |
