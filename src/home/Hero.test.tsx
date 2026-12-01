@@ -77,12 +77,19 @@ describe('botão e selo', () => {
   const html = render('pt')
   const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0])
 
-  it('tem um botão só, o principal do componente base, para os projetos do idioma', () => {
-    expect(links).toHaveLength(1)
+  it('são dois links: o botão principal do componente base vai aos projetos do idioma', () => {
+    expect(links).toHaveLength(2)
     expect(links[0]).toContain('href="/pt/projetos"')
     expect(links[0]).toMatch(/class="ui-button ui-button--primary hero__cta"/)
     expect(visibleText(links[0])).toBe('Ver projetos →')
-    expect(html).not.toContain('/pt/contato')
+  })
+
+  it('ao lado do botão, o link sublinhado leva ao contato do idioma', () => {
+    expect(links[1]).toMatch(/^<a class="hero__talk" href="\/pt\/contato"/)
+    expect(links[1]).toMatch(/<span class="hero__talk-text">ou fale comigo<\/span>/)
+    expect(render('en')).toMatch(
+      /<a class="hero__talk" href="\/en\/contato"[^>]*><span class="hero__talk-text">or talk to me<\/span>/,
+    )
   })
 
   it('em inglês o link leva a /en e o texto está traduzido', () => {
@@ -97,9 +104,13 @@ describe('botão e selo', () => {
   })
 
   it('o selo de status traz o texto e o ponto decorativo', () => {
-    expect(textOf(html, /<p class="hero__status"[\s\S]*?<\/p>/)).toBe('Aberto a conversas')
+    expect(textOf(html, /<p class="hero__status"[\s\S]*?<\/p>/)).toBe(
+      'Aberto a conversas · resposta em até 2 dias úteis',
+    )
     expect(html).toMatch(/class="hero__status-dot"[^>]*aria-hidden="true"/)
-    expect(render('en')).toContain('Open to conversations')
+    expect(textOf(render('en'), /<p class="hero__status"[\s\S]*?<\/p>/)).toBe(
+      'Open to conversations · reply within 2 business days',
+    )
   })
 })
 
@@ -116,14 +127,14 @@ describe('camadas decorativas e ordem', () => {
     expect(html).toContain('feTurbulence')
   })
 
-  it('a ordem do documento é etiqueta, título, cena, apoio, botões e selo', () => {
+  it('a ordem do documento é etiqueta, título, apoio, botões, selo e cena', () => {
     const order = [
       'hero__eyebrow',
       'hero__title',
-      'hero__scene',
       'hero__lead',
       'hero__actions',
       'hero__status"',
+      'hero__scene',
     ]
     const positions = order.map((name) => html.indexOf(name))
     for (const position of positions) expect(position).toBeGreaterThan(-1)

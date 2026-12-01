@@ -100,26 +100,36 @@ describe('texto de apoio', () => {
 })
 
 describe('botão e selo', () => {
-  it('o botão é o do componente base: aqui só ganha altura e, no mobile, a largura toda', () => {
-    const cta = body('.hero__actions .hero__cta')
+  it('o botão é o do componente base: aqui só ganha altura', () => {
+    const cta = body('.hero__buttons .hero__cta')
     expect(cta).toContain('min-height: 52px')
-    expect(cta).toContain('width: 100%')
-    expect(body('.hero__actions .hero__cta', DESKTOP)).toContain('width: auto')
     expect(css).not.toMatch(/\.hero__cta[^{]*\{[^}]*(background|border|box-shadow|color):/)
   })
 
-  it('no mobile botão e selo ficam empilhados, e no desktop lado a lado', () => {
+  it('botão e link ficam lado a lado e quebram linha no mobile; o selo vem embaixo', () => {
     expect(body('.hero__actions')).toContain('flex-direction: column')
-    expect(body('.hero__actions', DESKTOP)).toContain('flex-direction: row')
-    expect(body('.hero__actions', DESKTOP)).toContain('gap: var(--space-4)')
+    const buttons = body('.hero__buttons')
+    expect(buttons).toContain('flex-wrap: wrap')
+    expect(buttons).toContain('align-items: center')
+    expect(buttons).toContain('gap: var(--space-3) var(--space-4)')
   })
 
-  it('o selo usa o verde de sucesso dos tokens, com borda do token e espaço da escala', () => {
+  it('o link de contato é mono, alvo de 44 px e sublinhado em laranja no texto', () => {
+    const talk = body('.hero__talk')
+    expect(talk).toContain('display: inline-flex')
+    expect(talk).toContain('min-height: 44px')
+    expect(talk).toContain('font-family: var(--font-mono)')
+    expect(talk).toContain('text-transform: uppercase')
+    expect(body('.hero__talk-text')).toMatch(/border-bottom:\s*var\(--bw\) solid var\(--accent\)/)
+    expect(body('.hero__talk:focus-visible')).toContain('outline: 3px solid var(--focus)')
+  })
+
+  it('o selo é texto secundário em mono, sem borda, com o ponto verde de sucesso', () => {
     const status = body('.hero__status')
-    expect(status).toMatch(/border:\s*var\(--bw\) solid var\(--success\)/)
-    expect(status).toContain('color: var(--success)')
-    expect(status).toContain('font-size: var(--fs-caption)')
-    expect(status).toContain('padding: var(--space-2)')
+    expect(status).not.toContain('border')
+    expect(status).toContain('color: var(--text-2)')
+    expect(status).toContain('font-family: var(--font-mono)')
+    expect(status).toContain('font-size: var(--fs-label)')
     expect(body('.hero__status-dot')).toContain('background: var(--success)')
   })
 })
