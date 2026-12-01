@@ -1,10 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getCaseSlugs } from '../content/projects'
+import { getPostSlugs } from '../journal/posts'
 import { navItems } from '../layout/nav'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
 const slug = getCaseSlugs()[0]
+
+const post = getPostSlugs()[0]
 
 describe('rotas que existem', () => {
   it.each([
@@ -20,6 +23,11 @@ describe('rotas que existem', () => {
     '/pt/contato/',
     `/pt/projetos/${slug}`,
     `/en/projetos/${slug}/`,
+    '/pt/journal',
+    `/pt/journal/${post}`,
+    `/en/journal/${post}/`,
+    '/pt/journal/feed.xml',
+    '/en/journal/feed.xml',
   ])('%s segue para a página', (pathname) => {
     expect(notFoundTarget(pathname)).toBeNull()
   })
@@ -39,6 +47,9 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     ['/pt/projetos/inexistente', 'pt'],
     [`/en/projetos/${slug}/extra`, 'en'],
     ['/pt/projetos/a/b', 'pt'],
+    ['/pt/journal/nao-existe', 'pt'],
+    [`/en/journal/${post}/extra`, 'en'],
+    ['/en/journal/feed.json', 'en'],
   ])('%s', (pathname, locale) => {
     expect(notFoundTarget(pathname)).toBe(`/${locale}/${NOT_FOUND_SEGMENT}`)
   })
@@ -61,7 +72,9 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
   const concrete = (route: string) =>
     route
       .split('/')
-      .map((segment) => (segment.startsWith('[') ? slug : segment))
+      .map((segment, index, all) =>
+        segment.startsWith('[') ? (all[index - 1] === 'journal' ? post : slug) : segment,
+      )
       .join('/')
 
   const pages = pagesUnder(root)

@@ -3,6 +3,10 @@ import { isLocale, routing } from './routing'
 
 export const NOT_FOUND_SEGMENT = 'nao-encontrada'
 
+export const JOURNAL_FEED = 'feed.xml'
+
+const journalSlugs = (): string[] => (process.env.JOURNAL_SLUGS ?? '').split(',').filter(Boolean)
+
 const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'lab', 'journal', 'contato'])
 
 const exists = (rest: string[]): boolean => {
@@ -11,7 +15,10 @@ const exists = (rest: string[]): boolean => {
   if (section === NOT_FOUND_SEGMENT) return false
   if (!topLevel.has(section)) return false
   if (child === undefined) return true
-  return section === 'projetos' && extra.length === 0 && isCaseSlug(child)
+  if (extra.length > 0) return false
+  if (section === 'projetos') return isCaseSlug(child)
+  if (section === 'journal') return child === JOURNAL_FEED || journalSlugs().includes(child)
+  return false
 }
 
 export const notFoundTarget = (pathname: string): string | null => {
