@@ -66,58 +66,17 @@ describe('mensagens', () => {
 
 describe('estilo', () => {
   const css = readFileSync('src/motion/motion-toggle.css', 'utf8')
-  const bodyOf = (selector: string) =>
-    [...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
-      .filter(([, raw]) =>
-        raw
-          .split(',')
-          .map((part) => part.replace(/\s+/g, ' ').trim())
-          .includes(selector),
-      )
-      .map(([, , body]) => body)
-      .join('\n')
 
-  it('tem o mesmo tamanho do botão de tema: 32 por 28 px e 44 px em tela de toque', () => {
-    const base = bodyOf('.motion-toggle')
-    expect(base).toMatch(/min-width:\s*32px/)
-    expect(base).toMatch(/min-height:\s*28px/)
-    expect(css).toMatch(
-      /@media \(pointer: coarse\)\s*\{[\s\S]*?\.motion-toggle\s*\{[^}]*min-width:\s*44px/,
-    )
-    expect(css).toMatch(
-      /@media \(pointer: coarse\)\s*\{[\s\S]*?\.motion-toggle\s*\{[^}]*min-height:\s*44px/,
-    )
-  })
-
-  it('é quadrado, com borda de 2 px, e o ícone tem 16 px', () => {
-    const base = bodyOf('.motion-toggle')
-    expect(base).toMatch(/border:\s*var\(--bw\) solid var\(--border\)/)
-    expect(base).not.toContain('border-radius')
-    expect(bodyOf('.motion-toggle svg')).toMatch(/width:\s*16px/)
-    expect(bodyOf('.motion-toggle svg')).toMatch(/height:\s*16px/)
-  })
-
-  it('o hover inverte as cores, mas não quando o botão está desabilitado pelo sistema', () => {
-    expect(bodyOf('.motion-toggle:not([aria-disabled="true"]):hover')).toContain(
-      'background: var(--text)',
-    )
-    expect(bodyOf('.motion-toggle:hover')).toBe('')
-  })
-
-  it('quando as animações estão paradas, o botão fica preenchido', () => {
-    const pressed = bodyOf('.motion-toggle[aria-pressed="true"]')
-    expect(pressed).toContain('background: var(--text)')
-    expect(pressed).toContain('color: var(--bg)')
+  it('é o IconButton dos componentes base, marcado como botão de pausa', () => {
+    const html = render('pt')
+    expect(html).toContain('class="ui-icon-button"')
+    expect(html).toContain('data-toggle="motion"')
   })
 
   it('desabilitado pelo sistema, não parece clicável', () => {
-    expect(bodyOf('.motion-toggle[aria-disabled="true"]')).toContain('cursor: default')
-  })
-
-  it('tem foco visível de 3 px na cor de foco', () => {
-    const ring = bodyOf('.motion-toggle:focus-visible')
-    expect(ring).toMatch(/outline:\s*3px solid var\(--focus\)/)
-    expect(ring).toContain('outline-offset: 3px')
+    expect(css).toMatch(
+      /\.ui-icon-button\[data-toggle="motion"\]\[aria-disabled="true"\]\s*\{[^}]*cursor: default/,
+    )
   })
 
   it('só usa cores dos tokens', () => {

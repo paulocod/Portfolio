@@ -37,21 +37,42 @@ describe('landmarks do cabeçalho', () => {
   })
 })
 
-describe('botão de parar as animações', () => {
+describe('uma barra só', () => {
   const html = render('pt', '/pt')
 
-  it('fica nas ferramentas do topo, logo depois do botão de tema', () => {
-    expect(html.indexOf('class="theme-toggle"')).toBeGreaterThan(-1)
-    expect(html.indexOf('class="theme-toggle"')).toBeLessThan(html.indexOf('class="motion-toggle"'))
-    const tools =
-      /<div class="site-header__tools">([\s\S]*?)<\/div><\/div><\/div>/.exec(html)?.[1] ?? ''
-    expect(tools).toContain('class="motion-toggle"')
+  it('não tem a faixa de cima com o cargo', () => {
+    expect(html).not.toContain('site-header__top')
+    expect(html).not.toContain('Backend / Software Engineer')
+  })
+
+  it('o nav traz links, idioma, ferramentas e o CTA, nessa ordem', () => {
+    const nav = NAV.exec(html)?.[1] ?? ''
+    const order = ['site-nav__link', 'lang-switch', 'site-header__tools', 'site-cta'].map((name) =>
+      nav.indexOf(name),
+    )
+    expect(order.every((index) => index > -1)).toBe(true)
+    expect([...order].sort((a, b) => a - b)).toEqual(order)
+  })
+})
+
+describe('botões de tema e de pausa', () => {
+  const html = render('pt', '/pt')
+  const tools = /<span class="site-header__tools">([\s\S]*?)<\/span><a/.exec(html)?.[1] ?? ''
+
+  it('são dois IconButton, o de tema antes do de pausa', () => {
+    const buttons = tools.match(/<button[^>]*>/g) ?? []
+    expect(buttons).toHaveLength(2)
+    for (const button of buttons) expect(button).toContain('class="ui-icon-button"')
+    expect(buttons[0]).toContain('data-toggle="theme"')
+    expect(buttons[1]).toContain('data-toggle="motion"')
   })
 })
 
 describe('menu', () => {
   it('tem cinco itens, com o contato como CTA no fim', () => {
-    const items = links(render('pt', '/pt'), NAV)
+    const items = links(render('pt', '/pt'), NAV).filter(
+      (item) => !item.tag.includes('lang-switch'),
+    )
     expect(items.map((item) => item.href)).toEqual([
       '/pt/sobre',
       '/pt/projetos',
@@ -63,57 +84,34 @@ describe('menu', () => {
     expect(items.slice(0, -1).every((item) => item.tag.includes('site-nav__link'))).toBe(true)
   })
 
-  it('mostra numeração e rótulo do design, no idioma da página', () => {
-    expect(links(render('pt', '/pt'), NAV).map((item) => item.text)).toEqual([
-      '02 Sobre',
-      '03 Projetos',
-      '04 Experiência',
-      '05 Journal',
-      '06 Contato →',
-    ])
-    expect(links(render('en', '/en'), NAV).map((item) => item.text)).toEqual([
-      '02 About',
-      '03 Projects',
-      '04 Experience',
-      '05 Journal',
-      '06 Contact →',
-    ])
+  it('mostra só o rótulo do design, sem numeração, no idioma da página', () => {
+    const texts = (locale: 'pt' | 'en') =>
+      links(render(locale, `/${locale}`), NAV)
+        .filter((item) => !item.tag.includes('lang-switch'))
+        .map((item) => item.text)
+    expect(texts('pt')).toEqual(['Sobre', 'Projetos', 'Experiência', 'Journal', 'Contato →'])
+    expect(texts('en')).toEqual(['About', 'Projects', 'Experience', 'Journal', 'Contact →'])
+    expect(render('pt', '/pt')).not.toContain('site-nav__number')
   })
 
   it('os links levam ao idioma da página', () => {
-    for (const item of links(render('en', '/en'), NAV)) expect(item.href).toMatch(/^\/en\//)
-  })
-})
-
-describe('botão magnético do CTA', () => {
-  const html = render('pt', '/pt')
-
-  it('só o CTA de contato é magnético, e o link continua sendo o filho direto', () => {
-    expect(html.match(/class="magnetic"/g)).toHaveLength(1)
-    expect(html).toMatch(
-      /<span class="magnetic"><span class="magnetic__inner"><a [^>]*class="site-cta"/,
-    )
+    for (const item of links(render('en', '/en'), NAV).filter(
+      (entry) => !entry.tag.includes('lang-switch'),
+    ))
+      expect(item.href).toMatch(/^\/en\//)
   })
 
-  it('os itens do menu não são magnéticos', () => {
-    const nav = NAV.exec(html)?.[1] ?? ''
-    const links = nav.match(/<a [^>]*class="site-nav__link"/g) ?? []
-    expect(links).toHaveLength(4)
-    expect(nav.indexOf('class="magnetic"')).toBeGreaterThan(nav.lastIndexOf('site-nav__link'))
-  })
-
-  it('o CTA mantém o destino e o item ativo', () => {
-    const active = render('pt', '/pt/contato')
-    expect(active).toMatch(
-      /class="site-cta"[^>]*aria-current="page"|aria-current="page"[^>]*class="site-cta"/,
-    )
-    expect(html).toContain('href="/pt/contato"')
+  it('o CTA é um link chapado, sem o botão magnético', () => {
+    const html = render('pt', '/pt')
+    expect(html).not.toContain('class="magnetic"')
+    expect(html).toMatch(/<a [^>]*class="site-cta"[^>]*href="\/pt\/contato"/)
   })
 })
 
 describe('item ativo', () => {
   const activeOf = (pathname: string) =>
     links(render('pt', pathname), NAV)
+      .filter((item) => !item.tag.includes('lang-switch'))
       .filter((item) => item.tag.includes('aria-current="page"'))
       .map((item) => item.href)
 
@@ -147,7 +145,7 @@ describe('logo', () => {
 })
 
 describe('idioma', () => {
-  const group = /<nav\b[^>]*class="lang-switch"[^>]*>([\s\S]*?)<\/nav>/
+  const group = /<fieldset\b[^>]*class="lang-switch"[^>]*>([\s\S]*?)<\/fieldset>/
 
   it('são dois links com hreflang e o idioma atual marcado', () => {
     const html = render('pt', '/pt/projetos')
@@ -173,6 +171,12 @@ describe('idioma', () => {
     }
   })
 
+  it('é um grupo dentro do nav principal, não outro nav', () => {
+    const html = render('pt', '/pt')
+    expect(html).toMatch(/<fieldset[^>]*class="lang-switch"/)
+    expect(html).not.toMatch(/<nav[^>]*lang-switch/)
+  })
+
   it('o grupo tem rótulo no idioma da página', () => {
     expect(render('pt', '/pt')).toMatch(
       /class="lang-switch"[^>]*aria-label="Idioma"|aria-label="Idioma"[^>]*class="lang-switch"/,
@@ -182,14 +186,10 @@ describe('idioma', () => {
 })
 
 describe('ferramentas', () => {
-  it('traz o botão de tema com aria-pressed ao lado do idioma', () => {
+  it('traz o botão de tema com aria-pressed depois do idioma', () => {
     const html = render('pt', '/pt')
     expect(html).toContain('aria-pressed=')
-    expect(html.indexOf('lang-switch')).toBeLessThan(html.indexOf('theme-toggle'))
-  })
-
-  it('mostra a função profissional na barra superior', () => {
-    expect(render('pt', '/pt')).toContain('Backend / Software Engineer · Tech lead')
+    expect(html.indexOf('lang-switch')).toBeLessThan(html.indexOf('data-toggle="theme"'))
   })
 })
 

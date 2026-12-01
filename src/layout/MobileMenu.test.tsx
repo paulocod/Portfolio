@@ -110,15 +110,13 @@ describe('rodapé do painel', () => {
 
   it('traz o seletor de idioma e o botão de tema', () => {
     expect(panelOf(html)).toContain('class="lang-switch"')
-    expect(panelOf(html)).toContain('class="theme-toggle"')
+    expect(panelOf(html)).toContain('data-toggle="theme"')
   })
 
   it('traz o botão de parar as animações, depois do de tema', () => {
     const panel = panelOf(html)
-    expect(panel).toContain('class="motion-toggle"')
-    expect(panel.indexOf('class="theme-toggle"')).toBeLessThan(
-      panel.indexOf('class="motion-toggle"'),
-    )
+    expect(panel).toContain('data-toggle="motion"')
+    expect(panel.indexOf('data-toggle="theme"')).toBeLessThan(panel.indexOf('data-toggle="motion"'))
   })
 
   it('o texto japonês e o sol são decorativos, e o japonês declara o idioma', () => {

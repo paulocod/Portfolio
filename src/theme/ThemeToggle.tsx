@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from '@phosphor-icons/react'
 import { useTranslations } from 'next-intl'
+import IconButton from '../ui/IconButton'
 import { useTheme } from './useTheme'
 import './theme-toggle.css'
 
@@ -12,16 +13,13 @@ const ThemeToggle: React.FC = () => {
   const Icon = dark ? Moon : Sun
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
+    <IconButton
+      label={t('Label')}
+      icon={<Icon aria-hidden="true" />}
+      data-toggle="theme"
       onClick={toggle}
       aria-pressed={dark}
-      aria-label={t('Label')}
-      title={t('Label')}
-    >
-      <Icon size={20} aria-hidden="true" />
-    </button>
+    />
   )
 }
 

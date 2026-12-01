@@ -143,59 +143,76 @@ describe('fonte do corpo', () => {
 })
 
 describe('alvos de toque', () => {
-  it.each(['.site-cta', '.site-skip-link'])('%s tem 44 px sempre', (selector) => {
-    expect(bodiesOf(selector)).toMatch(/min-height:\s*44px/)
+  it('.site-skip-link tem 44 px sempre', () => {
+    expect(bodiesOf('.site-skip-link')).toMatch(/min-height:\s*44px/)
   })
 
-  it.each(['.site-logo', '.site-nav__link', '.lang-switch__link', '.site-footer__link'])(
-    '%s tem 44 px em tela de toque',
-    (selector) => {
-      expect(inMedia(COARSE, selector)).toMatch(/min-height:\s*44px/)
-    },
-  )
-
-  it('a barra superior sobe de 40 para 48 px em tela de toque', () => {
-    expect(inMedia(COARSE, '.site-header__top-inner')).toMatch(/min-height:\s*48px/)
+  it.each([
+    '.site-logo',
+    '.site-nav__link',
+    '.site-cta',
+    '.lang-switch__link',
+    '.site-footer__link',
+  ])('%s tem 44 px em tela de toque', (selector) => {
+    expect(inMedia(COARSE, selector)).toMatch(/min-height:\s*44px/)
   })
 })
 
-describe('cabeçalho nas medidas do design, com ponteiro fino', () => {
-  it('a barra superior tem 40 px e texto de 11 px', () => {
-    const body = baseOf('.site-header__top-inner')
-    expect(body).toMatch(/min-height:\s*39px/)
-    expect(body).toContain('font-size: var(--fs-caption)')
+describe('cabeçalho nas medidas do artboard Navbar', () => {
+  it('é uma barra só, de 70 px com a borda de 2 px em --divider, sem a faixa de cima', () => {
+    expect(baseOf('.site-header')).toContain('border-bottom: var(--bw) solid var(--divider)')
+    expect(baseOf('.site-header__bar')).toMatch(/(?:^|[;\s])height:\s*68px/)
+    expect(css).not.toContain('.site-header__top')
   })
 
-  it('a barra principal tem 72 px com a borda de 2 px do cabeçalho', () => {
-    expect(baseOf('.site-header__bar')).toMatch(/min-height:\s*70px/)
+  it('o logo tem a bolinha de 16 px e o nome em 22 px, bold e maiúsculo', () => {
+    const logo = baseOf('.site-logo')
+    expect(logo).toContain('font-size: 1.375rem')
+    expect(logo).toContain('font-weight: 700')
+    expect(logo).toContain('text-transform: uppercase')
+    expect(logo).toContain('gap: var(--space-2)')
+    const mark = baseOf('.site-logo__mark')
+    expect(mark).toMatch(/width:\s*16px/)
+    expect(mark).toMatch(/height:\s*16px/)
   })
 
-  it('o logo tem 20 px e a bolinha fica a um passo da escala do texto', () => {
-    expect(baseOf('.site-logo')).toContain('font-size: 1.25rem')
-    expect(baseOf('.site-logo')).toContain('gap: var(--space-3)')
-    expect(baseOf('.site-logo')).not.toMatch(/min-height:\s*44px/)
+  it('os links são mono 12 px maiúsculos com o espaçamento de label, na cor do texto', () => {
+    const link = baseOf('.site-nav__link')
+    expect(link).toContain('font-family: var(--font-mono)')
+    expect(link).toContain('font-size: 0.75rem')
+    expect(link).toContain('letter-spacing: var(--ls-label)')
+    expect(link).toContain('color: var(--text)')
+    expect(link).not.toMatch(/border|min-height:\s*44px/)
   })
 
-  it('os links do menu têm um passo da escala em cima e embaixo, sem altura mínima de 44', () => {
-    const body = baseOf('.site-nav__link')
-    expect(body).toMatch(/padding:\s*var\(--space-2\) 0/)
-    expect(body).not.toMatch(/min-height:\s*44px/)
+  it('o item ativo fica laranja, sem sublinhado', () => {
+    const active = bodiesOf('.site-nav__link[aria-current="page"]')
+    expect(active).toContain('color: var(--accent-text)')
+    expect(active).not.toMatch(/border|text-decoration:\s*underline/)
+    expect(css).not.toContain('.site-nav__number')
   })
 
-  it('o número fica separado do rótulo por um passo da escala, porque o espaço do texto colapsa no flex', () => {
-    expect(baseOf('.site-nav__number')).not.toMatch(/margin/)
-    expect(baseOf('.site-nav__link')).toContain('gap: var(--space-2)')
+  it('o idioma são dois textos: o atual laranja e bold, o outro em --text-2', () => {
+    expect(baseOf('.lang-switch__link')).toContain('color: var(--text-2)')
+    const current = bodiesOf('.lang-switch__link[aria-current="true"]')
+    expect(current).toContain('color: var(--accent-text)')
+    expect(current).toContain('font-weight: 700')
+    expect(baseOf('.lang-switch')).toContain('border: 0')
   })
 
-  it('o seletor de idioma tem respiro da escala em cada link', () => {
-    const body = baseOf('.lang-switch__link')
-    expect(body).toMatch(/padding:\s*var\(--space-1\) var\(--space-2\)/)
-    expect(body).not.toMatch(/min-height:\s*44px/)
+  it('o CTA é chapado: laranja, texto --on-accent, bold, sem sombra nem borda', () => {
+    const cta = baseOf('.site-cta')
+    expect(cta).toContain('background: var(--accent)')
+    expect(cta).toContain('color: var(--on-accent)')
+    expect(cta).toContain('font-weight: 700')
+    expect(cta).toContain('padding: var(--space-2) var(--space-3)')
+    expect(cta).not.toMatch(/box-shadow|border:|transition/)
+    expect(css).not.toContain('.site-cta:hover')
   })
 
-  it('o botão de aviso do CTA usa a borda escura da marca, também no tema claro', () => {
-    expect(baseOf('.site-cta')).toMatch(/border:\s*var\(--bw\) solid var\(--on-accent\)/)
-    expect(baseOf('.site-cta')).toMatch(/padding-inline:\s*var\(--space-4\)/)
+  it('o espaço entre os itens do nav sobe para o do artboard só a partir de 1440 px', () => {
+    expect(baseOf('.site-nav')).toContain('gap: var(--space-3)')
+    expect(inMedia('(min-width: 1440px)', '.site-nav')).toContain('gap: var(--space-5)')
   })
 })
 
@@ -326,7 +343,6 @@ describe('estados', () => {
   it('o link ativo do menu e o idioma ativo têm estilo próprio', () => {
     expect(css).toMatch(/\.site-nav__link\[aria-current=["']page["']\]/)
     expect(css).toMatch(/\.lang-switch__link\[aria-current=["']true["']\]/)
-    expect(css).toMatch(/\.site-cta\[aria-current=["']page["']\]/)
   })
 
   it('todo elemento interativo tem foco visível com o token de foco', () => {
@@ -448,18 +464,6 @@ describe('cortina de página', () => {
   })
 })
 
-describe('foco do seletor de idioma', () => {
-  it('o anel fica por dentro, para não encostar no chip vizinho preenchido', () => {
-    expect(bodiesOf('.lang-switch__link:focus-visible')).toMatch(/outline-offset:\s*-3px/)
-  })
-
-  it('no chip preenchido, o anel usa a cor do fundo da página, que contrasta com o preenchimento', () => {
-    expect(bodiesOf('.lang-switch__link[aria-current="true"]:focus-visible')).toContain(
-      'outline-color: var(--bg)',
-    )
-  })
-})
-
 describe('fonte do corpo da página', () => {
   it('o texto sem família própria usa a fonte do corpo do design, não uma herdada do html', () => {
     expect(baseOf('body')).toContain('font-family: var(--font-body)')
@@ -494,11 +498,5 @@ describe('cores do corpo da página seguem o tema', () => {
   it('o contorno de foco global de botão e link usa o token de foco', () => {
     const focus = globalRule('button:focus, a:focus')
     expect(focus).toContain('outline: 2px solid var(--focus)')
-  })
-})
-
-describe('CTA do header com movimento reduzido', () => {
-  it('não se desloca no hover com as animações paradas pelo botão do site', () => {
-    expect(bodiesOf('html[data-motion="reduced"] .site-cta:hover')).toContain('transform: none')
   })
 })
