@@ -116,6 +116,8 @@
 
 .featured__row:focus-visible {
   background: var(--accent);
+  box-shadow: 0 0 0 100vmax var(--accent);
+  clip-path: inset(0 -100vmax);
   color: var(--on-accent);
   outline: 3px solid var(--on-accent);
   outline-offset: -6px;
@@ -134,6 +136,8 @@
 @media (hover: hover) {
   .featured__row:hover {
     background: var(--accent);
+    box-shadow: 0 0 0 100vmax var(--accent);
+    clip-path: inset(0 -100vmax);
     color: var(--on-accent);
   }
 

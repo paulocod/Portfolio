@@ -78,6 +78,16 @@ describe('estilo dos projetos', () => {
     expect(body('.featured__row:focus-visible')).toContain('background: var(--accent)')
   })
 
+  it('no hover e no foco o laranja vaza até as bordas da tela, sem passar da altura da linha', () => {
+    for (const rule of [
+      body('.featured__row:hover', '@media (hover: hover)'),
+      body('.featured__row:focus-visible'),
+    ]) {
+      expect(rule).toContain('box-shadow: 0 0 0 100vmax var(--accent)')
+      expect(rule).toContain('clip-path: inset(0 -100vmax)')
+    }
+  })
+
   it('o destaque tem borda e sombra dos tokens', () => {
     const card = body('.featured__card')
     expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--text\)/)
