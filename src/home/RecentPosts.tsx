@@ -37,18 +37,21 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
                   className="posts__link"
                   href={localizedHref(locale, `/journal/${post.slug}`)}
                   prefetch={false}
+                  aria-labelledby={`post-${post.slug}-title`}
                 >
                   <PostMedia
                     post={post}
                     className="posts__media"
                     sizes="(min-width: 1024px) 50vw, 100vw"
                   />
-                  <span className="posts__body">
+                  <div className="posts__body">
                     <PostMeta post={post} minutes className="post-meta" />
-                    <h3 className="posts__title">{post.title}</h3>
+                    <h3 id={`post-${post.slug}-title`} className="posts__title">
+                      {post.title}
+                    </h3>
                     <span className="posts__summary">{post.summary}</span>
                     <PostAuthor id={post.author} />
-                  </span>
+                  </div>
                 </Link>
               </li>
             ))}
