@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
+import ButtonLink from '../ui/ButtonLink'
 import FilterChip from '../ui/FilterChip'
 import ViewToggle from '../ui/ViewToggle'
 import ProjectCard from './ProjectCard'
@@ -92,13 +92,9 @@ const ProjectsPage = ({ query }: Props) => {
           <h2 id="projects-cta-title" className="projects-cta__title">
             {t('CtaTitle')}
           </h2>
-          <Link
-            className="projects-cta__button"
-            href={localizedHref(locale, '/contato')}
-            prefetch={false}
-          >
+          <ButtonLink className="projects-cta__button" href={localizedHref(locale, '/contato')}>
             {t('CtaButton')} <span aria-hidden="true">→</span>
-          </Link>
+          </ButtonLink>
         </div>
       </section>
     </>

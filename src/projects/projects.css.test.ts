@@ -32,9 +32,9 @@ describe('grade de cards', () => {
     )
   })
 
-  it('o intervalo é de 24 px no mobile e de 32 px no desktop', () => {
-    expect(bodyOf('.projects__grid')).toContain('gap: 24px')
-    expect(bodyOf('.projects__grid', DESKTOP)).toContain('gap: 32px')
+  it('o intervalo é de 24 px no mobile e de 32 px no desktop, pela escala', () => {
+    expect(bodyOf('.projects__grid')).toContain('gap: var(--space-4)')
+    expect(bodyOf('.projects__grid', DESKTOP)).toContain('gap: var(--space-5)')
   })
 
   it('a lista não tem marcador nem recuo, e ocupa o contêiner inteiro', () => {
@@ -52,9 +52,9 @@ describe('card', () => {
     expect(card).toContain('background: var(--surface)')
     expect(card).toMatch(/border:\s*2px solid var\(--text\)/)
     expect(card).toContain('box-shadow: 5px 5px 0 var(--divider)')
-    expect(card).toContain('padding: 20px')
+    expect(card).toContain('padding: var(--space-4)')
+    expect(card).toContain('gap: var(--space-3)')
     expect(bodyOf('.project-card', DESKTOP)).toContain('box-shadow: 6px 6px 0 var(--divider)')
-    expect(bodyOf('.project-card', DESKTOP)).toContain('padding: 24px')
     expect(bodyOf('.project-card', DESKTOP)).toContain('min-height: 440px')
   })
 
@@ -106,11 +106,9 @@ describe('card', () => {
     expect(bodyOf('.project-card__badge')).toContain('background: var(--secondary)')
   })
 
-  it('as etiquetas têm 10 px, borda de 2 px e 3 px por 7 px', () => {
-    const tag = bodyOf('.project-card__tag')
-    expect(tag).toContain('font-size: 0.625rem')
-    expect(tag).toMatch(/border:\s*2px solid var\(--text\)/)
-    expect(tag).toContain('padding: 3px 7px')
+  it('as etiquetas vêm do Tag de src/ui, sem estilo próprio da página', () => {
+    expect(css).not.toContain('.project-card__tag ')
+    expect(bodyOf('.project-card__tags')).toContain('gap: var(--space-2)')
   })
 })
 
@@ -148,9 +146,7 @@ describe('cabeçalho da página', () => {
 })
 
 describe('bloco final', () => {
-  it('o botão tem 8 px entre o texto e a seta', () => {
-    expect(bodyOf('.projects-cta__button')).toContain('gap: 8px')
-  })
+  const BUTTON = '.projects-cta .projects-cta__button'
 
   it('é invertido, com título de 44 e 64 px e botão de 56 px com sombra laranja', () => {
     const cta = bodyOf('.projects-cta')
@@ -158,14 +154,16 @@ describe('bloco final', () => {
     expect(cta).toContain('color: var(--bg)')
     expect(bodyOf('.projects-cta__title')).toContain('font-size: 2.75rem')
     expect(bodyOf('.projects-cta__title', DESKTOP)).toContain('font-size: 4rem')
-    const button = bodyOf('.projects-cta__button')
+    const button = bodyOf(BUTTON)
     expect(button).toContain('min-height: 56px')
-    expect(button).toContain('box-shadow: 5px 5px 0 var(--accent)')
-    expect(button).toMatch(/border:\s*2px solid var\(--bg\)/)
+    expect(button).toContain('box-shadow: 4px 4px 0 var(--accent)')
+    expect(button).toContain('border-color: var(--bg)')
+    expect(button).toContain('background: var(--bg)')
+    expect(button).toContain('color: var(--text)')
   })
 
   it('o anel de foco do botão contrasta com o fundo invertido', () => {
-    expect(bodyOf('.projects-cta__button:focus-visible')).toContain('outline-color: var(--bg)')
+    expect(bodyOf(`${BUTTON}:focus-visible`)).toContain('outline-color: var(--bg)')
   })
 })
 
@@ -182,7 +180,27 @@ describe('movimento e tokens', () => {
     expect(css.split(`${REDUCED_WIDE} {`)[1] ?? '').toContain('box-shadow: 6px 6px 0 var(--accent)')
   })
 
+  it('com as animações pausadas pelo botão do site, o card não se desloca', () => {
+    const paused = (css.split('html[data-motion="reduced"] .project-card:hover')[1] ?? '').split(
+      '}',
+    )[0]
+    expect(css).toMatch(
+      /html\[data-motion="reduced"\] \.project-card:hover,\s*html\[data-motion="reduced"\] \.project-card:focus-visible \{/,
+    )
+    expect(paused).toContain('transform: none')
+  })
+
   it('só usa cores dos tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
+  })
+
+  it('padding, margin e gap só com a escala de espaço', () => {
+    for (const [, prop, value] of css.matchAll(
+      /\b(padding(?:-[a-z]+)*|margin(?:-[a-z]+)*|gap|row-gap|column-gap):\s*([^;]+);/g,
+    )) {
+      expect(value, `${prop}: ${value}`).toMatch(
+        /^(0|auto|(calc\(-1 \* )?var\(--space-\d+\)\)?|\s)+$/,
+      )
+    }
   })
 })

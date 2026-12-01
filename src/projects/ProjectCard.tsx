@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
+import Tag from '../ui/Tag'
 import { OPEN_SOURCE_URL, type ProjectEntry } from './projects'
 import Wireframe from './Wireframe'
 
@@ -43,9 +44,7 @@ const ProjectCard = ({ project, position, variant = 'card' }: Props) => {
       </p>
       <span className="project-card__tags">
         {tags.map((tag) => (
-          <span key={tag} className="project-card__tag">
-            {tag}
-          </span>
+          <Tag key={tag}>{tag}</Tag>
         ))}
       </span>
     </>

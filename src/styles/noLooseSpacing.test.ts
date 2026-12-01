@@ -11,7 +11,6 @@ const LEGACY = [
   'src/lab/lab.css',
   'src/layout/layout.css',
   'src/notfound/notfound.css',
-  'src/projects/projects.css',
 ]
 
 const SOURCE = /\.(ts|tsx|css)$/

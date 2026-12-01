@@ -121,6 +121,15 @@ describe('página de projetos em português', () => {
     expect(html.match(/class="wireframe"/g)).toHaveLength(5)
   })
 
+  it('as etiquetas usam o Tag de src/ui', () => {
+    expect(html.match(/<span class="ui-tag">/g)).toHaveLength(13)
+    expect(html).not.toContain('project-card__tag"')
+  })
+
+  it('o botão do bloco final é o ButtonLink de src/ui', () => {
+    expect(html).toMatch(/<a class="ui-button ui-button--primary projects-cta__button" href="\/pt\/contato">/)
+  })
+
   it('fecha com um bloco de contato, com um só botão para o contato', () => {
     expect(visibleText(html)).toContain('Tem um problema parecido?')
     const buttons = anchors(html).filter((item) => item.attributes.includes('projects-cta__button'))
