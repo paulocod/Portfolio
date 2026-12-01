@@ -146,7 +146,7 @@ const JournalPage = ({ query, posts }: Props) => {
                 </span>
               </fieldset>
             </div>
-            <p className="journal__count" aria-live="polite">
+            <p className="journal__count">
               {t('Count', { count: visible.length })}
             </p>
           </form>
