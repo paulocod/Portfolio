@@ -27,28 +27,28 @@ const FORBIDDEN = new Set([
   'bottom',
   'left',
   'inset',
-  'inset-inline',
-  'inset-block',
   'margin',
   'margin-top',
   'margin-right',
   'margin-bottom',
   'margin-left',
-  'margin-inline',
-  'margin-block',
   'padding',
   'padding-top',
   'padding-right',
   'padding-bottom',
   'padding-left',
-  'padding-inline',
-  'padding-block',
   'border',
   'border-width',
+  'border-top',
+  'border-right',
+  'border-bottom',
+  'border-left',
   'border-top-width',
   'border-right-width',
   'border-bottom-width',
   'border-left-width',
+  'outline-width',
+  'font',
   'font-size',
   'line-height',
   'letter-spacing',
@@ -57,19 +57,32 @@ const FORBIDDEN = new Set([
   'column-gap',
   'flex',
   'flex-basis',
+  'flex-grow',
+  'flex-shrink',
   'grid-template-columns',
   'grid-template-rows',
   'box-shadow',
 ])
 
-const EXCEPTIONS: Record<string, readonly string[]> = {
-  'src/layout/layout.css': ['width', 'height', 'margin', 'box-shadow'],
-  'src/projects/projects.css': ['box-shadow'],
-  'src/journal/journal.css': ['box-shadow'],
-  'src/ui/search-field.css': ['box-shadow'],
-  'src/theme/theme-fade.css': ['box-shadow'],
-  'src/experience/experience.css': ['box-shadow'],
-}
+const LOGICAL = /^(border|inset|margin|padding)-(inline|block)(?!.*-(color|style)$)/
+
+const isForbidden = (property: string): boolean => FORBIDDEN.has(property) || LOGICAL.test(property)
+
+const EXCEPTIONS = [
+  'src/layout/layout.css | .cursor | width',
+  'src/layout/layout.css | .cursor | height',
+  'src/layout/layout.css | .cursor | margin',
+  'src/layout/layout.css | .scroll-top__button | box-shadow',
+  'src/projects/projects.css | .project-card | box-shadow',
+  'src/journal/journal.css | .post-card__link | box-shadow',
+  'src/ui/search-field.css | .ui-search__box | box-shadow',
+  'src/theme/theme-fade.css | html[data-theme-fade="on"]:not([data-motion="reduced"]) | box-shadow',
+  'src/experience/experience.css | @keyframes experience-pulse | box-shadow',
+]
+
+const VAR_EXCEPTIONS = [
+  'src/reveal/reveal.css | .reveal-title[data-state="shown"] .reveal-title__line | transition',
+]
 
 const splitTop = (value: string): string[] => {
   const parts: string[] = []
@@ -87,39 +100,83 @@ const splitTop = (value: string): string[] => {
   return parts.map((part) => part.trim()).filter(Boolean)
 }
 
-const transitioned = (css: string): string[] =>
-  [...css.matchAll(/(?:^|[;{\s])transition(-property)?\s*:\s*([^;{}]+)/g)].flatMap(
-    ([, onlyProperty, value]) =>
-      splitTop(value.replace(/!important/g, '')).flatMap((item) => {
-        const first = item.split(/\s+/)[0] ?? ''
-        if (first === 'none') return []
-        if (onlyProperty) return [first]
-        return /^[\d.]/.test(first) || /^(ease|linear|step|cubic)/.test(first) ? ['all'] : [first]
-      }),
-  )
+type Declaration = { where: string[]; property: string; value: string }
 
-const keyframeBodies = (css: string): string[] => {
-  const bodies: string[] = []
-  for (const match of css.matchAll(/@keyframes\s+[\w-]+\s*\{/g)) {
+const declarations = (body: string): { property: string; value: string }[] =>
+  body
+    .split(';')
+    .map((line) => /^\s*([a-z-]+)\s*:\s*([\s\S]+?)\s*$/.exec(line))
+    .filter((match): match is RegExpExecArray => match !== null)
+    .map(([, property, value]) => ({ property, value: value.replace(/!important/g, '').trim() }))
+
+const KEYFRAMES = /@(?:-webkit-)?keyframes\s+([\w-]+)\s*\{/g
+
+const keyframeBlocks = (css: string): { name: string; start: number; end: number }[] => {
+  const blocks: { name: string; start: number; end: number }[] = []
+  for (const match of css.matchAll(KEYFRAMES)) {
     let depth = 0
-    const start = (match.index ?? 0) + match[0].length - 1
-    for (let i = start; i < css.length; i++) {
+    const open = (match.index ?? 0) + match[0].length - 1
+    for (let i = open; i < css.length; i++) {
       if (css[i] === '{') depth++
       if (css[i] === '}' && --depth === 0) {
-        bodies.push(css.slice(start + 1, i))
+        blocks.push({ name: match[1], start: match.index ?? 0, end: i + 1 })
         break
       }
     }
   }
-  return bodies
+  return blocks
 }
 
-const keyframed = (css: string): string[] =>
-  keyframeBodies(css).flatMap((body) =>
-    [...body.matchAll(/([a-z-]+)\s*:/g)].map(([, property]) => property),
+const ruleDeclarations = (css: string): Declaration[] => {
+  const frames = keyframeBlocks(css)
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(
+    (match) =>
+      !frames.some(({ start, end }) => (match.index ?? 0) >= start && (match.index ?? 0) < end),
   )
+  return [
+    ...rules.flatMap(([, raw, body]) => {
+      const where = raw.split(',').map((part) => part.replace(/\s+/g, ' ').trim())
+      return declarations(body).map((declaration) => ({ where, ...declaration }))
+    }),
+    ...frames.flatMap(({ name, start, end }) =>
+      [...css.slice(start, end).matchAll(/\{([^{}]*)\}/g)].flatMap(([, body]) =>
+        declarations(body).map((declaration) => ({
+          where: [`@keyframes ${name}`],
+          ...declaration,
+        })),
+      ),
+    ),
+  ]
+}
 
-const animated = (css: string): string[] => [...new Set([...transitioned(css), ...keyframed(css)])]
+const TRANSITION = /^(-webkit-)?transition(-property)?$/
+const ANIMATION = /^(-webkit-)?animation(-name)?$/
+
+type Animated = { where: string[]; property: string }
+
+const animatedIn = (css: string): Animated[] =>
+  ruleDeclarations(css).flatMap(({ where, property, value }) => {
+    if (where[0]?.startsWith('@keyframes')) return [{ where, property }]
+    const match = TRANSITION.exec(property)
+    if (!match) return []
+    return splitTop(value).flatMap((item) => {
+      const first = item.split(/\s+/)[0] ?? ''
+      if (first === 'none') return []
+      if (match[2]) return [{ where, property: first }]
+      return /^[\d.]/.test(first) || /^(ease|linear|step|cubic)/.test(first)
+        ? [{ where, property: 'all' }]
+        : [{ where, property: first }]
+    })
+  })
+
+const key = (path: string, where: string, property: string) => `${path} | ${where} | ${property}`
+
+const excepted = (list: readonly string[], path: string, where: string[], property: string) =>
+  where.some((selector) => list.includes(key(path, selector, property)))
+
+const animated = (css: string): string[] => [
+  ...new Set(animatedIn(css).map(({ property }) => property)),
+]
 
 describe('animações só em transform e opacity, sem propriedade de layout', () => {
   it('há folhas de estilo com transição e animação para varrer', () => {
@@ -130,25 +187,64 @@ describe('animações só em transform e opacity, sem propriedade de layout', ()
 
   it.each(stylesheets.map(({ path }) => path))('%s não anima layout fora das exceções', (path) => {
     const css = stylesheets.find((sheet) => sheet.path === path)?.css ?? ''
-    const allowed = EXCEPTIONS[path] ?? []
-    const offenders = animated(css).filter(
-      (property) => FORBIDDEN.has(property) && !allowed.includes(property),
-    )
-    expect(offenders, path).toEqual([])
+    const offenders = animatedIn(css)
+      .filter(({ property }) => isForbidden(property))
+      .filter(({ where, property }) => !excepted(EXCEPTIONS, path, where, property))
+      .map(({ where, property }) => key(path, where.join(', '), property))
+    expect(offenders).toEqual([])
   })
 
-  it('cada exceção ainda existe, para a lista não guardar sobra', () => {
-    for (const [path, allowed] of Object.entries(EXCEPTIONS)) {
+  it.each(stylesheets.map(({ path }) => path))(
+    '%s não usa var() em transição ou animação, que esconderia a propriedade da varredura',
+    (path) => {
       const css = stylesheets.find((sheet) => sheet.path === path)?.css ?? ''
-      expect(
-        allowed.filter((property) => !animated(css).includes(property)),
-        path,
-      ).toEqual([])
-    }
+      const offenders = ruleDeclarations(css)
+        .filter(
+          ({ property, value }) =>
+            (TRANSITION.test(property) || ANIMATION.test(property)) && value.includes('var('),
+        )
+        .filter(({ where, property }) => !excepted(VAR_EXCEPTIONS, path, where, property))
+        .map(({ where, property }) => key(path, where.join(', '), property))
+      expect(offenders).toEqual([])
+    },
+  )
+
+  it('cada exceção ainda existe, para a lista não guardar sobra', () => {
+    const found = stylesheets.flatMap(({ path, css }) => [
+      ...animatedIn(css).flatMap(({ where, property }) =>
+        where.map((selector) => key(path, selector, property)),
+      ),
+      ...ruleDeclarations(css).flatMap(({ where, property }) =>
+        where.map((selector) => key(path, selector, property)),
+      ),
+    ])
+    expect([...EXCEPTIONS, ...VAR_EXCEPTIONS].filter((entry) => !found.includes(entry))).toEqual([])
+  })
+
+  it('a varredura pega declaração nova de layout mesmo em arquivo com exceção', () => {
+    const css =
+      '.site-header { transition: height 200ms ease-out; }\n.cursor { transition: width 200ms; }'
+    const offenders = animatedIn(css)
+      .filter(({ property }) => isForbidden(property))
+      .filter(
+        ({ where, property }) => !excepted(EXCEPTIONS, 'src/layout/layout.css', where, property),
+      )
+      .map(({ property }) => property)
+    expect(offenders).toEqual(['height'])
+  })
+
+  it('a varredura lê -webkit-transition, @-webkit-keyframes e propriedades lógicas', () => {
+    const css =
+      '.a { -webkit-transition: padding-inline-start 1s; }\n@-webkit-keyframes b { to { border-left: 0; } }\n.c { transition: border-left-color 1s; }'
+    expect(
+      animatedIn(css)
+        .filter(({ property }) => isForbidden(property))
+        .map(({ property }) => property),
+    ).toEqual(['padding-inline-start', 'border-left'])
   })
 
   it('a lista de exceções fica curta', () => {
-    expect(Object.values(EXCEPTIONS).flat().length).toBeLessThanOrEqual(10)
+    expect(EXCEPTIONS.length + VAR_EXCEPTIONS.length).toBeLessThanOrEqual(10)
   })
 })
 
