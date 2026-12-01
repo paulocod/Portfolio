@@ -56,6 +56,7 @@
       "production": "Used in production",
       "learning": "Learning"
     },
+    "ItemTarget": "Projects with {name}",
     "Usage": "Each item leads to the projects that use it →"
   },
   "Philosophy": {

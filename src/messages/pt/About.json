@@ -56,6 +56,7 @@
       "production": "Já usei em produção",
       "learning": "Estudando"
     },
+    "ItemTarget": "Projetos com {name}",
     "Usage": "Cada item leva aos projetos que o usam →"
   },
   "Philosophy": {

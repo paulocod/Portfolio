@@ -142,7 +142,7 @@ describe('página Sobre em português', () => {
     expect(names).toHaveLength(24)
   })
 
-  it('cada item é um link para os projetos que o usam, com o nível em texto para leitor de tela', () => {
+  it('cada item é um link para os projetos que o usam, e o nome acessível diz o nível e o destino', () => {
     const stack = section(html, 'stack-title')
     const links = [
       ...stack.matchAll(
@@ -154,8 +154,8 @@ describe('página Sobre em português', () => {
       const [, level, href, inner] = links[index]
       expect(level).toBe(item.level)
       expect(href.replace(/&amp;/g, '&')).toBe(stackHref('pt', item.id))
-      expect(inner).toContain(
-        `<span class="visually-hidden">, ${pt.About.Stack.Levels[item.level]}</span>`,
+      expect(visibleText(inner)).toBe(
+        `${item.name}, ${pt.About.Stack.Levels[item.level]}. Projetos com ${item.name}`,
       )
       expect(inner).toMatch(/<span class="about-stack__dot" aria-hidden="true"><\/span>/)
     })
@@ -237,6 +237,7 @@ describe('página Sobre em inglês', () => {
       expect(text).toContain(label)
     expect(html).toContain('<nav class="about-nav" aria-label="On this page">')
     expect(html).toContain(`href="${stackHref('en', 'kafka')}"`)
+    expect(text).toContain('Kafka, Used in production. Projects with Kafka')
     expect(html).toMatch(/<a [^>]*href="\/en\/contato"[^>]*>Talk to me<\/a>/)
   })
 })

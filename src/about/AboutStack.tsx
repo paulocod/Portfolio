@@ -31,7 +31,9 @@ const AboutStack = () => {
                   >
                     <span className="about-stack__dot" aria-hidden="true" />
                     <span className="about-stack__name">{item.name}</span>
-                    <span className="visually-hidden">{`, ${t(`Levels.${item.level}`)}`}</span>
+                    <span className="visually-hidden">
+                      {`, ${t(`Levels.${item.level}`)}. ${t('ItemTarget', { name: item.name })}`}
+                    </span>
                   </a>
                 </li>
               ))}
