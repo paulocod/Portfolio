@@ -336,6 +336,10 @@
   text-decoration: none;
 }
 
+.post-links__title {
+  color: var(--text);
+}
+
 .post-links__host {
   flex: none;
   color: var(--text-2);
@@ -585,7 +589,7 @@
   .post-page__back:hover,
   .post-toc__link:hover,
   .post-chapters__link:hover,
-  .post-links__link:hover .post-links__label,
+  .post-links__link:hover .post-links__title,
   .post-neighbors__link:hover .post-neighbors__title {
     color: var(--accent-text);
   }

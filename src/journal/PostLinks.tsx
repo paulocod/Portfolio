@@ -21,7 +21,7 @@ const PostLinks = ({ links, titleId }: Props) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="post-links__label">{link.label}</span>
+              <span className="post-links__title">{link.label}</span>
               <span className="post-links__host">
                 {host(link.url)} <span aria-hidden="true">↗</span>
               </span>

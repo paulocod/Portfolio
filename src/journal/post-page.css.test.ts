@@ -32,6 +32,15 @@ describe('estilo da página do post', () => {
     )
   })
 
+  it('o título de cada link citado fica no texto corrido, sem caixa alta nem cor de destaque', () => {
+    const title = css('.post-links__title')
+    expect(title).toContain('color: var(--text)')
+    expect(title).not.toContain('text-transform')
+    expect(css('.post-links__link:hover .post-links__title', '@media (hover: hover)')).toContain(
+      'color: var(--accent-text)',
+    )
+  })
+
   it('a figura reserva a moldura e mostra o texto alternativo por baixo da imagem', () => {
     expect(css('.post-figure__frame')).toContain('position: relative')
     expect(css('.post-figure__img')).toContain('position: absolute')
