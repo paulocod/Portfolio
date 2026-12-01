@@ -147,7 +147,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (768px <= width < 1024px) {
   .trajectory__line {
     display: none;
   }
