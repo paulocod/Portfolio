@@ -2,12 +2,11 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { getFeaturedProjects } from '../content/projects'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
-import { projects } from '../projects/projects'
 import { cssBody } from '../ui/cssRules'
 import FeaturedProjects from './FeaturedProjects'
-import { FEATURED_SLUGS } from './featured'
 
 const render = (locale: 'en' | 'pt') =>
   renderToString(
@@ -23,66 +22,82 @@ const anchors = (html: string) =>
     text: visibleText(content.replace(/></g, '> <')),
   }))
 
+const featured = getFeaturedProjects('pt')
+
 describe('projetos em destaque', () => {
   const html = render('pt')
   const links = anchors(html)
+  const [main, ...rest] = featured
 
   it('é uma seção nomeada pelo h2, com a etiqueta da página de projetos', () => {
     expect(html).toMatch(
       /^<section class="home-section featured" aria-labelledby="featured-title">/,
     )
-    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Projetos em destaque')
+    expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Projeto em destaque')
     expect(html).toContain('<p class="home-head__eyebrow">03 — Projetos</p>')
   })
 
-  it('um projeto em destaque, com resumo e etiquetas, que leva ao caso', () => {
-    const card = links.filter((link) => link.attributes.includes('featured__card'))
-    expect(card).toHaveLength(1)
-    expect(card[0].href).toBe('/pt/projetos/plataforma-de-servicos')
-    expect(card[0].text).toContain('Plataforma de serviços')
-    expect(html.match(/<span class="ui-tag">/g)).toHaveLength(
-      pt.Projects.Items['plataforma-de-servicos'].tags.length,
-    )
-    expect(card[0].text).toContain(pt.Projects.Items['plataforma-de-servicos'].text)
+  it('o destaque é um artigo com ano, título, contexto, decisão, resultado e etiquetas do modelo', () => {
+    const card = /<article class="featured__card"[\s\S]*?<\/article>/.exec(html)?.[0] ?? ''
+    expect(card).toMatch(/aria-labelledby="featured-main-title"/)
+    expect(card).toMatch(/<h3 id="featured-main-title" class="featured__title">/)
+    const text = visibleText(card.replace(/></g, '> <'))
+    expect(text).toContain(`${main.year} · Caso`)
+    expect(text).toContain(main.title)
+    expect(text).toContain(`Contexto ${main.highlight.context}`)
+    expect(text).toContain(`Decisão ${main.highlight.decision}`)
+    expect(text).toContain(`Resultado ${main.highlight.result}`)
+    expect(card.match(/<span class="ui-tag">/g)).toHaveLength(main.tags.length)
   })
 
-  it('mais dois em lista, cada um levando ao próprio caso', () => {
+  it('a figura do caso traz o wireframe animado no quadrado do canto', () => {
+    const card = /<article class="featured__card"[\s\S]*?<\/article>/.exec(html)?.[0] ?? ''
+    expect(card).toMatch(
+      /<span class="featured__wire" aria-hidden="true"><svg[^>]*class="wireframe"/,
+    )
+  })
+
+  it('o botão do componente base leva ao estudo de caso', () => {
+    const cta = links.find((link) => link.attributes.includes('featured__cta'))
+    expect(cta?.href).toBe(`/pt/projetos/${main.slug}`)
+    expect(cta?.attributes).toContain('ui-button ui-button--primary')
+    expect(cta?.text).toBe('Ler estudo de caso →')
+  })
+
+  it('mais dois em lista, com ano, título, etiquetas e a seta, cada um levando ao caso', () => {
     const rows = links.filter((link) => link.attributes.includes('featured__row'))
-    expect(rows.map((row) => row.href)).toEqual([
-      '/pt/projetos/rede-de-maquinas',
-      '/pt/projetos/pagamentos-e-cobranca',
-    ])
+    expect(rows.map((row) => row.href)).toEqual(
+      rest.slice(0, 2).map((project) => `/pt/projetos/${project.slug}`),
+    )
     expect(rows.map((row) => row.text)).toEqual(
-      (['rede-de-maquinas', 'pagamentos-e-cobranca'] as const).map(
-        (slug) =>
-          `${pt.Projects.Code} ${pt.Projects.Items[slug].title} ${pt.Projects.Items[slug].tags.join(' · ')}`,
-      ),
+      rest
+        .slice(0, 2)
+        .map((project) => `${project.year} ${project.title} ${project.tags.join(' · ')} ↗`),
     )
   })
 
-  it('o "Ver todos" leva à lista de projetos e as setas são decorativas', () => {
+  it('o "Ver todos" leva à lista de projetos', () => {
     const all = links.filter((link) => link.attributes.includes('home-head__link'))
     expect(all.map((link) => link.href)).toEqual(['/pt/projetos'])
-    expect(html.match(/<svg[^>]*aria-hidden="true"/g)?.length).toBe(3)
+    const more = links.filter((link) => link.attributes.includes('featured__more'))
+    expect(more.map((link) => link.href)).toEqual(['/pt/projetos'])
+    expect(more[0].text).toBe('Ver todos os projetos')
   })
 
-  it('em inglês as rotas ficam em /en', () => {
+  it('em inglês os textos vêm do modelo em inglês e as rotas ficam em /en', () => {
     const english = render('en')
-    expect(visibleText(english)).toContain('Featured projects')
+    const [first] = getFeaturedProjects('en')
+    expect(visibleText(english)).toContain('Featured project')
+    expect(visibleText(english)).toContain(first.highlight.context)
     for (const link of anchors(english)) expect(link.href).toMatch(/^\/en\/projetos/)
   })
 })
 
 describe('fonte dos dados', () => {
-  it('cada projeto da Home é um caso que existe em projects', () => {
-    for (const slug of FEATURED_SLUGS)
-      expect(projects.find((entry) => entry.slug === slug)?.kind, slug).toBe('case')
-  })
-
-  it('a Home guarda só os rótulos da seção, sem copiar nome, resumo nem etiquetas', () => {
+  it('as mensagens não copiam mais os itens de projeto', () => {
     for (const messages of [pt, en]) {
+      expect(messages.Projects).not.toHaveProperty('Items')
       expect(messages.Home.Featured).not.toHaveProperty('Items')
-      expect(messages.Home.Featured).not.toHaveProperty('Summary')
     }
   })
 })
@@ -91,34 +106,39 @@ describe('estilo dos projetos', () => {
   const PATH = 'src/home/home-featured.css'
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
+  const DESKTOP = '@media (min-width: 1024px)'
 
-  it('no hover e no foco a linha vira laranja com texto on-accent', () => {
-    const hover = body('.featured__row:hover', '@media (hover: hover)')
-    expect(hover).toContain('background: var(--accent)')
-    expect(hover).toContain('color: var(--on-accent)')
-    expect(body('.featured__row:focus-visible')).toContain('background: var(--accent)')
-  })
-
-  it('no hover e no foco o laranja vaza até as bordas da tela, sem passar da altura da linha', () => {
-    for (const rule of [
-      body('.featured__row:hover', '@media (hover: hover)'),
-      body('.featured__row:focus-visible'),
-    ]) {
-      expect(rule).toContain('box-shadow: 0 0 0 100vmax var(--accent)')
-      expect(rule).toContain('clip-path: inset(0 -100vmax)')
-    }
-  })
-
-  it('o destaque tem borda e sombra dos tokens', () => {
+  it('o destaque tem borda, fundo de superfície e sombra dura dos tokens', () => {
     const card = body('.featured__card')
-    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--text\)/)
+    expect(card).toMatch(/border:\s*var\(--bw\) solid var\(--divider\)/)
+    expect(card).toContain('background: var(--surface)')
     expect(card).toContain('box-shadow: var(--shadow-2)')
+    expect(body('.featured__card', DESKTOP)).toContain(
+      'grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr)',
+    )
   })
 
-  it('para transições com reduzir movimento e só usa tokens e a escala de espaço', () => {
-    expect(body('.featured__row', '@media (prefers-reduced-motion: reduce)')).toContain(
-      'transition: none',
-    )
+  it('o quadrado do wireframe tem 44 px no canto de cima à direita', () => {
+    const wire = body('.featured__wire')
+    expect(wire).toContain('position: absolute')
+    expect(wire).toContain('top: var(--space-3)')
+    expect(wire).toContain('right: var(--space-3)')
+    expect(wire).toContain('width: 44px')
+    expect(wire).toContain('height: 44px')
+  })
+
+  it('as linhas são finas, separadas pelo divisor, e a seta fica num círculo de 44 px', () => {
+    expect(body('.featured__row')).toMatch(/border-top:\s*var\(--bw\) solid var\(--divider\)/)
+    const arrow = body('.featured__arrow')
+    expect(arrow).toContain('width: 44px')
+    expect(arrow).toContain('border-radius: var(--radius-full)')
+  })
+
+  it('o anel de foco da linha usa o token de foco', () => {
+    expect(body('.featured__row:focus-visible')).toContain('outline: 3px solid var(--focus)')
+  })
+
+  it('só usa tokens e a escala de espaço', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
     const spacing = [...css.matchAll(/(?:padding|margin|gap)[\w-]*:\s*([^;]+);/g)].map((m) => m[1])
     for (const value of spacing) expect(value).not.toMatch(/\d+(px|rem)/)

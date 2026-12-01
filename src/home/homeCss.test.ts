@@ -6,7 +6,6 @@ const DESKTOP = '@media (min-width: 1024px)'
 describe('regras que seguem do CSS antigo da Home', () => {
   const hero = cssBody('src/home/hero.css')
   const contact = cssBody('src/home/home-contact.css')
-  const featured = cssBody('src/home/home-featured.css')
   const section = cssBody('src/home/home-section.css')
 
   it('hero: título com -0,055em, entrelinha 0,84 e contorno de 3 px no desktop', () => {
@@ -25,12 +24,6 @@ describe('regras que seguem do CSS antigo da Home', () => {
   it('seção: pinta o fundo e o texto do tema', () => {
     expect(section('.home-section')).toContain('background: var(--bg)')
     expect(section('.home-section')).toContain('color: var(--text)')
-  })
-
-  it('projetos: o anel de foco da linha fica por dentro, na cor sobre o laranja', () => {
-    const ring = featured('.featured__row:focus-visible')
-    expect(ring).toMatch(/outline:\s*3px solid var\(--on-accent\)/)
-    expect(ring).toContain('outline-offset: -6px')
   })
 
   it('contato: a sombra dura do botão é laranja, porque o bloco já tem a cor do texto', () => {

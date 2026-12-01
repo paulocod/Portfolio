@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FEATURED_SLUGS } from '../home/featured'
 import { routing } from '../i18n/routing'
-import { en, pt } from '../messages'
-import { projects as currentProjects } from '../projects/projects'
 import {
   getAdjacentProjects,
   getCaseSlugs,
@@ -114,27 +111,6 @@ describe('modelo de projeto', () => {
     const project = getProject(first, getProjectSlugs()[0])
     expect(project?.stack[0]).toMatchObject({ id: expect.any(String), name: expect.any(String) })
   })
-
-  it.each([
-    ['pt', pt],
-    ['en', en],
-  ] as const)(
-    'em %s, título e resumo batem com Projects.json até a migração',
-    (locale, messages) => {
-      const items = messages.Projects.Items as Record<string, { title: string; text: string }>
-      for (const project of getProjects(locale))
-        expect({ title: project.title, summary: project.summary }, project.slug).toEqual({
-          title: items[project.slug]?.title,
-          summary: items[project.slug]?.text,
-        })
-    },
-  )
-
-  it('os dados de exemplo seguem os projetos que as páginas já usam', () => {
-    expect(PROJECT_CONTENT.map(({ slug, kind, theme }) => ({ slug, kind, theme }))).toEqual(
-      currentProjects.map(({ slug, kind, theme }) => ({ slug, kind, theme })),
-    )
-  })
 })
 
 describe('leitura de projetos', () => {
@@ -152,10 +128,14 @@ describe('leitura de projetos', () => {
     expect(getProject('pt', 'nao-existe')).toBeUndefined()
   })
 
-  it('destaques: o grande primeiro e mais dois, os mesmos da Home atual', () => {
+  it('destaques: o grande primeiro e mais dois, na ordem da lista', () => {
     for (const locale of routing.locales) {
       const featured = getFeaturedProjects(locale)
-      expect(featured.map((item) => item.slug)).toEqual([...FEATURED_SLUGS])
+      expect(featured.map((item) => item.slug)).toEqual([
+        'plataforma-de-servicos',
+        'rede-de-maquinas',
+        'pagamentos-e-cobranca',
+      ])
       for (const item of featured) expect(item.featured).toBe(true)
     }
     expect(getProjects('pt').filter((item) => item.featured)).toHaveLength(3)

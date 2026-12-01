@@ -40,11 +40,14 @@
     "Now": "now"
   },
   "Featured": {
-    "TitleA": "Featured",
-    "TitleB": "projects",
+    "Title": "Featured project",
     "Eyebrow": "03 — Projects",
     "All": "See all",
-    "Label": "Featured"
+    "More": "See all projects",
+    "Diagram": "case diagram",
+    "Context": "Context",
+    "Decision": "Decision",
+    "Result": "Outcome"
   },
   "Posts": {
     "Title": "Recent posts",

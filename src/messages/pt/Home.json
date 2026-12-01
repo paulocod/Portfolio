@@ -40,11 +40,14 @@
     "Now": "hoje"
   },
   "Featured": {
-    "TitleA": "Projetos em",
-    "TitleB": "destaque",
+    "Title": "Projeto em destaque",
     "Eyebrow": "03 — Projetos",
     "All": "Ver todos",
-    "Label": "Em destaque"
+    "More": "Ver todos os projetos",
+    "Diagram": "diagrama do caso",
+    "Context": "Contexto",
+    "Decision": "Decisão",
+    "Result": "Resultado"
   },
   "Posts": {
     "Title": "Posts recentes",
