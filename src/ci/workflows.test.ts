@@ -60,16 +60,27 @@ describe('ci.yml: o que roda', () => {
 })
 
 describe('ci.yml: Node e cache', () => {
-  it('usa Node 22 ou superior', () => {
-    const major = Number.parseInt(ci.env?.NODE_VERSION ?? '0', 10)
-    expect(major).toBeGreaterThanOrEqual(22)
+  const nvmrc = readFileSync('.nvmrc', 'utf8').trim()
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+
+  it('o .nvmrc fixa o Node 24', () => {
+    expect(nvmrc).toBe('24')
   })
 
-  it('todo setup-node usa a versão do env e cache de npm', () => {
+  it('o engines do package.json bate com o .nvmrc', () => {
+    expect(pkg.engines?.node).toBe(`${nvmrc}.x`)
+  })
+
+  it('o CI não guarda versão do Node no env', () => {
+    expect(ci.env?.NODE_VERSION).toBeUndefined()
+  })
+
+  it('todo setup-node lê o .nvmrc e usa cache de npm', () => {
     const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
-    expect(setups.length).toBeGreaterThan(0)
+    expect(setups.length).toBe(Object.keys(ci.jobs).length)
     for (const step of setups) {
-      expect(String(step.with?.['node-version'])).toMatch(/\benv\.NODE_VERSION\b/)
+      expect(step.with?.['node-version-file']).toBe('.nvmrc')
+      expect(step.with?.['node-version']).toBeUndefined()
       expect(step.with?.cache).toBe('npm')
     }
   })
