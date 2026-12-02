@@ -199,3 +199,15 @@ describe('tokens', () => {
     }
   })
 })
+
+describe('botão magnético do currículo', () => {
+  it('no celular o invólucro magnético ocupa a linha para o botão seguir com largura total', () => {
+    expect(bodyOf('.experience-hero__inner > .magnetic')).toContain('display: block')
+    expect(bodyOf('.experience-hero__inner > .magnetic > .magnetic__inner')).toContain(
+      'display: block',
+    )
+    expect(bodyOf('.experience-hero__inner > .magnetic', DESKTOP)).toContain(
+      'display: inline-block',
+    )
+  })
+})

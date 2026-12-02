@@ -64,6 +64,11 @@
   width: 100%;
 }
 
+.experience-hero__inner > .magnetic,
+.experience-hero__inner > .magnetic > .magnetic__inner {
+  display: block;
+}
+
 .experience-timeline {
   --when-col: 60px;
   --rail-col: 48px;
@@ -446,6 +451,11 @@ button.experience-role__summary:focus:not(:focus-visible) {
 
   .experience-hero__title {
     line-height: 0.86;
+  }
+
+  .experience-hero__inner > .magnetic,
+  .experience-hero__inner > .magnetic > .magnetic__inner {
+    display: inline-block;
   }
 
   .experience-hero__resume {

@@ -203,3 +203,12 @@ describe('mensagens', () => {
     expect(shape(pt.Experience)).toEqual(shape(en.Experience))
   })
 })
+
+describe('botão do currículo', () => {
+  it('usa o mesmo botão magnético do "Ver projetos" da Home', () => {
+    const html = render('pt')
+    expect(html).toMatch(
+      /<span class="magnetic"><span class="magnetic__inner"><a class="[^"]*experience-hero__resume"/,
+    )
+  })
+})
