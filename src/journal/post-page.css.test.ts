@@ -77,7 +77,7 @@ describe('tempo dos capítulos com fonte ampliada', () => {
 })
 
 describe('data, autor e tempo', () => {
-  it('ficam empilhados à esquerda, em qualquer largura: data, autor e tempo', () => {
+  it('a data fica acima, e o tempo de leitura na linha do autor, à direita dele, quebrando para baixo se não couber', () => {
     const meta = css('.post-page__meta')
     expect(meta).toContain('flex-direction: column')
     expect(meta).toContain('align-items: flex-start')
@@ -85,7 +85,10 @@ describe('data, autor e tempo', () => {
     expect(desktop).not.toContain('flex-direction: row')
     expect(desktop).not.toContain('justify-content: space-between')
     const byline = css('.post-page__byline')
-    expect(byline).toContain('flex-direction: column')
-    expect(byline).toContain('align-items: flex-start')
+    expect(byline).toContain('display: flex')
+    expect(byline).not.toContain('flex-direction: column')
+    expect(byline).toContain('flex-wrap: wrap')
+    expect(byline).toContain('align-items: center')
+    expect(byline).toContain('gap: var(--space-2) var(--space-3)')
   })
 })
