@@ -68,3 +68,10 @@ describe('texto ampliado nos links do post', () => {
     expect(host).toContain('min-width: 0')
   })
 })
+
+describe('tempo dos capítulos com fonte ampliada', () => {
+  it('a coluna do tempo acompanha o texto e o tempo não quebra no meio', () => {
+    expect(css('.post-chapters__link')).toContain('grid-template-columns: auto minmax(0, 1fr)')
+    expect(css('.post-chapters__time')).toContain('white-space: nowrap')
+  })
+})
