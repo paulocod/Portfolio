@@ -49,11 +49,13 @@ const describeError = (error) => {
 const pass = (name, detail = '') => ({ name, ok: true, detail })
 const fail = (name, detail) => ({ name, ok: false, detail })
 
-export const runSmoke = async ({ base, fetch }) => {
+export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
   const request = async (path) => {
+    const signal = AbortSignal.timeout(timeoutMs)
     try {
-      return { response: await fetch(urlFor(base, path), { redirect: 'manual' }) }
+      return { response: await fetch(urlFor(base, path), { redirect: 'manual', signal }) }
     } catch (error) {
+      if (signal.aborted) return { error: `tempo esgotado em ${path}` }
       return { error: describeError(error) }
     }
   }

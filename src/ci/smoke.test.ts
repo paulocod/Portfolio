@@ -185,6 +185,44 @@ describe('smoke: o que falha', () => {
   })
 })
 
+describe('smoke: tempo limite', () => {
+  it('cada pedido leva um sinal de tempo limite', async () => {
+    const signals: unknown[] = []
+    const { fetcher } = fakeFetch(healthy())
+    await runSmoke({
+      base: BASE,
+      fetch: (url: string, init?: { redirect?: string; signal?: AbortSignal }) => {
+        signals.push(init?.signal)
+        return fetcher(url, init)
+      },
+    })
+    expect(signals.length).toBeGreaterThan(0)
+    expect(signals.every((signal) => signal instanceof AbortSignal)).toBe(true)
+  })
+
+  it('rota que não responde a tempo vira falha legível', async () => {
+    const { fetcher } = fakeFetch(healthy())
+    const results = await runSmoke({
+      base: BASE,
+      timeoutMs: 20,
+      fetch: (url: string, init?: { redirect?: string; signal?: AbortSignal }) =>
+        new URL(url).pathname === '/pt/lab'
+          ? new Promise<Response>((_resolve, reject) => {
+              init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+            })
+          : fetcher(url, init),
+    })
+    const failed = results.filter((result) => !result.ok)
+    expect(failed).toEqual([
+      {
+        name: 'GET /pt/lab redireciona com 308 para /pt/journal',
+        ok: false,
+        detail: 'tempo esgotado em /pt/lab',
+      },
+    ])
+  })
+})
+
 describe('smoke: relatório', () => {
   it('lista falhas com o detalhe e fecha com a contagem', () => {
     const report = formatReport([
