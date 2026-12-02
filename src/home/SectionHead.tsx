@@ -6,7 +6,7 @@ type SectionHeadProps = {
   id: string
   title: ReactNode
   eyebrow: string
-  jp?: string
+  jp: string
   href: string
   linkLabel: string
 }
@@ -18,13 +18,7 @@ const SectionHead = ({ id, title, eyebrow, jp, href, linkLabel }: SectionHeadPro
     </h2>
     <div className="home-head__aside">
       <p className="home-head__eyebrow">
-        {eyebrow}
-        {jp ? (
-          <>
-            {' · '}
-            <span lang="ja">{jp}</span>
-          </>
-        ) : null}
+        {eyebrow} · <span lang="ja">{jp}</span>
       </p>
       <Link className="home-head__link" href={href} prefetch={false}>
         <span className="home-head__link-text">

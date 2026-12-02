@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { isReduced } from '../motion/motion'
 import { createClickHandler, createCurtain, type OverlayLike } from './controller'
 import { curtainPlan } from './curtain'
 
@@ -104,21 +105,36 @@ describe('sequência real da cortina', () => {
     })
   })
 
-  it('usa o plano da cortina: 360 ms com os quadros-chave, ou o fade com reduzir movimento', async () => {
+  it('usa o plano da cortina: 360 ms com os quadros-chave', async () => {
     const normal = setup()
     await normal.curtain.go('/pt/sobre')
-    expect(normal.calls[0].keyframes).toEqual(curtainPlan(false).enter.keyframes)
+    expect(normal.calls[0].keyframes).toEqual(curtainPlan().enter.keyframes)
     expect(normal.calls[0].options).toEqual({
       duration: 360,
-      easing: curtainPlan(false).enter.easing,
+      easing: curtainPlan().enter.easing,
       fill: 'forwards',
     })
-    expect(normal.calls[1].keyframes).toEqual(curtainPlan(false).exit.keyframes)
+    expect(normal.calls[1].keyframes).toEqual(curtainPlan().exit.keyframes)
+  })
+})
 
-    const reduced = setup({ reduced: true })
-    await reduced.curtain.go('/pt/sobre')
-    expect(reduced.calls[0].keyframes).toEqual(curtainPlan(true).enter.keyframes)
-    expect(reduced.calls[0].options.duration + reduced.calls[1].options.duration).toBe(120)
+describe('com as animações desligadas', () => {
+  it.each([
+    ['prefers-reduced-motion: reduce', { system: true, paused: false }],
+    ['data-motion="reduced" pelo botão de pausa', { system: false, paused: true }],
+  ])('%s: troca a página na hora, sem cortina nem fade', async (_source, motion) => {
+    const { curtain, log, calls, style } = setup({ reduced: isReduced(motion) })
+    expect(await curtain.go('/pt/sobre')).toBe(true)
+    expect(calls).toEqual([])
+    expect(log).toEqual([
+      'prefetch:/pt/sobre',
+      'wait:/pt',
+      'push:/pt/sobre',
+      'frame',
+      'top',
+      'focus',
+    ])
+    expect(style).toEqual({ visibility: 'hidden', pointerEvents: 'none', willChange: '' })
   })
 })
 

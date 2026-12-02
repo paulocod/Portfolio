@@ -35,6 +35,13 @@ describe('cargo sem JavaScript', () => {
 })
 
 describe('cargo com JavaScript', () => {
+  it('o corpo aberto não vira controle para o leitor de tela: o botão do título segue sendo o controle', () => {
+    const html = render(true, true)
+    const bodyTag = /<div id="role-x"[^>]*>/.exec(html)?.[0] ?? ''
+    expect(bodyTag).toBe('<div id="role-x" class="experience-role__body">')
+    expect(html).toMatch(/<button[^>]*aria-expanded="true" aria-controls="role-x"/)
+  })
+
   it('o título é um h2 de verdade com um botão de abrir dentro, fora de qualquer summary', () => {
     const html = render(true, false)
     expect(html).not.toContain('<details')
@@ -70,6 +77,27 @@ describe('troca para o botão depois da hidratação', () => {
   it('se o foco estava no summary, volta para o botão', () => {
     expect(source).toContain('document.activeElement === summary.current')
     expect(source).toContain('button.current?.focus()')
+  })
+
+  it('aberto, o clique no corpo fecha o cargo, pela regra que poupa links, botões e seleção', () => {
+    expect(source).toMatch(/import \{ createBodyClickCloser[^}]*\} from '\.\/bodyClick'/)
+    expect(source).toContain("readSelection: () => window.getSelection()?.toString() ?? ''")
+    expect(source).toContain("node.addEventListener('click', close)")
+    expect(source).toContain("node.removeEventListener('click', close)")
+    expect(source).toMatch(/if \(!enhanced \|\| !expanded \|\| !node\) return/)
+  })
+
+  it('o fechamento é adiado, o duplo clique cancela e o cleanup limpa o timer', () => {
+    expect(source).toContain('closer.click({ detail: event.detail, target })')
+    expect(source).toContain("node.addEventListener('dblclick', closer.cancel)")
+    expect(source).toContain("node.removeEventListener('dblclick', closer.cancel)")
+    expect(source).toMatch(/return \(\) => \{\s*closer\.cancel\(\)/)
+  })
+
+  it('fechado pelo corpo, traz o cabeçalho de volta se ele ficou acima da tela, sem animar', () => {
+    expect(source).toContain('revealHeader.current = true')
+    expect(source).toContain('headerAboveViewport(header.getBoundingClientRect())')
+    expect(source).toContain("header.scrollIntoView({ block: 'nearest', behavior: 'auto' })")
   })
 
   it('fechado, o corpo fica oculto até ser achado pela busca da página, que abre o cargo', () => {

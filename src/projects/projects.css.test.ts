@@ -107,10 +107,25 @@ describe('grade', () => {
 })
 
 describe('destaque', () => {
-  it('no desktop, figura à esquerda e texto à direita, 1,2 para 1', () => {
-    expect(bodyOf('.project-card--featured', DESKTOP)).toContain(
-      'grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)',
+  it('a partir do tablet, figura e texto casam com as duas colunas e o gap da grade de baixo', () => {
+    const grid = bodyOf('.projects__grid')
+    const gap = /gap:\s*(var\(--space-\d\))/.exec(grid)?.[1]
+    expect(gap).toBeDefined()
+    const featured = bodyOf('.project-card--featured', TABLET)
+    expect(featured).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(featured).toContain(`column-gap: ${gap}`)
+    expect(bodyOf('.project-card--featured', DESKTOP)).not.toContain('grid-template-columns')
+    expect(bodyOf('.project-card__media', TABLET)).toContain(
+      'border-right: var(--bw) solid var(--divider)',
     )
+    expect(bodyOf('.project-card__media', TABLET)).toContain('border-bottom: 0')
+  })
+
+  it('o texto do destaque começa na mesma distância da borda que o texto do cartão de baixo', () => {
+    const cardPadding = /padding:\s*(var\(--space-\d\))/.exec(bodyOf('.project-card'))?.[1]
+    const body = bodyOf('.project-card__body', TABLET)
+    expect(body).toContain(`padding: ${cardPadding}`)
+    expect(body).toContain('border-left: var(--bw) solid transparent')
   })
 
   it('a figura reserva o espaço: 380 px de altura mínima, fundo elevado', () => {
@@ -151,9 +166,25 @@ describe('lista', () => {
     expect(row).toContain('min-height: 96px')
   })
 
-  it('o hover pinta a linha de laranja, como na lista da Home', () => {
-    expect(bodyOf('.project-row:hover', HOVER)).toContain('background: var(--accent)')
-    expect(bodyOf('.project-row:focus-visible')).toContain('background: var(--accent)')
+  it('no hover só o botão Ver fica laranja, como o cursor Ver do grid; a linha ganha só um fundo elevado', () => {
+    const row = bodyOf('.project-row:hover', HOVER)
+    expect(row).not.toContain('var(--accent)')
+    expect(row).not.toContain('var(--on-accent)')
+    expect(row).toContain('background: var(--elevated)')
+    const arrow = bodyOf('.project-row:hover .project-row__arrow', HOVER)
+    expect(arrow).toContain('background: var(--accent)')
+    expect(arrow).toContain('border-color: var(--accent)')
+    expect(arrow).toContain('color: var(--on-accent)')
+    expect(css).not.toMatch(/\.project-row:hover \.project-row__(meta|tags)/)
+  })
+
+  it('o foco por teclado repete o hover: anel de foco na linha e o botão Ver laranja', () => {
+    const focus = bodyOf('.project-row:focus-visible')
+    expect(focus).not.toContain('var(--accent)')
+    expect(focus).toMatch(/outline:\s*3px solid var\(--focus\)/)
+    const arrow = bodyOf('.project-row:focus-visible .project-row__arrow')
+    expect(arrow).toContain('background: var(--accent)')
+    expect(arrow).toContain('color: var(--on-accent)')
   })
 })
 
@@ -195,5 +226,15 @@ describe('movimento e tokens', () => {
 describe('texto ampliado', () => {
   it('o card encolhe dentro do item flex em vez de vazar da grade', () => {
     expect(bodyOf('.project-card')).toContain('min-width: 0')
+  })
+})
+
+describe('botão magnético do Escrever', () => {
+  it('no celular o invólucro magnético ocupa a linha para o botão seguir com largura total', () => {
+    expect(bodyOf('.projects-cta__inner > .magnetic')).toContain('display: block')
+    expect(bodyOf('.projects-cta__inner > .magnetic > .magnetic__inner')).toContain(
+      'display: block',
+    )
+    expect(bodyOf('.projects-cta__inner > .magnetic', TABLET)).toContain('display: inline-block')
   })
 })

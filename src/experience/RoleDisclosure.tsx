@@ -1,6 +1,7 @@
 'use client'
 
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createBodyClickCloser, headerAboveViewport } from './bodyClick'
 
 interface RoleDisclosureProps {
   id: string
@@ -85,6 +86,7 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
   const button = useRef<HTMLButtonElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const refocus = useRef(false)
+  const revealHeader = useRef(false)
 
   useEffect(() => {
     refocus.current = document.activeElement === summary.current
@@ -103,6 +105,35 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
     if (!enhanced || !node) return
     if (expanded) node.removeAttribute('hidden')
     else node.setAttribute('hidden', 'onbeforematch' in node ? 'until-found' : '')
+    const header = button.current
+    if (expanded || !revealHeader.current || !header) return
+    revealHeader.current = false
+    if (headerAboveViewport(header.getBoundingClientRect()))
+      header.scrollIntoView({ block: 'nearest', behavior: 'auto' })
+  }, [enhanced, expanded])
+
+  useEffect(() => {
+    const node = body.current
+    if (!enhanced || !expanded || !node) return
+    const closer = createBodyClickCloser({
+      readSelection: () => window.getSelection()?.toString() ?? '',
+      onClose: () => {
+        revealHeader.current = true
+        setExpanded(false)
+        setToggled(true)
+      },
+    })
+    const close = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null
+      closer.click({ detail: event.detail, target })
+    }
+    node.addEventListener('click', close)
+    node.addEventListener('dblclick', closer.cancel)
+    return () => {
+      closer.cancel()
+      node.removeEventListener('click', close)
+      node.removeEventListener('dblclick', closer.cancel)
+    }
   }, [enhanced, expanded])
 
   useEffect(() => {

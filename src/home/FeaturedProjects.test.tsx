@@ -34,7 +34,10 @@ describe('projetos em destaque', () => {
       /^<section class="home-section featured" aria-labelledby="featured-title">/,
     )
     expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Projeto em destaque')
-    expect(html).toContain('<p class="home-head__eyebrow">03 — Projetos</p>')
+    expect(visibleText(/<p class="home-head__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+      'Projetos · 作品',
+    )
+    expect(html).toMatch(/<span lang="ja">作品<\/span>/)
   })
 
   it('o destaque é um artigo com ano, título, contexto, decisão, resultado e etiquetas do modelo', () => {
@@ -141,6 +144,45 @@ describe('estilo dos projetos', () => {
     expect(wire).toContain('right: var(--space-3)')
     expect(wire).toContain('width: 44px')
     expect(wire).toContain('height: 44px')
+  })
+
+  it('com o ponteiro sobre o destaque ou o foco dentro dele, mesmo sem hover no aparelho, o wireframe acende em laranja e o quadrado sobe um pouco', () => {
+    const HOVER = '@media (hover: hover)'
+    for (const [card, media] of [
+      ['.featured__card:hover', HOVER],
+      [':where(.featured__card:focus-within)', null],
+    ] as const) {
+      const wire = body(`${card} .featured__wire`, media)
+      expect(wire).toMatch(/transform:\s*translate\(-\d+px, -\d+px\)/)
+      expect(wire).toContain('border-color: var(--accent)')
+      expect(body(`${card} .featured__wire .wireframe`, media)).toContain('color: var(--accent)')
+    }
+    expect(body('.featured__card:focus-within .featured__wire', HOVER)).toBe('')
+    expect(body('.featured__wire')).not.toMatch(/transform:/)
+  })
+
+  it('o hover do wireframe só anima transform e cores, e desliga o movimento em reduzir movimento e na pausa', () => {
+    const transitioned = [body('.featured__wire'), body('.featured__wire .wireframe')]
+      .flatMap((rule) => [...rule.matchAll(/transition:([^;]+);/g)].map((match) => match[1]))
+      .join(',')
+    const properties = transitioned
+      .split(',')
+      .map((part) => part.trim().split(/\s+/)[0])
+      .filter(Boolean)
+    expect(properties).toEqual(expect.arrayContaining(['transform', 'border-color', 'color']))
+    for (const property of properties)
+      expect(['transform', 'border-color', 'color']).toContain(property)
+    for (const [selector, media] of [
+      ['.featured__card:hover .featured__wire', '@media (prefers-reduced-motion: reduce)'],
+      ['html[data-motion="reduced"] .featured__card:hover .featured__wire', null],
+      ['html[data-motion="reduced"] .featured__card:focus-within .featured__wire', null],
+    ] as const) {
+      expect(body(selector, media ?? undefined)).toContain('transform: none')
+    }
+    expect(body('.featured__wire', '@media (prefers-reduced-motion: reduce)')).toContain(
+      'transition: none',
+    )
+    expect(body('html[data-motion="reduced"] .featured__wire')).toContain('transition: none')
   })
 
   it('as linhas são finas, separadas pelo divisor, e a seta fica num círculo de 44 px', () => {

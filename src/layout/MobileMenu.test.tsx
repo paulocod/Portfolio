@@ -73,7 +73,7 @@ describe('itens do menu', () => {
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
-      '05 Journal',
+      '05 Conteúdo',
       '06 Contato →',
     ])
   })

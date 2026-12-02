@@ -75,7 +75,7 @@ describe('cabeçalho', () => {
   it('tem um h1 só, "Projetos", e a etiqueta com o japonês marcado', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(block(html, /<h1[\s\S]*?<\/h1>/))).toBe('Projetos')
-    expect(visibleText(html)).toContain('03 — Projetos · 作品')
+    expect(visibleText(html)).toContain('Projetos · 作品')
     expect(html).toMatch(/<span lang="ja">作品<\/span>/)
   })
 
@@ -419,5 +419,13 @@ describe('mensagens', () => {
           ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
           : typeof value
     expect(shape(pt.Projects)).toEqual(shape(en.Projects))
+  })
+})
+
+describe('botão Escrever do fim da página', () => {
+  it('usa o mesmo botão magnético do "Ver projetos" da Home', () => {
+    expect(render('pt')).toMatch(
+      /<span class="magnetic"><span class="magnetic__inner"><a class="[^"]*projects-cta__button/,
+    )
   })
 })

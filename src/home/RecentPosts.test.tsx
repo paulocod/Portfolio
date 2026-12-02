@@ -24,11 +24,12 @@ describe('posts recentes', () => {
     expect(html).toMatch(/^<section class="home-section posts" aria-labelledby="posts-title">/)
     expect(html).toMatch(/<h2 id="posts-title"[^>]*>Posts recentes<\/h2>/)
     expect(visibleText(/<p class="home-head__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
-      '05 — Journal · 記事',
+      'Conteúdo · 記事',
     )
     expect(html).toMatch(/<span lang="ja">記事<\/span>/)
+    expect(pt.Home.Posts.Eyebrow).toBe('Conteúdo')
+    expect(en.Home.Posts.Eyebrow).toBe('Journal')
     for (const messages of [pt, en]) {
-      expect(messages.Home.Posts.Eyebrow).toBe('05 — Journal')
       expect(messages.Home.Posts.Eyebrow).not.toMatch(/Lab/)
     }
   })

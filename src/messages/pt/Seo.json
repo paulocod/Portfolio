@@ -5,7 +5,7 @@
     "about": "Quem é Paulo Campos: engenheiro de software com foco em backend, a trajetória, a stack e o jeito de trabalhar.",
     "projects": "Projetos e estudos de caso de Paulo Campos em backend, nuvem e dispositivos, com contexto, decisões e resultado.",
     "experience": "A experiência de Paulo Campos: cargos, empresas e o que foi entregue em cada um.",
-    "journal": "Journal de Paulo Campos: artigos e vídeos sobre backend, arquitetura e infra.",
+    "journal": "Conteúdo de Paulo Campos: artigos e vídeos sobre backend, arquitetura e infra.",
     "contact": "Fale com Paulo Campos sobre backend, arquitetura e liderança técnica. Resposta em até 2 dias úteis.",
     "notFound": "O endereço não existe ou mudou de lugar. Volte para o começo ou veja os projetos."
   },
@@ -17,6 +17,6 @@
     "video": "vídeo",
     "Minutes": "{minutes} min",
     "Alt": "Paulo Campos, engenheiro de software backend, com a cena isométrica do portfólio",
-    "PostAlt": "Post do Journal de Paulo Campos, com a cena isométrica do portfólio"
+    "PostAlt": "Post do Conteúdo de Paulo Campos, com a cena isométrica do portfólio"
   }
 }

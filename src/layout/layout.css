@@ -137,6 +137,7 @@ body {
 }
 
 .site-nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   color: var(--text);
@@ -155,6 +156,15 @@ body {
 .site-nav__link[aria-current="page"] {
   color: var(--accent-text);
   font-weight: 700;
+}
+
+.site-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% + 0.5lh);
+  height: var(--bw);
+  background: var(--accent);
 }
 
 .site-header__tools {
@@ -486,6 +496,10 @@ html[data-motion="reduced"] .scroll-top__button:hover {
   visibility: hidden;
 }
 
+html[data-motion="reduced"] .page-curtain {
+  display: none;
+}
+
 .cursor {
   position: fixed;
   top: 0;
@@ -580,6 +594,10 @@ html[data-motion="reduced"] .scroll-top__button:hover {
 
   .scroll-top__button:hover {
     transform: none;
+  }
+
+  .page-curtain {
+    display: none;
   }
 }
 

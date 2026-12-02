@@ -48,7 +48,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           <ul className="site-footer__list">
             <li>
               <Link className="site-footer__link" href={`/${locale}`}>
-                01 {f('Home')}
+                {f('Home')}
               </Link>
             </li>
             {navItems.map((item) => (
@@ -58,7 +58,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
                   href={localizedHref(locale, item.href)}
                   prefetch={false}
                 >
-                  {item.number} {t(`Nav.${item.key}`)}
+                  {t(`Nav.${item.key}`)}
                 </Link>
               </li>
             ))}
@@ -111,8 +111,6 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
       <div className="site-footer__bottom">
         <div className="page-container site-footer__bottom-inner">
           <span>{f('Rights')}</span>
-          <span>{f('Bilingual')}</span>
-          <span>{f('ThemeNote')}</span>
         </div>
       </div>
     </footer>

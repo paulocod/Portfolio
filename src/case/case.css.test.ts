@@ -76,7 +76,7 @@ describe('índice lateral', () => {
     const active = bodyOf('.case-nav__link[aria-current="location"]')
     expect(active).toContain('border-left-color: var(--accent)')
     expect(active).toContain('color: var(--text)')
-    expect(bodyOf('.case-nav__number')).toContain('color: var(--accent-text)')
+    expect(css).not.toContain('.case-nav__number')
   })
 })
 
@@ -110,6 +110,24 @@ describe('anterior e próximo', () => {
     expect(next).toContain('color: var(--on-accent)')
     expect(next).toContain('box-shadow: var(--shadow-2)')
     expect(bodyOf('.case-pager__name', DESKTOP)).toContain('clip-path: inset(50%)')
+  })
+
+  it('no desktop anterior e próximo são botões do mesmo tamanho com contorno quadrado', () => {
+    const both = bodyOf('.case-pager__link', DESKTOP)
+    expect(both).toContain('min-height: 52px')
+    expect(both).toContain('padding: 0 var(--space-4)')
+    expect(both).toContain('border-radius: var(--radius-0)')
+    expect(both).not.toContain('border: 0')
+    const previous = bodyOf('.case-pager__link--previous', DESKTOP)
+    expect(previous).toContain('border: var(--bw) solid var(--border)')
+    expect(previous).toContain('background: var(--surface)')
+    expect(previous).toContain('box-shadow: var(--shadow-2)')
+    expect(bodyOf('.case-pager__link--previous:hover', DESKTOP_HOVER)).toContain(
+      'transform: translate(-4px, -4px)',
+    )
+    expect(bodyOf('.case-pager__link--previous:hover', REDUCED)).toContain('transform: none')
+    const next = bodyOf('.case-pager__link--next', DESKTOP)
+    expect(next).toContain('border: var(--bw) solid var(--accent)')
   })
 
   it('o botão só se desloca com movimento permitido', () => {

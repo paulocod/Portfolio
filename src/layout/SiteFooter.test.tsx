@@ -70,12 +70,12 @@ describe('navegação do rodapé', () => {
       '/pt/contato',
     ])
     expect(anchors(nav).map((item) => item.text)).toEqual([
-      '01 Home',
-      '02 Sobre',
-      '03 Projetos',
-      '04 Experiência',
-      '05 Journal',
-      '06 Contato',
+      'Home',
+      'Sobre',
+      'Projetos',
+      'Experiência',
+      'Conteúdo',
+      'Contato',
     ])
   })
 
@@ -158,12 +158,23 @@ describe('currículo', () => {
 })
 
 describe('faixa final e marca', () => {
-  it('mostra direitos, idiomas e tema no idioma da página', () => {
-    const html = render('pt')
-    expect(html).toContain('© 2026 Paulo Campos')
-    expect(html).toContain('Bilíngue · PT / EN')
-    expect(html).toContain('Tema escuro · claro')
-    expect(render('en')).toContain('Bilingual · PT / EN')
+  it('a faixa final traz só os direitos, sem os rótulos de idioma e de tema', () => {
+    for (const locale of ['pt', 'en'] as const) {
+      const bottom =
+        /<div class="page-container site-footer__bottom-inner">([\s\S]*?)<\/div>/.exec(
+          render(locale),
+        )?.[1] ?? ''
+      expect(visibleText(bottom)).toBe('© 2026 Paulo Campos')
+    }
+    expect(render('pt')).not.toMatch(/Bilíngue|Tema escuro · claro/)
+    expect(render('en')).not.toMatch(/Bilingual|Dark · light theme/)
+  })
+
+  it('as mensagens dos rótulos removidos saem dos dois idiomas', () => {
+    for (const messages of [pt, en]) {
+      expect(messages.Footer).not.toHaveProperty('Bilingual')
+      expect(messages.Footer).not.toHaveProperty('ThemeNote')
+    }
   })
 
   it('o texto japonês e o sol são decorativos e o japonês declara o idioma', () => {

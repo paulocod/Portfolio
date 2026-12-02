@@ -28,7 +28,7 @@ describe('página Sobre em português', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Sobre mim')
     expect(html).toContain('<span class="about-hero__outline">mim</span>')
-    expect(visibleText(html)).toContain('02 — Sobre · 私')
+    expect(visibleText(html)).toContain('Sobre · 私')
     expect(html).toMatch(/<span lang="ja">私<\/span>/)
     expect(html).toMatch(/<span class="about-hero__dot" aria-hidden="true"><\/span>/)
   })

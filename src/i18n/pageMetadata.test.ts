@@ -120,7 +120,10 @@ describe('localizedMetadata completa', () => {
       const metadata = await localizedMetadata(params(locale), '/contato', { key: 'contact' })
       expect(metadata.alternates?.types).toEqual({
         'application/rss+xml': [
-          { url: `${base}/${locale}/journal/feed.xml`, title: 'Journal · Paulo Campos' },
+          {
+            url: `${base}/${locale}/journal/feed.xml`,
+            title: locale === 'pt' ? 'Conteúdo · Paulo Campos' : 'Journal · Paulo Campos',
+          },
         ],
       })
     },

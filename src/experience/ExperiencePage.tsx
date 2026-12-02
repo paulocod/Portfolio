@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { getRoles, type Role } from '../content/roles'
 import { isLocale } from '../i18n/routing'
+import MagneticButton from '../motion/MagneticButton'
 import { buttonClassName } from '../ui/Button'
 import Tag from '../ui/Tag'
 import { getResumePath } from '../utils/helpers'
@@ -110,14 +111,16 @@ const ExperiencePage = () => {
               {t('Title')}
             </h1>
           </div>
-          <a
-            className={`${buttonClassName('primary')} experience-hero__resume`}
-            hrefLang={locale}
-            href={`/files/${getResumePath(locale)}`}
-            download
-          >
-            {t('Resume')} <span aria-hidden="true">↓</span>
-          </a>
+          <MagneticButton>
+            <a
+              className={`${buttonClassName('primary')} experience-hero__resume`}
+              hrefLang={locale}
+              href={`/files/${getResumePath(locale)}`}
+              download
+            >
+              {t('Resume')} <span aria-hidden="true">↓</span>
+            </a>
+          </MagneticButton>
         </div>
       </section>
       <div className="page-container experience-timeline">

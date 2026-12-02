@@ -44,6 +44,11 @@ describe('estilo do Journal', () => {
     expect(post('.post-page__back:hover', HOVER)).toContain('color: var(--accent-text)')
   })
 
+  it('o wireframe acende no hover do card e do destaque da grade', () => {
+    expect(body('.post-card__link:hover .wireframe', HOVER)).toContain('color: var(--accent)')
+    expect(body('.post-feature__link:hover .wireframe', HOVER)).toContain('color: var(--accent)')
+  })
+
   it('sem movimento no hover com movimento reduzido ou pausado', () => {
     expect(body('.post-feature__link:hover', REDUCED)).toContain('transform: none')
     expect(body('.post-card__link', REDUCED)).toContain('transition: none')

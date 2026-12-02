@@ -10,7 +10,8 @@ describe('RSS do Journal', () => {
   it('é RSS 2.0 do idioma, com título, link do Journal e link do próprio feed', () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true)
     expect(xml).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">')
-    expect(xml).toContain('<title>Journal · Paulo Campos</title>')
+    expect(xml).toContain('<title>Conteúdo · Paulo Campos</title>')
+    expect(buildFeed('en', getPosts('en'), SITE)).toContain('<title>Journal · Paulo Campos</title>')
     expect(xml).toContain(`<link>${SITE}/pt/journal</link>`)
     expect(xml).toContain('<language>pt-BR</language>')
     expect(xml).toContain(

@@ -6,18 +6,14 @@ export const SVG_WIDTH = 640
 
 export const SVG_HEIGHT = 520
 
-export const MAX_ZOOM = 1.5
-
 export const ISO_PLANE_SCALE = Math.sqrt(2 / 3)
 
 export const SVG_PX_PER_WORLD = UNITS_PER_WORLD / ISO_PLANE_SCALE
 
 export const WORLD_PER_SVG_PX = 1 / SVG_PX_PER_WORLD
 
-const clampZoom = (zoom: number) => Math.min(MAX_ZOOM, Math.max(1, zoom))
-
-export const fitZoom = (width: number, height: number, zoom: number) =>
-  Math.min(width / SVG_WIDTH, height / SVG_HEIGHT) * SVG_PX_PER_WORLD * clampZoom(zoom)
+export const fitZoom = (width: number, height: number) =>
+  Math.min(width / SVG_WIDTH, height / SVG_HEIGHT) * SVG_PX_PER_WORLD
 
 const FULL_DPR: Record<QualityLevel, number> = { high: 2, medium: 1.5, low: 1 }
 

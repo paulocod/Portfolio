@@ -37,10 +37,11 @@ const has = (html: string, tag: string, ...attributes: string[]) =>
 describe('cabeçalho', () => {
   const html = render('pt')
 
-  it('um h1 só, "Journal", com a etiqueta e o japonês marcado', () => {
+  it('um h1 só, "Conteúdo" em português e "Journal" em inglês, com a etiqueta e o japonês marcado', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
-    expect(visibleText(block(html, /<h1[\s\S]*?<\/h1>/))).toBe('Journal')
-    expect(visibleText(html)).toContain('05 — Journal · 記事')
+    expect(visibleText(block(html, /<h1[\s\S]*?<\/h1>/))).toBe('Conteúdo')
+    expect(visibleText(block(render('en'), /<h1[\s\S]*?<\/h1>/))).toBe('Journal')
+    expect(visibleText(html)).toContain('Conteúdo · 記事')
     expect(html).toContain('<span lang="ja">記事</span>')
   })
 

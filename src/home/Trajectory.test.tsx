@@ -36,7 +36,7 @@ describe('trajetória na Home', () => {
     expect(html).toMatch(/<h2 id="trajectory-title"[^>]*>Trajetória<\/h2>/)
   })
 
-  it('as quatro paradas vêm do modelo de conteúdo, na ordem dos cargos, com a atual primeiro', () => {
+  it('as quatro paradas vêm do modelo de conteúdo, na ordem dos cargos, com a atual primeiro e sem o resultado em uma linha', () => {
     const roles = getRoles('pt').slice(0, 4)
     const list = stops(html)
     expect(list).toHaveLength(4)
@@ -44,7 +44,8 @@ describe('trajetória na Home', () => {
       const role = roles[index]
       expect(field(stop.html, 'company')).toBe(role.company)
       expect(field(stop.html, 'role')).toBe(role.shortTitle)
-      expect(field(stop.html, 'headline')).toBe(role.headline)
+      expect(stop.html).not.toContain('trajectory__headline')
+      expect(visibleText(stop.html)).not.toContain(role.headline)
       expect(stop.className.includes('trajectory__stop--current')).toBe(role.current)
     })
     expect(field(list[0].html, 'when')).toBe(`${roles[0].start} — hoje`)
@@ -68,10 +69,11 @@ describe('trajetória na Home', () => {
     expect(html.match(/<span class="trajectory__dot" aria-hidden="true"><\/span>/g)).toHaveLength(4)
   })
 
-  it('a etiqueta leva o número da página de experiência', () => {
+  it('a etiqueta nomeia a página de experiência, sem número, com o japonês marcado', () => {
     expect(visibleText(/<p class="home-head__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
-      '04 — Experiência',
+      'Experiência · 経歴',
     )
+    expect(html).toMatch(/<span lang="ja">経歴<\/span>/)
   })
 
   it('o link leva à página de experiência do idioma', () => {

@@ -51,9 +51,8 @@ const CasePage = ({ slug }: { slug: string }) => {
   const adjacent = getAdjacentProjects(locale, slug)
   if (!project || !adjacent) notFound()
   const { previous, next } = adjacent
-  const navItems = PROJECT_SECTIONS.map((section, index) => ({
+  const navItems = PROJECT_SECTIONS.map((section) => ({
     id: section,
-    number: number(index),
     label: t(`Sections.${section}`),
   }))
   const facts = [

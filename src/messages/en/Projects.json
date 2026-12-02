@@ -1,6 +1,6 @@
 {
   "Title": "Projects",
-  "Eyebrow": "03 — Projects ·",
+  "Eyebrow": "Projects ·",
   "Count": "{count, plural, one {# project} other {# projects}}",
   "ListLabel": "Project list",
   "FilterLabel": "Filter",

@@ -2,10 +2,9 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
 import MagneticButton from '../motion/MagneticButton'
+import IsoScene from '../scene/IsoScene'
 import ButtonLink from '../ui/ButtonLink'
 import './hero.css'
-import HeroScene from './HeroScene'
-import HeroStory from './HeroStory'
 import HomeMarquee from './HomeMarquee'
 
 const Hero = () => {
@@ -14,7 +13,7 @@ const Hero = () => {
   const locale = useLocale()
 
   return (
-    <HeroStory band={<HomeMarquee />}>
+    <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__dots" aria-hidden="true" />
         <svg className="hero__noise" aria-hidden="true" focusable="false">
@@ -58,11 +57,12 @@ const Hero = () => {
             </p>
           </div>
           <div className="hero__scene">
-            <HeroScene label={t('HeroSceneLabel')} />
+            <IsoScene label={t('HeroSceneLabel')} />
           </div>
         </div>
       </section>
-    </HeroStory>
+      <HomeMarquee />
+    </>
   )
 }
 

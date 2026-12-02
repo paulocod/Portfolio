@@ -276,6 +276,24 @@ a.journal-hero__channel:focus-visible {
   border-bottom: var(--bw) solid var(--divider);
 }
 
+.post-card__wire {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: var(--bw) solid var(--divider);
+  background: var(--bg);
+}
+
+.post-card__wire .wireframe {
+  width: 28px;
+  height: 28px;
+}
+
 .post-card__body {
   display: flex;
   flex: 1;
@@ -382,6 +400,11 @@ a.journal-hero__channel:focus-visible {
   .post-card__link:hover {
     transform: translate(-4px, -4px);
     box-shadow: var(--shadow-3);
+  }
+
+  .post-feature__link:hover .wireframe,
+  .post-card__link:hover .wireframe {
+    color: var(--accent);
   }
 
   .post-row__link:hover .post-row__title {

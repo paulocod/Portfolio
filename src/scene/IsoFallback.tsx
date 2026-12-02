@@ -13,9 +13,6 @@ import { SVG_HEIGHT, SVG_WIDTH } from './view'
 
 type Props = {
   label: string
-  zoom?: number
-  sun?: number
-  rise?: number
 }
 
 type Point3 = readonly [number, number, number]
@@ -71,17 +68,16 @@ const screenPolygon = (a: readonly [number, number], h: readonly [number, number
     [a[0], SCREEN.b, h[1]],
   ])
 
-const IsoFallback = ({ label, zoom = 1, sun = DEFAULT_SUN, rise = 1 }: Props) => {
-  const scale = Math.min(1.5, Math.max(1, zoom))
-  const width = SVG_WIDTH / scale
-  const height = SVG_HEIGHT / scale
-  const viewBox = [(SVG_WIDTH - width) / 2, (SVG_HEIGHT - height) / 2, width, height]
-    .map((value) => +value.toFixed(1))
-    .join(' ')
-  const [sunX, sunY] = sunScreen(sun, rise)
+const IsoFallback = ({ label }: Props) => {
+  const [sunX, sunY] = sunScreen(DEFAULT_SUN, 1)
 
   return (
-    <svg viewBox={viewBox} role="img" aria-label={label} className="iso-svg">
+    <svg
+      viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+      role="img"
+      aria-label={label}
+      className="iso-svg"
+    >
       <circle className="iso-sun" cx={sunX} cy={sunY} r={SUN_RADIUS} />
       <Box box={PLATFORM} material="platform" base />
       <g className="iso-grid">

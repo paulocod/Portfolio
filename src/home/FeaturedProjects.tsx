@@ -65,6 +65,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
           id="featured-title"
           title={t('Featured.Title')}
           eyebrow={t('Featured.Eyebrow')}
+          jp="作品"
           href={localizedHref(locale, '/projetos')}
           linkLabel={t('Featured.All')}
         />

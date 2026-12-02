@@ -39,7 +39,7 @@ const ProjectFeature = ({ project }: Props) => {
               width={visual.width}
               height={visual.height}
               alt={visual.alt}
-              sizes="(min-width: 1024px) 55vw, 100vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
             />
           )}
           <figcaption className="project-card__caption">{visual.caption}</figcaption>

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -28,22 +28,19 @@ describe('hero no HTML do servidor', () => {
     expect(html).toContain('id="hero-title"')
   })
 
-  it('o hero vem dentro do invólucro do scroll, com o trilho escondido e a faixa de palavras no fim', () => {
-    expect(html).toMatch(/^<div class="hero-story"><section/)
-    expect(html).toMatch(
-      /<\/section><div class="hero-story__track" aria-hidden="true"><\/div><div class="home-marquee" aria-hidden="true">/,
-    )
-    expect(html).toMatch(/<\/div><\/div><\/div>$/)
-    expect(html.indexOf('home-marquee')).toBeGreaterThan(html.indexOf('hero-story__track'))
+  it('o hero é estático: a seção abre o HTML e a faixa de palavras vem logo depois, sem trilho de scroll', () => {
+    expect(html).toMatch(/^<section class="hero"/)
+    expect(html).toMatch(/<\/section><div class="home-marquee" aria-hidden="true">/)
+    expect(html).not.toContain('hero-story')
   })
 
   it('o conteúdo fica num container, que segue a margem e a grade do layout', () => {
     expect(html).toContain('class="hero__inner page-container"')
   })
 
-  it('a etiqueta traz o número da seção e o japonês marcado com o idioma', () => {
+  it('a etiqueta traz o nome da seção, sem número, e o japonês marcado com o idioma', () => {
     const eyebrow = textOf(html, /<p class="hero__eyebrow"[\s\S]*?<\/p>/)
-    expect(eyebrow).toBe('01 — Home · 表紙')
+    expect(eyebrow).toBe('Home · 表紙')
     expect(html).toMatch(/<span lang="ja">表紙<\/span>/)
   })
 
@@ -146,6 +143,17 @@ describe('camadas decorativas e ordem', () => {
 
 describe('módulo', () => {
   const source = readFileSync('src/home/Hero.tsx', 'utf8')
+
+  it('não há mais o scroll storytelling: sem invólucro, sem trilho e sem progresso da cena', () => {
+    for (const path of [
+      'src/home/HeroStory.tsx',
+      'src/home/hero-story.css',
+      'src/home/story.ts',
+      'src/home/HeroScene.tsx',
+    ])
+      expect(existsSync(path)).toBe(false)
+    expect(source).not.toMatch(/HeroStory|story/)
+  })
 
   it('é de servidor: sem diretiva de cliente e carrega o próprio CSS', () => {
     expect(source).not.toContain("'use client'")

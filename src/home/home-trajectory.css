@@ -115,12 +115,6 @@
   font-size: var(--fs-label);
 }
 
-.trajectory__headline {
-  color: var(--text);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
 @keyframes trajectory-failsafe {
   to {
     transform: none;

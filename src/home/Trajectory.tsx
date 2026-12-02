@@ -21,6 +21,7 @@ const Trajectory = ({ roles: given }: { roles?: readonly Role[] }) => {
           id="trajectory-title"
           title={t('Trajectory.Title')}
           eyebrow={t('Trajectory.Eyebrow')}
+          jp="経歴"
           href={localizedHref(locale, '/experiencia')}
           linkLabel={t('Trajectory.All')}
         />
@@ -41,7 +42,6 @@ const Trajectory = ({ roles: given }: { roles?: readonly Role[] }) => {
                 </span>
                 <span className="trajectory__company">{role.company}</span>
                 <span className="trajectory__role">{role.shortTitle}</span>
-                <span className="trajectory__headline">{role.headline}</span>
               </li>
             ))}
           </ol>

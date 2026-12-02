@@ -55,21 +55,22 @@ describe('projeto aberto em português', () => {
     )
   })
 
-  it('o índice lateral "Neste caso" lista as oito seções, numeradas, com âncoras', () => {
+  it('o índice lateral "Neste caso" lista as oito seções, só com o nome, com âncoras', () => {
     expect(html).toMatch(/<nav class="case-nav" aria-label="Neste caso"/)
     const nav = part(html, /<nav class="case-nav"[^>]*>([\s\S]*?)<\/nav>/)
     const links = [...nav.matchAll(/<a[^>]*href="#([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     expect(links.map((item) => item[1])).toEqual([...PROJECT_SECTIONS])
     expect(links.map((item) => spaced(item[2]))).toEqual([
-      '01 Contexto',
-      '02 Problema',
-      '03 Restrições',
-      '04 Arquitetura',
-      '05 Decisões',
-      '06 Resultado',
-      '07 O que ficou de fora',
-      '08 Aprendizados',
+      'Contexto',
+      'Problema',
+      'Restrições',
+      'Arquitetura',
+      'Decisões',
+      'Resultado',
+      'O que ficou de fora',
+      'Aprendizados',
     ])
+    expect(nav).not.toContain('case-nav__number')
     expect(nav).toMatch(/<a[^>]*href="#context"[^>]*aria-current="location"/)
   })
 

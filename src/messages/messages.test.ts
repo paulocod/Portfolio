@@ -73,3 +73,27 @@ describe('carregamento das mensagens', () => {
     },
   )
 })
+
+describe('nome da seção de artigos e vídeos', () => {
+  const values = (value: unknown): string[] =>
+    typeof value === 'string'
+      ? [value]
+      : value !== null && typeof value === 'object'
+        ? Object.values(value).flatMap(values)
+        : []
+
+  it('em português o texto visível diz Conteúdo, e não Journal, fora da Home', () => {
+    for (const namespace of namespaces('pt').filter((name) => name !== 'Home')) {
+      for (const text of values(read('pt', namespace))) {
+        expect(text, `pt/${namespace}: ${text}`).not.toMatch(/journal/i)
+      }
+    }
+    expect(read('pt', 'Layout')).toMatchObject({ Nav: { journal: 'Conteúdo' } })
+    expect(read('pt', 'Journal')).toMatchObject({ Title: 'Conteúdo' })
+  })
+
+  it('em inglês continua Journal', () => {
+    expect(read('en', 'Layout')).toMatchObject({ Nav: { journal: 'Journal' } })
+    expect(read('en', 'Journal')).toMatchObject({ Title: 'Journal' })
+  })
+})
