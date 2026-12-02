@@ -213,7 +213,17 @@ describe('stack', () => {
     expect(css).not.toMatch(/about-stack__dot[^{]*\{[^}]*var\(--accent\)/)
   })
 
-  it('a frase de que cada item leva aos projetos fica à direita da legenda, só no desktop', () => {
+  it('a legenda no cabeçalho tem o estilo de meta e quebra para baixo do título quando não cabe', () => {
+    expect(bodyOf('.about-block__head')).toContain('flex-wrap: wrap')
+    const legend = bodyOf('.about-stack__legend')
+    expect(legend).toContain('font-family: var(--font-mono)')
+    expect(legend).toContain('color: var(--text-2)')
+    expect(legend).toContain('text-transform: uppercase')
+  })
+
+  it('a frase de que cada item leva aos projetos fica à direita, só no desktop', () => {
+    expect(bodyOf('.about-stack__foot')).toContain('display: none')
+    expect(bodyOf('.about-stack__foot', DESKTOP)).toContain('display: flex')
     expect(bodyOf('.about-stack__usage')).toContain('display: none')
     expect(bodyOf('.about-stack__usage', DESKTOP)).toContain('margin-left: auto')
   })

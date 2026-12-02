@@ -43,7 +43,6 @@
   },
   "Stack": {
     "Title": "Stack",
-    "Meta": "{items} items · {categories} categories",
     "Categories": {
       "languages": "Languages",
       "data": "Data and messaging",

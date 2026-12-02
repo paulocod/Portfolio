@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { getStackByCategory, STACK, STACK_LEVELS } from '../content/stack'
+import { getStackByCategory, STACK_LEVELS } from '../content/stack'
 import type { Locale } from '../i18n/routing'
 import { stackHref } from './stackHref'
 
@@ -15,9 +15,14 @@ const AboutStack = () => {
         <h2 id="stack-title" className="about-block__title">
           {t('Title')}
         </h2>
-        <p className="about-block__meta">
-          {t('Meta', { items: STACK.length, categories: groups.length })}
-        </p>
+        <ul className="about-stack__legend" aria-label={t('LevelsLabel')}>
+          {STACK_LEVELS.map((level) => (
+            <li key={level} className={`about-stack__level about-stack__level--${level}`}>
+              <span className="about-stack__dot" aria-hidden="true" />
+              {t(`Levels.${level}`)}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="about-stack__groups">
         {groups.map((group) => (
@@ -44,14 +49,6 @@ const AboutStack = () => {
         ))}
       </div>
       <div className="about-stack__foot">
-        <ul className="about-stack__legend" aria-label={t('LevelsLabel')}>
-          {STACK_LEVELS.map((level) => (
-            <li key={level} className={`about-stack__level about-stack__level--${level}`}>
-              <span className="about-stack__dot" aria-hidden="true" />
-              {t(`Levels.${level}`)}
-            </li>
-          ))}
-        </ul>
         <p className="about-stack__usage">{t('Usage')}</p>
       </div>
     </section>
