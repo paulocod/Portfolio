@@ -217,4 +217,4 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Sobre: os cabeçalhos de "O que eu faço", "Filosofia de engenharia" e "Como penso e trabalho" ficam só com o título (saíram "5 áreas", "Quatro regras" e "4 princípios").
 - Artigo e vídeo: o tempo de leitura fica na linha do autor, à direita dele, sem "·"; se não couber, quebra para a linha de baixo, à esquerda. Substitui o empilhamento da #184.
 - Conteúdo: o RSS fica com fundo `--accent` e texto `--on-accent` no hover e no foco por teclado. "Newsletter · em breve" não muda.
-- Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.
+- Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. A logo continua levando à Home, mas sem `aria-current`, para a barra não repetir a marca de página atual do "Início". O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.
