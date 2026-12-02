@@ -159,11 +159,10 @@ describe('seções', () => {
     expect(bodyOf('.about-content', DESKTOP)).toContain('gap: var(--space-6)')
   })
 
-  it('o título da seção vai de 44 para 52 px, e a contagem só aparece no desktop', () => {
+  it('o título da seção vai de 44 para 52 px, sem o texto pequeno à direita', () => {
     expect(bodyOf('.about-block__title')).toContain('font-size: 2.75rem')
     expect(bodyOf('.about-block__title', DESKTOP)).toContain('font-size: 3.25rem')
-    expect(bodyOf('.about-block__meta')).toContain('display: none')
-    expect(bodyOf('.about-block__meta', DESKTOP)).toContain('display: block')
+    expect(css).not.toContain('.about-block__meta')
   })
 })
 

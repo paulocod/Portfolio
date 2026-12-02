@@ -17,7 +17,6 @@
   },
   "Areas": {
     "Title": "O que eu faço",
-    "Meta": "{count} áreas",
     "Items": [
       {
         "title": "Backend e APIs",
@@ -60,7 +59,6 @@
   },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
-    "Meta": "Quatro regras",
     "Items": [
       {
         "title": "O simples primeiro",
@@ -82,7 +80,6 @@
   },
   "Method": {
     "Title": "Como penso e trabalho",
-    "Meta": "{count} princípios",
     "Items": [
       "Escopo fechado primeiro",
       "Teste antes do código",

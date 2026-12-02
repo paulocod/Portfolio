@@ -199,17 +199,6 @@
   text-transform: uppercase;
 }
 
-.about-block__meta {
-  display: none;
-  margin: 0;
-  color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: var(--ls-label);
-  white-space: nowrap;
-  text-transform: uppercase;
-}
-
 .about-areas,
 .about-rules,
 .about-steps,
@@ -515,10 +504,6 @@
   .about-block__title {
     font-size: 3.25rem;
     line-height: 0.92;
-  }
-
-  .about-block__meta {
-    display: block;
   }
 
   .about-area {
