@@ -363,6 +363,11 @@ a.project-card:focus-visible {
   width: 100%;
 }
 
+.projects-cta__inner > .magnetic,
+.projects-cta__inner > .magnetic > .magnetic__inner {
+  display: block;
+}
+
 @media (hover: hover) {
   a.project-card:hover {
     transform: translate(-4px, -4px);
@@ -488,6 +493,11 @@ a.project-card:focus-visible {
 
   .projects-cta__title {
     max-width: 9em;
+  }
+
+  .projects-cta__inner > .magnetic,
+  .projects-cta__inner > .magnetic > .magnetic__inner {
+    display: inline-block;
   }
 
   .projects-cta__button {

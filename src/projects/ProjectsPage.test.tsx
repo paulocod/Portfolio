@@ -421,3 +421,11 @@ describe('mensagens', () => {
     expect(shape(pt.Projects)).toEqual(shape(en.Projects))
   })
 })
+
+describe('botão Escrever do fim da página', () => {
+  it('usa o mesmo botão magnético do "Ver projetos" da Home', () => {
+    expect(render('pt')).toMatch(
+      /<span class="magnetic"><span class="magnetic__inner"><a class="[^"]*projects-cta__button/,
+    )
+  })
+})

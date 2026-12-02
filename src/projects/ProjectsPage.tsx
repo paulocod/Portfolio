@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { getProjects } from '../content/projects'
 import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
+import MagneticButton from '../motion/MagneticButton'
 import ButtonLink from '../ui/ButtonLink'
 import FilterChip from '../ui/FilterChip'
 import ViewToggle from '../ui/ViewToggle'
@@ -114,9 +115,11 @@ const ProjectsPage = ({ query }: Props) => {
           <h2 id="projects-cta-title" className="projects-cta__title">
             {t('CtaTitle')}
           </h2>
-          <ButtonLink className="projects-cta__button" href={localizedHref(locale, '/contato')}>
-            {t('CtaButton')} <span aria-hidden="true">→</span>
-          </ButtonLink>
+          <MagneticButton>
+            <ButtonLink className="projects-cta__button" href={localizedHref(locale, '/contato')}>
+              {t('CtaButton')} <span aria-hidden="true">→</span>
+            </ButtonLink>
+          </MagneticButton>
         </div>
       </section>
     </>

@@ -228,3 +228,13 @@ describe('texto ampliado', () => {
     expect(bodyOf('.project-card')).toContain('min-width: 0')
   })
 })
+
+describe('botão magnético do Escrever', () => {
+  it('no celular o invólucro magnético ocupa a linha para o botão seguir com largura total', () => {
+    expect(bodyOf('.projects-cta__inner > .magnetic')).toContain('display: block')
+    expect(bodyOf('.projects-cta__inner > .magnetic > .magnetic__inner')).toContain(
+      'display: block',
+    )
+    expect(bodyOf('.projects-cta__inner > .magnetic', TABLET)).toContain('display: inline-block')
+  })
+})
