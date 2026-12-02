@@ -597,3 +597,14 @@ describe('globals.css sem regra legada', () => {
     expect(globals).not.toMatch(/#[0-9a-f]{3,8}\b|\bwhite\b/i)
   })
 })
+
+describe('cortina da troca de página com as animações desligadas', () => {
+  it('não aparece com data-motion="reduced"', () => {
+    expect(bodiesOf('html[data-motion="reduced"] .page-curtain')).toMatch(/display:\s*none/)
+  })
+
+  it('não aparece com prefers-reduced-motion: reduce', () => {
+    const block = mediaBlocks().find((media) => media.query === '(prefers-reduced-motion: reduce)')
+    expect(rulesIn(block?.text ?? '', '.page-curtain')).toMatch(/display:\s*none/)
+  })
+})

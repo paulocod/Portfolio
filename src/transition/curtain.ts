@@ -2,8 +2,6 @@ const SKEW = 30
 
 export const CURTAIN_MS = 360
 
-export const FADE_STEP_MS = 60
-
 export const CURTAIN_SAMPLES = 16
 
 const EASE_IN = 'cubic-bezier(0.11, 0, 0.5, 0)'
@@ -29,7 +27,7 @@ export const curtainExit = (progress: number): string => {
   return `polygon(${pct(lead)} 0%, 100% 0%, 100% 100%, ${pct(trail)} 100%)`
 }
 
-export type CurtainKeyframe = { clipPath: string; opacity?: number }
+export type CurtainKeyframe = { clipPath: string }
 
 export type CurtainStep = {
   duration: number
@@ -44,27 +42,7 @@ const sampled = (shape: (progress: number) => string): CurtainKeyframe[] =>
     clipPath: shape(index / CURTAIN_SAMPLES),
   }))
 
-export const curtainPlan = (reducedMotion: boolean): CurtainPlan => {
-  if (reducedMotion) {
-    return {
-      enter: {
-        duration: FADE_STEP_MS,
-        easing: 'linear',
-        keyframes: [
-          { clipPath: 'none', opacity: 0 },
-          { clipPath: 'none', opacity: 1 },
-        ],
-      },
-      exit: {
-        duration: FADE_STEP_MS,
-        easing: 'linear',
-        keyframes: [
-          { clipPath: 'none', opacity: 1 },
-          { clipPath: 'none', opacity: 0 },
-        ],
-      },
-    }
-  }
+export const curtainPlan = (): CurtainPlan => {
   return {
     enter: {
       duration: CURTAIN_MS,

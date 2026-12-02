@@ -496,6 +496,10 @@ html[data-motion="reduced"] .scroll-top__button:hover {
   visibility: hidden;
 }
 
+html[data-motion="reduced"] .page-curtain {
+  display: none;
+}
+
 .cursor {
   position: fixed;
   top: 0;
@@ -590,6 +594,10 @@ html[data-motion="reduced"] .scroll-top__button:hover {
 
   .scroll-top__button:hover {
     transform: none;
+  }
+
+  .page-curtain {
+    display: none;
   }
 }
 

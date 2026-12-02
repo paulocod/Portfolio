@@ -36,6 +36,7 @@ export const createCurtain = ({
 }: CurtainDeps) => {
   let target = ''
   let aborted = false
+  let instant = false
 
   const play = async (step: CurtainStep) => {
     if (!overlay.animate) return
@@ -50,10 +51,11 @@ export const createCurtain = ({
   const runner = createTransitionRunner({
     begin: () => router.prefetch(target),
     enter: async () => {
+      if (instant) return
       overlay.style.visibility = 'visible'
       overlay.style.pointerEvents = 'auto'
       overlay.style.willChange = 'clip-path'
-      await play(curtainPlan(reducedMotion()).enter)
+      await play(curtainPlan().enter)
     },
     navigate: async () => {
       if (aborted) throw new Error('navegação cancelada')
@@ -67,7 +69,7 @@ export const createCurtain = ({
     },
     exit: async () => {
       try {
-        await play(curtainPlan(reducedMotion()).exit)
+        if (!instant) await play(curtainPlan().exit)
       } finally {
         for (const animation of overlay.getAnimations?.() ?? []) animation.cancel()
         overlay.style.visibility = 'hidden'
@@ -84,6 +86,7 @@ export const createCurtain = ({
       if (runner.isBusy()) return Promise.resolve(false)
       target = to
       aborted = false
+      instant = reducedMotion()
       return runner.run()
     },
     abort() {
