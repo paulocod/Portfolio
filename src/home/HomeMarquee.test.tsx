@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
-import HomeMarquee from './HomeMarquee'
+import HomeMarquee, { MARQUEE_SETS } from './HomeMarquee'
 
 const CSS = 'src/home/home-marquee.css'
 const body = cssBody(CSS)
@@ -35,14 +35,18 @@ describe('faixa de palavras', () => {
     const outlined = [...html.matchAll(/<span class="home-marquee__outline">([^<]*)<\/span>/g)].map(
       (match) => match[1],
     )
-    expect(outlined).toEqual(['Nuvem', 'IoT', 'Nuvem', 'IoT'])
+    expect(outlined).toEqual(Array.from({ length: MARQUEE_SETS }, () => ['Nuvem', 'IoT']).flat())
     expect(copies(html)[0]).toBe('Serviços ✕ Nuvem ✕ Backend ✕ IoT ✕ Liderança ✕')
-    expect(html.match(/<span class="home-marquee__cross">✕<\/span>/g)).toHaveLength(10)
+    expect(html.match(/<span class="home-marquee__cross">✕<\/span>/g)).toHaveLength(
+      5 * MARQUEE_SETS,
+    )
   })
 
-  it('repete o texto uma vez, para a rolagem emendar sem vão', () => {
-    expect(copies(html)).toHaveLength(2)
-    expect(copies(html)[0]).toBe(copies(html)[1])
+  it('repete o conjunto o bastante para cobrir uma tela de 4K: fora o que sai, sobram três conjuntos', () => {
+    expect(MARQUEE_SETS).toBe(4)
+    const sets = copies(html)
+    expect(sets).toHaveLength(MARQUEE_SETS)
+    for (const set of sets) expect(set).toBe(sets[0])
     expect(html).toContain('<div class="home-marquee__track">')
   })
 
@@ -51,7 +55,7 @@ describe('faixa de palavras', () => {
     const outlined = [
       ...english.matchAll(/<span class="home-marquee__outline">([^<]*)<\/span>/g),
     ].map((match) => match[1])
-    expect(outlined).toEqual(['Cloud', 'IoT', 'Cloud', 'IoT'])
+    expect(outlined).toEqual(Array.from({ length: MARQUEE_SETS }, () => ['Cloud', 'IoT']).flat())
     expect(copies(english)[0]).toBe('Services ✕ Cloud ✕ Backend ✕ IoT ✕ Leadership ✕')
   })
 })
@@ -86,10 +90,17 @@ describe('estilo da faixa', () => {
     expect(body('.home-marquee__cross')).toContain('color: var(--accent-text)')
   })
 
-  it('a trilha anda para a esquerda em laço, metade da largura por volta', () => {
+  it('a trilha anda para a esquerda em laço, exatamente um conjunto por volta', () => {
     expect(body('.home-marquee__track')).toMatch(/animation:\s*home-marquee \d+s linear infinite/)
-    expect(css).toMatch(
-      /@keyframes home-marquee\s*\{[^}]*to\s*\{\s*transform:\s*translateX\(-50%\)/,
+    const step =
+      /@keyframes home-marquee\s*\{[^}]*to\s*\{\s*transform:\s*translateX\(-([\d.]+)%\)/.exec(css)
+    expect(Number(step?.[1])).toBe(100 / MARQUEE_SETS)
+  })
+
+  it('cada conjunto fecha com o mesmo espaço que separa as palavras, para a emenda não mostrar vão', () => {
+    expect(body('.home-marquee__text')).toContain('padding-right: var(--space-4)')
+    expect(body('.home-marquee__text', '@media (min-width: 1024px)')).toContain(
+      'padding-right: var(--space-5)',
     )
   })
 

@@ -4,7 +4,9 @@ import './home-marquee.css'
 
 type MarqueeWord = { text: string; outline: boolean }
 
-const COPIES = ['a', 'b'] as const
+export const MARQUEE_SETS = 4
+
+const COPIES = Array.from({ length: MARQUEE_SETS }, (_, index) => `set-${index}`)
 
 const HomeMarquee = () => {
   const t = useTranslations('Home')
