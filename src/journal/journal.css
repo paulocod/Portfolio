@@ -79,8 +79,11 @@
 }
 
 a.journal-hero__channel:focus-visible {
+  border-color: var(--accent);
   outline: 3px solid var(--focus);
   outline-offset: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .journal {
@@ -396,6 +399,12 @@ a.journal-hero__channel:focus-visible {
 }
 
 @media (hover: hover) {
+  a.journal-hero__channel:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
   .post-feature__link:hover,
   .post-card__link:hover {
     transform: translate(-4px, -4px);

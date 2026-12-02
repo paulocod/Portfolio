@@ -64,7 +64,6 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                 <h2 id="areas-title" className="about-block__title">
                   {t('Areas.Title')}
                 </h2>
-                <p className="about-block__meta">{t('Areas.Meta', { count: areas.length })}</p>
               </div>
               <ol className="about-areas">
                 {areas.map((area, index) => (
@@ -90,7 +89,6 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                 <h2 id="philosophy-title" className="about-block__title">
                   {t('Philosophy.Title')}
                 </h2>
-                <p className="about-block__meta">{t('Philosophy.Meta')}</p>
               </div>
               <ol className="about-rules">
                 {rules.map((rule, index) => (
@@ -114,9 +112,6 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                 <h2 id="method-title" className="about-block__title">
                   {t('Method.Title')}
                 </h2>
-                <p className="about-block__meta">
-                  {t('Method.Meta', { count: principles.length })}
-                </p>
               </div>
               <ol className="about-steps">
                 {principles.map((principle, index) => (

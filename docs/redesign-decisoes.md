@@ -210,3 +210,11 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Botão do currículo (Experiência) e "Escrever" do fim de Projetos usam o `MagneticButton` da Home (o efeito de atração). O caso não tem botão "escrever".
 - Conteúdo em grade: os cartões com capa ganham o quadrado de 44 px com o wireframe no canto da imagem, como os de Projetos.
 - Artigo e vídeo: assunto e data, depois autor e depois o tempo, empilhados à esquerda. O vídeo mostra os minutos de leitura, não a duração real (não há campo de duração).
+
+## Detalhes do Sobre, artigo, RSS e Início (#186)
+
+- Sobre, stack: a contagem "N itens · N categorias" saiu; a legenda dos níveis subiu para o cabeçalho, à direita do título, e quebra para baixo dele quando não cabe. Embaixo fica só a frase de que cada item leva aos projetos, no desktop.
+- Sobre: os cabeçalhos de "O que eu faço", "Filosofia de engenharia" e "Como penso e trabalho" ficam só com o título (saíram "5 áreas", "Quatro regras" e "4 princípios").
+- Artigo e vídeo: o tempo de leitura fica na linha do autor, à direita dele, sem "·"; se não couber, quebra para a linha de baixo, à esquerda. Substitui o empilhamento da #184.
+- Conteúdo: o RSS fica com fundo `--accent` e texto `--on-accent` no hover e no foco por teclado. "Newsletter · em breve" não muda.
+- Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. A logo continua levando à Home, mas sem `aria-current`, para a barra não repetir a marca de página atual do "Início". O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.

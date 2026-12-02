@@ -17,7 +17,6 @@
   },
   "Areas": {
     "Title": "O que eu faço",
-    "Meta": "{count} áreas",
     "Items": [
       {
         "title": "Backend e APIs",
@@ -43,7 +42,6 @@
   },
   "Stack": {
     "Title": "Stack",
-    "Meta": "{items} itens · {categories} categorias",
     "Categories": {
       "languages": "Linguagens",
       "data": "Dados e mensageria",
@@ -61,7 +59,6 @@
   },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
-    "Meta": "Quatro regras",
     "Items": [
       {
         "title": "O simples primeiro",
@@ -83,7 +80,6 @@
   },
   "Method": {
     "Title": "Como penso e trabalho",
-    "Meta": "{count} princípios",
     "Items": [
       "Escopo fechado primeiro",
       "Teste antes do código",

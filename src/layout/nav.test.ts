@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { ctaItem, isActive, localizedHref, mainItems, navItems, pathWithoutLocale } from './nav'
+import {
+  ctaItem,
+  homeItem,
+  isActive,
+  localizedHref,
+  mainItems,
+  navItems,
+  pathWithoutLocale,
+} from './nav'
 
 describe('itens de navegação', () => {
   it('são cinco: quatro no menu e o contato como CTA, na ordem do design', () => {
@@ -26,6 +34,24 @@ describe('itens de navegação', () => {
     const hrefs = navItems.map((item) => item.href)
     expect(new Set(hrefs).size).toBe(hrefs.length)
     for (const href of hrefs) expect(href).toMatch(/^\/[a-z]+$/)
+  })
+})
+
+describe('item da home', () => {
+  it('é o 01, em /, e fica fora da lista do rodapé', () => {
+    expect(homeItem).toEqual({ key: 'home', href: '/', number: '01' })
+    expect(navItems).not.toContain(homeItem)
+  })
+
+  it('só fica ativo na home do idioma', () => {
+    expect(isActive('/pt', homeItem.href)).toBe(true)
+    expect(isActive('/en/', homeItem.href)).toBe(true)
+    expect(isActive('/pt/sobre', homeItem.href)).toBe(false)
+  })
+
+  it('o endereço localizado é o idioma sem barra no fim', () => {
+    expect(localizedHref('pt', homeItem.href)).toBe('/pt')
+    expect(localizedHref('en', homeItem.href)).toBe('/en')
   })
 })
 

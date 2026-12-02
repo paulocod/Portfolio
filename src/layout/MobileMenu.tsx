@@ -15,7 +15,7 @@ import {
   MENU_ID,
   shouldCloseOnNavigation,
 } from './mobileMenu'
-import { ctaItem, isActive, localizedHref, mainItems } from './nav'
+import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 import './mobile-menu.css'
 
 interface MobileMenuProps {
@@ -101,8 +101,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   }, [open, close])
 
   const current = (href: string) => (isActive(pathname, href) ? 'page' : undefined)
-  const hrefFor = (href: string) => (href === '/' ? `/${locale}` : localizedHref(locale, href))
-  const items = [{ key: 'home', number: '01', href: '/' }, ...mainItems]
+  const items = [homeItem, ...mainItems]
 
   return (
     <div className="mobile-menu">
@@ -161,7 +160,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
               key={item.key}
               className="mobile-menu__link"
               prefetch={false}
-              href={hrefFor(item.href)}
+              href={localizedHref(locale, item.href)}
               aria-current={current(item.href)}
               onClick={() => close(false)}
             >

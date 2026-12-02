@@ -17,7 +17,6 @@
   },
   "Areas": {
     "Title": "What I do",
-    "Meta": "{count} areas",
     "Items": [
       {
         "title": "Backend and APIs",
@@ -43,7 +42,6 @@
   },
   "Stack": {
     "Title": "Stack",
-    "Meta": "{items} items · {categories} categories",
     "Categories": {
       "languages": "Languages",
       "data": "Data and messaging",
@@ -61,7 +59,6 @@
   },
   "Philosophy": {
     "Title": "Engineering philosophy",
-    "Meta": "Four rules",
     "Items": [
       {
         "title": "Simple first",
@@ -83,7 +80,6 @@
   },
   "Method": {
     "Title": "How I think and work",
-    "Meta": "{count} principles",
     "Items": ["Scope closed first", "Test before code", "Written decisions", "Outside review"]
   },
   "Cta": {

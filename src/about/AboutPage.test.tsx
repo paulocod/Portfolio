@@ -108,7 +108,7 @@ describe('página Sobre em português', () => {
 
   it('"O que eu faço" tem cinco áreas numeradas, com título e frase, sem tags', () => {
     const areas = section(html, 'areas-title')
-    expect(visibleText(areas)).toContain('5 áreas')
+    expect(visibleText(areas)).not.toContain('5 áreas')
     const items = [...areas.matchAll(/<li class="about-area">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
     )
@@ -123,9 +123,10 @@ describe('página Sobre em português', () => {
     expect(areas.match(/<span class="about-area__number" aria-hidden="true">/g)).toHaveLength(5)
   })
 
-  it('a stack tem os 24 itens do modelo de conteúdo em quatro categorias, na ordem do modelo', () => {
+  it('a stack tem os 24 itens do modelo de conteúdo em quatro categorias, na ordem do modelo, sem a contagem no cabeçalho', () => {
     const stack = section(html, 'stack-title')
-    expect(visibleText(stack)).toContain('24 itens · 4 categorias')
+    expect(visibleText(stack)).not.toContain('24 itens')
+    expect(visibleText(stack)).not.toContain('categorias')
     const groups = [...stack.matchAll(/<h3 class="about-stack__category">([^<]*)<\/h3>/g)].map(
       (m) => m[1],
     )
@@ -161,6 +162,17 @@ describe('página Sobre em português', () => {
     })
   })
 
+  it('os cabeçalhos de seção não têm mais o texto pequeno à direita', () => {
+    expect(html).not.toContain('about-block__meta')
+  })
+
+  it('a legenda dos níveis fica no cabeçalho, à direita do título, uma vez só', () => {
+    const stack = section(html, 'stack-title')
+    const head = /<div class="about-block__head">([\s\S]*?)<\/ul><\/div>/.exec(stack)?.[1] ?? ''
+    expect(head).toMatch(/<h2 id="stack-title"[\s\S]*<\/h2><ul class="about-stack__legend"/)
+    expect(stack.match(/about-stack__legend/g)).toHaveLength(1)
+  })
+
   it('a legenda traz os três níveis e a frase de que cada item leva aos projetos', () => {
     const stack = section(html, 'stack-title')
     const legend =
@@ -181,7 +193,7 @@ describe('página Sobre em português', () => {
 
   it('a filosofia de engenharia continua com quatro regras numeradas', () => {
     const philosophy = section(html, 'philosophy-title')
-    expect(visibleText(philosophy)).toContain('Quatro regras')
+    expect(visibleText(philosophy)).not.toContain('Quatro regras')
     const rules = [...philosophy.matchAll(/<li class="about-rule">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
     )
@@ -193,7 +205,7 @@ describe('página Sobre em português', () => {
 
   it('"Como penso e trabalho" tem quatro princípios só com o título', () => {
     const method = section(html, 'method-title')
-    expect(visibleText(method)).toContain('4 princípios')
+    expect(visibleText(method)).not.toContain('4 princípios')
     const steps = [...method.matchAll(/<li class="about-step">([\s\S]*?)<\/li>/g)].map((m) =>
       spaced(m[1]),
     )

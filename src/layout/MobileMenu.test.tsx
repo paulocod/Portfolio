@@ -69,13 +69,23 @@ describe('itens do menu', () => {
       '/pt/contato',
     ])
     expect(anchors(nav).map((item) => item.text)).toEqual([
-      '01 Home',
+      '01 Início',
       '02 Sobre',
       '03 Projetos',
       '04 Experiência',
       '05 Conteúdo',
       '06 Contato →',
     ])
+  })
+
+  it('em inglês, a home é "Home", uma vez só', () => {
+    const english =
+      /<nav\b[^>]*class="mobile-menu__nav"[^>]*>([\s\S]*?)<\/nav>/.exec(render('en', '/en'))?.[1] ??
+      ''
+    const texts = anchors(english).map((item) => item.text)
+    expect(texts[0]).toBe('01 Home')
+    expect(texts.filter((text) => text.endsWith('Home'))).toHaveLength(1)
+    expect(texts.map((text) => text.slice(0, 2))).toEqual(['01', '02', '03', '04', '05', '06'])
   })
 
   it('em inglês, os destinos levam a /en', () => {
