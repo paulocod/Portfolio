@@ -40,12 +40,7 @@
       "suspicious": {
         "noExplicitAny": "warn",
         "noConsole": "warn",
-        "noUnknownAtRules": {
-          "level": "error",
-          "options": {
-            "ignore": ["tailwind", "apply", "layer", "config", "screen", "variants", "responsive"]
-          }
-        }
+        "noUnknownAtRules": "error"
       },
       "style": {
         "useConst": "error",
@@ -60,11 +55,6 @@
       "trailingCommas": "all"
     }
   },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
-    }
-  },
   "assist": {
     "enabled": true,
     "actions": {
@@ -72,5 +62,17 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/motion/motion-off.css", "src/theme/theme-fade.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
+    }
+  ]
 }

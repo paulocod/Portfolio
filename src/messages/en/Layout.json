@@ -1,0 +1,22 @@
+{
+  "SkipLink": "Skip to main content",
+  "NavLabel": "Primary",
+  "Home": "Paulo Campos",
+  "Language": "Language",
+  "LanguagePt": "Português (PT)",
+  "LanguageEn": "English (EN)",
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "journal": "Journal",
+    "contact": "Contact"
+  },
+  "NewTab": "(opens in a new tab)",
+  "BackToTop": "Back to top",
+  "CursorView": "VIEW",
+  "MenuOpen": "Open menu",
+  "MenuClose": "Close menu",
+  "MenuLabel": "Main menu"
+}

@@ -1,0 +1,26 @@
+{
+  "Title": "Projects",
+  "Eyebrow": "Projects ·",
+  "Count": "{count, plural, one {# project} other {# projects}}",
+  "ListLabel": "Project list",
+  "FilterLabel": "Filter",
+  "FiltersLabel": "Filter by theme",
+  "Themes": {
+    "all": "All",
+    "backend": "Backend",
+    "iot": "IoT",
+    "infra": "Infra"
+  },
+  "ViewLabel": "View",
+  "ViewGrid": "View as grid",
+  "ViewList": "View as list",
+  "Featured": "Featured",
+  "DiagramPlaceholder": "featured case diagram",
+  "Kinds": {
+    "case": "Case",
+    "open": "Open source"
+  },
+  "ReadCase": "Read case study",
+  "CtaTitle": "Have a similar problem?",
+  "CtaButton": "Write"
+}

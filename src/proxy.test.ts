@@ -1,0 +1,54 @@
+import { NextRequest } from 'next/server'
+import { describe, expect, it } from 'vitest'
+import { getCaseSlugs } from './content/projects'
+import proxy from './proxy'
+
+const call = async (path: string) => proxy(new NextRequest(`http://localhost${path}`))
+
+describe('proxy', () => {
+  it.each(['/pt/sobre', '/en/projetos', `/pt/projetos/${getCaseSlugs()[0]}`, '/en/journal'])(
+    'deixa %s seguir para a página',
+    async (path) => {
+      const response = await call(path)
+      expect(response.status).toBe(200)
+      expect(response.headers.get('x-middleware-rewrite') ?? '').not.toContain('nao-encontrada')
+    },
+  )
+
+  it('a raiz continua indo para o idioma', async () => {
+    const response = await call('/')
+    expect([307, 308]).toContain(response.status)
+    expect(response.headers.get('location')).toMatch(/\/(en|pt)$/)
+  })
+
+  it.each(['/pt/xx', '/en/projetos/inexistente', '/pt/nao-encontrada'])(
+    'deixa %s seguir sem reescrever, para o Next responder 404',
+    async (path) => {
+      const response = await call(path)
+      expect(response.headers.get('x-middleware-rewrite')).toBeNull()
+      expect(response.headers.get('x-middleware-next')).toBe('1')
+    },
+  )
+
+  it.each([
+    ['/xx', '/en/nao-encontrada'],
+    ['/projetos', '/en/nao-encontrada'],
+  ])('reescreve %s sem prefixo de idioma para %s, que não tem rota', async (path, target) => {
+    const response = await call(path)
+    expect(response.headers.get('x-middleware-rewrite')).toBe(`http://localhost${target}`)
+  })
+
+  it.each([
+    ['/pt/xx', 'pt'],
+    ['/en/projetos/inexistente', 'en'],
+    ['/xx', 'en'],
+  ])('manda o idioma de %s para a 404 global em x-site-locale', async (path, locale) => {
+    const response = await call(path)
+    expect(response.headers.get('x-middleware-request-x-site-locale')).toBe(locale)
+  })
+
+  it('a 404 não é indexada', async () => {
+    const response = await call('/pt/xx')
+    expect(response.headers.get('x-robots-tag')).toBe('noindex')
+  })
+})

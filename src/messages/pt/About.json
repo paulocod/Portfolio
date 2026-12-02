@@ -1,0 +1,95 @@
+{
+  "Eyebrow": "Sobre ·",
+  "TitleA": "Sobre",
+  "TitleB": "mim",
+  "Lead": "Engenheiro de software com foco em backend, hoje liderando tecnicamente um time.",
+  "LeadMore": "[Duas frases sobre de onde você vem e o que gosta de resolver.]",
+  "Photo": {
+    "Alt": "Retrato de Paulo Campos",
+    "Placeholder": "sua foto aqui"
+  },
+  "NavLabel": "Nesta página",
+  "Nav": {
+    "Areas": "O que eu faço",
+    "Stack": "Stack",
+    "Philosophy": "Filosofia",
+    "Method": "Como penso"
+  },
+  "Areas": {
+    "Title": "O que eu faço",
+    "Items": [
+      {
+        "title": "Backend e APIs",
+        "text": "Serviços com contratos claros e bancos bem modelados."
+      },
+      {
+        "title": "Arquitetura distribuída",
+        "text": "Fronteiras, eventos e contratos que aguentam crescer."
+      },
+      {
+        "title": "Nuvem e infraestrutura",
+        "text": "Infra como código, pipelines e observabilidade."
+      },
+      {
+        "title": "IoT e dispositivos",
+        "text": "Do firmware ao backend: identidade, sincronização e atualização."
+      },
+      {
+        "title": "Liderança técnica",
+        "text": "Revisão, planejamento e mentoria para o time entregar bem."
+      }
+    ]
+  },
+  "Stack": {
+    "Title": "Stack",
+    "Categories": {
+      "languages": "Linguagens",
+      "data": "Dados e mensageria",
+      "cloud": "Nuvem e infra",
+      "frameworks": "Frameworks e testes"
+    },
+    "LevelsLabel": "Níveis",
+    "Levels": {
+      "daily": "Uso todo dia",
+      "production": "Já usei em produção",
+      "learning": "Estudando"
+    },
+    "ItemTarget": "Projetos com {name}",
+    "Usage": "Cada item leva aos projetos que o usam →"
+  },
+  "Philosophy": {
+    "Title": "Filosofia de engenharia",
+    "Items": [
+      {
+        "title": "O simples primeiro",
+        "text": "A solução mais chata que resolve costuma ser a certa. Complexidade entra quando o dado pede."
+      },
+      {
+        "title": "Decisão escrita",
+        "text": "Toda escolha de peso fica registrada com o motivo e o que ficou de fora."
+      },
+      {
+        "title": "Falha é esperada",
+        "text": "Desenho para o que dá errado: tentar de novo, degradar com calma, avisar quem precisa."
+      },
+      {
+        "title": "Time antes de ferramenta",
+        "text": "Código que o time não entende é dívida. Revisão e documentação são parte da entrega."
+      }
+    ]
+  },
+  "Method": {
+    "Title": "Como penso e trabalho",
+    "Items": [
+      "Escopo fechado primeiro",
+      "Teste antes do código",
+      "Decisão escrita",
+      "Revisão de fora"
+    ]
+  },
+  "Cta": {
+    "Title": "Ver o que eu construí",
+    "Projects": "Projetos →",
+    "Contact": "Falar comigo"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "Eyebrow": "Conteúdo ·",
+  "Title": "Conteúdo",
+  "Rss": "RSS",
+  "RssLabel": "Feed RSS do Conteúdo",
+  "Newsletter": "Newsletter · em breve",
+  "FiltersLabel": "Buscar e filtrar posts",
+  "SearchLabel": "Buscar nos posts",
+  "SearchPlaceholder": "Buscar nos posts…",
+  "SearchSubmit": "Buscar",
+  "ViewLabel": "Vista",
+  "ViewGrid": "Ver em grade",
+  "ViewList": "Ver em lista",
+  "TypeLabel": "Tipo",
+  "Types": {
+    "all": "Tudo",
+    "artigo": "Artigos",
+    "video": "Vídeos"
+  },
+  "SubjectLabel": "Assunto",
+  "SubjectAll": "Todos",
+  "Kinds": {
+    "article": "artigo",
+    "video": "vídeo"
+  },
+  "Latest": "Mais recente",
+  "VideoMark": "▶ vídeo",
+  "ReadingTime": "{minutes} min",
+  "Count": "{count, plural, =0 {nenhum post} one {# post} other {# posts}}",
+  "ListLabel": "Posts",
+  "Empty": {
+    "Search": "Nenhum post para \"{query}\"",
+    "Filters": "Nenhum post com estes filtros",
+    "Text": "Tente outra palavra ou limpe os filtros. Os posts mais recentes aparecem abaixo.",
+    "Clear": "Limpar filtros",
+    "Recent": "Posts mais recentes"
+  },
+  "Feed": {
+    "Title": "Conteúdo · Paulo Campos",
+    "Description": "Artigos e vídeos sobre backend, arquitetura e infra."
+  },
+  "Post": {
+    "Back": "Voltar ao Conteúdo",
+    "Toc": "Neste texto",
+    "Chapters": "Capítulos",
+    "Links": "Links citados",
+    "Share": "Compartilhar",
+    "CopyLink": "Copiar link",
+    "Copied": "Link copiado",
+    "CopyFailed": "Não deu para copiar",
+    "LinkedIn": "LinkedIn",
+    "LinkedInLabel": "Compartilhar no LinkedIn (abre em nova aba)",
+    "Talk": "Gostou? Vamos conversar",
+    "Contact": "Falar comigo",
+    "Neighbors": "Outros posts",
+    "Previous": "Anterior",
+    "Next": "Próximo",
+    "VideoText": "Texto do vídeo",
+    "Play": "Assistir ao vídeo: {title}",
+    "Player": "Vídeo: {title}",
+    "VideoBadge": "Vídeo do YouTube",
+    "Figure": "Figura {number}"
+  }
+}

@@ -1,6 +1,8 @@
 import createNextIntlPlugin from 'next-intl/plugin'
+import { headers } from './headers.config.mjs'
+import { publishedJournalSlugs } from './journal.config.mjs'
 
-const withNextIntl = createNextIntlPlugin('./i18n.ts')
+const withNextIntl = createNextIntlPlugin()
 
 const nextConfig = {
   compress: true,
@@ -12,22 +14,17 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60,
   },
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin',
-          },
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-    ]
+  headers,
+  experimental: {
+    globalNotFound: true,
+  },
+  outputFileTracingIncludes: {
+    '/**': ['./content/journal/**/*'],
+    '/[locale]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
+    '/[locale]/journal/[slug]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
+  },
+  env: {
+    JOURNAL_SLUGS: publishedJournalSlugs().join(','),
   },
 }
 

@@ -1,0 +1,28 @@
+{
+  "Back": "Projects",
+  "NavTitle": "In this case",
+  "TagsLabel": "Project tags",
+  "Sections": {
+    "context": "Context",
+    "problem": "Problem",
+    "constraints": "Constraints",
+    "architecture": "Architecture",
+    "decisions": "Decisions",
+    "result": "Outcome",
+    "out-of-scope": "Out of scope",
+    "learnings": "Learnings"
+  },
+  "Facts": {
+    "Role": "Role",
+    "Period": "Period",
+    "Stack": "Stack",
+    "Outcome": "Outcome"
+  },
+  "Pager": {
+    "Label": "Other projects",
+    "Previous": "Previous project",
+    "PreviousShort": "Previous",
+    "Next": "Next project",
+    "NextShort": "Next"
+  }
+}

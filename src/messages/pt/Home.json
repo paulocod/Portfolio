@@ -1,0 +1,57 @@
+{
+  "HeroLead": "Engenheiro de software backend e tech lead.",
+  "HeroSceneLabel": "Cena isométrica: um computador, uma torre e um cassete sobre uma plataforma, com o sol atrás.",
+  "HeroEyebrow": "Home",
+  "HeroBody": "Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.",
+  "HeroCtaProjects": "Ver projetos",
+  "HeroCtaTalk": "ou fale comigo",
+  "MarqueeWords": [
+    {
+      "text": "Serviços",
+      "outline": false
+    },
+    {
+      "text": "Nuvem",
+      "outline": true
+    },
+    {
+      "text": "Backend",
+      "outline": false
+    },
+    {
+      "text": "IoT",
+      "outline": true
+    },
+    {
+      "text": "Liderança",
+      "outline": false
+    }
+  ],
+  "ContactEyebrow": "Contato",
+  "ContactTitleA": "Vamos",
+  "ContactTitleB": "conversar?",
+  "ContactNote": "Resposta em até 2 dias úteis",
+  "Trajectory": {
+    "Title": "Trajetória",
+    "Eyebrow": "Experiência",
+    "All": "Ver detalhes",
+    "Now": "hoje"
+  },
+  "Featured": {
+    "Title": "Projeto em destaque",
+    "Eyebrow": "Projetos",
+    "All": "Ver todos",
+    "More": "Ver todos os projetos",
+    "Diagram": "diagrama do caso",
+    "Context": "Contexto",
+    "Decision": "Decisão",
+    "Result": "Resultado"
+  },
+  "Posts": {
+    "Title": "Posts recentes",
+    "Eyebrow": "Conteúdo",
+    "All": "Ver mais",
+    "Empty": "Ainda não há posts publicados.",
+    "More": "Ver o blog"
+  }
+}

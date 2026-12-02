@@ -1,0 +1,22 @@
+{
+  "SkipLink": "Pular para o conteúdo principal",
+  "NavLabel": "Principal",
+  "Home": "Paulo Campos",
+  "Language": "Idioma",
+  "LanguagePt": "Português (PT)",
+  "LanguageEn": "English (EN)",
+  "Nav": {
+    "home": "Início",
+    "about": "Sobre",
+    "projects": "Projetos",
+    "experience": "Experiência",
+    "journal": "Conteúdo",
+    "contact": "Contato"
+  },
+  "NewTab": "(abre em nova aba)",
+  "BackToTop": "Voltar ao topo",
+  "CursorView": "VER",
+  "MenuOpen": "Abrir menu",
+  "MenuClose": "Fechar menu",
+  "MenuLabel": "Menu principal"
+}

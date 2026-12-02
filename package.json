@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -11,28 +14,40 @@
     "lint:fix": "biome check . --fix",
     "format": "biome format . --write",
     "check": "npm run lint",
-    "type-check": "tsc --noEmit",
-    "build:analyze": "NEXT_PUBLIC_ANALYZE=true next build"
+    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "build:analyze": "NEXT_PUBLIC_ANALYZE=true next build",
+    "test": "vitest run",
+    "medir:vitals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/medir-web-vitals.mjs",
+    "fonte:jp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/subset-fonte-jp.mjs",
+    "icones": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/gerar-icones.mjs",
+    "smoke": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/smoke.mjs",
+    "csp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/csp-violacoes.mjs"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
     "@phosphor-icons/react": "^2.0.15",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.182.0",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
-    "autoprefixer": "^10.0.1",
-    "framer-motion": "^11.11.17",
+    "gray-matter": "^4.0.3",
     "next": "^16.4.6",
     "next-intl": "^4.16.2",
-    "postcss": "^8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "swiper": "^11.0.5",
-    "tailwindcss": "^3.3.0",
+    "three": "^0.182.0",
     "typescript": "^7.0.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9"
+    "@biomejs/biome": "2.6.9",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.5",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

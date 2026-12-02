@@ -1,0 +1,10 @@
+.ui-icon-button[data-toggle="theme"][aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .ui-icon-button[data-toggle="theme"][aria-pressed]:hover {
+    background: var(--elevated);
+  }
+}

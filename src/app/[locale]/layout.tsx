@@ -1,51 +1,31 @@
 import type { Metadata } from 'next'
+import '../../styles/tokens.css'
+import '../../layout/layout.css'
+import '../../motion/magnetic.css'
+import '../../reveal/reveal.css'
+import '../../motion/motion-off.css'
+import '../../theme/theme-fade.css'
+import '../../styles/reset.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { JetBrains_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import ScrollToTopClient from '@/components/ScrollToTopClient'
-
-const jetBrains = JetBrains_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { requireLocale } from '@/i18n/requireLocale'
+import Cursor from '@/layout/Cursor'
+import { fontVariableClasses } from '@/layout/fonts'
+import ScrollToTop from '@/layout/ScrollToTop'
+import SiteFooter from '@/layout/SiteFooter'
+import SiteHeader from '@/layout/SiteHeader'
+import { motionBootScript } from '@/motion/motion'
+import { revealBootScript } from '@/reveal/boot'
+import { themeBootScript } from '@/theme/theme'
+import PageCurtain from '@/transition/PageCurtain'
+import { siteUrl } from '@/utils/siteUrl'
 
 export const metadata: Metadata = {
-  title: 'Paulo Campos',
-  description: 'Welcome to my portfolio',
   metadataBase: new URL(siteUrl),
-  icons: {
-    icon: '/favicon.ico',
-  },
-  manifest: '/manifest.json',
-  openGraph: {
-    title: 'Paulo Campos',
-    description: 'Welcome to my portfolio',
-    type: 'website',
-    siteName: 'Paulo Campos Portfolio',
-    url: siteUrl,
-    images: [
-      {
-        url: `${siteUrl}/imgs/grid-home.svg`,
-        width: 1200,
-        height: 630,
-        alt: 'Portfolio Paulo Campos',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Paulo Campos',
-    description: 'Welcome to my portfolio',
-    images: [`${siteUrl}/imgs/grid-home.svg`],
-  },
 }
-
-import enMessages from '@/messages/en.json'
-import ptMessages from '@/messages/pt.json'
 
 export default async function RootLayout({
   children,
@@ -54,23 +34,41 @@ export default async function RootLayout({
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
-  const messages = locale === 'pt' ? ptMessages : enMessages
+  const locale = requireLocale((await params).locale)
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: 'Layout' })
 
   return (
-    <html className={jetBrains.className} lang={locale} dir="ltr">
-      <body className="bg-zinc-900 text-zinc-50">
-        <a
-          href="#main-content"
-          className="skip-link absolute left-2 top-2 z-50 bg-orange-500 text-white px-4 py-2 rounded transition-transform -translate-y-16 focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2"
-        >
-          Pular para o conteúdo principal
+    <html
+      className={fontVariableClasses}
+      lang={locale}
+      dir="ltr"
+      data-theme="dark"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema
+          dangerouslySetInnerHTML={{
+            __html: `${themeBootScript};${revealBootScript};${motionBootScript}`,
+          }}
+        />
+      </head>
+      <body>
+        <a className="site-skip-link" href="#main-content">
+          {t('SkipLink')}
         </a>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
+        <NextIntlClientProvider>
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter locale={locale} />
           <Analytics />
           <SpeedInsights />
-          <ScrollToTopClient />
+          <ScrollToTop />
+          <Cursor />
+          <PageCurtain />
         </NextIntlClientProvider>
       </body>
     </html>

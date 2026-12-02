@@ -1,0 +1,62 @@
+.ui-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-0);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.ui-icon-button__icon {
+  display: inline-flex;
+}
+
+.ui-icon-button__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ui-icon-button:disabled {
+  border-style: dotted;
+  background: transparent;
+  color: var(--text-2);
+  cursor: not-allowed;
+}
+
+.ui-icon-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ui-icon-button:hover:not(:disabled, [aria-pressed="true"]) {
+    background: var(--elevated);
+  }
+}
+
+.ui-icon-button[aria-pressed="true"],
+.ui-icon-button:active:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+}
+
+@media (pointer: coarse) {
+  .ui-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-icon-button {
+    transition: none;
+  }
+}

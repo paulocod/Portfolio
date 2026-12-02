@@ -1,26 +1,10 @@
 import type { MetadataRoute } from 'next'
+import { getCaseSlugs } from '@/content/projects'
+import { routing } from '@/i18n/routing'
+import { getPosts } from '@/journal/posts'
+import { buildSitemap } from '@/seo/sitemap'
+import { siteUrl } from '@/utils/siteUrl'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/en`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pt`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-  ]
+  return buildSitemap(siteUrl, getCaseSlugs(), getPosts(routing.defaultLocale))
 }

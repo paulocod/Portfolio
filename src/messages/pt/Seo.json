@@ -1,0 +1,22 @@
+{
+  "SiteName": "Paulo Campos",
+  "Descriptions": {
+    "home": "Paulo Campos, engenheiro de software backend e tech lead. Serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra.",
+    "about": "Quem é Paulo Campos: engenheiro de software com foco em backend, a trajetória, a stack e o jeito de trabalhar.",
+    "projects": "Projetos e estudos de caso de Paulo Campos em backend, nuvem e dispositivos, com contexto, decisões e resultado.",
+    "experience": "A experiência de Paulo Campos: cargos, empresas e o que foi entregue em cada um.",
+    "journal": "Conteúdo de Paulo Campos: artigos e vídeos sobre backend, arquitetura e infra.",
+    "contact": "Fale com Paulo Campos sobre backend, arquitetura e liderança técnica. Resposta em até 2 dias úteis.",
+    "notFound": "O endereço não existe ou mudou de lugar. Volte para o começo ou veja os projetos."
+  },
+  "Og": {
+    "Tagline": "Engenheiro de software. Serviços, nuvem e dispositivos.",
+    "Role": "Backend e tech lead",
+    "Tag": "portfólio",
+    "article": "artigo",
+    "video": "vídeo",
+    "Minutes": "{minutes} min",
+    "Alt": "Paulo Campos, engenheiro de software backend, com a cena isométrica do portfólio",
+    "PostAlt": "Post do Conteúdo de Paulo Campos, com a cena isométrica do portfólio"
+  }
+}

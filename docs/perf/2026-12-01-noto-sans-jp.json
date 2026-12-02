@@ -1,0 +1,2073 @@
+{
+  "comando": "npm run medir:vitals -- --base http://localhost:3143 --runs 5 (build da #143: Noto Sans JP local com preload: false)",
+  "commit": "d29c3a9",
+  "data": "2026-12-01T05:43:17.026Z",
+  "raw": [
+    {
+      "profile": "mobile",
+      "page": "/pt",
+      "runs": [
+        {
+          "fcp": 856,
+          "lcp": 856,
+          "cls": 0,
+          "inp": 328,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 1304,
+          "lcp": 1304,
+          "cls": 4.113964252464553e-5,
+          "inp": 776,
+          "shifts": [
+            {
+              "startTime": 1853.5,
+              "value": 4.113964252464553e-5,
+              "hadRecentInput": false,
+              "nodes": ["span", "span", "span", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 784,
+          "lcp": 784,
+          "cls": 3.631211434218021e-5,
+          "inp": 208,
+          "shifts": [
+            {
+              "startTime": 1475.6000000089407,
+              "value": 3.631211434218021e-5,
+              "hadRecentInput": false,
+              "nodes": ["span", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 632,
+          "lcp": 632,
+          "cls": 0,
+          "inp": 152,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 628,
+          "lcp": 628,
+          "cls": 0,
+          "inp": 264,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/sobre",
+      "runs": [
+        {
+          "fcp": 1024,
+          "lcp": 1024,
+          "cls": 0.001460840973058522,
+          "inp": 616,
+          "shifts": [
+            {
+              "startTime": 1489.0999999940395,
+              "value": 0.001233233927636569,
+              "hadRecentInput": false,
+              "nodes": ["div.about-layers", "li"]
+            },
+            {
+              "startTime": 1576.2000000029802,
+              "value": 0.000227607045421953,
+              "hadRecentInput": false,
+              "nodes": ["li", "p.about-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 624,
+          "lcp": 624,
+          "cls": 0.000227607045421953,
+          "inp": 200,
+          "shifts": [
+            {
+              "startTime": 1152.7999999970198,
+              "value": 0.000227607045421953,
+              "hadRecentInput": false,
+              "nodes": ["li", "p.about-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 576,
+          "lcp": 576,
+          "cls": 0.001460840973058522,
+          "inp": 176,
+          "shifts": [
+            {
+              "startTime": 1067.7999999970198,
+              "value": 0.001233233927636569,
+              "hadRecentInput": false,
+              "nodes": ["div.about-layers", "li"]
+            },
+            {
+              "startTime": 1100.5,
+              "value": 0.000227607045421953,
+              "hadRecentInput": false,
+              "nodes": ["li", "p.about-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 920,
+          "lcp": 920,
+          "cls": 0.004806648432690076,
+          "inp": 712,
+          "shifts": [
+            {
+              "startTime": 1534.0999999940395,
+              "value": 0.0023388919317245275,
+              "hadRecentInput": false,
+              "nodes": ["div.about-layers", "li", "li", "b", "li"]
+            },
+            {
+              "startTime": 1625.2000000029802,
+              "value": 0.0024677565009655483,
+              "hadRecentInput": false,
+              "nodes": ["div.about-layers", "li", "li", "li", "li"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 616,
+          "lcp": 616,
+          "cls": 0.000227607045421953,
+          "inp": 552,
+          "shifts": [
+            {
+              "startTime": 1145.7999999970198,
+              "value": 0.000227607045421953,
+              "hadRecentInput": false,
+              "nodes": ["li", "p.about-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/projetos",
+      "runs": [
+        {
+          "fcp": 916,
+          "lcp": 916,
+          "cls": 0.0001476707423146323,
+          "inp": 408,
+          "shifts": [
+            {
+              "startTime": 1487.5999999940395,
+              "value": 0.0001476707423146323,
+              "hadRecentInput": false,
+              "nodes": ["p.projects-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 748,
+          "lcp": 748,
+          "cls": 0,
+          "inp": 576,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 876,
+          "lcp": 876,
+          "cls": 0,
+          "inp": 304,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 732,
+          "lcp": 732,
+          "cls": 0,
+          "inp": 608,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 744,
+          "lcp": 744,
+          "cls": 0.0001476707423146323,
+          "inp": 328,
+          "shifts": [
+            {
+              "startTime": 1297.8999999910593,
+              "value": 0.0001476707423146323,
+              "hadRecentInput": false,
+              "nodes": ["p.projects-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "runs": [
+        {
+          "fcp": 1172,
+          "lcp": 1172,
+          "cls": 0,
+          "inp": 840,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 640,
+          "lcp": 640,
+          "cls": 0,
+          "inp": 240,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 632,
+          "lcp": 632,
+          "cls": 0,
+          "inp": 248,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 700,
+          "lcp": 700,
+          "cls": 0,
+          "inp": 472,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 676,
+          "lcp": 676,
+          "cls": 0,
+          "inp": 176,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/experiencia",
+      "runs": [
+        {
+          "fcp": 808,
+          "lcp": 808,
+          "cls": 0,
+          "inp": 200,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 632,
+          "lcp": 632,
+          "cls": 0.00015711409902932584,
+          "inp": 112,
+          "shifts": [
+            {
+              "startTime": 1139.7000000029802,
+              "value": 0.00015711409902932584,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 596,
+          "lcp": 596,
+          "cls": 0.00016195191972932395,
+          "inp": 128,
+          "shifts": [
+            {
+              "startTime": 1095.3999999910593,
+              "value": 4.837820699998099e-6,
+              "hadRecentInput": false,
+              "nodes": ["span", "span"]
+            },
+            {
+              "startTime": 1129.0999999940395,
+              "value": 0.00015711409902932584,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 564,
+          "lcp": 564,
+          "cls": 0.00015711409902932584,
+          "inp": 368,
+          "shifts": [
+            {
+              "startTime": 1076.2999999970198,
+              "value": 0.00015711409902932584,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 588,
+          "lcp": 588,
+          "cls": 0.00015711409902932584,
+          "inp": 168,
+          "shifts": [
+            {
+              "startTime": 1106.4000000059605,
+              "value": 0.00015711409902932584,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/lab",
+      "runs": [
+        {
+          "fcp": 612,
+          "lcp": 612,
+          "cls": 0.0006399981890568495,
+          "inp": 120,
+          "shifts": [
+            {
+              "startTime": 1117.5,
+              "value": 0.0006399981890568495,
+              "hadRecentInput": false,
+              "nodes": [
+                "p.lab-hero__eyebrow",
+                "span",
+                "span.lab-article__tag",
+                "span.lab-article__tag",
+                "span.lab-article__tag"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 644,
+          "lcp": 644,
+          "cls": 0,
+          "inp": 208,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 600,
+          "lcp": 600,
+          "cls": 0.0006399981890568495,
+          "inp": 152,
+          "shifts": [
+            {
+              "startTime": 1131.8999999910593,
+              "value": 0.0006399981890568495,
+              "hadRecentInput": false,
+              "nodes": [
+                "p.lab-hero__eyebrow",
+                "span",
+                "span.lab-article__tag",
+                "span.lab-article__tag",
+                "span.lab-article__tag"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 628,
+          "lcp": 628,
+          "cls": 0,
+          "inp": 152,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 612,
+          "lcp": 612,
+          "cls": 0.0006399981890568495,
+          "inp": 136,
+          "shifts": [
+            {
+              "startTime": 1124.4000000059605,
+              "value": 0.0006399981890568495,
+              "hadRecentInput": false,
+              "nodes": [
+                "p.lab-hero__eyebrow",
+                "span",
+                "span.lab-article__tag",
+                "span.lab-article__tag",
+                "span.lab-article__tag"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/contato",
+      "runs": [
+        {
+          "fcp": 608,
+          "lcp": 608,
+          "cls": 0,
+          "inp": 136,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 632,
+          "lcp": 632,
+          "cls": 0,
+          "inp": 128,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 616,
+          "lcp": 616,
+          "cls": 0,
+          "inp": 136,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 628,
+          "lcp": 628,
+          "cls": 0,
+          "inp": 144,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 608,
+          "lcp": 608,
+          "cls": 0,
+          "inp": 128,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/nao-existe",
+      "runs": [
+        {
+          "fcp": 608,
+          "lcp": 608,
+          "cls": 0.002575448405506131,
+          "inp": 176,
+          "shifts": [
+            {
+              "startTime": 2276,
+              "value": 0.002575448405506131,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 572,
+          "lcp": 572,
+          "cls": 0.002575448405506131,
+          "inp": 144,
+          "shifts": [
+            {
+              "startTime": 2364.2000000029802,
+              "value": 0.002575448405506131,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 612,
+          "lcp": 612,
+          "cls": 0.002575448405506131,
+          "inp": 152,
+          "shifts": [
+            {
+              "startTime": 2337.2000000029802,
+              "value": 0.002575448405506131,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 596,
+          "lcp": 596,
+          "cls": 0.002575448405506131,
+          "inp": 160,
+          "shifts": [
+            {
+              "startTime": 2310.5,
+              "value": 0.002575448405506131,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 600,
+          "lcp": 600,
+          "cls": 0.002575448405506131,
+          "inp": 152,
+          "shifts": [
+            {
+              "startTime": 1089.5999999940395,
+              "value": 0.00057848110535852,
+              "hadRecentInput": false,
+              "nodes": ["span"]
+            },
+            {
+              "startTime": 2329.3999999910593,
+              "value": 0.002575448405506131,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/en",
+      "runs": [
+        {
+          "fcp": 696,
+          "lcp": 696,
+          "cls": 0,
+          "inp": 192,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 664,
+          "lcp": 664,
+          "cls": 0,
+          "inp": 208,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 604,
+          "lcp": 604,
+          "cls": 0,
+          "inp": 200,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 660,
+          "lcp": 660,
+          "cls": 0,
+          "inp": 240,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 696,
+          "lcp": 696,
+          "cls": 0,
+          "inp": 200,
+          "shifts": [],
+          "interacoes": {
+            "feitas": 3,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt",
+      "runs": [
+        {
+          "fcp": 388,
+          "lcp": 388,
+          "cls": 0.0004015085697399527,
+          "inp": 152,
+          "shifts": [
+            {
+              "startTime": 314.1000000089407,
+              "value": 0.0004015085697399527,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 320,
+          "lcp": 320,
+          "cls": 0.0004026697166039168,
+          "inp": 176,
+          "shifts": [
+            {
+              "startTime": 299.5,
+              "value": 0.0004026697166039168,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 308,
+          "lcp": 308,
+          "cls": 0.0004015085697399527,
+          "inp": 176,
+          "shifts": [
+            {
+              "startTime": 316.70000000298023,
+              "value": 0.0004015085697399527,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 300,
+          "lcp": 300,
+          "cls": 0.0004026697166039168,
+          "inp": 144,
+          "shifts": [
+            {
+              "startTime": 276.90000000596046,
+              "value": 0.0004026697166039168,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 312,
+          "lcp": 312,
+          "cls": 0.0004026697166039168,
+          "inp": 144,
+          "shifts": [
+            {
+              "startTime": 292.29999999701977,
+              "value": 0.0004026697166039168,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/sobre",
+      "runs": [
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0.00021186919928202434,
+          "inp": 64,
+          "shifts": [
+            {
+              "startTime": 249.69999998807907,
+              "value": 0.00018064218325890903,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "li"]
+            },
+            {
+              "startTime": 266.69999998807907,
+              "value": 3.1227016023115314e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.about-block__meta", "p.about-block__meta", "li", "li"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 216,
+          "lcp": 216,
+          "cls": 0.00021186919928202434,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 274.70000000298023,
+              "value": 0.00018064218325890903,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "li"]
+            },
+            {
+              "startTime": 289.79999999701977,
+              "value": 3.1227016023115314e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.about-block__meta", "p.about-block__meta", "li", "li"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 244,
+          "lcp": 244,
+          "cls": 0.00021186919928202434,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 259.29999999701977,
+              "value": 0.00018064218325890903,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "li"]
+            },
+            {
+              "startTime": 276.79999999701977,
+              "value": 3.1227016023115314e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.about-block__meta", "p.about-block__meta", "li", "li"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "cls": 0.0002293492524735137,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 271.1000000089407,
+              "value": 0.0002293492524735137,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.about-block__meta",
+                "p.about-block__meta",
+                "a.site-cta",
+                "li"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0.00021186919928202434,
+          "inp": 88,
+          "shifts": [
+            {
+              "startTime": 283.8999999910593,
+              "value": 0.00018064218325890903,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "li"]
+            },
+            {
+              "startTime": 298.8999999910593,
+              "value": 3.1227016023115314e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.about-block__meta", "p.about-block__meta", "li", "li"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/projetos",
+      "runs": [
+        {
+          "fcp": 336,
+          "lcp": 336,
+          "cls": 0.0003259246672795727,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 381.20000000298023,
+              "value": 0.0003259246672795727,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "p.projects-hero__eyebrow", "span", "a.site-cta", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 284,
+          "lcp": 284,
+          "cls": 0.0003328899614744768,
+          "inp": 64,
+          "shifts": [
+            {
+              "startTime": 454,
+              "value": 0.0003328899614744768,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "p.projects-hero__eyebrow", "span", "a.site-cta", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 184,
+          "lcp": 184,
+          "cls": 0.0002435649242623238,
+          "inp": 56,
+          "shifts": [
+            {
+              "startTime": 243.70000000298023,
+              "value": 0.00019358407757639437,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "span", "span", "span"]
+            },
+            {
+              "startTime": 264.20000000298023,
+              "value": 4.998084668592943e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.projects-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "cls": 0.0002435649242623238,
+          "inp": 56,
+          "shifts": [
+            {
+              "startTime": 210.5,
+              "value": 0.00019358407757639437,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "span", "span", "span"]
+            },
+            {
+              "startTime": 236.5,
+              "value": 4.998084668592943e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.projects-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "cls": 0.0002435649242623238,
+          "inp": 56,
+          "shifts": [
+            {
+              "startTime": 216.20000000298023,
+              "value": 0.00019358407757639437,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "span", "span", "span"]
+            },
+            {
+              "startTime": 237,
+              "value": 4.998084668592943e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.projects-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "runs": [
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0.00017133930916732334,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 242.19999998807907,
+              "value": 0.00017061082654758777,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta"]
+            },
+            {
+              "startTime": 256.09999999403954,
+              "value": 7.284826197355749e-7,
+              "hadRecentInput": false,
+              "nodes": ["span.case-block__icon"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 232,
+          "lcp": 232,
+          "cls": 0.00017292148235706155,
+          "inp": 64,
+          "shifts": [
+            {
+              "startTime": 259.70000000298023,
+              "value": 0.00017292148235706155,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta", "span.case-block__icon"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "cls": 0.00017133930916732334,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 245.6000000089407,
+              "value": 0.00017061082654758777,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta"]
+            },
+            {
+              "startTime": 265.90000000596046,
+              "value": 7.284826197355749e-7,
+              "hadRecentInput": false,
+              "nodes": ["span.case-block__icon"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "cls": 0.00017133930916732334,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 243.40000000596046,
+              "value": 0.00017061082654758777,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta"]
+            },
+            {
+              "startTime": 260.79999999701977,
+              "value": 7.284826197355749e-7,
+              "hadRecentInput": false,
+              "nodes": ["span.case-block__icon"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "cls": 0.00017133930916732334,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 244,
+              "value": 0.00017061082654758777,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.site-cta"]
+            },
+            {
+              "startTime": 280.20000000298023,
+              "value": 7.284826197355749e-7,
+              "hadRecentInput": false,
+              "nodes": ["span.case-block__icon"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/experiencia",
+      "runs": [
+        {
+          "fcp": 184,
+          "lcp": 184,
+          "cls": 0.0004043536577357499,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 263.8999999910593,
+              "value": 0.0004043536577357499,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.experience-hero__eyebrow",
+                "span",
+                "div.experience-hero__actions",
+                "a.site-cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "cls": 0.0004043536577357499,
+          "inp": 32,
+          "shifts": [
+            {
+              "startTime": 263.70000000298023,
+              "value": 0.0004043536577357499,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.experience-hero__eyebrow",
+                "span",
+                "div.experience-hero__actions",
+                "a.site-cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "cls": 0.0003344605332282637,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 250.79999999701977,
+              "value": 0.0002720130680325716,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "div.experience-hero__actions", "a.site-cta"]
+            },
+            {
+              "startTime": 272.59999999403954,
+              "value": 6.244746519569214e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 192,
+          "lcp": 192,
+          "cls": 0.0003344605332282637,
+          "inp": 104,
+          "shifts": [
+            {
+              "startTime": 263.6000000089407,
+              "value": 0.0002720130680325716,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "div.experience-hero__actions", "a.site-cta"]
+            },
+            {
+              "startTime": 291.20000000298023,
+              "value": 6.244746519569214e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 208,
+          "lcp": 208,
+          "cls": 0.0003344605332282637,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 258.90000000596046,
+              "value": 0.0002720130680325716,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "div.experience-hero__actions", "a.site-cta"]
+            },
+            {
+              "startTime": 280.79999999701977,
+              "value": 6.244746519569214e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.experience-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/lab",
+      "runs": [
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "cls": 0.0002788012852785804,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 251.40000000596046,
+              "value": 0.00020708697246300676,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "a.site-cta",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject"
+              ]
+            },
+            {
+              "startTime": 268.90000000596046,
+              "value": 7.171431281557365e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.lab-hero__eyebrow", "span", "span.lab-article__tag"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "cls": 0.0002788012852785804,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 250.29999999701977,
+              "value": 0.00020708697246300676,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "a.site-cta",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject"
+              ]
+            },
+            {
+              "startTime": 263.79999999701977,
+              "value": 7.171431281557365e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.lab-hero__eyebrow", "span", "span.lab-article__tag"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "cls": 0.0002788012852785804,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 250.79999999701977,
+              "value": 0.00020708697246300676,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "a.site-cta",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject",
+                "li.lab-aside__subject"
+              ]
+            },
+            {
+              "startTime": 270.29999999701977,
+              "value": 7.171431281557365e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.lab-hero__eyebrow", "span", "span.lab-article__tag"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "cls": 0.00035170292115401457,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 269.09999999403954,
+              "value": 0.00035170292115401457,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.lab-hero__eyebrow",
+                "span",
+                "a.site-cta",
+                "li.lab-aside__subject"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 216,
+          "lcp": 216,
+          "cls": 0.00035170292115401457,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 270.5,
+              "value": 0.00035170292115401457,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.lab-hero__eyebrow",
+                "span",
+                "a.site-cta",
+                "li.lab-aside__subject"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/contato",
+      "runs": [
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "cls": 0.0002834663667804921,
+          "inp": 88,
+          "shifts": [
+            {
+              "startTime": 258.3999999910593,
+              "value": 0.0002834663667804921,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.contact-hero__eyebrow",
+                "span",
+                "a.contact-row__download",
+                "a.site-cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 248,
+          "lcp": 248,
+          "cls": 0.0002834663667804921,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 266.69999998807907,
+              "value": 0.0002834663667804921,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.contact-hero__eyebrow",
+                "span",
+                "a.contact-row__download",
+                "a.site-cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 276,
+          "lcp": 276,
+          "cls": 0.00023682239223068617,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 257.30000001192093,
+              "value": 0.0002113694619560459,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.contact-row__download", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 322.90000000596046,
+              "value": 2.5452930274640283e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.contact-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0.0002834663667804921,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 261.5,
+              "value": 0.0002834663667804921,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "p.contact-hero__eyebrow",
+                "span",
+                "a.contact-row__download",
+                "a.site-cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "cls": 0.00023682239223068617,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 249.8999999910593,
+              "value": 0.0002113694619560459,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.contact-row__download", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 275.09999999403954,
+              "value": 2.5452930274640283e-5,
+              "hadRecentInput": false,
+              "nodes": ["p.contact-hero__eyebrow", "span"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/nao-existe",
+      "runs": [
+        {
+          "fcp": 192,
+          "lcp": 192,
+          "cls": 0.010306841873887283,
+          "inp": 56,
+          "shifts": [
+            {
+              "startTime": 213.29999999701977,
+              "value": 0.00023273191927151738,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.notfound__button", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 247.5,
+              "value": 0.00010930593862183696,
+              "hadRecentInput": false,
+              "nodes": ["span"]
+            },
+            {
+              "startTime": 441.90000000596046,
+              "value": 0.009964804015993929,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 176,
+          "lcp": 176,
+          "cls": 0.010306841873887283,
+          "inp": 32,
+          "shifts": [
+            {
+              "startTime": 244.79999999701977,
+              "value": 0.00023273191927151738,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.notfound__button", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 261.29999999701977,
+              "value": 0.00010930593862183696,
+              "hadRecentInput": false,
+              "nodes": ["span"]
+            },
+            {
+              "startTime": 438,
+              "value": 0.009964804015993929,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "cls": 0.010329876524968624,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 252,
+              "value": 0.00036507250897469575,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "span", "a.notfound__button", "a.site-cta", "span"]
+            },
+            {
+              "startTime": 419.5,
+              "value": 0.009964804015993929,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 184,
+          "lcp": 184,
+          "cls": 0.010306841873887283,
+          "inp": 40,
+          "shifts": [
+            {
+              "startTime": 239.30000001192093,
+              "value": 0.00023273191927151738,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.notfound__button", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 250.6000000089407,
+              "value": 0.00010930593862183696,
+              "hadRecentInput": false,
+              "nodes": ["span"]
+            },
+            {
+              "startTime": 463.5,
+              "value": 0.009964804015993929,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 220,
+          "lcp": 220,
+          "cls": 0.010306841873887283,
+          "inp": 48,
+          "shifts": [
+            {
+              "startTime": 244.20000000298023,
+              "value": 0.00023273191927151738,
+              "hadRecentInput": false,
+              "nodes": ["nav.site-nav", "a.notfound__button", "a.site-cta", "span", "span"]
+            },
+            {
+              "startTime": 250.70000000298023,
+              "value": 0.00010930593862183696,
+              "hadRecentInput": false,
+              "nodes": ["span"]
+            },
+            {
+              "startTime": 434.1000000089407,
+              "value": 0.009964804015993929,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/en",
+      "runs": [
+        {
+          "fcp": 260,
+          "lcp": 260,
+          "cls": 0.0003596970036920293,
+          "inp": 96,
+          "shifts": [
+            {
+              "startTime": 267.79999999701977,
+              "value": 0.0003596970036920293,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 240,
+          "lcp": 240,
+          "cls": 0.0003596970036920293,
+          "inp": 152,
+          "shifts": [
+            {
+              "startTime": 256.3999999910593,
+              "value": 0.0003596970036920293,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0.0003596970036920293,
+          "inp": 96,
+          "shifts": [
+            {
+              "startTime": 258.3999999910593,
+              "value": 0.0003596970036920293,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0.0003596970036920293,
+          "inp": 112,
+          "shifts": [
+            {
+              "startTime": 260.5,
+              "value": 0.0003596970036920293,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0.0003596970036920293,
+          "inp": 96,
+          "shifts": [
+            {
+              "startTime": 263.40000000596046,
+              "value": 0.0003596970036920293,
+              "hadRecentInput": false,
+              "nodes": [
+                "nav.site-nav",
+                "span.magnetic__inner",
+                "span.magnetic",
+                "p.hero__status",
+                "a.hero__cta"
+              ]
+            }
+          ],
+          "interacoes": {
+            "feitas": 4,
+            "faltaram": []
+          }
+        }
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "page": "/pt",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 784,
+      "lcp": 784,
+      "cls": 0,
+      "inp": 264
+    },
+    {
+      "page": "/pt/sobre",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 624,
+      "lcp": 624,
+      "cls": 0.001460840973058522,
+      "inp": 552
+    },
+    {
+      "page": "/pt/projetos",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 748,
+      "lcp": 748,
+      "cls": 0,
+      "inp": 408
+    },
+    {
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 676,
+      "lcp": 676,
+      "cls": 0,
+      "inp": 248
+    },
+    {
+      "page": "/pt/experiencia",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 596,
+      "lcp": 596,
+      "cls": 0.00015711409902932584,
+      "inp": 168
+    },
+    {
+      "page": "/pt/lab",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 612,
+      "lcp": 612,
+      "cls": 0.0006399981890568495,
+      "inp": 152
+    },
+    {
+      "page": "/pt/contato",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 616,
+      "lcp": 616,
+      "cls": 0,
+      "inp": 136
+    },
+    {
+      "page": "/pt/nao-existe",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 600,
+      "lcp": 600,
+      "cls": 0.002575448405506131,
+      "inp": 152
+    },
+    {
+      "page": "/en",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 664,
+      "lcp": 664,
+      "cls": 0,
+      "inp": 200
+    },
+    {
+      "page": "/pt",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 312,
+      "lcp": 312,
+      "cls": 0.0004026697166039168,
+      "inp": 152
+    },
+    {
+      "page": "/pt/sobre",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 236,
+      "lcp": 236,
+      "cls": 0.00021186919928202434,
+      "inp": 48
+    },
+    {
+      "page": "/pt/projetos",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 212,
+      "lcp": 212,
+      "cls": 0.0002435649242623238,
+      "inp": 56
+    },
+    {
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 212,
+      "lcp": 212,
+      "cls": 0.00017133930916732334,
+      "inp": 72
+    },
+    {
+      "page": "/pt/experiencia",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 204,
+      "lcp": 204,
+      "cls": 0.0003344605332282637,
+      "inp": 40
+    },
+    {
+      "page": "/pt/lab",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 204,
+      "lcp": 204,
+      "cls": 0.0002788012852785804,
+      "inp": 40
+    },
+    {
+      "page": "/pt/contato",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 236,
+      "lcp": 236,
+      "cls": 0.0002834663667804921,
+      "inp": 48
+    },
+    {
+      "page": "/pt/nao-existe",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 192,
+      "lcp": 192,
+      "cls": 0.010306841873887283,
+      "inp": 48
+    },
+    {
+      "page": "/en",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 236,
+      "lcp": 236,
+      "cls": 0.0003596970036920293,
+      "inp": 96
+    }
+  ]
+}

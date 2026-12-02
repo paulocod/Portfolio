@@ -1,0 +1,64 @@
+{
+  "Eyebrow": "Journal ·",
+  "Title": "Journal",
+  "Rss": "RSS",
+  "RssLabel": "Journal RSS feed",
+  "Newsletter": "Newsletter · coming soon",
+  "FiltersLabel": "Search and filter posts",
+  "SearchLabel": "Search posts",
+  "SearchPlaceholder": "Search posts…",
+  "SearchSubmit": "Search",
+  "ViewLabel": "View",
+  "ViewGrid": "Grid view",
+  "ViewList": "List view",
+  "TypeLabel": "Type",
+  "Types": {
+    "all": "All",
+    "artigo": "Articles",
+    "video": "Videos"
+  },
+  "SubjectLabel": "Subject",
+  "SubjectAll": "All",
+  "Kinds": {
+    "article": "article",
+    "video": "video"
+  },
+  "Latest": "Latest",
+  "VideoMark": "▶ video",
+  "ReadingTime": "{minutes} min",
+  "Count": "{count, plural, =0 {no posts} one {# post} other {# posts}}",
+  "ListLabel": "Posts",
+  "Empty": {
+    "Search": "No posts for \"{query}\"",
+    "Filters": "No posts with these filters",
+    "Text": "Try another word or clear the filters. The latest posts are below.",
+    "Clear": "Clear filters",
+    "Recent": "Latest posts"
+  },
+  "Feed": {
+    "Title": "Journal · Paulo Campos",
+    "Description": "Articles and videos on backend, architecture and infra."
+  },
+  "Post": {
+    "Back": "Back to the Journal",
+    "Toc": "In this text",
+    "Chapters": "Chapters",
+    "Links": "Cited links",
+    "Share": "Share",
+    "CopyLink": "Copy link",
+    "Copied": "Link copied",
+    "CopyFailed": "Could not copy",
+    "LinkedIn": "LinkedIn",
+    "LinkedInLabel": "Share on LinkedIn (opens in a new tab)",
+    "Talk": "Liked it? Let's talk",
+    "Contact": "Talk to me",
+    "Neighbors": "More posts",
+    "Previous": "Previous",
+    "Next": "Next",
+    "VideoText": "Video text",
+    "Play": "Watch the video: {title}",
+    "Player": "Video: {title}",
+    "VideoBadge": "YouTube video",
+    "Figure": "Figure {number}"
+  }
+}

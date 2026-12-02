@@ -1,0 +1,979 @@
+{
+  "comando": "npm run medir:vitals -- --base http://localhost:3901 --runs 5 (variante com as três fontes pré-carregadas)",
+  "commit": "d8319d8 sem o preload: false da Space Mono e da Inter",
+  "data": "2026-11-30T19:09:11.727Z",
+  "raw": [
+    {
+      "profile": "mobile",
+      "page": "/pt",
+      "runs": [
+        {
+          "fcp": 812,
+          "lcp": 812,
+          "cls": 0,
+          "inp": 144,
+          "shifts": []
+        },
+        {
+          "fcp": 764,
+          "lcp": 764,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        },
+        {
+          "fcp": 796,
+          "lcp": 796,
+          "cls": 0,
+          "inp": 56,
+          "shifts": []
+        },
+        {
+          "fcp": 760,
+          "lcp": 760,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 732,
+          "lcp": 732,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/sobre",
+      "runs": [
+        {
+          "fcp": 748,
+          "lcp": 748,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 736,
+          "lcp": 736,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 712,
+          "lcp": 712,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 724,
+          "lcp": 724,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 728,
+          "lcp": 728,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/projetos",
+      "runs": [
+        {
+          "fcp": 800,
+          "lcp": 800,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        },
+        {
+          "fcp": 800,
+          "lcp": 800,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 788,
+          "lcp": 788,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 800,
+          "lcp": 800,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 800,
+          "lcp": 800,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "runs": [
+        {
+          "fcp": 788,
+          "lcp": 788,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 744,
+          "lcp": 744,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 748,
+          "lcp": 748,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 748,
+          "lcp": 748,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        },
+        {
+          "fcp": 736,
+          "lcp": 736,
+          "cls": 0,
+          "inp": 56,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/experiencia",
+      "runs": [
+        {
+          "fcp": 740,
+          "lcp": 740,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 724,
+          "lcp": 724,
+          "cls": 0,
+          "inp": 64,
+          "shifts": []
+        },
+        {
+          "fcp": 744,
+          "lcp": 744,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 744,
+          "lcp": 744,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 720,
+          "lcp": 720,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/lab",
+      "runs": [
+        {
+          "fcp": 732,
+          "lcp": 732,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 736,
+          "lcp": 736,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 716,
+          "lcp": 716,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 740,
+          "lcp": 740,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 720,
+          "lcp": 720,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/contato",
+      "runs": [
+        {
+          "fcp": 712,
+          "lcp": 712,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        },
+        {
+          "fcp": 728,
+          "lcp": 728,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 728,
+          "lcp": 728,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 728,
+          "lcp": 728,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 720,
+          "lcp": 720,
+          "cls": 0,
+          "inp": 72,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/pt/nao-existe",
+      "runs": [
+        {
+          "fcp": 2088,
+          "lcp": 2088,
+          "cls": 0.001028000903059864,
+          "inp": 72,
+          "shifts": [
+            {
+              "startTime": 2663.8999999910593,
+              "value": 0.001028000903059864,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 2080,
+          "lcp": 2080,
+          "cls": 0.001028000903059864,
+          "inp": 80,
+          "shifts": [
+            {
+              "startTime": 2658.9000000059605,
+              "value": 0.001028000903059864,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 2080,
+          "lcp": 2080,
+          "cls": 0.001028000903059864,
+          "inp": 96,
+          "shifts": [
+            {
+              "startTime": 2665.4000000059605,
+              "value": 0.001028000903059864,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 2220,
+          "lcp": 2220,
+          "cls": 0.001028000903059864,
+          "inp": 240,
+          "shifts": [
+            {
+              "startTime": 2814,
+              "value": 0.001028000903059864,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 3076,
+          "lcp": 3076,
+          "cls": 0.001028000903059864,
+          "inp": 120,
+          "shifts": [
+            {
+              "startTime": 3680.2999999970198,
+              "value": 0.001028000903059864,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "page": "/en",
+      "runs": [
+        {
+          "fcp": 768,
+          "lcp": 768,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 756,
+          "lcp": 756,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 752,
+          "lcp": 752,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 748,
+          "lcp": 748,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 756,
+          "lcp": 756,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt",
+      "runs": [
+        {
+          "fcp": 272,
+          "lcp": 272,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 252,
+          "lcp": 252,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 256,
+          "lcp": 256,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 248,
+          "lcp": 248,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 252,
+          "lcp": 252,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/sobre",
+      "runs": [
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 240,
+          "lcp": 240,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/projetos",
+      "runs": [
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 232,
+          "lcp": 232,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 232,
+          "lcp": 232,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "runs": [
+        {
+          "fcp": 252,
+          "lcp": 252,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 240,
+          "lcp": 240,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 252,
+          "lcp": 252,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/experiencia",
+      "runs": [
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 224,
+          "lcp": 224,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 232,
+          "lcp": 232,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/lab",
+      "runs": [
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 236,
+          "lcp": 236,
+          "cls": 0,
+          "inp": 32,
+          "shifts": []
+        },
+        {
+          "fcp": 224,
+          "lcp": 224,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/contato",
+      "runs": [
+        {
+          "fcp": 224,
+          "lcp": 224,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 216,
+          "lcp": 216,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 228,
+          "lcp": 228,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        },
+        {
+          "fcp": 220,
+          "lcp": 220,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 224,
+          "lcp": 224,
+          "cls": 0,
+          "inp": 24,
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/pt/nao-existe",
+      "runs": [
+        {
+          "fcp": 452,
+          "lcp": 452,
+          "cls": 0.004007504304935353,
+          "inp": 32,
+          "shifts": [
+            {
+              "startTime": 555.5,
+              "value": 0.004007504304935353,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 436,
+          "lcp": 436,
+          "cls": 0.004007504304935353,
+          "inp": 32,
+          "shifts": [
+            {
+              "startTime": 537.8999999910593,
+              "value": 0.004007504304935353,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 452,
+          "lcp": 452,
+          "cls": 0.004007504304935353,
+          "inp": 24,
+          "shifts": [
+            {
+              "startTime": 547.8999999910593,
+              "value": 0.004007504304935353,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 460,
+          "lcp": 460,
+          "cls": 0.004007504304935353,
+          "inp": 24,
+          "shifts": [
+            {
+              "startTime": 567.3000000119209,
+              "value": 0.004007504304935353,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        },
+        {
+          "fcp": 452,
+          "lcp": 452,
+          "cls": 0.004007504304935353,
+          "inp": 32,
+          "shifts": [
+            {
+              "startTime": 553.2000000029802,
+              "value": 0.004007504304935353,
+              "hadRecentInput": false,
+              "nodes": ["p.notfound__numeral"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "page": "/en",
+      "runs": [
+        {
+          "fcp": 244,
+          "lcp": 244,
+          "cls": 0,
+          "inp": 56,
+          "shifts": []
+        },
+        {
+          "fcp": 276,
+          "lcp": 276,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        },
+        {
+          "fcp": 256,
+          "lcp": 256,
+          "cls": 0,
+          "inp": 48,
+          "shifts": []
+        },
+        {
+          "fcp": 252,
+          "lcp": 252,
+          "cls": 0,
+          "inp": 56,
+          "shifts": []
+        },
+        {
+          "fcp": 248,
+          "lcp": 248,
+          "cls": 0,
+          "inp": 40,
+          "shifts": []
+        }
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "page": "/pt",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 764,
+      "lcp": 764,
+      "cls": 0,
+      "inp": 72
+    },
+    {
+      "page": "/pt/sobre",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 728,
+      "lcp": 728,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt/projetos",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 800,
+      "lcp": 800,
+      "cls": 0,
+      "inp": 64
+    },
+    {
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 748,
+      "lcp": 748,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt/experiencia",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 740,
+      "lcp": 740,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt/lab",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 732,
+      "lcp": 732,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt/contato",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 728,
+      "lcp": 728,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt/nao-existe",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 2088,
+      "lcp": 2088,
+      "cls": 0.001028000903059864,
+      "inp": 96
+    },
+    {
+      "page": "/en",
+      "profile": "mobile",
+      "runs": 5,
+      "fcp": 756,
+      "lcp": 756,
+      "cls": 0,
+      "inp": 48
+    },
+    {
+      "page": "/pt",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 252,
+      "lcp": 252,
+      "cls": 0,
+      "inp": 40
+    },
+    {
+      "page": "/pt/sobre",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 236,
+      "lcp": 236,
+      "cls": 0,
+      "inp": 24
+    },
+    {
+      "page": "/pt/projetos",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 232,
+      "lcp": 232,
+      "cls": 0,
+      "inp": 24
+    },
+    {
+      "page": "/pt/projetos/plataforma-de-servicos",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 240,
+      "lcp": 240,
+      "cls": 0,
+      "inp": 24
+    },
+    {
+      "page": "/pt/experiencia",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 228,
+      "lcp": 228,
+      "cls": 0,
+      "inp": 24
+    },
+    {
+      "page": "/pt/lab",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 236,
+      "lcp": 236,
+      "cls": 0,
+      "inp": 32
+    },
+    {
+      "page": "/pt/contato",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 224,
+      "lcp": 224,
+      "cls": 0,
+      "inp": 24
+    },
+    {
+      "page": "/pt/nao-existe",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 452,
+      "lcp": 452,
+      "cls": 0.004007504304935353,
+      "inp": 32
+    },
+    {
+      "page": "/en",
+      "profile": "desktop",
+      "runs": 5,
+      "fcp": 252,
+      "lcp": 252,
+      "cls": 0,
+      "inp": 48
+    }
+  ]
+}

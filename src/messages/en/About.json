@@ -1,0 +1,90 @@
+{
+  "Eyebrow": "About ·",
+  "TitleA": "About",
+  "TitleB": "me",
+  "Lead": "Software engineer focused on backend, now leading a team technically.",
+  "LeadMore": "[Two sentences on where you come from and what you like to solve.]",
+  "Photo": {
+    "Alt": "Portrait of Paulo Campos",
+    "Placeholder": "your photo here"
+  },
+  "NavLabel": "On this page",
+  "Nav": {
+    "Areas": "What I do",
+    "Stack": "Stack",
+    "Philosophy": "Philosophy",
+    "Method": "How I think"
+  },
+  "Areas": {
+    "Title": "What I do",
+    "Items": [
+      {
+        "title": "Backend and APIs",
+        "text": "Services with clear contracts and well-modelled databases."
+      },
+      {
+        "title": "Distributed architecture",
+        "text": "Boundaries, events and contracts that can grow."
+      },
+      {
+        "title": "Cloud and infrastructure",
+        "text": "Infrastructure as code, pipelines and observability."
+      },
+      {
+        "title": "IoT and devices",
+        "text": "From firmware to backend: identity, sync and updates."
+      },
+      {
+        "title": "Technical leadership",
+        "text": "Review, planning and mentoring so the team delivers well."
+      }
+    ]
+  },
+  "Stack": {
+    "Title": "Stack",
+    "Categories": {
+      "languages": "Languages",
+      "data": "Data and messaging",
+      "cloud": "Cloud and infra",
+      "frameworks": "Frameworks and testing"
+    },
+    "LevelsLabel": "Levels",
+    "Levels": {
+      "daily": "Use every day",
+      "production": "Used in production",
+      "learning": "Learning"
+    },
+    "ItemTarget": "Projects with {name}",
+    "Usage": "Each item leads to the projects that use it →"
+  },
+  "Philosophy": {
+    "Title": "Engineering philosophy",
+    "Items": [
+      {
+        "title": "Simple first",
+        "text": "The most boring solution that works is usually the right one. Complexity comes in when the data asks for it."
+      },
+      {
+        "title": "Written decisions",
+        "text": "Every weighty choice is recorded with the reason and what was left out."
+      },
+      {
+        "title": "Failure is expected",
+        "text": "I design for what goes wrong: retry, degrade gracefully, tell whoever needs to know."
+      },
+      {
+        "title": "Team before tools",
+        "text": "Code the team does not understand is debt. Review and documentation are part of the delivery."
+      }
+    ]
+  },
+  "Method": {
+    "Title": "How I think and work",
+    "Items": ["Scope closed first", "Test before code", "Written decisions", "Outside review"]
+  },
+  "Cta": {
+    "Title": "See what I built",
+    "Projects": "Projects →",
+    "Contact": "Talk to me"
+  }
+}
