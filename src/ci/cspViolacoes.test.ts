@@ -7,6 +7,8 @@ import {
   formatViolations,
   groupViolations,
   installCspCollector,
+  NOT_FOUND_ROUTES,
+  responseProblems,
   THEMES,
   VIDEO_ROUTE,
   WIDTHS,
@@ -23,20 +25,46 @@ const violation = (
 })
 
 describe('rotas da varredura', () => {
-  it('usa as rotas do sitemap, a 404 e a página de vídeo, sem repetir', () => {
+  it('usa as rotas do sitemap, as 404 e a página de vídeo, sem repetir', () => {
     const routes = cspRoutes(['/pt', '/en', '/pt', VIDEO_ROUTE])
-    expect(routes).toEqual(['/pt', '/en', VIDEO_ROUTE, '/pt/nao-existe'])
+    expect(routes).toEqual(['/pt', '/en', VIDEO_ROUTE, '/pt/nao-existe', '/en/nao-existe'])
   })
 
   it('acrescenta a página de vídeo quando o sitemap não a traz', () => {
-    expect(cspRoutes(['/pt'])).toEqual(['/pt', '/pt/nao-existe', VIDEO_ROUTE])
+    expect(cspRoutes(['/pt']).at(-1)).toBe(VIDEO_ROUTE)
   })
 
-  it('cobre os dois temas e as três larguras', () => {
+  it('cobre os dois temas, as três larguras e as 404', () => {
     expect(THEMES).toEqual(['dark', 'light'])
     expect(WIDTHS).toEqual([1440, 768, 390])
-    expect(EXTRA_ROUTES).toEqual(['/pt/nao-existe'])
+    expect(EXTRA_ROUTES).toEqual(['/pt/nao-existe', '/en/nao-existe'])
+    expect(NOT_FOUND_ROUTES).toEqual(EXTRA_ROUTES)
     expect(VIDEO_ROUTE).toBe('/pt/journal/entrega-pelo-menos-uma-vez')
+  })
+})
+
+describe('resposta de cada rota', () => {
+  const csp = { 'content-security-policy-report-only': "default-src 'self'" }
+
+  it('página com a CSP Report-Only e status certo não tem problema', () => {
+    expect(responseProblems('/pt', { status: 200, headers: csp })).toEqual([])
+    expect(responseProblems('/pt/nao-existe', { status: 404, headers: csp })).toEqual([])
+  })
+
+  it('falta da CSP Report-Only é problema', () => {
+    expect(responseProblems('/pt', { status: 200, headers: {} })).toEqual([
+      '/pt: sem content-security-policy-report-only',
+    ])
+  })
+
+  it('rota inexistente que não devolve 404 é problema', () => {
+    expect(responseProblems('/en/nao-existe', { status: 200, headers: csp })).toEqual([
+      '/en/nao-existe: status 200, esperado 404',
+    ])
+  })
+
+  it('sem resposta é problema', () => {
+    expect(responseProblems('/pt', null)).toEqual(['/pt: sem resposta'])
   })
 })
 

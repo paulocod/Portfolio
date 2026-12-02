@@ -4,13 +4,28 @@ export const WIDTHS = [1440, 768, 390]
 
 export const MOBILE_WIDTH = 390
 
-export const EXTRA_ROUTES = ['/pt/nao-existe']
+export const EXTRA_ROUTES = ['/pt/nao-existe', '/en/nao-existe']
+
+export const NOT_FOUND_ROUTES = EXTRA_ROUTES
+
+const CSP_HEADER = 'content-security-policy-report-only'
 
 export const VIDEO_ROUTE = '/pt/journal/entrega-pelo-menos-uma-vez'
 
 export const cspRoutes = (sitemapPaths) => [
   ...new Set([...sitemapPaths, ...EXTRA_ROUTES, VIDEO_ROUTE]),
 ]
+
+export const responseProblems = (route, response) => {
+  if (!response) return [`${route}: sem resposta`]
+  const problems = []
+  if (!response.headers[CSP_HEADER]) problems.push(`${route}: sem ${CSP_HEADER}`)
+  const expected = NOT_FOUND_ROUTES.includes(route) ? 404 : null
+  if (expected !== null && response.status !== expected) {
+    problems.push(`${route}: status ${response.status}, esperado ${expected}`)
+  }
+  return problems
+}
 
 export const installCspCollector = (scope) => {
   const target = scope ?? window

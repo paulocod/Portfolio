@@ -6,6 +6,7 @@ import {
   groupViolations,
   installCspCollector,
   MOBILE_WIDTH,
+  responseProblems,
   THEMES,
   VIDEO_ROUTE,
   WIDTHS,
@@ -62,7 +63,16 @@ try {
       const page = await context.newPage()
       for (const route of routes) {
         try {
-          await page.goto(urlFor(route), { waitUntil: 'load', timeout: TIMEOUT_MS })
+          const response = await page.goto(urlFor(route), {
+            waitUntil: 'load',
+            timeout: TIMEOUT_MS,
+          })
+          for (const problem of responseProblems(
+            route,
+            response && { status: response.status(), headers: await response.allHeaders() },
+          )) {
+            failures.push(`${problem} (${theme}/${width})`)
+          }
           await page.waitForTimeout(SETTLE_MS)
           if (width === MOBILE_WIDTH) await toggleMenu(page)
           if (route === VIDEO_ROUTE) await playVideo(page)
@@ -83,7 +93,7 @@ const groups = groupViolations(records)
 process.stdout.write(formatViolations(groups))
 if (failures.length > 0) {
   process.stdout.write(
-    `\n${failures.length} páginas não puderam ser lidas\n\n${failures.join('\n')}\n`,
+    `\n${failures.length} problemas nas respostas ou na navegação\n\n${failures.join('\n')}\n`,
   )
 }
 process.exitCode = failures.length > 0 ? 1 : exitCodeFor(groups)
