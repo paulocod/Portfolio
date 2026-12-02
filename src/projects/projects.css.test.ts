@@ -151,9 +151,25 @@ describe('lista', () => {
     expect(row).toContain('min-height: 96px')
   })
 
-  it('o hover pinta a linha de laranja, como na lista da Home', () => {
-    expect(bodyOf('.project-row:hover', HOVER)).toContain('background: var(--accent)')
-    expect(bodyOf('.project-row:focus-visible')).toContain('background: var(--accent)')
+  it('no hover só o botão Ver fica laranja, como o cursor Ver do grid; a linha ganha só um fundo elevado', () => {
+    const row = bodyOf('.project-row:hover', HOVER)
+    expect(row).not.toContain('var(--accent)')
+    expect(row).not.toContain('var(--on-accent)')
+    expect(row).toContain('background: var(--elevated)')
+    const arrow = bodyOf('.project-row:hover .project-row__arrow', HOVER)
+    expect(arrow).toContain('background: var(--accent)')
+    expect(arrow).toContain('border-color: var(--accent)')
+    expect(arrow).toContain('color: var(--on-accent)')
+    expect(css).not.toMatch(/\.project-row:hover \.project-row__(meta|tags)/)
+  })
+
+  it('o foco por teclado repete o hover: anel de foco na linha e o botão Ver laranja', () => {
+    const focus = bodyOf('.project-row:focus-visible')
+    expect(focus).not.toContain('var(--accent)')
+    expect(focus).toMatch(/outline:\s*3px solid var\(--focus\)/)
+    const arrow = bodyOf('.project-row:focus-visible .project-row__arrow')
+    expect(arrow).toContain('background: var(--accent)')
+    expect(arrow).toContain('color: var(--on-accent)')
   })
 })
 
