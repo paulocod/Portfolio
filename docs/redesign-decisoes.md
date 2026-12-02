@@ -187,7 +187,7 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 **Home**
 
 - Sem scroll storytelling: o hero é estático como o `HomeFinal` e o item seguinte (a faixa de palavras) sobe para logo abaixo. Saíram `HeroStory`, `HeroScene`, `story.ts`, `hero-story.css`, a elevação da câmera pelo scroll (`withScroll`) e os testes deles.
-- Faixa de palavras: quatro conjuntos e deslocamento de exatamente um conjunto (`-25%`) por volta, sem vão em qualquer largura.
+- Faixa de palavras: cinco conjuntos e deslocamento de exatamente um conjunto (`-20%`) por volta de 40 s, sem vão em qualquer largura até 3840 px.
 - Etiquetas das seções sem número e todas com o japonês ao lado (Trajetória 経歴, Projetos 作品, Posts 記事, Contato 連絡, hero 表紙). O artboard mostra números e japonês só em Contato. Usa-se 記事, e não 記録, porque o caractere 録 não está no recorte da fonte (`src/fonts/noto-sans-jp.txt`). As etiquetas dos títulos das páginas (Sobre, Projetos, Experiência, Conteúdo, Contato) também perderam o "NN —".
 - Trajetória sem o "resultado em uma linha" (o campo `headline` segue em `src/content/roles.ts`, sem uso).
 - Projeto em destaque: no hover e no foco o wireframe e a borda ficam laranja e o quadrado sobe 2 px (só transform e cor, desligado em movimento reduzido).
