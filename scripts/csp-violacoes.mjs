@@ -7,6 +7,9 @@ import {
   installCspCollector,
   MOBILE_WIDTH,
   responseProblems,
+  SEARCH_ROUTE,
+  SEARCH_TERM,
+  THEME_ROUTE,
   THEMES,
   VIDEO_ROUTE,
   WIDTHS,
@@ -37,6 +40,54 @@ const playVideo = async (page) => {
   await page.waitForTimeout(SETTLE_MS * 2)
 }
 
+const switchThemeTwice = async (page) => {
+  const opener = page.locator('[aria-controls="menu-principal"]')
+  const openedMenu = (await page.locator('[data-toggle="theme"]:visible').count()) === 0
+  if (openedMenu) {
+    await opener.click()
+    await page.locator('#menu-principal').waitFor({ state: 'visible', timeout: TIMEOUT_MS })
+  }
+  const button = page.locator('[data-toggle="theme"]:visible').first()
+  for (const _round of [1, 2]) {
+    const before = await page.evaluate(() => document.documentElement.dataset.theme)
+    await button.click()
+    await page.waitForFunction(
+      (previous) => document.documentElement.dataset.theme !== previous,
+      before,
+      { timeout: TIMEOUT_MS },
+    )
+    await page.waitForTimeout(SETTLE_MS)
+  }
+  if (openedMenu) {
+    await page.locator('#menu-principal .mobile-menu__close').click()
+    await page.locator('#menu-principal').waitFor({ state: 'hidden', timeout: TIMEOUT_MS })
+  }
+}
+
+const submitSearch = async (page) => {
+  const input = page.locator('.journal__filters input[name="q"]').first()
+  await input.fill(SEARCH_TERM)
+  const [response] = await Promise.all([
+    page.waitForResponse(
+      (candidate) =>
+        candidate.request().isNavigationRequest() &&
+        candidate.request().frame() === page.mainFrame(),
+      { timeout: TIMEOUT_MS },
+    ),
+    input.press('Enter'),
+  ])
+  await page.waitForLoadState('load', { timeout: TIMEOUT_MS })
+  await page.waitForTimeout(SETTLE_MS)
+  return response
+}
+
+const checkResponse = async (failures, label, response, combo) => {
+  const reply = response && { status: response.status(), headers: await response.allHeaders() }
+  for (const problem of responseProblems(label, reply)) failures.push(`${problem} (${combo})`)
+}
+
+const readEvents = (page) => page.evaluate(() => window.__csp ?? [])
+
 const sitemap = await fetch(urlFor('/sitemap.xml'))
 if (!sitemap.ok) {
   process.stderr.write(`sitemap respondeu ${sitemap.status} em ${base}\n`)
@@ -61,23 +112,27 @@ try {
       })
       await context.addInitScript(installCspCollector)
       const page = await context.newPage()
+      const combo = `${theme}/${width}`
       for (const route of routes) {
         try {
           const response = await page.goto(urlFor(route), {
             waitUntil: 'load',
             timeout: TIMEOUT_MS,
           })
-          for (const problem of responseProblems(
-            route,
-            response && { status: response.status(), headers: await response.allHeaders() },
-          )) {
-            failures.push(`${problem} (${theme}/${width})`)
-          }
+          await checkResponse(failures, route, response, combo)
           await page.waitForTimeout(SETTLE_MS)
           if (width === MOBILE_WIDTH) await toggleMenu(page)
           if (route === VIDEO_ROUTE) await playVideo(page)
-          const events = await page.evaluate(() => window.__csp ?? [])
-          for (const event of events) records.push({ ...event, route, theme, width })
+          if (route === THEME_ROUTE) await switchThemeTwice(page)
+          for (const event of await readEvents(page))
+            records.push({ ...event, route, theme, width })
+          if (route === SEARCH_ROUTE) {
+            const label = `${SEARCH_ROUTE} (busca)`
+            await checkResponse(failures, label, await submitSearch(page), combo)
+            for (const event of await readEvents(page)) {
+              records.push({ ...event, route: label, theme, width })
+            }
+          }
         } catch (error) {
           failures.push(`${route} ${theme}/${width}: ${error.message.split('\n')[0]}`)
         }

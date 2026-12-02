@@ -8,12 +8,24 @@ export const EXTRA_ROUTES = ['/pt/nao-existe', '/en/nao-existe']
 
 export const NOT_FOUND_ROUTES = EXTRA_ROUTES
 
+export const QUERY_ROUTES = [
+  '/pt/journal?vista=lista',
+  '/pt/journal?q=idempotencia',
+  '/pt/projetos?vista=lista',
+]
+
+export const SEARCH_ROUTE = '/pt/journal'
+
+export const SEARCH_TERM = 'idempotencia'
+
+export const THEME_ROUTE = '/pt'
+
 const CSP_HEADER = 'content-security-policy-report-only'
 
 export const VIDEO_ROUTE = '/pt/journal/entrega-pelo-menos-uma-vez'
 
 export const cspRoutes = (sitemapPaths) => [
-  ...new Set([...sitemapPaths, ...EXTRA_ROUTES, VIDEO_ROUTE]),
+  ...new Set([...sitemapPaths, ...EXTRA_ROUTES, ...QUERY_ROUTES, VIDEO_ROUTE]),
 ]
 
 export const responseProblems = (route, response) => {

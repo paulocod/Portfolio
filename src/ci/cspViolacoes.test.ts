@@ -8,7 +8,11 @@ import {
   groupViolations,
   installCspCollector,
   NOT_FOUND_ROUTES,
+  QUERY_ROUTES,
   responseProblems,
+  SEARCH_ROUTE,
+  SEARCH_TERM,
+  THEME_ROUTE,
   THEMES,
   VIDEO_ROUTE,
   WIDTHS,
@@ -25,21 +29,41 @@ const violation = (
 })
 
 describe('rotas da varredura', () => {
-  it('usa as rotas do sitemap, as 404 e a página de vídeo, sem repetir', () => {
+  it('usa as rotas do sitemap, as 404, as URLs com query e a página de vídeo, sem repetir', () => {
     const routes = cspRoutes(['/pt', '/en', '/pt', VIDEO_ROUTE])
-    expect(routes).toEqual(['/pt', '/en', VIDEO_ROUTE, '/pt/nao-existe', '/en/nao-existe'])
+    expect(routes).toEqual([
+      '/pt',
+      '/en',
+      VIDEO_ROUTE,
+      '/pt/nao-existe',
+      '/en/nao-existe',
+      '/pt/journal?vista=lista',
+      '/pt/journal?q=idempotencia',
+      '/pt/projetos?vista=lista',
+    ])
   })
 
   it('acrescenta a página de vídeo quando o sitemap não a traz', () => {
     expect(cspRoutes(['/pt']).at(-1)).toBe(VIDEO_ROUTE)
   })
 
-  it('cobre os dois temas, as três larguras e as 404', () => {
+  it('cobre os dois temas, as três larguras, as 404 e as URLs com query', () => {
     expect(THEMES).toEqual(['dark', 'light'])
     expect(WIDTHS).toEqual([1440, 768, 390])
     expect(EXTRA_ROUTES).toEqual(['/pt/nao-existe', '/en/nao-existe'])
     expect(NOT_FOUND_ROUTES).toEqual(EXTRA_ROUTES)
+    expect(QUERY_ROUTES).toEqual([
+      '/pt/journal?vista=lista',
+      '/pt/journal?q=idempotencia',
+      '/pt/projetos?vista=lista',
+    ])
     expect(VIDEO_ROUTE).toBe('/pt/journal/entrega-pelo-menos-uma-vez')
+  })
+
+  it('busca no journal e troca o tema na home em português', () => {
+    expect(SEARCH_ROUTE).toBe('/pt/journal')
+    expect(SEARCH_TERM).toBe('idempotencia')
+    expect(THEME_ROUTE).toBe('/pt')
   })
 })
 
