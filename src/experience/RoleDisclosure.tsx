@@ -1,6 +1,7 @@
 'use client'
 
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { shouldCloseOnBodyClick } from './bodyClick'
 
 interface RoleDisclosureProps {
   id: string
@@ -103,6 +104,19 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
     if (!enhanced || !node) return
     if (expanded) node.removeAttribute('hidden')
     else node.setAttribute('hidden', 'onbeforematch' in node ? 'until-found' : '')
+  }, [enhanced, expanded])
+
+  useEffect(() => {
+    const node = body.current
+    if (!enhanced || !expanded || !node) return
+    const close = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null
+      if (!shouldCloseOnBodyClick(target, window.getSelection()?.toString() ?? '')) return
+      setExpanded(false)
+      setToggled(true)
+    }
+    node.addEventListener('click', close)
+    return () => node.removeEventListener('click', close)
   }, [enhanced, expanded])
 
   useEffect(() => {
