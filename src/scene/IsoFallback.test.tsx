@@ -3,7 +3,6 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import IsoFallback from './IsoFallback'
 import { BLOCKS, gridLines, SCREEN_LINES } from './isoGeometry'
-import { SUN_DROP } from './sun'
 import { SVG_HEIGHT, SVG_WIDTH } from './view'
 
 const LABEL = 'Cena isométrica: computador, torre e cassete sobre uma plataforma, com o sol atrás'
@@ -47,16 +46,6 @@ describe('SVG de fallback no servidor', () => {
 
   it('não tem texto nem script', () => {
     expect(html).not.toMatch(/<script|<text|<foreignObject/)
-  })
-})
-
-describe('sol posto', () => {
-  const cy = (markup: string) => Number(/<circle[^>]*cy="([\d.]+)"/.exec(markup)?.[1])
-
-  it('sem rise o sol fica no arco; com rise 0 desce a queda inteira do pôr do sol', () => {
-    const up = renderToString(<IsoFallback label={LABEL} />)
-    const down = renderToString(<IsoFallback label={LABEL} rise={0} />)
-    expect(cy(down) - cy(up)).toBeCloseTo(SUN_DROP)
   })
 })
 
