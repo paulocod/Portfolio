@@ -28,8 +28,8 @@ A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.mjs
 
 ```
 default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
-img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self';
-frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self';
+img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self';
+frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self';
 object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 ```
 
