@@ -48,7 +48,13 @@ const headerProblems = (response) => {
 
 const MISSING = ['/pt/nao-existe', '/manifest.json', '/icons/aws.svg']
 
-const NOT_FOUND_PAGES = LOCALES.map((locale) => ({ locale, path: `/${locale}/nao-existe` }))
+const NOT_FOUND_PAGES = [
+  { locale: 'en', path: '/nao-existe' },
+  { locale: 'en', path: '/en/nao-existe' },
+  { locale: 'pt', path: '/pt/nao-existe' },
+  { locale: 'pt', path: '/pt/projetos/nao-existe' },
+  { locale: 'pt', path: '/pt/journal/nao-existe' },
+]
 
 const isSiteNotFound = (html, locale) =>
   !html.includes('next-error-h1') &&
@@ -146,6 +152,7 @@ export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
     const name = `GET ${path} mostra a 404 do site em ${locale}`
     const { response, error } = await request(path)
     if (error) results.push(fail(name, error))
+    else if (response.status !== 404) results.push(fail(name, `recebeu ${response.status}`))
     else if (isSiteNotFound(await response.clone().text(), locale)) results.push(pass(name))
     else results.push(fail(name, 'a resposta não é a página 404 do site'))
   }

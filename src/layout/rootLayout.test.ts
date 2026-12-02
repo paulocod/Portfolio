@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
+const fonts = readFileSync('src/layout/fonts.ts', 'utf8')
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((entry) => {
@@ -50,6 +51,15 @@ describe('landmarks únicos', () => {
     ['footer', 1],
   ])('há exatamente um <%s> no código', (tag, expected) => {
     expect(count(tag)).toBe(expected)
+  })
+
+  it('o <main> fica só no layout e na 404 global, um em cada', () => {
+    const owners = ['src/app/[locale]/layout.tsx', 'src/app/global-not-found.tsx']
+    for (const path of owners) {
+      expect(readFileSync(path, 'utf8').match(/<main[\s>]/g)).toHaveLength(1)
+    }
+    const others = sources.filter((path) => !owners.includes(path))
+    for (const path of others) expect(readFileSync(path, 'utf8'), path).not.toMatch(/<main[\s>]/)
   })
 
   it('o único header de banner vem do layout', () => {
@@ -144,20 +154,24 @@ describe('componentes antigos substituídos', () => {
 
 describe('fontes do site', () => {
   const block = (name: string) =>
-    new RegExp(`const ${name} = \\w+\\(\\{([\\s\\S]*?)\\}\\)`).exec(layout)?.[1] ?? ''
+    new RegExp(`const ${name} = \\w+\\(\\{([\\s\\S]*?)\\}\\)`).exec(fonts)?.[1] ?? ''
 
   it('as três famílias do design pelo Google e a Noto Sans JP local, sem a JetBrains Mono do site antigo', () => {
-    expect(layout).toContain("import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'")
-    expect(layout).toContain("import localFont from 'next/font/local'")
-    expect(layout).not.toContain('JetBrains')
-    expect(layout).not.toContain('jetBrains')
+    expect(fonts).toContain("import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'")
+    expect(fonts).toContain("import localFont from 'next/font/local'")
+    expect(fonts).not.toContain('JetBrains')
+    expect(fonts).not.toContain('jetBrains')
   })
 
   it('o html leva só as variáveis das fontes, sem classe de fonte que carregue outra por padrão', () => {
-    expect(layout).toMatch(
-      /className=\{`\$\{spaceGrotesk\.variable\} \$\{spaceMono\.variable\} \$\{inter\.variable\} \$\{notoSansJp\.variable\}`\}/,
-    )
-    expect(layout).not.toContain('.className')
+    expect(fonts).toContain('.map((font) => font.variable)')
+    for (const name of ['spaceGrotesk', 'spaceMono', 'inter', 'notoSansJp']) {
+      expect(fonts).toMatch(new RegExp(`fontVariableClasses = \\[[^\\]]*\\b${name}\\b`))
+    }
+    expect(fonts).not.toContain('.className')
+    for (const path of ['src/app/[locale]/layout.tsx', 'src/app/global-not-found.tsx']) {
+      expect(readFileSync(path, 'utf8')).toContain('className={fontVariableClasses}')
+    }
   })
 
   it.each([

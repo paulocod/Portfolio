@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { SUBSET_FONT } from '../fonts/notoSansJp'
 import { readTokens } from './parseTokens'
 
 const LAYOUT = 'src/app/[locale]/layout.tsx'
 const layout = readFileSync(LAYOUT, 'utf8')
+const fonts = readFileSync('src/layout/fonts.ts', 'utf8')
 const glitch = readFileSync('src/notfound/rubik.ts', 'utf8')
 const notfoundCss = readFileSync('src/notfound/notfound.css', 'utf8')
 const layoutCss = readFileSync('src/layout/layout.css', 'utf8')
@@ -19,7 +20,7 @@ const files = (dir: string): string[] =>
 
 const cssFiles = files('src').filter((path) => path.endsWith('.css'))
 
-const notoBlock = () => /const notoSansJp = localFont\(\{([\s\S]*?)\n\}\)/.exec(layout)?.[1] ?? ''
+const notoBlock = () => /const notoSansJp = localFont\(\{([\s\S]*?)\n\}\)/.exec(fonts)?.[1] ?? ''
 
 const fontVariables = Object.entries(base)
   .filter(([name]) => name.startsWith('font-') && name !== 'font-glitch')
@@ -36,24 +37,26 @@ describe('layout carrega os tokens', () => {
   })
 
   it.each(fontVariables)('declara %s por next/font', (variable) => {
-    expect(layout).toContain(`variable: '${variable}'`)
+    expect(fonts).toContain(`variable: '${variable}'`)
   })
 
   it('aplica as variáveis de fonte no elemento html', () => {
     const opening = layout.slice(layout.indexOf('<html'), layout.indexOf('<body'))
-    expect(opening.match(/\.variable/g)).toHaveLength(fontVariables.length)
+    expect(opening).toContain('className={fontVariableClasses}')
+    expect(fonts.match(/\.variable/g)).toHaveLength(1)
+    expect(fonts.match(/variable: '--font-/g)).toHaveLength(fontVariables.length)
   })
 
   it('as três fontes do design são declaradas com a variável de cada uma', () => {
-    const declared = layout.match(/variable: '--font-(?:space-grotesk|space-mono|inter)'/g) ?? []
+    const declared = fonts.match(/variable: '--font-(?:space-grotesk|space-mono|inter)'/g) ?? []
     expect(declared).toHaveLength(3)
   })
 
   it('a Noto Sans JP vem do subset local, sem next/font/google', () => {
-    expect(layout).toContain("import localFont from 'next/font/local'")
-    expect(layout).not.toContain('Noto_Sans_JP')
+    expect(fonts).toContain("import localFont from 'next/font/local'")
+    expect(fonts).not.toContain('Noto_Sans_JP')
     const src = /src: '([^']+)'/.exec(notoBlock())?.[1] ?? ''
-    expect(join(dirname(LAYOUT), src)).toBe(SUBSET_FONT)
+    expect(join('src/layout', src)).toBe(SUBSET_FONT)
     expect(existsSync(SUBSET_FONT)).toBe(true)
   })
 

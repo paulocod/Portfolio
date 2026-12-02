@@ -10,8 +10,10 @@ import { headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { isLocale, routing } from '@/i18n/routing'
+import { fontVariableClasses } from '@/layout/fonts'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
+import { motionBootScript } from '@/motion/motion'
 import NotFoundPage from '@/notfound/NotFoundPage'
 import { rubikGlitch } from '@/notfound/rubik'
 import { themeBootScript } from '@/theme/theme'
@@ -23,11 +25,17 @@ export default async function GlobalNotFound() {
   const t = await getTranslations({ locale, namespace: 'Layout' })
 
   return (
-    <html lang={locale} dir="ltr" data-theme="dark" suppressHydrationWarning>
+    <html
+      className={fontVariableClasses}
+      lang={locale}
+      dir="ltr"
+      data-theme="dark"
+      suppressHydrationWarning
+    >
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema
-          dangerouslySetInnerHTML={{ __html: themeBootScript }}
+          dangerouslySetInnerHTML={{ __html: `${themeBootScript};${motionBootScript}` }}
         />
       </head>
       <body>
