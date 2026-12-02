@@ -78,6 +78,10 @@
   -webkit-text-stroke: var(--bw) var(--text);
 }
 
+:root[data-theme="light"] .hero__title-outline {
+  color: var(--bg);
+}
+
 .hero__scene {
   margin-block: var(--space-1);
 }

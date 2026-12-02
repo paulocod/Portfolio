@@ -166,3 +166,23 @@ describe('só tokens', () => {
     for (const value of spacing) expect(value).not.toMatch(/\d+(px|rem)/)
   })
 })
+
+describe('nome e cena no tema claro', () => {
+  const LIGHT = ':root[data-theme="light"] .hero__title-outline'
+
+  it('o nome fica numa camada acima da cena, nos dois temas', () => {
+    expect(body('.hero__inner > :not(.hero__scene)')).toContain('position: relative')
+    expect(body('.hero__inner > :not(.hero__scene)')).toMatch(/z-index:\s*1\b/)
+    expect(body('.hero__scene', DESKTOP)).toMatch(/z-index:\s*0\b/)
+  })
+
+  it('no tema claro o contorno de "Campos" é preenchido com o fundo, e a cena escura não aparece através das letras', () => {
+    expect(body(LIGHT)).toContain('color: var(--bg)')
+    expect(body(LIGHT)).not.toMatch(/z-index|position/)
+  })
+
+  it('no tema escuro o contorno segue vazado, como no HomeFinal', () => {
+    expect(body('.hero__title-outline')).toContain('color: transparent')
+    expect(css).not.toMatch(/data-theme="dark"/)
+  })
+})
