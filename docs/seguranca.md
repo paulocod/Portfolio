@@ -7,7 +7,7 @@ Resultado da auditoria da #188, feita em 2026-12-02 no commit `ed8aa9c` da `dev`
 | Item                          | Resultado                                                                                                                                                                                                                                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm audit --omit=dev`        | 0 vulnerabilidades.                                                                                                                                                                                                                                                 |
-| Dependabot                    | 1 alerta aberto, o #35 (`swiper`, crítico). O `swiper` não está mais no `package.json` nem no lockfile da `main`; o alerta fecha quando o GitHub reprocessar, ou se dispensa à mão por "dependência removida". Os demais estão `fixed`.                             |
+| Dependabot                    | Nenhum alerta aberto. O #35 (`swiper`, crítico) fechou sozinho (`fixed`, 2026-12-02 19:15 UTC) depois que o GitHub reprocessou o grafo, porque o `swiper` saiu do `package.json` e do lockfile. Os demais estão `fixed`.                                            |
 | `.github/dependabot.yml`      | npm semanal (menores e patch agrupados, `three` e `@react-three` fora do grupo, major de Next e React ignorado) e Actions mensal, todos contra a `dev`.                                                                                                             |
 | Segredos                      | `gitleaks git`: 186 commits, nenhum vazamento. `gitleaks dir`: 16 achados, todos em `.next/` (artefato de build fora do git, chaves de preview do Next). Na Vercel só existem `NODE_ENV` e `NEXT_PUBLIC_SITE_URL` (o domínio).                                      |
 | Cabeçalhos no ar              | CSP em Report-Only, COOP, HSTS, `nosniff`, Referrer-Policy e Permissions-Policy em 11 rotas, incluindo a 404, o feed e a imagem de compartilhamento.                                                                                                                |
@@ -23,8 +23,7 @@ Resultado da auditoria da #188, feita em 2026-12-02 no commit `ed8aa9c` da `dev`
 - **Informativo, HSTS:** `includeSubDomains` obriga HTTPS em todo subdomínio por um ano. Decisão do Paulo.
 - **Informativo, `release.yml`:** `contents: write` no nível do workflow; pode descer para o job. Opcional.
 
-## Pendente
+## Depois da auditoria
 
-- Ligar a proteção de segredos no push (`secret_scanning_push_protection` está `disabled`), com o ok do Paulo.
-- Fechar ou dispensar o alerta #35.
-- Plano, Spend Management, Firewall e Deployment Protection da Vercel não foram lidos.
+- Feito: proteção de segredos no push ligada em 2026-12-02 (`secret_scanning_push_protection: enabled`).
+- Pendente: plano, Spend Management, Firewall e Deployment Protection da Vercel não foram lidos; o rate limit recomendado até a #135 depende disso.
