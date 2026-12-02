@@ -70,14 +70,14 @@ A saída lista cada checagem com `ok` ou `FALHA` e o motivo, e o código de saí
 | `VERCEL_ENV`                    | Vercel (variável do sistema) | `production`, `preview` ou `development`. Escolhe a URL do site e liga o aviso de conteúdo de exemplo no build de produção.                                           |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Vercel (variável do sistema) | Domínio de produção do projeto. Em produção a URL vira `https://<valor>`; sem ela, cai em `PRODUCTION_URL` (`https://paulocampos.dev.br`, em `src/utils/siteUrl.ts`). |
 | `VERCEL_URL`                    | Vercel (variável do sistema) | Host do deploy. Em preview e development a URL vira `https://<valor>`.                                                                                                |
-| `CONTENT_FINAL`                 | opcional, projeto ou máquina | Com `1` ou `true`, o build para se houver conteúdo de exemplo (`[AAAA]`, `[MÉTRICA]`, `[METRIC]`, `[PLACEHOLDER]` e rótulos em maiúsculas entre colchetes).           |
+| `CONTENT_FINAL`                 | opcional, projeto ou máquina | Com `1` ou `true`, o build para se houver conteúdo de exemplo (ver "Trava de conteúdo de exemplo").                                                                   |
 | `SMOKE_BASE`                    | quem roda o smoke            | Base do `npm run smoke`. Padrão `http://localhost:3000`.                                                                                                              |
 
 Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`.
 
 ### Trava de conteúdo de exemplo
 
-O `prebuild` roda `scripts/verificar-conteudo.mjs`, que varre `src/content`, `content` e `src/messages` (sem testes nem fixtures). Ele só roda no build de produção da Vercel (`VERCEL_ENV=production`) ou quando `CONTENT_FINAL` está ligado; fora disso não imprime nada. Sem `CONTENT_FINAL`, lista os marcadores por arquivo e o build segue; com `CONTENT_FINAL=1`, termina com código 1 e o build para. Para conferir na máquina: `CONTENT_FINAL=1 npm run prebuild`.
+O `prebuild` roda `scripts/verificar-conteudo.mjs`, que varre `src/content`, `content` e `src/messages` (sem testes nem fixtures) em dois níveis. Em todo arquivo contam os marcadores conhecidos (`[N]`, `[TODO]`, `[AAAA]`, `[MÉTRICA]`, `[METRIC]`, `[PLACEHOLDER]`, `[Current company]`, `[Empresa…]`, `[Company…]`) e qualquer rótulo em maiúsculas entre colchetes (3 a 20 letras). Nos arquivos de dados (`src/content/data/**` e os JSON de `src/messages/**`), conta também qualquer trecho entre colchetes de 1 a 30 caracteres dentro de uma string, menos link markdown (`[texto](url)`) e nota numérica (`[1]`). Nos MDX de `content/**` só vale o primeiro nível, porque colchetes livres são comuns em texto. Ele só roda no build de produção da Vercel (`VERCEL_ENV=production`) ou quando `CONTENT_FINAL` está ligado; fora disso não imprime nada. Sem `CONTENT_FINAL`, lista os marcadores por arquivo e o build segue; com `CONTENT_FINAL=1`, termina com código 1 e o build para. Para conferir na máquina: `CONTENT_FINAL=1 npm run prebuild`.
 
 ## Checklist da virada
 

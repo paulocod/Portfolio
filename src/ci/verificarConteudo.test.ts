@@ -25,16 +25,65 @@ beforeEach(() => {
 describe('findMarkers', () => {
   it('acha os marcadores conhecidos e qualquer rótulo em maiúsculas entre colchetes', () => {
     expect(
-      findMarkers('de [AAAA] a [AAAA], [MÉTRICA] e [METRIC], [PLACEHOLDER], [NOME DA EMPRESA]'),
-    ).toEqual(['[AAAA]', '[AAAA]', '[MÉTRICA]', '[METRIC]', '[PLACEHOLDER]', '[NOME DA EMPRESA]'])
+      findMarkers(
+        'de [AAAA] a [AAAA], [MÉTRICA] e [METRIC], [PLACEHOLDER], [NOME DA EMPRESA], [TODO], [N]%',
+      ),
+    ).toEqual([
+      '[AAAA]',
+      '[AAAA]',
+      '[MÉTRICA]',
+      '[METRIC]',
+      '[PLACEHOLDER]',
+      '[NOME DA EMPRESA]',
+      '[TODO]',
+      '[N]',
+    ])
   })
 
-  it('não confunde texto comum com marcador', () => {
+  it('acha os rótulos de empresa de exemplo em qualquer arquivo', () => {
+    expect(
+      findMarkers('[Empresa atual] [Current company] [Empresa] [Company] [Empresa anterior]'),
+    ).toEqual([
+      '[Empresa atual]',
+      '[Current company]',
+      '[Empresa]',
+      '[Company]',
+      '[Empresa anterior]',
+    ])
+  })
+
+  it('fora dos dados não confunde texto comum com marcador', () => {
     expect(
       findMarkers(
         '[link](https://x.dev) [x] [AB] items[0] [Aws] ["a"] [1, 2] [UM RÓTULO LONGO DEMAIS]',
       ),
     ).toEqual([])
+  })
+
+  it('nos dados, qualquer colchete curto dentro de string conta, menos link e nota numérica', () => {
+    const source = [
+      "const a = ['react', 'bash']",
+      'const b = items[0]',
+      "const c = '[Resultado em uma linha.] e [x]'",
+      'const d = "ver [o guia](https://x.dev) e a nota [1]"',
+      'const e = `[Ano]`',
+      "const f = '[Responsabilidade de exemplo, em uma linha só.]'",
+    ].join('\n')
+    expect(findMarkers(source, { data: true })).toEqual([
+      '[Resultado em uma linha.]',
+      '[x]',
+      '[Ano]',
+    ])
+  })
+
+  it('em JSON de mensagens, idem', () => {
+    expect(
+      findMarkers('{"a": "[Nome]", "b": "[guia](https://x.dev)", "c": "nota [2]"}', { data: true }),
+    ).toEqual(['[Nome]'])
+  })
+
+  it('não conta duas vezes o marcador que casa em mais de uma regra', () => {
+    expect(findMarkers("'[AAAA] [Empresa]'", { data: true })).toEqual(['[AAAA]', '[Empresa]'])
   })
 })
 
@@ -52,6 +101,18 @@ describe('scanContent', () => {
     ])
   })
 
+  it('no MDX só contam a lista conhecida e os rótulos em maiúsculas', () => {
+    write(
+      'content/journal/post.pt.mdx',
+      'Veja [o guia](https://x.dev), a lista [x] feita e [Aws], com ganho de [MÉTRICA].',
+    )
+    write('src/content/data/roles.ts', "headline: '[o guia](https://x.dev) [x] [Empresa]'")
+    expect(scanContent(root)).toEqual([
+      { file: 'content/journal/post.pt.mdx', counts: { '[MÉTRICA]': 1 }, total: 1 },
+      { file: 'src/content/data/roles.ts', counts: { '[x]': 1, '[Empresa]': 1 }, total: 2 },
+    ])
+  })
+
   it('ignora testes e fixtures de teste', () => {
     write('src/content/roles.test.ts', "'[AAAA]'")
     write('src/content/roles.spec.ts', "'[AAAA]'")
@@ -64,6 +125,29 @@ describe('scanContent', () => {
   it('funciona quando um dos diretórios não existe', () => {
     write('src/messages/pt/Home.json', '{"a": "[METRIC]"}')
     expect(scanContent(root)).toHaveLength(1)
+  })
+})
+
+describe('conteúdo real do repositório', () => {
+  const real = scanContent(process.cwd())
+  const count = (marker: string) =>
+    real.reduce(
+      (sum, finding) => sum + ((finding.counts as Record<string, number>)[marker] ?? 0),
+      0,
+    )
+
+  it('acha os marcadores de exemplo que estão nos dados hoje', () => {
+    expect(count('[AAAA]')).toBeGreaterThanOrEqual(17)
+    expect(count('[N]')).toBeGreaterThanOrEqual(2)
+    expect(count('[MÉTRICA]')).toBeGreaterThanOrEqual(2)
+    expect(count('[METRIC]')).toBeGreaterThanOrEqual(2)
+    expect(count('[Empresa atual]')).toBeGreaterThanOrEqual(1)
+    expect(count('[Current company]')).toBeGreaterThanOrEqual(1)
+    expect(count('[Empresa]')).toBeGreaterThanOrEqual(3)
+    expect(count('[Company]')).toBeGreaterThanOrEqual(3)
+    expect(real.map((finding) => finding.file)).toEqual(
+      expect.arrayContaining(['src/content/data/projects.ts', 'src/content/data/roles.ts']),
+    )
   })
 })
 
