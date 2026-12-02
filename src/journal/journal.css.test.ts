@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { cssBody } from '../ui/cssRules'
 
@@ -20,6 +21,18 @@ describe('estilo do Journal', () => {
   it('no celular, RSS e chips têm alvo de toque de 44 px', () => {
     expect(body('.journal-hero__channel')).toContain('min-height: 44px')
     expect(chip('.ui-chip', '@media (pointer: coarse)')).toContain('min-height: 44px')
+  })
+
+  it('o RSS fica laranja com texto on-accent no hover e no foco por teclado; a newsletter em breve não muda', () => {
+    const hover = body('a.journal-hero__channel:hover', HOVER)
+    expect(hover).toContain('border-color: var(--accent)')
+    expect(hover).toContain('background: var(--accent)')
+    expect(hover).toContain('color: var(--on-accent)')
+    const focus = body('a.journal-hero__channel:focus-visible')
+    expect(focus).toContain('background: var(--accent)')
+    expect(focus).toContain('color: var(--on-accent)')
+    expect(focus).toContain('outline: 3px solid var(--focus)')
+    expect(readFileSync('src/journal/journal.css', 'utf8')).not.toMatch(/--soon[^{]*:(hover|focus)/)
   })
 
   it('abaixo de 768 px só a lista: sem seletor de vista e sem grade', () => {
