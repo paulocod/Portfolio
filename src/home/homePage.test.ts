@@ -26,6 +26,23 @@ describe('página inicial', () => {
     expect(literals).not.toContain('HomeSection')
   })
 
+  it('as seções antigas de Sobre, Habilidades e Contato saíram do repositório e da lista de legado', () => {
+    for (const name of ['AboutSection', 'SkillsSection', 'ContactSection']) {
+      expect(existsSync(`src/components/sections/${name}.tsx`)).toBe(false)
+      expect(literals).not.toContain(name)
+    }
+    expect(existsSync('src/data/contactButtons.ts')).toBe(false)
+  })
+
+  it('as mensagens das seções antigas foram removidas dos dois idiomas', () => {
+    for (const messages of [pt, en]) {
+      const keys = Object.keys(messages.InfoText).filter((key) =>
+        /^(?:AboutSection|SkillsSection|FooterSection)/.test(key),
+      )
+      expect(keys).toEqual([])
+    }
+  })
+
   it('as mensagens do hero antigo foram removidas dos dois idiomas', () => {
     for (const messages of [pt, en]) {
       const keys = Object.keys(messages.InfoText).filter((key) => key.startsWith('HomeSectionText'))

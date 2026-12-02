@@ -1,14 +1,9 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
-const LEGACY = [
-  'src/components/sections/AboutSection.tsx',
-  'src/components/sections/ContactSection.tsx',
-  'src/components/sections/SkillsSection.tsx',
-]
 
 const SATORI_FONT_FAMILY = ['src/seo/ogImage.tsx']
 
@@ -61,9 +56,8 @@ const matches = (path: string): string[] => {
 }
 
 describe('cor e fonte vêm só dos tokens', () => {
-  it.each(LITERALS)('nenhum arquivo fora da lista de legados usa %s', (_label, pattern) => {
+  it.each(LITERALS)('nenhum arquivo usa %s', (_label, pattern) => {
     const offenders = sources
-      .filter((path) => !LEGACY.includes(path))
       .filter((path) => _label !== 'família de fonte' || !SATORI_FONT_FAMILY.includes(path))
       .filter((path) => pattern.test(readFileSync(path, 'utf8')))
     expect(offenders).toEqual([])
@@ -72,15 +66,6 @@ describe('cor e fonte vêm só dos tokens', () => {
   it('a imagem de compartilhamento só dispensa a família de fonte, que o next/og exige por nome', () => {
     for (const path of SATORI_FONT_FAMILY)
       expect(matches(path).filter((label) => label !== 'família de fonte')).toEqual([])
-  })
-
-  it('todo legado listado ainda existe', () => {
-    for (const path of LEGACY) expect(existsSync(path), path).toBe(true)
-  })
-
-  it('todo legado listado ainda tem literal, senão sai da lista', () => {
-    for (const path of LEGACY)
-      expect(matches(path), `${path} está limpo; remova da lista`).not.toEqual([])
   })
 })
 

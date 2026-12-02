@@ -17,12 +17,6 @@ describe('contactLinks', () => {
 })
 
 describe('quem usa os endereços', () => {
-  it('os botões de contato leem os endereços do módulo, sem repeti-los', () => {
-    const buttons = readFileSync('src/data/contactButtons.ts', 'utf8')
-    expect(buttons).toContain("from './contactLinks'")
-    expect(buttons).not.toMatch(/https?:\/\/|mailto:/)
-  })
-
   it('o componente do rodapé não importa os botões nem a biblioteca de ícones', () => {
     const footer = readFileSync('src/layout/SiteFooter.tsx', 'utf8')
     expect(footer).not.toContain('contactButtons')
