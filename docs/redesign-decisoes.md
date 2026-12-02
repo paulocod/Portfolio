@@ -185,6 +185,7 @@ Decisões do Paulo sobre as pendências de design e acessibilidade registradas n
 O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do artboard, o pedido manda.
 
 **Home**
+
 - Sem scroll storytelling: o hero é estático como o `HomeFinal` e o item seguinte (a faixa de palavras) sobe para logo abaixo. Saíram `HeroStory`, `HeroScene`, `story.ts`, `hero-story.css`, a elevação da câmera pelo scroll (`withScroll`) e os testes deles.
 - Faixa de palavras: quatro conjuntos e deslocamento de exatamente um conjunto (`-25%`) por volta, sem vão em qualquer largura.
 - Etiquetas das seções sem número e todas com o japonês ao lado (Trajetória 経歴, Projetos 作品, Posts 記事, Contato 連絡, hero 表紙). O artboard mostra números e japonês só em Contato. Usa-se 記事, e não 記録, porque o caractere 録 não está no recorte da fonte (`src/fonts/noto-sans-jp.txt`). As etiquetas dos títulos das páginas (Sobre, Projetos, Experiência, Conteúdo, Contato) também perderam o "NN —".
@@ -193,6 +194,7 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Tema claro: "Campos" (a palavra vazada) passa a ser preenchida com `--bg` para cobrir a cena, que é escura nos dois temas. No escuro continua vazada como no artboard.
 
 **Navegação e rodapé**
+
 - Rodapé sem "Bilíngue · PT / EN", sem "Tema escuro · claro" e sem numeração em "Navegar". O artboard tinha os dois rótulos.
 - Navbar: o item da página atual ganha uma linha laranja (`--bw`, `--accent`) colada embaixo, além da cor e do negrito. O artboard marca só com a cor. Contraste da barra de pelo menos 3:1 contra `--bg` nos dois temas.
 - "Journal" em português vira "Conteúdo" em todo texto visível (menu, rodapé, título, metadados, feed, Home); a rota `/journal`, as chaves e o inglês ("Journal") não mudam.
@@ -200,6 +202,7 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - O menu mobile mantém os números 01 a 06 (não estava no pedido).
 
 **Projetos, caso, Experiência e Conteúdo**
+
 - Lista de Projetos: o hover não pinta mais a linha de laranja; a seta redonda "Ver" fica laranja (como o cursor "Ver" do grid) e a linha ganha fundo `--elevated`. No foco por teclado a seta também fica laranja.
 - Caso: índice lateral sem números (os números dos títulos das seções ficam). "Anterior" e "Próximo" são botões de contorno quadrado no desktop.
 - Grade de Projetos: o destaque usa duas colunas iguais com o mesmo gap da grade, e o texto começa na mesma distância do texto dos cartões de baixo. Saiu o 1,2fr/1fr do artboard.
@@ -207,4 +210,3 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Botão do currículo (Experiência) e "Escrever" do fim de Projetos usam o `MagneticButton` da Home (o efeito de atração). O caso não tem botão "escrever".
 - Conteúdo em grade: os cartões com capa ganham o quadrado de 44 px com o wireframe no canto da imagem, como os de Projetos.
 - Artigo e vídeo: assunto e data, depois autor e depois o tempo, empilhados à esquerda. O vídeo mostra os minutos de leitura, não a duração real (não há campo de duração).
-
