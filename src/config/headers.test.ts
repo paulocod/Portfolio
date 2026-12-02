@@ -32,7 +32,7 @@ describe('regras de cabeçalho', () => {
 
   it('só arquivos estáticos sem hash no nome recebem Cache-Control', () => {
     expect(cacheRules.map((rule) => rule.source)).toEqual(staticAssetPaths)
-    expect([...staticAssetPaths].sort()).toEqual(['/icons/:path*', '/imgs/:path*'])
+    expect([...staticAssetPaths].sort()).toEqual(['/imgs/:path*'])
   })
 
   it('cada caminho com cache é uma pasta que existe em public/', () => {

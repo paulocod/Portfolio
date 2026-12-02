@@ -1,16 +1,25 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
-const LEGACY = [
-  'src/components/sections/AboutSection.tsx',
-  'src/components/sections/ContactSection.tsx',
-  'src/components/sections/SkillsSection.tsx',
-]
 
 const SATORI_FONT_FAMILY = ['src/seo/ogImage.tsx']
+const RESET = 'src/styles/reset.css'
+const RESET_ALLOWED = [
+  'border-color: #e5e7eb;',
+  'color: #9ca3af;',
+  'font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";',
+  'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;',
+  'font-family: inherit;',
+]
+
+const withoutResetAllowed = (content: string): string =>
+  RESET_ALLOWED.reduce(
+    (text, declaration) => text.split(declaration).join(''),
+    content.replace(/\s+/g, ' '),
+  )
 
 const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/
@@ -55,17 +64,21 @@ const LITERALS: [string, RegExp][] = [
   ['fonte do Tailwind', /(?<![-\w])font-(?:sans|serif|mono)\b/],
 ]
 
-const matches = (path: string): string[] => {
+const contentOf = (path: string): string => {
   const content = readFileSync(path, 'utf8')
+  return path === RESET ? withoutResetAllowed(content) : content
+}
+
+const matches = (path: string): string[] => {
+  const content = contentOf(path)
   return LITERALS.filter(([, pattern]) => pattern.test(content)).map(([label]) => label)
 }
 
 describe('cor e fonte vêm só dos tokens', () => {
-  it.each(LITERALS)('nenhum arquivo fora da lista de legados usa %s', (_label, pattern) => {
+  it.each(LITERALS)('nenhum arquivo usa %s', (_label, pattern) => {
     const offenders = sources
-      .filter((path) => !LEGACY.includes(path))
       .filter((path) => _label !== 'família de fonte' || !SATORI_FONT_FAMILY.includes(path))
-      .filter((path) => pattern.test(readFileSync(path, 'utf8')))
+      .filter((path) => pattern.test(contentOf(path)))
     expect(offenders).toEqual([])
   })
 
@@ -74,13 +87,16 @@ describe('cor e fonte vêm só dos tokens', () => {
       expect(matches(path).filter((label) => label !== 'família de fonte')).toEqual([])
   })
 
-  it('todo legado listado ainda existe', () => {
-    for (const path of LEGACY) expect(existsSync(path), path).toBe(true)
+  it('o reset copiado do preflight só dispensa as duas cores e as duas pilhas de fonte padrão dele', () => {
+    const content = readFileSync(RESET, 'utf8').replace(/\s+/g, ' ')
+    for (const declaration of RESET_ALLOWED) expect(content).toContain(declaration)
+    expect(matches(RESET)).toEqual([])
   })
 
-  it('todo legado listado ainda tem literal, senão sai da lista', () => {
-    for (const path of LEGACY)
-      expect(matches(path), `${path} está limpo; remova da lista`).not.toEqual([])
+  it('um literal novo no reset não passa pela dispensa', () => {
+    expect(withoutResetAllowed('q { color: #123456; font-family: Arial; }')).toMatch(
+      /#123456.*font-family: Arial/,
+    )
   })
 })
 

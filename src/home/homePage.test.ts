@@ -26,11 +26,24 @@ describe('página inicial', () => {
     expect(literals).not.toContain('HomeSection')
   })
 
-  it('as mensagens do hero antigo foram removidas dos dois idiomas', () => {
-    for (const messages of [pt, en]) {
-      const keys = Object.keys(messages.InfoText).filter((key) => key.startsWith('HomeSectionText'))
-      expect(keys).toEqual([])
+  it('as seções antigas de Sobre, Habilidades e Contato saíram do repositório e da lista de legado', () => {
+    for (const name of ['AboutSection', 'SkillsSection', 'ContactSection']) {
+      expect(existsSync(`src/components/sections/${name}.tsx`)).toBe(false)
+      expect(literals).not.toContain(name)
     }
+    expect(existsSync('src/data/contactButtons.ts')).toBe(false)
+  })
+
+  it('a lista de habilidades antiga e os ícones dela saíram do repositório', () => {
+    expect(existsSync('src/data/skills.ts')).toBe(false)
+    expect(existsSync('public/icons')).toBe(false)
+  })
+
+  it('o namespace InfoText do site antigo saiu: sem arquivo, sem export e sem uso', () => {
+    for (const locale of ['pt', 'en'])
+      expect(existsSync(`src/messages/${locale}/InfoText.json`)).toBe(false)
+    for (const messages of [pt, en]) expect(Object.keys(messages)).not.toContain('InfoText')
+    expect(readFileSync('src/messages/index.ts', 'utf8')).not.toContain('InfoText')
   })
 
   it('as seções novas vêm depois do hero, no servidor', () => {

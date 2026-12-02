@@ -40,12 +40,7 @@
       "suspicious": {
         "noExplicitAny": "warn",
         "noConsole": "warn",
-        "noUnknownAtRules": {
-          "level": "error",
-          "options": {
-            "ignore": ["tailwind", "apply", "layer", "config", "screen", "variants", "responsive"]
-          }
-        }
+        "noUnknownAtRules": "error"
       },
       "style": {
         "useConst": "error",
@@ -58,11 +53,6 @@
       "quoteStyle": "single",
       "semicolons": "asNeeded",
       "trailingCommas": "all"
-    }
-  },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
     }
   },
   "assist": {

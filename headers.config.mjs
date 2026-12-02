@@ -1,4 +1,4 @@
-export const staticAssetPaths = ['/imgs/:path*', '/icons/:path*']
+export const staticAssetPaths = ['/imgs/:path*']
 
 export const staticAssetCache = 'public, max-age=86400, stale-while-revalidate=604800'
 
