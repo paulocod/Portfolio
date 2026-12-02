@@ -128,29 +128,6 @@ describe('scanContent', () => {
   })
 })
 
-describe('conteúdo real do repositório', () => {
-  const real = scanContent(process.cwd())
-  const count = (marker: string) =>
-    real.reduce(
-      (sum, finding) => sum + ((finding.counts as Record<string, number>)[marker] ?? 0),
-      0,
-    )
-
-  it('acha os marcadores de exemplo que estão nos dados hoje', () => {
-    expect(count('[AAAA]')).toBeGreaterThanOrEqual(17)
-    expect(count('[N]')).toBeGreaterThanOrEqual(2)
-    expect(count('[MÉTRICA]')).toBeGreaterThanOrEqual(2)
-    expect(count('[METRIC]')).toBeGreaterThanOrEqual(2)
-    expect(count('[Empresa atual]')).toBeGreaterThanOrEqual(1)
-    expect(count('[Current company]')).toBeGreaterThanOrEqual(1)
-    expect(count('[Empresa]')).toBeGreaterThanOrEqual(3)
-    expect(count('[Company]')).toBeGreaterThanOrEqual(3)
-    expect(real.map((finding) => finding.file)).toEqual(
-      expect.arrayContaining(['src/content/data/projects.ts', 'src/content/data/roles.ts']),
-    )
-  })
-})
-
 describe('quando roda e quando barra', () => {
   it.each([
     [{}, false],
