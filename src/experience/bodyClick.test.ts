@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   BODY_CLICK_CLOSE_DELAY_MS,
   createBodyClickCloser,
+  headerAboveViewport,
   shouldCloseOnBodyClick,
   shouldCloseOnClick,
 } from './bodyClick'
@@ -119,5 +120,13 @@ describe('clique único no corpo, adiado para não brigar com o duplo clique', (
       vi.advanceTimersByTime(BODY_CLICK_CLOSE_DELAY_MS)
       expect(onClose).not.toHaveBeenCalled()
     })
+  })
+})
+
+describe('cabeçalho do cargo depois de fechar pelo corpo', () => {
+  it('rola só quando o topo do botão está acima da área visível', () => {
+    expect(headerAboveViewport({ top: -1 })).toBe(true)
+    expect(headerAboveViewport({ top: 0 })).toBe(false)
+    expect(headerAboveViewport({ top: 320 })).toBe(false)
   })
 })

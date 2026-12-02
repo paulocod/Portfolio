@@ -80,7 +80,7 @@ describe('troca para o botão depois da hidratação', () => {
   })
 
   it('aberto, o clique no corpo fecha o cargo, pela regra que poupa links, botões e seleção', () => {
-    expect(source).toContain("import { createBodyClickCloser } from './bodyClick'")
+    expect(source).toMatch(/import \{ createBodyClickCloser[^}]*\} from '\.\/bodyClick'/)
     expect(source).toContain("readSelection: () => window.getSelection()?.toString() ?? ''")
     expect(source).toContain("node.addEventListener('click', close)")
     expect(source).toContain("node.removeEventListener('click', close)")
@@ -92,6 +92,12 @@ describe('troca para o botão depois da hidratação', () => {
     expect(source).toContain("node.addEventListener('dblclick', closer.cancel)")
     expect(source).toContain("node.removeEventListener('dblclick', closer.cancel)")
     expect(source).toMatch(/return \(\) => \{\s*closer\.cancel\(\)/)
+  })
+
+  it('fechado pelo corpo, traz o cabeçalho de volta se ele ficou acima da tela, sem animar', () => {
+    expect(source).toContain('revealHeader.current = true')
+    expect(source).toContain('headerAboveViewport(header.getBoundingClientRect())')
+    expect(source).toContain("header.scrollIntoView({ block: 'nearest', behavior: 'auto' })")
   })
 
   it('fechado, o corpo fica oculto até ser achado pela busca da página, que abre o cargo', () => {

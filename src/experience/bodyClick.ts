@@ -45,3 +45,5 @@ export const createBodyClickCloser = ({
 
   return { click, cancel }
 }
+
+export const headerAboveViewport = ({ top }: { top: number }): boolean => top < 0

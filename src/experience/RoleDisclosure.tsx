@@ -1,7 +1,7 @@
 'use client'
 
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { createBodyClickCloser } from './bodyClick'
+import { createBodyClickCloser, headerAboveViewport } from './bodyClick'
 
 interface RoleDisclosureProps {
   id: string
@@ -86,6 +86,7 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
   const button = useRef<HTMLButtonElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const refocus = useRef(false)
+  const revealHeader = useRef(false)
 
   useEffect(() => {
     refocus.current = document.activeElement === summary.current
@@ -104,6 +105,11 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
     if (!enhanced || !node) return
     if (expanded) node.removeAttribute('hidden')
     else node.setAttribute('hidden', 'onbeforematch' in node ? 'until-found' : '')
+    const header = button.current
+    if (expanded || !revealHeader.current || !header) return
+    revealHeader.current = false
+    if (headerAboveViewport(header.getBoundingClientRect()))
+      header.scrollIntoView({ block: 'nearest', behavior: 'auto' })
   }, [enhanced, expanded])
 
   useEffect(() => {
@@ -112,6 +118,7 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
     const closer = createBodyClickCloser({
       readSelection: () => window.getSelection()?.toString() ?? '',
       onClose: () => {
+        revealHeader.current = true
         setExpanded(false)
         setToggled(true)
       },
