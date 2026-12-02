@@ -5,21 +5,7 @@ const NAV_HREFS = ['', '/sobre', '/projetos', '/experiencia', '/journal', '/cont
 
 export const NAV_PAGES = LOCALES.flatMap((locale) => NAV_HREFS.map((href) => `/${locale}${href}`))
 
-const REDIRECTS = [
-  { path: '/', status: [307, 308], to: '/en', name: 'GET / redireciona para /en' },
-  {
-    path: '/pt/lab',
-    status: [308],
-    to: '/pt/journal',
-    name: 'GET /pt/lab redireciona com 308 para /pt/journal',
-  },
-  {
-    path: '/pt/escrita',
-    status: [308],
-    to: '/pt/journal',
-    name: 'GET /pt/escrita redireciona com 308 para /pt/journal',
-  },
-]
+const REDIRECTS = [{ path: '/', status: [307, 308], to: '/en', name: 'GET / redireciona para /en' }]
 
 const TYPED_FILES = [
   { path: '/robots.txt', type: 'text/plain' },

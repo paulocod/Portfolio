@@ -43,8 +43,6 @@ const healthy = (): Map<string, Reply> => {
   for (const path of navPaths) routes.set(path, { status: 200 })
   routes.set('/pt/projetos/caso', { status: 200 })
   routes.set('/', { status: 307, headers: { location: '/en' } })
-  routes.set('/pt/lab', { status: 308, headers: { location: '/pt/journal' } })
-  routes.set('/pt/escrita', { status: 308, headers: { location: '/pt/journal' } })
   routes.set('/robots.txt', { status: 200, headers: { 'content-type': 'text/plain' } })
   routes.set('/sitemap.xml', {
     status: 200,
@@ -135,16 +133,6 @@ describe('smoke: o que falha', () => {
     expect(await failures(routes)).toEqual(['GET / redireciona para /en'])
   })
 
-  it('seção antiga que não redireciona com 308 para o journal', async () => {
-    const routes = healthy()
-    routes.set('/pt/lab', { status: 307, headers: { location: '/pt/journal' } })
-    routes.set('/pt/escrita', { status: 308, headers: { location: '/pt' } })
-    expect(await failures(routes)).toEqual([
-      'GET /pt/lab redireciona com 308 para /pt/journal',
-      'GET /pt/escrita redireciona com 308 para /pt/journal',
-    ])
-  })
-
   it('página do sitemap fora do ar', async () => {
     const routes = healthy()
     routes.set('/pt/projetos/caso', { status: 500 })
@@ -211,7 +199,7 @@ describe('smoke: o que falha', () => {
 describe('smoke: cabeçalhos de segurança', () => {
   const firstPage = navPaths[0]
 
-  it('confere o redirecionamento do proxy, a 404, os arquivos, as imagens e uma página do sitemap, e não exige cabeçalhos no 308 do next.config', async () => {
+  it('confere o redirecionamento do proxy, a 404, os arquivos, as imagens e uma página do sitemap', async () => {
     expect(HEADER_PATHS).toEqual([
       '/',
       '/pt/nao-existe',
@@ -227,7 +215,6 @@ describe('smoke: cabeçalhos de segurança', () => {
     for (const path of [...HEADER_PATHS, firstPage]) {
       expect(names).toContain(`cabeçalhos de segurança em ${path}`)
     }
-    expect(names).not.toContain('cabeçalhos de segurança em /pt/lab')
     expect(names).toContain('GET /imgs/profile-pic-lg.jpeg tem o Cache-Control de /imgs')
   })
 
@@ -338,7 +325,7 @@ describe('smoke: tempo limite', () => {
       base: BASE,
       timeoutMs: 20,
       fetch: (url: string, init?: { redirect?: string; signal?: AbortSignal }) =>
-        new URL(url).pathname === '/pt/lab'
+        new URL(url).pathname === '/'
           ? new Promise<Response>((_resolve, reject) => {
               init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
             })
@@ -347,9 +334,9 @@ describe('smoke: tempo limite', () => {
     const failed = results.filter((result) => !result.ok)
     expect(failed).toEqual([
       {
-        name: 'GET /pt/lab redireciona com 308 para /pt/journal',
+        name: 'GET / redireciona para /en',
         ok: false,
-        detail: 'tempo esgotado em /pt/lab',
+        detail: 'tempo esgotado em /',
       },
     ])
   })

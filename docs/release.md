@@ -55,7 +55,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 
 `npm run smoke` (`scripts/smoke.mjs`) pede as rotas a `SMOKE_BASE` (padrão `http://localhost:3000`) sem seguir redirecionamento e com limite de 15 s por pedido ("tempo esgotado em <rota>"):
 
-- `/` redireciona para `/en`; `/pt/lab` e `/pt/escrita` respondem 308 para `/pt/journal`.
+- `/` redireciona para `/en`.
 - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` e `/pt/journal/feed.xml` respondem 200 com o tipo certo.
 - O sitemap lista as páginas da navegação nos dois idiomas, e cada URL do sitemap responde 200 na base informada.
 - `/pt/nao-existe`, `/manifest.json` e `/icons/aws.svg` respondem 404.

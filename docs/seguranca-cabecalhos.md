@@ -59,8 +59,6 @@ npm run csp
 
 O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.mjs`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
 
-O redirecionamento 308 de `/pt/lab` (vem do `redirects()` do `next.config.mjs`) NÃO entra nessa checagem: medido em `next start` local em 2026-12-02, ele sai sem nenhum dos cabeçalhos de segurança, ao contrário do 307 de `/` (que vem do proxy) e dos 404. É uma resposta sem corpo, e o navegador segue para a página, que tem todos os cabeçalhos. Na Vercel, o staging serve o `Referrer-Policy` nesse 308 (observado em 2026-12-02), então o comportamento difere entre o `next start` e a plataforma. O destino e o status do 308 continuam conferidos pelo smoke.
-
 ## Fase 2
 
 Depois de `npm run csp` sem violação, o cabeçalho passa de `Content-Security-Policy-Report-Only` para `Content-Security-Policy`, com o ok do Paulo.
