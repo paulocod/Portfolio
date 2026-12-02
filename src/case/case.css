@@ -283,6 +283,7 @@
   outline-offset: 3px;
 }
 
+html[data-motion="reduced"] .case-pager__link--previous:hover,
 html[data-motion="reduced"] .case-pager__link--next:hover {
   transform: none;
 }
@@ -366,9 +367,29 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
   }
 
   .case-pager__link {
-    padding: 0;
-    border: 0;
-    background: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-0);
+  }
+
+  .case-pager__link .case-pager__label {
+    font-size: var(--fs-button);
+    font-weight: 700;
+    letter-spacing: var(--ls-button);
+  }
+
+  .case-pager__link--previous {
+    border: var(--bw) solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+    transition: transform 160ms ease-out;
+  }
+
+  .case-pager__link--previous .case-pager__label {
+    color: var(--text);
   }
 
   .case-pager__long {
@@ -389,11 +410,7 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
   }
 
   .case-pager__link--next {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 var(--space-4);
+    border: var(--bw) solid var(--accent);
     background: var(--accent);
     box-shadow: var(--shadow-2);
     color: var(--on-accent);
@@ -402,9 +419,6 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
 
   .case-pager__link--next .case-pager__label {
     color: var(--on-accent);
-    font-size: var(--fs-button);
-    font-weight: 700;
-    letter-spacing: var(--ls-button);
   }
 }
 
@@ -416,16 +430,19 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
 }
 
 @media (min-width: 1024px) and (hover: hover) {
+  .case-pager__link--previous:hover,
   .case-pager__link--next:hover {
     transform: translate(-4px, -4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .case-pager__link--previous,
   .case-pager__link--next {
     transition: none;
   }
 
+  .case-pager__link--previous:hover,
   .case-pager__link--next:hover {
     transform: none;
   }
