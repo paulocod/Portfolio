@@ -178,6 +178,12 @@ body {
   white-space: nowrap;
 }
 
+.site-cta[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw);
+  text-underline-offset: var(--space-1);
+}
+
 .lang-switch {
   display: inline-flex;
   min-inline-size: 0;

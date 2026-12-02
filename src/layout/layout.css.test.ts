@@ -208,6 +208,16 @@ describe('cabeçalho nas medidas do artboard Navbar', () => {
     expect(css).not.toContain('.site-cta:hover')
   })
 
+  it('na página atual o CTA ganha sublinhado em token, sem mudar cor, fundo nem tamanho', () => {
+    const current = bodiesOf('.site-cta[aria-current="page"]')
+    expect(current).toMatch(/text-decoration:\s*underline/)
+    expect(current).toMatch(/text-underline-offset:\s*var\(--space-1\)/)
+    expect(current).toMatch(/text-decoration-thickness:\s*var\(--bw\)/)
+    expect(current).not.toMatch(
+      /(?:^|[;\s])(?:color|background|padding|margin|border|width|min-height|height|font-size|font-weight):/,
+    )
+  })
+
   it('o espaço entre os itens do nav sobe para o do artboard só a partir de 1440 px', () => {
     expect(baseOf('.site-nav')).toContain('gap: var(--space-3)')
     expect(inMedia('(min-width: 1440px)', '.site-nav')).toContain('gap: var(--space-5)')

@@ -161,6 +161,41 @@ describe('itens do menu', () => {
     )
   })
 
+  it('a página atual tem uma marca visível além da cor: o rótulo sublinhado, como o Contato', () => {
+    const label = baseOf('.mobile-menu__link[aria-current="page"] .mobile-menu__label')
+    expect(label).toMatch(/text-decoration:\s*underline/)
+    expect(label).toMatch(/text-decoration-thickness:\s*var\(--bw\)/)
+    expect(label).toMatch(/text-underline-offset:\s*var\(--space-1\)/)
+    expect(label).not.toMatch(
+      /(?:^|[;\s])(?:color|background|padding|margin|border|width|min-height|height|line-height|font-size|font-weight|display):/,
+    )
+    expect(baseOf('.mobile-menu__label')).not.toMatch(/text-decoration/)
+    expect(baseOf('.mobile-menu__link')).toContain('text-decoration: none')
+    expect(baseOf('.mobile-menu__label')).toMatch(/font-weight:\s*700/)
+    expect(baseOf('.mobile-menu__link[aria-current="page"]')).not.toMatch(/font-weight/)
+    expect(baseOf('.mobile-menu__link[aria-current="page"]')).toContain('color: var(--text-2)')
+  })
+
+  it('o contato na página atual usa o sublinhado do rótulo, e não um sublinhado no link inteiro que pegaria o número', () => {
+    const menu = readFileSync('src/layout/MobileMenu.tsx', 'utf8')
+    expect(menu).toMatch(/className="mobile-menu__link mobile-menu__cta"/)
+    expect(baseOf('.mobile-menu__link[aria-current="page"] .mobile-menu__label')).toMatch(
+      /text-decoration:\s*underline/,
+    )
+    const wholeLink = /^\.mobile-menu__(?:link|cta)(?:\[[^\]]*\]|:[\w-]+)*$|\.mobile-menu__cta/
+    const decorated = [...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
+      .filter(([, raw]) =>
+        raw
+          .split(',')
+          .map((part) => part.replace(/\s+/g, ' ').trim())
+          .some((part) => wholeLink.test(part)),
+      )
+      .map(([, raw, body]) => `${raw.trim()} {${body}}`)
+      .filter((rule) => /text-decoration(?!:\s*none)|text-underline/.test(rule))
+    expect(decorated).toEqual([])
+    expect(baseOf('.mobile-menu__cta[aria-current="page"]')).toContain('color: var(--on-accent)')
+  })
+
   it('o contato ocupa a largura toda, em laranja, com texto escuro e borda de 2 px', () => {
     const cta = baseOf('.mobile-menu__cta')
     expect(cta).toContain('background: var(--accent)')

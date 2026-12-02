@@ -7,6 +7,7 @@ const css = readFileSync(PATH, 'utf8')
 const body = cssBody(PATH)
 
 const DESKTOP = '@media (min-width: 1024px)'
+const PHONE = '@media (width < 768px)'
 
 describe('seção', () => {
   it('tem 760 px no desktop, borda na cor da linha estrutural, corta o que sobra e isola as camadas', () => {
@@ -63,6 +64,23 @@ describe('cena', () => {
   it('no mobile fica em fluxo, com a largura toda', () => {
     expect(body('.hero__scene')).not.toContain('position: absolute')
     expect(body('.hero__scene')).toContain('margin-block: var(--space-1)')
+  })
+
+  it('abaixo de 768 px sangra a tela, como no HomeM, e de 768 px para cima fica na largura do contêiner', () => {
+    expect(body('.hero__scene', PHONE)).toContain('margin-inline: calc(-1 * var(--page-margin))')
+    expect(body('.hero')).toContain('overflow: hidden')
+    expect(body('.hero__scene', '@media (min-width: 768px)')).toBe('')
+    expect(body('.hero__scene')).not.toContain('margin-inline')
+  })
+
+  it('a margem negativa da cena no celular é o mesmo token que tira a margem do contêiner da página', () => {
+    const layout = cssBody('src/layout/layout.css')
+    const token = /margin-inline:\s*calc\(-1 \* var\((--[\w-]+)\)\)/.exec(
+      body('.hero__scene', PHONE),
+    )?.[1]
+    expect(token).toBe('--page-margin')
+    expect(layout('.page-container')).toContain(`width: min(100% - 2 * var(${token}), 1280px)`)
+    expect(layout(':root')).toMatch(new RegExp(`${token}:\\s*16px`))
   })
 
   it('no desktop fica atrás do texto, a 36 px do topo e 40 px da direita do contêiner de 1440, como no HomeFinal', () => {

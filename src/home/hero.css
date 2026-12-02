@@ -171,6 +171,12 @@
   background: var(--success);
 }
 
+@media (width < 768px) {
+  .hero__scene {
+    margin-inline: calc(-1 * var(--page-margin));
+  }
+}
+
 @media (min-width: 1024px) {
   .hero {
     min-height: 760px;
