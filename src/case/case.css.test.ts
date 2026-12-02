@@ -138,3 +138,11 @@ describe('títulos de seção com fonte ampliada', () => {
     expect(rule).toContain('overflow-wrap: anywhere')
   })
 })
+
+describe('número da seção com o título quebrando', () => {
+  it('o número não encolhe nem quebra em duas linhas', () => {
+    const rule = /\n\.case-section__number \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(rule).toContain('flex-shrink: 0')
+    expect(rule).toContain('white-space: nowrap')
+  })
+})

@@ -223,10 +223,12 @@
 }
 
 .case-section__number {
+  flex-shrink: 0;
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 1rem;
   letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .case-section__text {
