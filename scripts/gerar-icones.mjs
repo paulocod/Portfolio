@@ -22,12 +22,13 @@ const svg = [
   '',
 ].join('')
 
-const png = (size) =>
-  sharp(Buffer.from(svg), { density: 72 * Math.ceil(size / 120) * 4 })
-    .resize(size, size)
-    .removeAlpha()
-    .png({ compressionLevel: 9 })
-    .toBuffer()
+const raster = (size) =>
+  sharp(Buffer.from(svg), { density: 72 * Math.ceil(size / 120) * 4 }).resize(size, size)
+
+const png = (size) => raster(size).removeAlpha().png({ compressionLevel: 9 }).toBuffer()
+
+const rgbaPng = (size) =>
+  raster(size).ensureAlpha().png({ compressionLevel: 9, palette: false }).toBuffer()
 
 const ico = (images) => {
   const header = Buffer.alloc(6)
@@ -52,7 +53,7 @@ const ico = (images) => {
 writeFileSync(join(root, 'src/app/icon.svg'), svg)
 const faviconSizes = [16, 32, 48]
 const favicon = await Promise.all(
-  faviconSizes.map(async (size) => ({ size, data: await png(size) })),
+  faviconSizes.map(async (size) => ({ size, data: await rgbaPng(size) })),
 )
 writeFileSync(join(root, 'src/app/favicon.ico'), ico(favicon))
 writeFileSync(join(root, 'src/app/apple-icon.png'), await png(180))

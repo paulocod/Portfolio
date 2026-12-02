@@ -96,6 +96,20 @@ describe('favicon.ico', () => {
     }
   })
 
+  it('cada quadro PNG é RGBA de 8 bits, que o decodificador de ICO do Next exige', () => {
+    for (const entry of entries) {
+      expect(entry.image.subarray(12, 16).toString('ascii')).toBe('IHDR')
+      expect({ side: entry.side, bitDepth: entry.image.readUInt8(24) }).toEqual({
+        side: entry.side,
+        bitDepth: 8,
+      })
+      expect({ side: entry.side, colorType: entry.image.readUInt8(25) }).toEqual({
+        side: entry.side,
+        colorType: 6,
+      })
+    }
+  })
+
   it('o de 32 tem o fundo e o sol do tema escuro', async () => {
     const entry = entries.find((item) => item.side === 32)
     expect(entry).toBeDefined()
