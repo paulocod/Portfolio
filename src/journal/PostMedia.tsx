@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
 import type { PostSummary } from './posts'
 import './post-parts.css'
 
@@ -8,9 +9,10 @@ type Props = {
   className: string
   sizes: string
   mark?: boolean
+  children?: ReactNode
 }
 
-const PostMedia = ({ post, className, sizes, mark = true }: Props) => {
+const PostMedia = ({ post, className, sizes, mark = true, children }: Props) => {
   const t = useTranslations('Journal')
   if (post.cover)
     return (
@@ -23,6 +25,7 @@ const PostMedia = ({ post, className, sizes, mark = true }: Props) => {
           alt={post.cover.alt}
           sizes={sizes}
         />
+        {children}
       </span>
     )
   return (

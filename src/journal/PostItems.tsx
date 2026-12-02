@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../layout/nav'
+import Wireframe from '../projects/Wireframe'
 import Tag from '../ui/Tag'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
@@ -45,11 +46,11 @@ export const PostCard = ({ post }: Props) => {
   return (
     <li className="post-card">
       <Link className="post-card__link" href={href} prefetch={false}>
-        <PostMedia
-          post={post}
-          className="post-card__media"
-          sizes="(min-width: 1024px) 30vw, 50vw"
-        />
+        <PostMedia post={post} className="post-card__media" sizes="(min-width: 1024px) 30vw, 50vw">
+          <span className="post-card__wire" aria-hidden="true">
+            <Wireframe />
+          </span>
+        </PostMedia>
         <span className="post-card__body">
           <PostMeta post={post} className="post-meta" />
           <h2 className="post-card__title">{post.title}</h2>

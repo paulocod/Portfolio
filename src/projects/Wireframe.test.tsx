@@ -42,7 +42,7 @@ describe('animação', () => {
       expect(source).toContain(`addEventListener('${type}'`)
       expect(source).toContain(`removeEventListener('${type}'`)
     }
-    expect(source).toContain("closest('.project-card')")
+    expect(source).toContain("closest('.project-card, .post-card__link')")
     expect(source).toContain('HOVER_DEG_PER_S')
     expect(source).toContain('IDLE_DEG_PER_S')
   })
