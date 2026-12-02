@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { readBrandColors } from '../seo/brand'
-import manifest from './manifest'
+import manifest, { dynamic } from './manifest'
 
 describe('manifest', () => {
   const brand = readBrandColors()
@@ -30,6 +30,10 @@ describe('manifest', () => {
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ])
+  })
+
+  it('é gerado uma vez no build, como rota estática', () => {
+    expect(dynamic).toBe('force-static')
   })
 
   it('não carrega screenshots, categorias nem idioma do site antigo', () => {

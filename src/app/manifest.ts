@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { messages } from '../messages'
 import { readBrandColors } from '../seo/brand'
 
+export const dynamic = 'force-static'
+
 export default function manifest(): MetadataRoute.Manifest {
   const { background } = readBrandColors()
   const seo = messages.pt.Seo
