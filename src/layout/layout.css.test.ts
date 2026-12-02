@@ -544,8 +544,13 @@ describe('layout: robustez a texto maior e a telas estreitas', () => {
 })
 
 describe('texto ampliado não abre rolagem horizontal', () => {
-  it('palavra mais larga que a coluna quebra em vez de vazar', () => {
-    expect(baseOf('body')).toContain('overflow-wrap: anywhere')
+  it('palavra mais larga que a coluna quebra sem baixar a largura mínima dos itens curtos', () => {
+    expect(baseOf('body')).toContain('overflow-wrap: break-word')
+    expect(baseOf('body')).not.toContain('overflow-wrap: anywhere')
+  })
+
+  it('o seletor de idioma nunca quebra PT e EN em duas linhas', () => {
+    expect(baseOf('.lang-switch__link')).toContain('white-space: nowrap')
   })
 })
 
