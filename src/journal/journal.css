@@ -402,6 +402,7 @@ a.journal-hero__channel:focus-visible {
     box-shadow: var(--shadow-3);
   }
 
+  .post-feature__link:hover .wireframe,
   .post-card__link:hover .wireframe {
     color: var(--accent);
   }
