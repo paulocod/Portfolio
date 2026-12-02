@@ -227,3 +227,12 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Manifest em `src/app/manifest.ts` (servido em `/manifest.webmanifest` e ligado pelo Next no `<head>`); saíram o `public/manifest.json` do site antigo e o `manifest:` do layout. Nome "Paulo Campos", descrição igual à frase do Open Graph em PT, sem idioma, screenshots nem categorias.
 - `theme_color` e `background_color` são o `--bg` do tema escuro, lidos de `tokens.css` por `src/seo/brand.ts`. Só valem no app instalado (barra do app e tela de abertura), que fica sempre escuro, mesmo com o tema claro escolhido. Numa aba comum o navegador lê `<meta name="theme-color">`, que o layout não tem; uma meta por tema é outra issue.
 - O JSON-LD de pessoa ainda cita `/imgs/profile-pic-lg.jpeg`, foto do site antigo que a #74 mantém por esse uso. O teste de arquivos citados confere que ela existe, mas não a trata como do site antigo; trocar ou manter a foto é decisão do Paulo.
+||||||| parent of 4707b86 (docs: registra a remoção do site antigo e o reset próprio)
+
+## Remoção do site antigo (#74)
+
+- Saíram as seções `AboutSection`, `SkillsSection` e `ContactSection`, o `contactButtons.ts`, a lista `skills.ts`, os ícones de `public/icons/` (e a regra de cache dela), `profile-pic-sm.jpeg`, `grid-footer.svg` e as mensagens `AboutSection*`, `SkillsSection*` e `FooterSection*` do `InfoText`.
+- Saíram as dependências `tailwindcss`, `postcss`, `autoprefixer` e `framer-motion`, junto com `tailwind.config.ts`, `postcss.config.js` e as diretivas `@tailwind` do `globals.css`. Sem config própria, o Next usa o PostCSS padrão dele, que já aplica o autoprefixer (o `postcss` que ele usa vem como dependência do próprio `next`).
+- O reset passa a ser `src/styles/reset.css`, importado no `layout.tsx` logo antes do `globals.css`, no ponto exato da cascata em que o `@tailwind base` entrava: depois de `tokens.css`, `layout.css` e das outras folhas globais, antes das folhas dos componentes.
+- O reset é uma cópia do preflight do Tailwind 3.4.17 (`node_modules/tailwindcss/src/css/preflight.css`), com cada `theme()` trocado pelo valor padrão e sem os comentários. É cópia, e não um reset novo, para o site ficar idêntico ao de antes; simplificar o reset fica para depois, comparando capturas.
+- Os blocos de variáveis `--tw-*` e as utilidades `.inline` e `.filter` que o Tailwind gerava não foram copiados: nenhum CSS lê `--tw-*` e nenhum elemento usa essas duas classes.
