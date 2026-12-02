@@ -53,6 +53,35 @@ describe('reset próprio no lugar do preflight do Tailwind', () => {
     for (const selector of ['img', 'svg']) expect(ruleOf(selector)).toContain('display: block')
   })
 
+  it('elemento com o atributo hidden some, como o menu mobile fechado', () => {
+    expect(ruleOf('[hidden]:where(:not([hidden="until-found"]))')).toContain('display: none')
+  })
+
+  it('botão e campo herdam fonte e cor, sem margem, espaço interno nem fundo', () => {
+    for (const selector of ['button', 'input']) {
+      const rule = ruleOf(selector)
+      expect(rule, selector).toContain('font-family: inherit')
+      expect(rule, selector).toContain('color: inherit')
+      expect(rule, selector).toContain('margin: 0')
+      expect(rule, selector).toContain('padding: 0')
+    }
+    expect(ruleOf('button')).toContain('background-color: transparent')
+  })
+
+  it('listas não têm marcador, margem nem espaço interno', () => {
+    for (const selector of ['ol', 'ul', 'menu']) {
+      const rule = ruleOf(selector)
+      expect(rule, selector).toContain('list-style: none')
+      expect(rule, selector).toContain('margin: 0')
+      expect(rule, selector).toContain('padding: 0')
+    }
+  })
+
+  it('link herda cor e decoração do texto em volta', () => {
+    expect(ruleOf('a')).toContain('color: inherit')
+    expect(ruleOf('a')).toContain('text-decoration: inherit')
+  })
+
   it('não sobra nenhuma função theme() do Tailwind', () => {
     expect(reset).not.toContain('theme(')
   })
