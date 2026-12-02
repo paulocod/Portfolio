@@ -218,3 +218,11 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Artigo e vídeo: o tempo de leitura fica na linha do autor, à direita dele, sem "·"; se não couber, quebra para a linha de baixo, à esquerda. Substitui o empilhamento da #184.
 - Conteúdo: o RSS fica com fundo `--accent` e texto `--on-accent` no hover e no foco por teclado. "Newsletter · em breve" não muda.
 - Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. A logo continua levando à Home, mas sem `aria-current`, para a barra não repetir a marca de página atual do "Início". O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.
+
+## Favicon e manifest (#132)
+
+- Ícone conforme o artboard Favicon: o sol do rodapé (`--accent` do tema escuro) com a faixa em `--bg`, sobre um quadrado `--bg` do tema escuro, com o sol ocupando 72% do lado. Troca o laranja fixo `#ff4d00` e o fundo transparente da #89; o ícone não acompanha o tema claro.
+- Arquivos: `favicon.ico` (16, 32 e 48), `icon.svg`, `apple-icon.png` (180, opaco; o iOS arredonda os cantos) na raiz de `src/app`, e `public/icon-192.png` e `public/icon-512.png` para instalação. Todos saem de `npm run icones` (`scripts/gerar-icones.mjs`), que lê as cores de `tokens.css`.
+- Sem ícone maskable: o artboard não tem uma versão com margem de segurança.
+- Manifest em `src/app/manifest.ts` (servido em `/manifest.webmanifest` e ligado pelo Next no `<head>`); saíram o `public/manifest.json` do site antigo e o `manifest:` do layout. Nome "Paulo Campos", descrição igual à frase do Open Graph em PT, sem idioma, screenshots nem categorias.
+- `theme_color` e `background_color` são o `--bg` do tema escuro, lidos de `tokens.css` por `src/seo/brand.ts`, para a barra do navegador e a tela de abertura seguirem o fundo do site.
