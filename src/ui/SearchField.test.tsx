@@ -142,3 +142,9 @@ describe('ordem da cascata', () => {
     )
   })
 })
+
+describe('alvo de toque do campo de busca', () => {
+  it('o campo ocupa a altura toda da caixa, e não só a linha do texto', () => {
+    expect(body('.ui-search__input')).toContain('align-self: stretch')
+  })
+})
