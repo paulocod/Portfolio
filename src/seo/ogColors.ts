@@ -1,5 +1,5 @@
 import { readSceneColors, type SceneColors } from '../scene/sceneColors'
-import { readTokens } from '../styles/parseTokens'
+import { readDarkTokens } from './darkTokens'
 
 export type OgColors = {
   bg: string
@@ -12,13 +12,7 @@ export type OgColors = {
 }
 
 export const readOgColors = (): OgColors => {
-  const { base, dark } = readTokens()
-  const tokens: Record<string, string> = { ...base, ...dark }
-  const token = (name: string) => {
-    const value = tokens[name]
-    if (!value) throw new Error(`token --${name} ausente`)
-    return value
-  }
+  const { tokens, token } = readDarkTokens()
   return {
     bg: token('bg'),
     text: token('text'),

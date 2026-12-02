@@ -1,4 +1,4 @@
-import { readTokens } from '../styles/parseTokens'
+import { readDarkTokens } from './darkTokens'
 
 export type BrandColors = {
   background: string
@@ -6,12 +6,6 @@ export type BrandColors = {
 }
 
 export const readBrandColors = (): BrandColors => {
-  const { base, dark } = readTokens()
-  const tokens: Record<string, string> = { ...base, ...dark }
-  const token = (name: string) => {
-    const value = tokens[name]
-    if (!value) throw new Error(`token --${name} ausente`)
-    return value
-  }
+  const { token } = readDarkTokens()
   return { background: token('bg'), accent: token('accent') }
 }
