@@ -9,6 +9,8 @@ interface Step {
   with?: Record<string, unknown>
   'continue-on-error'?: boolean
   if?: string
+  env?: Record<string, string>
+  'timeout-minutes'?: number
 }
 
 interface Job {
@@ -180,6 +182,70 @@ describe('falha não é escondida', () => {
     const build = steps.findIndex((step) => step.run === 'npm run build')
     expect(install).toBeGreaterThanOrEqual(0)
     expect(build).toBeGreaterThan(install)
+  })
+})
+
+describe('ci.yml: smoke depois do build', () => {
+  const steps = ci.jobs['build-test'].steps
+  const buildIndex = steps.findIndex((step) => step.run === 'npm run build')
+  const smokeIndex = steps.findIndex((step) => step.run?.includes('npm run smoke'))
+  const smoke = steps[smokeIndex]
+
+  it('roda o smoke depois do build, no mesmo job', () => {
+    expect(buildIndex).toBeGreaterThanOrEqual(0)
+    expect(smokeIndex).toBeGreaterThan(buildIndex)
+  })
+
+  it('sobe o servidor de produção em segundo plano na porta 3000 e guarda o PID', () => {
+    expect(smoke.run).toMatch(/next start --port 3000[^\n]*&\s*$/m)
+    expect(smoke.run).toMatch(/SERVER_PID=\$!/)
+  })
+
+  it('encerra o servidor pelo PID mesmo quando o smoke falha', () => {
+    const run = smoke.run ?? ''
+    expect(run).toMatch(/trap '[^']*kill "\$SERVER_PID"[^']*' EXIT/)
+    expect(run.indexOf('trap')).toBeLessThan(run.indexOf('npm run smoke'))
+  })
+
+  it('espera o servidor com limite de 60 s antes do smoke', () => {
+    const run = smoke.run ?? ''
+    const wait = run.match(/curl [^\n]*--retry-max-time (\d+)[^\n]*/)
+    expect(wait?.[0]).toMatch(/--retry-connrefused/)
+    expect(wait?.[0]).toMatch(/--fail/)
+    expect(Number(wait?.[1])).toBeLessThanOrEqual(60)
+    expect(run.indexOf(wait?.[0] ?? '')).toBeLessThan(run.indexOf('npm run smoke'))
+    expect(smoke['timeout-minutes']).toBeLessThanOrEqual(5)
+  })
+
+  it('aponta o smoke para o servidor local', () => {
+    expect(smoke.env?.SMOKE_BASE).toBe('http://localhost:3000')
+  })
+
+  it('o smoke não esconde a falha', () => {
+    expect(smoke.run).not.toMatch(/\|\|/)
+    expect(smoke.run).not.toMatch(/set \+e/)
+  })
+})
+
+describe('ci.yml: cache do build do Next', () => {
+  const gh = (expression: string) => `$\{{ ${expression} }}`
+  const steps = ci.jobs['build-test'].steps
+  const cacheIndex = steps.findIndex((step) => step.uses === 'actions/cache@v4')
+  const cache = steps[cacheIndex]
+
+  it('guarda .next/cache antes do build', () => {
+    expect(cacheIndex).toBeGreaterThanOrEqual(0)
+    expect(cacheIndex).toBeLessThan(steps.findIndex((step) => step.run === 'npm run build'))
+    expect(cache.with?.path).toBe('.next/cache')
+  })
+
+  it('a chave muda com o lock e com o código, e a restauração parcial só usa o lock', () => {
+    expect(cache.with?.key).toBe(
+      `${gh('runner.os')}-next-${gh("hashFiles('package-lock.json')")}-${gh("hashFiles('src/**')")}`,
+    )
+    expect(String(cache.with?.['restore-keys']).trim()).toBe(
+      `${gh('runner.os')}-next-${gh("hashFiles('package-lock.json')")}-`,
+    )
   })
 })
 
