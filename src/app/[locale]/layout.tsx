@@ -9,12 +9,11 @@ import '../../styles/reset.css'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'
-import localFont from 'next/font/local'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
 import Cursor from '@/layout/Cursor'
+import { fontVariableClasses } from '@/layout/fonts'
 import ScrollToTop from '@/layout/ScrollToTop'
 import SiteFooter from '@/layout/SiteFooter'
 import SiteHeader from '@/layout/SiteHeader'
@@ -23,38 +22,6 @@ import { revealBootScript } from '@/reveal/boot'
 import { themeBootScript } from '@/theme/theme'
 import PageCurtain from '@/transition/PageCurtain'
 import { siteUrl } from '@/utils/siteUrl'
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  display: 'swap',
-  variable: '--font-space-grotesk',
-})
-
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-space-mono',
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-inter',
-})
-
-const notoSansJp = localFont({
-  src: '../../fonts/NotoSansJP-subset.woff2',
-  weight: '400 700',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: false,
-  variable: '--font-noto-sans-jp',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -73,7 +40,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${inter.variable} ${notoSansJp.variable}`}
+      className={fontVariableClasses}
       lang={locale}
       dir="ltr"
       data-theme="dark"
