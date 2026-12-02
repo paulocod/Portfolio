@@ -8,7 +8,40 @@ Como uma mudança sai da `dev` e chega à produção, o que conferir na virada d
 2. A `dev` publica um deploy de preview na Vercel a cada push (`git.deploymentEnabled` do `vercel.json` só liga `main` e `dev`).
 3. Para lançar, abra um PR da `dev` para a `main` com título convencional (por exemplo `chore(release): lançamento do redesign`).
 4. Esse PR entra por **merge commit**, não por squash. Com squash, a `main` ganha um commit que não existe na `dev`, as duas divergem e o PR seguinte repete os commits já promovidos e pode conflitar. Com merge commit, a `main` guarda os commits da `dev` como estão, cada um com título convencional e número do PR (#185, #187...), as duas branches ficam alinhadas e a lista de mudanças de cada versão sai dos PRs reais.
-5. O merge na `main` dispara o deploy de produção na Vercel.
+5. O merge na `main` dispara o deploy de produção na Vercel e o workflow `Release`, que cria a tag e o GitHub Release (seção seguinte).
+
+## Versões e changelog
+
+### Tag por data
+
+Cada push na `main` ganha uma tag `vAAAA.MM.DD` (CalVer) com a data UTC do commit que disparou, por exemplo `v2026.12.02`. Um segundo lançamento no mesmo dia vira `v2026.12.02.2`, depois `.3`. Semver não diz nada num site: não há API nem consumidor para avisar de quebra, e a data responde o que importa, quando aquilo foi ao ar.
+
+O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/ci/releaseTag.test.ts`.
+
+### Notas geradas dos PRs
+
+O release sai com `gh release create <tag> --generate-notes --verify-tag --latest`, sem artefato. As notas listam os PRs mesclados entre a tag anterior e a nova. Por isso o PR `dev` → `main` entra por merge commit: os commits da `dev` chegam à `main` com o número do PR, e as notas mostram os PRs reais (#185, #187...) em vez de um único PR de lançamento.
+
+Ponto de partida das notas: sem indicação, o GitHub compara com o release anterior. O workflow passa `--notes-start-tag` com a tag `v*` mais próxima antes do commit (`git describe --tags --abbrev=0 --match 'v*' "<tag>^"`), então as notas começam na tag anterior mesmo que ela não tenha release. Sem nenhuma tag anterior, o GitHub lista todos os PRs desde o começo do repositório.
+
+### Primeira tag, à mão
+
+Para o primeiro release não listar o histórico inteiro, crie antes do primeiro merge `dev` → `main` uma tag no commit da `main` anterior a esse merge, só com o ok do Paulo:
+
+```sh
+git switch main
+git pull
+git tag v2026.12.02 <commit-anterior-ao-primeiro-dev-main>
+git push origin v2026.12.02
+```
+
+O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da tag manual, o workflow cria `v2026.12.02.2`.
+
+### Onde ver e como voltar
+
+- Versões e notas: aba **Releases** do repositório no GitHub.
+- Voltar uma versão: Instant Rollback da Vercel para o deploy anterior e `git revert -m 1 <merge>` na `main` (seção Rollback).
+- Não há `CHANGELOG.md`, de propósito: as notas saem dos PRs em cada release, e um arquivo à mão duplicaria isso e ficaria desatualizado.
 
 ### O que o CI confere em cada PR e push
 
@@ -101,6 +134,7 @@ Só na `main`:
 No repositório:
 
 - [ ] Permitir merge commit (além do squash), com a mensagem padrão do merge commit sendo o título do PR, para o histórico da `main` seguir Conventional Commits.
+- [ ] Se houver regra protegendo tags `v*`, permitir que o GitHub Actions crie a tag; senão o workflow `Release` falha no `git push` da tag.
 
 ## O que conferir no painel da Vercel
 
