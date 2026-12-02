@@ -18,7 +18,6 @@ type Props = {
   zoom?: number
   sun?: number
   rise?: number
-  scroll?: number
   plan?: PlanOverride
   onStats?: (stats: SceneStats) => void
 }
@@ -29,7 +28,6 @@ const IsoScene = ({
   zoom = 1,
   sun = DEFAULT_SUN,
   rise = 1,
-  scroll = 0,
   plan = 'auto',
   onStats,
 }: Props) => {
@@ -64,7 +62,6 @@ const IsoScene = ({
               zoom={zoom}
               sun={sun}
               rise={rise}
-              scroll={scroll}
               onAppear={setAppear}
               onStats={onStats}
             />

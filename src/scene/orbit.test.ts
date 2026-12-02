@@ -7,7 +7,6 @@ import {
   ORBIT_EASE,
   pointerToOrbit,
   stepOrbit,
-  withScroll,
 } from './orbit'
 
 const rad = (deg: number) => (deg * Math.PI) / 180
@@ -111,27 +110,5 @@ describe('isStageVisible', () => {
   it('o limite é inclusivo: encostar na borda ainda conta como visível', () => {
     expect(isStageVisible(rect(-300, 0), 900)).toBe(true)
     expect(isStageVisible(rect(900, 1400), 900)).toBe(true)
-  })
-})
-
-describe('withScroll', () => {
-  const rest = { yaw: 0.1, pitch: -0.05, lift: 0 }
-
-  it('sem scroll não muda nada', () => {
-    expect(withScroll(rest, 0)).toEqual(rest)
-  })
-
-  it('com o scroll todo a câmera sobe 12 px e o resto fica igual', () => {
-    expect(withScroll(rest, 1)).toEqual({ ...rest, lift: MAX_LIFT_PX })
-  })
-
-  it('soma à elevação do ponteiro sem passar de 12 px', () => {
-    expect(withScroll({ ...rest, lift: 8 }, 1).lift).toBe(MAX_LIFT_PX)
-    expect(withScroll({ ...rest, lift: -12 }, 0.5).lift).toBe(-6)
-  })
-
-  it('ignora scroll fora de 0 a 1', () => {
-    expect(withScroll(rest, 3).lift).toBe(MAX_LIFT_PX)
-    expect(withScroll(rest, -2).lift).toBe(0)
   })
 })
