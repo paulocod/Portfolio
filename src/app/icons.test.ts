@@ -70,6 +70,27 @@ describe('icon.svg', () => {
   it('renderizado, tem o fundo nas bordas e o sol no centro', async () => {
     await expectBrandIcon(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
   })
+
+  it('a faixa fica dentro do sol, com o sol em volta dela e o fundo em volta do sol', async () => {
+    const icon = await inspect(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer())
+    expectColor(icon.pixel(60, 82), brand.background)
+    for (const [x, y] of [
+      [36, 82],
+      [84, 82],
+      [60, 76],
+      [60, 90],
+    ]) {
+      expectColor(icon.pixel(x, y), brand.accent)
+    }
+    for (const [x, y] of [
+      [60, 16],
+      [60, 104],
+      [16, 60],
+      [104, 60],
+    ]) {
+      expectColor(icon.pixel(x, y), brand.background)
+    }
+  })
 })
 
 describe('favicon.ico', () => {
