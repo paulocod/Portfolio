@@ -31,6 +31,7 @@ const PostMedia = ({ post, className, sizes, mark = true, children }: Props) => 
   return (
     <span className={`post-media post-media--empty ${className}`} aria-hidden="true">
       {mark && post.type === 'video' && <span className="post-media__mark">{t('VideoMark')}</span>}
+      {children}
     </span>
   )
 }

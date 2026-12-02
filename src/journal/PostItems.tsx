@@ -26,7 +26,11 @@ export const PostFeature = ({ post }: Props) => {
           post={post}
           className="post-feature__media"
           sizes="(min-width: 1024px) 55vw, 100vw"
-        />
+        >
+          <span className="post-card__wire" aria-hidden="true">
+            <Wireframe />
+          </span>
+        </PostMedia>
         <span className="post-feature__body">
           <PostMeta post={post} lead={t('Latest')} minutes className="post-meta" />
           <h2 id={titleId} className="post-feature__title">

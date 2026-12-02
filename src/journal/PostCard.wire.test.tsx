@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
-import { PostCard, PostRow } from './PostItems'
+import { PostCard, PostFeature, PostRow } from './PostItems'
 import { getPosts } from './posts'
 
 const base = getPosts('pt')[0]
@@ -24,8 +24,13 @@ describe('quadradinho com wireframe no cartão da grade', () => {
     expect(wireOf(render(<PostCard post={{ ...base, cover }} />))).toBe(true)
   })
 
-  it('o cartão sem imagem continua sem o quadrado', () => {
-    expect(wireOf(render(<PostCard post={{ ...base, cover: undefined }} />))).toBe(false)
+  it('o cartão sem imagem também mostra o quadrado, como os cartões de Projetos sem imagem', () => {
+    expect(wireOf(render(<PostCard post={{ ...base, cover: undefined }} />))).toBe(true)
+  })
+
+  it('o destaque da grade mostra o quadrado com e sem imagem', () => {
+    expect(wireOf(render(<PostFeature post={{ ...base, cover }} />))).toBe(true)
+    expect(wireOf(render(<PostFeature post={{ ...base, cover: undefined }} />))).toBe(true)
   })
 
   it('a vista de lista não ganha o quadrado', () => {
