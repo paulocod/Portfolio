@@ -74,7 +74,7 @@ describe('navegação do rodapé', () => {
       'Sobre',
       'Projetos',
       'Experiência',
-      'Journal',
+      'Conteúdo',
       'Contato',
     ])
   })

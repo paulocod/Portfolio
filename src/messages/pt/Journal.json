@@ -1,8 +1,8 @@
 {
-  "Eyebrow": "05 — Journal ·",
-  "Title": "Journal",
+  "Eyebrow": "05 — Conteúdo ·",
+  "Title": "Conteúdo",
   "Rss": "RSS",
-  "RssLabel": "Feed RSS do Journal",
+  "RssLabel": "Feed RSS do Conteúdo",
   "Newsletter": "Newsletter · em breve",
   "FiltersLabel": "Buscar e filtrar posts",
   "SearchLabel": "Buscar nos posts",
@@ -36,11 +36,11 @@
     "Recent": "Posts mais recentes"
   },
   "Feed": {
-    "Title": "Journal · Paulo Campos",
+    "Title": "Conteúdo · Paulo Campos",
     "Description": "Artigos e vídeos sobre backend, arquitetura e infra."
   },
   "Post": {
-    "Back": "Voltar ao Journal",
+    "Back": "Voltar ao Conteúdo",
     "Toc": "Neste texto",
     "Chapters": "Capítulos",
     "Links": "Links citados",

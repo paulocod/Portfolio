@@ -89,7 +89,7 @@ describe('menu', () => {
       links(render(locale, `/${locale}`), NAV)
         .filter((item) => !item.tag.includes('lang-switch'))
         .map((item) => item.text)
-    expect(texts('pt')).toEqual(['Sobre', 'Projetos', 'Experiência', 'Journal', 'Contato →'])
+    expect(texts('pt')).toEqual(['Sobre', 'Projetos', 'Experiência', 'Conteúdo', 'Contato →'])
     expect(texts('en')).toEqual(['About', 'Projects', 'Experience', 'Journal', 'Contact →'])
     expect(render('pt', '/pt')).not.toContain('site-nav__number')
   })

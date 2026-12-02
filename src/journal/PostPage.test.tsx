@@ -48,8 +48,8 @@ describe('cabeçalho do post', () => {
     const { post, html } = await render('pt', ARTICLE)
     const back = /<a[^>]*class="post-page__back"[^>]*>[\s\S]*?<\/a>/.exec(html)?.[0] ?? ''
     expect(back).toContain('href="/pt/journal"')
-    expect(back).toContain('aria-label="Voltar ao Journal"')
-    expect(visibleText(back)).toBe('← Journal')
+    expect(back).toContain('aria-label="Voltar ao Conteúdo"')
+    expect(visibleText(back)).toBe('← Conteúdo')
     const meta = section(html, 'post-page__meta')
     expect(visibleText(section(meta, 'post-page__tags'))).toMatch(/^Arquitetura.*artigo$/)
     expect(meta).toContain(`<time dateTime="${post.date}">`)
