@@ -197,11 +197,21 @@ describe('cabeçalho nas medidas do artboard Navbar', () => {
     expect(line).toMatch(/content:\s*""/)
     expect(line).toMatch(/position:\s*absolute/)
     expect(line).toMatch(/inset-inline:\s*0/)
-    expect(line).toMatch(/top:\s*100%/)
+    expect(line).not.toMatch(/top:\s*100%/)
+    expect(line).toMatch(/top:\s*calc\(50% \+ 0\.5lh\)/)
     expect(line).toMatch(/height:\s*var\(--bw\)/)
     expect(line).toMatch(/background:\s*var\(--accent\)/)
     expect(line).not.toMatch(/transition|animation/)
     expect(bodiesOf('.site-nav__link::after')).toBe('')
+  })
+
+  it('a linha fica na base do texto centrado, à mesma distância com mouse e com o alvo de 44 px do toque', () => {
+    const link = baseOf('.site-nav__link')
+    expect(link).toMatch(/display:\s*inline-flex/)
+    expect(link).toMatch(/align-items:\s*center/)
+    expect(link).not.toMatch(/padding/)
+    expect(inMedia(COARSE, '.site-nav__link')).toMatch(/min-height:\s*44px/)
+    expect(inMedia(COARSE, '.site-nav__link[aria-current="page"]::after')).toBe('')
   })
 
   it('a linha do item ativo tem contraste de pelo menos 3:1 contra o fundo nos dois temas', () => {
