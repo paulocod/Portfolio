@@ -27,7 +27,8 @@ A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:
 A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.mjs`; `cspReportOnly` é a política do ambiente do build.
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self';
+style-src-elem 'self'; style-src-attr 'unsafe-inline';
 img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self';
 frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self';
 object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
@@ -42,7 +43,7 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 As páginas são geradas no build, mas não ficam no CDN: medido em produção e no staging em 2026-12-02, o HTML sai com `Cache-Control: private, no-store`, `x-vercel-cache: MISS` e `set-cookie: NEXT_LOCALE`, por causa do cookie de idioma do next-intl. O cache de página é assunto da #135; não muda a razão abaixo.
 
-O guia de CSP do Next (`node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md`, "Static vs Dynamic Rendering with CSP") diz que nonce exige renderização dinâmica de todas as páginas: o nonce é aplicado na renderização do servidor, e uma página gerada no build não tem requisição para receber um. Aqui as páginas são geradas no build, e o nonce obrigaria a renderizar cada uma por requisição. Por isso seguimos a seção "Without Nonces" do mesmo guia, com `'unsafe-inline'` para o script de abertura (tema, reveal e movimento) e para os estilos.
+O guia de CSP do Next (`node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md`, "Static vs Dynamic Rendering with CSP") diz que nonce exige renderização dinâmica de todas as páginas: o nonce é aplicado na renderização do servidor, e uma página gerada no build não tem requisição para receber um. Aqui as páginas são geradas no build, e o nonce obrigaria a renderizar cada uma por requisição. Por isso seguimos a seção "Without Nonces" do mesmo guia, com `'unsafe-inline'` para o script de abertura (tema, reveal e movimento). Nos estilos, `'unsafe-inline'` vale só para o atributo `style` (`style-src-attr`); folhas e `<style>` precisam vir da mesma origem (`style-src-elem 'self'`).
 
 ## Como medir
 

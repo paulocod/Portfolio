@@ -92,7 +92,9 @@ describe('política de CSP', () => {
   it.each([
     ['default-src', "'self'"],
     ['script-src', "'self' 'unsafe-inline'"],
-    ['style-src', "'self' 'unsafe-inline'"],
+    ['style-src', "'self'"],
+    ['style-src-elem', "'self'"],
+    ['style-src-attr', "'unsafe-inline'"],
     ['img-src', "'self' data:"],
     ['font-src', "'self'"],
     ['connect-src', "'self'"],
@@ -109,7 +111,7 @@ describe('política de CSP', () => {
   })
 
   it('em produção a política tem só essas diretivas', () => {
-    expect(production.size).toBe(14)
+    expect(production.size).toBe(16)
   })
 
   it('a constante é a política montada pelo ambiente atual', () => {
