@@ -73,6 +73,16 @@ describe('cena', () => {
     expect(body('.hero__scene')).not.toContain('margin-inline')
   })
 
+  it('a margem negativa da cena no celular é o mesmo token que tira a margem do contêiner da página', () => {
+    const layout = cssBody('src/layout/layout.css')
+    const token = /margin-inline:\s*calc\(-1 \* var\((--[\w-]+)\)\)/.exec(
+      body('.hero__scene', PHONE),
+    )?.[1]
+    expect(token).toBe('--page-margin')
+    expect(layout('.page-container')).toContain(`width: min(100% - 2 * var(${token}), 1280px)`)
+    expect(layout(':root')).toMatch(new RegExp(`${token}:\\s*16px`))
+  })
+
   it('no desktop fica atrás do texto, a 36 px do topo e 40 px da direita do contêiner de 1440, como no HomeFinal', () => {
     const scene = body('.hero__scene', DESKTOP)
     expect(scene).toContain('position: absolute')
