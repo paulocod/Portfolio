@@ -67,13 +67,13 @@ describe('ícone do menu: hambúrguer que vira X', () => {
     )
   })
 
-  it('a troca anima só transform e opacity, em 160 ms ease-out como o hover dos botões', () => {
+  it('a troca anima só transform e opacity, em 240 ms ease-in-out como o artboard Movimento', () => {
     const transition = bodyOf(gated, `${ALLOWED} ${LINE}`)
-    expect(transition).toMatch(/transform 160ms ease-out/)
-    expect(transition).toMatch(/opacity 160ms ease-out/)
-    expect(transition.replace(/transform 160ms ease-out|opacity 160ms ease-out/g, '')).toMatch(
-      /^\s*transition:\s*,\s*;?\s*$/,
-    )
+    expect(transition).toMatch(/transform 240ms ease-in-out/)
+    expect(transition).toMatch(/opacity 240ms ease-in-out/)
+    expect(
+      transition.replace(/transform 240ms ease-in-out|opacity 240ms ease-in-out/g, ''),
+    ).toMatch(/^\s*transition:\s*,\s*;?\s*$/)
   })
 
   it('com reduzir movimento do sistema ou a pausa do site a troca é instantânea', () => {

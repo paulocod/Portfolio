@@ -36,7 +36,7 @@ Tabela final das animações do site, conferida contra o artboard `Movimento` do
 | Índice lateral                        | Sobre, projeto aberto e artigo                   | 200 ms                                         | ease-out                                                                    | color, border-left-color                                                | destaque direto                   | `html:not([data-motion="reduced"])` em `src/motion/side-index.css`                                            | nova (#131)       |
 | Copiar e-mail                         | Contato                                          | rótulo por 2 s (`FEEDBACK_MS`), troca imediata | n/a                                                                         | texto                                                                   | igual, sem movimento              | n/a                                                                                                           | nova              |
 | Troca de tema                         | Menu                                             | 200 ms                                         | ease-out                                                                    | cores (background-color, color, border-color, fill, stroke, box-shadow) | troca direta                      | `:not([data-motion="reduced"])` em `src/theme/theme-fade.css`                                                 | nova              |
-| Ícone do menu                         | Botões de abrir e fechar o menu do celular       | 160 ms                                         | ease-out                                                                    | transform, opacity                                                      | troca direta de ícone             | `html:not([data-motion="reduced"])` em `src/layout/menu-icon.css`                                             | nova (#131)       |
+| Ícone do menu                         | Botões de abrir e fechar o menu do celular       | 240 ms                                         | ease-in-out                                                                 | transform, opacity                                                      | troca direta de ícone             | `html:not([data-motion="reduced"])` em `src/layout/menu-icon.css`                                             | nova (#131)       |
 
 ## Trocar vista, filtrar e buscar sem JavaScript
 
@@ -55,7 +55,6 @@ Não implementados:
 
 Divergência de tempo:
 
-- Ícone do menu: o artboard pede 240 ms ease-in-out para o morphing; o site usa 160 ms ease-out, a mesma curva do hover dos botões, por decisão da #131. As linhas do hambúrguer giram em X pelo `aria-expanded="true"` do botão de abrir; no botão de fechar o X parte do hambúrguer com `@starting-style` quando o painel aparece.
 - Linha do tempo: o artboard pede 1100 ms para "desenha". O trilho da Experiência usa 1100 ms, mas o preenchimento laranja da Trajetória (Home) e da Experiência usa 1800 ms com atraso de 250 ms (#156, #126).
 
 Casos de borda cosméticos do fade da lista (a âncora fica na URL depois de enviar o formulário):
