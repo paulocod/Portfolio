@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -17,30 +17,49 @@ const sources = files('src').filter(
   (path) => /\.(ts|tsx|mjs|css)$/.test(path) && !/\.test\./.test(path),
 )
 
-const OLD_SITE = ['tailwindcss', 'autoprefixer', 'postcss', 'framer-motion', 'swiper']
+const OLD_SITE = [
+  'tailwindcss',
+  '@tailwindcss/postcss',
+  'autoprefixer',
+  'postcss',
+  'framer-motion',
+  'swiper',
+]
+
+const CONFIG = /^(?:postcss|tailwind)\.config\.(?:js|cjs|mjs|ts|mts|cts|json)$/
+
+const configsIn = (names: string[]): string[] => names.filter((name) => CONFIG.test(name))
 
 describe('sem Tailwind, framer-motion nem Swiper', () => {
   it.each(OLD_SITE)('%s não está no package.json', (name) => {
     expect(declared).not.toContain(name)
   })
 
+  it('a checagem de config pega qualquer extensão', () => {
+    const names = ['postcss.config.cjs', 'postcss.config.mts', 'tailwind.config.json']
+    expect(configsIn([...names, 'next.config.mjs', 'postcss.config.cjs.bak'])).toEqual(names)
+  })
+
   it('não há config do Tailwind nem do PostCSS, e o Next usa o PostCSS padrão dele', () => {
-    for (const path of [
-      'tailwind.config.ts',
-      'tailwind.config.js',
-      'postcss.config.js',
-      'postcss.config.mjs',
-    ])
-      expect(existsSync(path), path).toBe(false)
+    expect(configsIn(readdirSync('.'))).toEqual([])
   })
 
   it('o globals.css não traz diretivas do Tailwind', () => {
     expect(globals).not.toMatch(/@tailwind|@apply/)
   })
 
+  it('nenhum CSS importa o Tailwind v4', () => {
+    const offenders = sources
+      .filter((path) => path.endsWith('.css'))
+      .filter((path) => /@import\s+(?:url\()?['"]tailwindcss['"]/.test(readFileSync(path, 'utf8')))
+    expect(offenders).toEqual([])
+  })
+
   it('nenhum código importa as bibliotecas do site antigo', () => {
     const offenders = sources.filter((path) =>
-      /from ['"](?:framer-motion|swiper|tailwindcss)/.test(readFileSync(path, 'utf8')),
+      /from ['"](?:framer-motion|swiper|tailwindcss|@tailwindcss\/)/.test(
+        readFileSync(path, 'utf8'),
+      ),
     )
     expect(offenders).toEqual([])
   })
