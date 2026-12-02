@@ -40,15 +40,54 @@ describe('ordem da Home', () => {
   })
 })
 
+describe('etiquetas das seções da Home', () => {
+  const EYEBROW = /<p class="(?:hero|home-head|contact-cta)__eyebrow">[\s\S]*?<\/p>/g
+
+  it.each(['pt', 'en'] as const)(
+    'em %s nenhuma traz número e todas levam a mesma etiqueta japonesa marcada',
+    (locale) => {
+      const eyebrows = [...render(locale).matchAll(EYEBROW)].map((match) => match[0])
+      expect(eyebrows).toHaveLength(5)
+      for (const eyebrow of eyebrows) {
+        expect(visibleText(eyebrow)).not.toMatch(/\d/)
+        expect(visibleText(eyebrow)).toMatch(/^[^·]+ · [^\s·]+$/)
+        expect(eyebrow).toMatch(/<span lang="ja">[^<]+<\/span>(?:<\/span>)?<\/p>$/)
+      }
+      expect(
+        eyebrows.map((eyebrow) => /<span lang="ja">([^<]+)<\/span>/.exec(eyebrow)?.[1]),
+      ).toEqual(['表紙', '経歴', '作品', '記事', '連絡'])
+    },
+  )
+
+  it('as palavras japonesas da Home são as mesmas das páginas e cabem no recorte da fonte', () => {
+    const subset = readFileSync('src/fonts/noto-sans-jp.txt', 'utf8')
+    for (const word of ['表紙', '経歴', '作品', '記事', '連絡'])
+      for (const char of word) expect(subset).toContain(char)
+  })
+
+  it('as mensagens das etiquetas não trazem número em nenhum idioma', () => {
+    for (const messages of [pt, en]) {
+      for (const eyebrow of [
+        messages.Home.HeroEyebrow,
+        messages.Home.Trajectory.Eyebrow,
+        messages.Home.Featured.Eyebrow,
+        messages.Home.Posts.Eyebrow,
+        messages.Home.ContactEyebrow,
+      ])
+        expect(eyebrow).not.toMatch(/\d|—/)
+    }
+  })
+})
+
 describe('Vamos conversar?', () => {
   const html = render('pt', <ContactCta />)
   const links = [...html.matchAll(/<a [^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0])
 
-  it('é uma seção nomeada pelo h2, com a etiqueta 06 e o japonês marcado', () => {
+  it('é uma seção nomeada pelo h2, com a etiqueta sem número e o japonês marcado', () => {
     expect(html).toMatch(/^<section class="contact-cta" aria-labelledby="contact-title">/)
     expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Vamos conversar?')
     expect(visibleText(/<p class="contact-cta__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
-      '06 — Contato · 連絡',
+      'Contato · 連絡',
     )
   })
 

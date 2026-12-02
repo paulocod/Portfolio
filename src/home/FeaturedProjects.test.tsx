@@ -34,7 +34,10 @@ describe('projetos em destaque', () => {
       /^<section class="home-section featured" aria-labelledby="featured-title">/,
     )
     expect(visibleText(/<h2[\s\S]*?<\/h2>/.exec(html)?.[0] ?? '')).toBe('Projeto em destaque')
-    expect(html).toContain('<p class="home-head__eyebrow">03 — Projetos</p>')
+    expect(visibleText(/<p class="home-head__eyebrow">[\s\S]*?<\/p>/.exec(html)?.[0] ?? '')).toBe(
+      'Projetos · 作品',
+    )
+    expect(html).toMatch(/<span lang="ja">作品<\/span>/)
   })
 
   it('o destaque é um artigo com ano, título, contexto, decisão, resultado e etiquetas do modelo', () => {

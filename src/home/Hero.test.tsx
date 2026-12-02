@@ -38,9 +38,9 @@ describe('hero no HTML do servidor', () => {
     expect(html).toContain('class="hero__inner page-container"')
   })
 
-  it('a etiqueta traz o número da seção e o japonês marcado com o idioma', () => {
+  it('a etiqueta traz o nome da seção, sem número, e o japonês marcado com o idioma', () => {
     const eyebrow = textOf(html, /<p class="hero__eyebrow"[\s\S]*?<\/p>/)
-    expect(eyebrow).toBe('01 — Home · 表紙')
+    expect(eyebrow).toBe('Home · 表紙')
     expect(html).toMatch(/<span lang="ja">表紙<\/span>/)
   })
 

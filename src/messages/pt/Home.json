@@ -1,7 +1,7 @@
 {
   "HeroLead": "Engenheiro de software backend e tech lead.",
   "HeroSceneLabel": "Cena isométrica: um computador, uma torre e um cassete sobre uma plataforma, com o sol atrás.",
-  "HeroEyebrow": "01 — Home",
+  "HeroEyebrow": "Home",
   "HeroBody": "Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.",
   "HeroCtaProjects": "Ver projetos",
   "HeroCtaTalk": "ou fale comigo",
@@ -27,19 +27,19 @@
       "outline": false
     }
   ],
-  "ContactEyebrow": "06 — Contato",
+  "ContactEyebrow": "Contato",
   "ContactTitleA": "Vamos",
   "ContactTitleB": "conversar?",
   "ContactNote": "Resposta em até 2 dias úteis",
   "Trajectory": {
     "Title": "Trajetória",
-    "Eyebrow": "04 — Experiência",
+    "Eyebrow": "Experiência",
     "All": "Ver detalhes",
     "Now": "hoje"
   },
   "Featured": {
     "Title": "Projeto em destaque",
-    "Eyebrow": "03 — Projetos",
+    "Eyebrow": "Projetos",
     "All": "Ver todos",
     "More": "Ver todos os projetos",
     "Diagram": "diagrama do caso",
@@ -49,7 +49,7 @@
   },
   "Posts": {
     "Title": "Posts recentes",
-    "Eyebrow": "05 — Journal",
+    "Eyebrow": "Journal",
     "All": "Ver mais",
     "Empty": "Ainda não há posts publicados.",
     "More": "Ver o blog"
