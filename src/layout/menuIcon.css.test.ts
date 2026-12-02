@@ -41,7 +41,7 @@ describe('ícone do menu: hambúrguer que vira X', () => {
     expect(line).toMatch(/transform-origin:\s*12px 12px/)
   })
 
-  it.each(['[aria-expanded="true"]', '.menu-icon--close'])(
+  it.each(['.ui-icon-button[aria-expanded="true"]', '.menu-icon--close'])(
     'com %s as linhas de cima e de baixo cruzam e a do meio some',
     (state) => {
       expect(bodyOf(base, `${state} .menu-icon__line--top`)).toMatch(

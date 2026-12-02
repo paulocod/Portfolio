@@ -3,18 +3,18 @@
   transform-origin: 12px 12px;
 }
 
-[aria-expanded="true"] .menu-icon__line--top,
-.menu-icon--close .menu-icon__line--top {
+.menu-icon--close .menu-icon__line--top,
+.ui-icon-button[aria-expanded="true"] .menu-icon__line--top {
   transform: rotate(45deg) translateY(5px);
 }
 
-[aria-expanded="true"] .menu-icon__line--middle,
-.menu-icon--close .menu-icon__line--middle {
+.menu-icon--close .menu-icon__line--middle,
+.ui-icon-button[aria-expanded="true"] .menu-icon__line--middle {
   opacity: 0;
 }
 
-[aria-expanded="true"] .menu-icon__line--bottom,
-.menu-icon--close .menu-icon__line--bottom {
+.menu-icon--close .menu-icon__line--bottom,
+.ui-icon-button[aria-expanded="true"] .menu-icon__line--bottom {
   transform: rotate(-45deg) translateY(-5px);
 }
 
