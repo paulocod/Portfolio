@@ -1,10 +1,16 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import CasePage from '@/case/CasePage'
-import { isCaseSlug } from '@/content/projects'
+import { getCaseSlugs, isCaseSlug } from '@/content/projects'
 import { localizedMetadata } from '@/i18n/localizedMetadata'
+import { routing } from '@/i18n/routing'
 
 type Params = Promise<{ locale: string; slug: string }>
+
+export const dynamicParams = false
+
+export const generateStaticParams = () =>
+  routing.locales.flatMap((locale) => getCaseSlugs().map((slug) => ({ locale, slug })))
 
 export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {
   const { slug } = await params

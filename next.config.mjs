@@ -15,6 +15,9 @@ const nextConfig = {
     minimumCacheTTL: 60,
   },
   headers,
+  experimental: {
+    globalNotFound: true,
+  },
   outputFileTracingIncludes: {
     '/**': ['./content/journal/**/*'],
     '/[locale]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],

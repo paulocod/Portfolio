@@ -21,16 +21,30 @@ describe('proxy', () => {
     expect(response.headers.get('location')).toMatch(/\/(en|pt)$/)
   })
 
+  it.each(['/pt/xx', '/en/projetos/inexistente', '/pt/nao-encontrada'])(
+    'deixa %s seguir sem reescrever, para o Next responder 404',
+    async (path) => {
+      const response = await call(path)
+      expect(response.headers.get('x-middleware-rewrite')).toBeNull()
+      expect(response.headers.get('x-middleware-next')).toBe('1')
+    },
+  )
+
   it.each([
-    ['/pt/xx', '/pt/nao-encontrada'],
-    ['/en/projetos/inexistente', '/en/nao-encontrada'],
     ['/xx', '/en/nao-encontrada'],
     ['/projetos', '/en/nao-encontrada'],
-    ['/pt/nao-encontrada', '/pt/nao-encontrada'],
-  ])('reescreve %s para %s com status 404', async (path, target) => {
+  ])('reescreve %s sem prefixo de idioma para %s, que não tem rota', async (path, target) => {
     const response = await call(path)
-    expect(response.status).toBe(404)
     expect(response.headers.get('x-middleware-rewrite')).toBe(`http://localhost${target}`)
+  })
+
+  it.each([
+    ['/pt/xx', 'pt'],
+    ['/en/projetos/inexistente', 'en'],
+    ['/xx', 'en'],
+  ])('manda o idioma de %s para a 404 global em x-site-locale', async (path, locale) => {
+    const response = await call(path)
+    expect(response.headers.get('x-middleware-request-x-site-locale')).toBe(locale)
   })
 
   it('a 404 não é indexada', async () => {
