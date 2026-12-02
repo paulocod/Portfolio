@@ -146,6 +146,43 @@ describe('estilo dos projetos', () => {
     expect(wire).toContain('height: 44px')
   })
 
+  it('com o ponteiro sobre o destaque ou o foco dentro dele, o wireframe acende em laranja e o quadrado sobe um pouco', () => {
+    const HOVER = '@media (hover: hover)'
+    for (const state of [':hover', ':focus-within']) {
+      const wire = body(`.featured__card${state} .featured__wire`, HOVER)
+      expect(wire).toMatch(/transform:\s*translate\(-\d+px, -\d+px\)/)
+      expect(wire).toContain('border-color: var(--accent)')
+      expect(body(`.featured__card${state} .featured__wire .wireframe`, HOVER)).toContain(
+        'color: var(--accent)',
+      )
+    }
+    expect(body('.featured__wire')).not.toMatch(/transform:/)
+  })
+
+  it('o hover do wireframe só anima transform e cores, e desliga o movimento em reduzir movimento e na pausa', () => {
+    const transitioned = [body('.featured__wire'), body('.featured__wire .wireframe')]
+      .flatMap((rule) => [...rule.matchAll(/transition:([^;]+);/g)].map((match) => match[1]))
+      .join(',')
+    const properties = transitioned
+      .split(',')
+      .map((part) => part.trim().split(/\s+/)[0])
+      .filter(Boolean)
+    expect(properties).toEqual(expect.arrayContaining(['transform', 'border-color', 'color']))
+    for (const property of properties)
+      expect(['transform', 'border-color', 'color']).toContain(property)
+    for (const [selector, media] of [
+      ['.featured__card:hover .featured__wire', '@media (prefers-reduced-motion: reduce)'],
+      ['html[data-motion="reduced"] .featured__card:hover .featured__wire', null],
+      ['html[data-motion="reduced"] .featured__card:focus-within .featured__wire', null],
+    ] as const) {
+      expect(body(selector, media ?? undefined)).toContain('transform: none')
+    }
+    expect(body('.featured__wire', '@media (prefers-reduced-motion: reduce)')).toContain(
+      'transition: none',
+    )
+    expect(body('html[data-motion="reduced"] .featured__wire')).toContain('transition: none')
+  })
+
   it('as linhas são finas, separadas pelo divisor, e a seta fica num círculo de 44 px', () => {
     expect(body('.featured__row')).toMatch(/border-top:\s*var\(--bw\) solid var\(--divider\)/)
     const arrow = body('.featured__arrow')

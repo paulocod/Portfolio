@@ -46,11 +46,15 @@
   box-sizing: border-box;
   border: var(--bw) solid var(--divider);
   background: var(--bg);
+  transition:
+    transform 160ms ease-out,
+    border-color 160ms ease-out;
 }
 
 .featured__wire .wireframe {
   width: 28px;
   height: 28px;
+  transition: color 160ms ease-out;
 }
 
 .featured__body {
@@ -188,6 +192,17 @@
 }
 
 @media (hover: hover) {
+  .featured__card:hover .featured__wire,
+  .featured__card:focus-within .featured__wire {
+    transform: translate(-2px, -2px);
+    border-color: var(--accent);
+  }
+
+  .featured__card:hover .featured__wire .wireframe,
+  .featured__card:focus-within .featured__wire .wireframe {
+    color: var(--accent);
+  }
+
   .featured__row:hover .featured__arrow {
     border-color: var(--accent);
     background: var(--accent);
@@ -252,11 +267,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featured__arrow {
+  .featured__arrow,
+  .featured__wire,
+  .featured__wire .wireframe {
     transition: none;
+  }
+
+  .featured__card:hover .featured__wire,
+  .featured__card:focus-within .featured__wire {
+    transform: none;
   }
 }
 
-html[data-motion="reduced"] .featured__arrow {
+html[data-motion="reduced"] .featured__arrow,
+html[data-motion="reduced"] .featured__wire,
+html[data-motion="reduced"] .featured__wire .wireframe {
   transition: none;
+}
+
+html[data-motion="reduced"] .featured__card:hover .featured__wire,
+html[data-motion="reduced"] .featured__card:focus-within .featured__wire {
+  transform: none;
 }
