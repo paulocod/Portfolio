@@ -460,6 +460,21 @@ a.project-card:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .project-card--featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  .project-card__media {
+    border-right: var(--bw) solid var(--divider);
+    border-bottom: 0;
+  }
+
+  .project-card__body {
+    padding: var(--space-4);
+    border-left: var(--bw) solid transparent;
+  }
+
   .project-card__title {
     font-size: 2.25rem;
   }
@@ -481,15 +496,6 @@ a.project-card:focus-visible {
 }
 
 @media (min-width: 1024px) {
-  .project-card--featured {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-
-  .project-card__media {
-    border-right: var(--bw) solid var(--divider);
-    border-bottom: 0;
-  }
-
   .project-card--featured .project-card__title {
     font-size: 3.25rem;
     line-height: 0.95;

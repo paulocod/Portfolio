@@ -107,10 +107,25 @@ describe('grade', () => {
 })
 
 describe('destaque', () => {
-  it('no desktop, figura à esquerda e texto à direita, 1,2 para 1', () => {
-    expect(bodyOf('.project-card--featured', DESKTOP)).toContain(
-      'grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)',
+  it('a partir do tablet, figura e texto casam com as duas colunas e o gap da grade de baixo', () => {
+    const grid = bodyOf('.projects__grid')
+    const gap = /gap:\s*(var\(--space-\d\))/.exec(grid)?.[1]
+    expect(gap).toBeDefined()
+    const featured = bodyOf('.project-card--featured', TABLET)
+    expect(featured).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))')
+    expect(featured).toContain(`column-gap: ${gap}`)
+    expect(bodyOf('.project-card--featured', DESKTOP)).not.toContain('grid-template-columns')
+    expect(bodyOf('.project-card__media', TABLET)).toContain(
+      'border-right: var(--bw) solid var(--divider)',
     )
+    expect(bodyOf('.project-card__media', TABLET)).toContain('border-bottom: 0')
+  })
+
+  it('o texto do destaque começa na mesma distância da borda que o texto do cartão de baixo', () => {
+    const cardPadding = /padding:\s*(var\(--space-\d\))/.exec(bodyOf('.project-card'))?.[1]
+    const body = bodyOf('.project-card__body', TABLET)
+    expect(body).toContain(`padding: ${cardPadding}`)
+    expect(body).toContain('border-left: var(--bw) solid transparent')
   })
 
   it('a figura reserva o espaço: 380 px de altura mínima, fundo elevado', () => {
