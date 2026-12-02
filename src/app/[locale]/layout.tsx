@@ -57,7 +57,6 @@ const notoSansJp = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  manifest: '/manifest.json',
 }
 
 export default async function RootLayout({

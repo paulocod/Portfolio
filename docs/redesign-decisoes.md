@@ -218,3 +218,12 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Artigo e vídeo: o tempo de leitura fica na linha do autor, à direita dele, sem "·"; se não couber, quebra para a linha de baixo, à esquerda. Substitui o empilhamento da #184.
 - Conteúdo: o RSS fica com fundo `--accent` e texto `--on-accent` no hover e no foco por teclado. "Newsletter · em breve" não muda.
 - Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. A logo continua levando à Home, mas sem `aria-current`, para a barra não repetir a marca de página atual do "Início". O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.
+
+## Favicon e manifest (#132)
+
+- Ícone conforme o artboard Favicon: o sol do rodapé (`--accent` do tema escuro) com a faixa em `--bg`, sobre um quadrado `--bg` do tema escuro, com o sol ocupando 72% do lado. Troca o laranja fixo `#ff4d00` e o fundo transparente da #89; o ícone não acompanha o tema claro.
+- Arquivos: `favicon.ico` (16, 32 e 48), `icon.svg`, `apple-icon.png` (180, opaco; o iOS arredonda os cantos) na raiz de `src/app`, e `public/icon-192.png` e `public/icon-512.png` para instalação. Todos saem de `npm run icones` (`scripts/gerar-icones.mjs`), que lê as cores de `tokens.css`.
+- Os mesmos PNG de 192 e 512 entram no manifest também como `maskable`, em entradas separadas das `any`: o fundo vai de borda a borda e o sol tem raio de 33,6% do lado, dentro da zona segura de 40%, então nenhum recorte do sistema corta o sol.
+- Manifest em `src/app/manifest.ts` (servido em `/manifest.webmanifest` e ligado pelo Next no `<head>`); saíram o `public/manifest.json` do site antigo e o `manifest:` do layout. Nome "Paulo Campos", descrição igual à frase do Open Graph em PT, sem idioma, screenshots nem categorias.
+- `theme_color` e `background_color` são o `--bg` do tema escuro, lidos de `tokens.css` por `src/seo/brand.ts`. Só valem no app instalado (barra do app e tela de abertura), que fica sempre escuro, mesmo com o tema claro escolhido. Numa aba comum o navegador lê `<meta name="theme-color">`, que o layout não tem; uma meta por tema é outra issue.
+- O JSON-LD de pessoa ainda cita `/imgs/profile-pic-lg.jpeg`, foto do site antigo que a #74 mantém por esse uso. O teste de arquivos citados confere que ela existe, mas não a trata como do site antigo; trocar ou manter a foto é decisão do Paulo.

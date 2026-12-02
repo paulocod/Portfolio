@@ -110,8 +110,8 @@ A escolhida zera o CLS do `/pt/contato` e deixa o FCP 8% abaixo da linha de base
 
 - As páginas novas não renderizam nenhuma imagem: nem `next/image` nem `<img>`. Não há `sizes`, `priority`, AVIF ou WebP a configurar.
 - Os arquivos que sobram em `public/` pertencem ao site antigo e só são usados por componentes antigos: `icons/` (21 SVGs, 592 KB), `profile-pic-lg.jpeg`, `profile-pic-sm.jpeg` e `grid-footer.svg`. Não entram no bundle do JavaScript, mas vão no deploy. A #74 remove os componentes e deve remover estes arquivos junto.
-- `imgs/grid-home.svg` é a única imagem em uso: aparece nos metadados de compartilhamento do layout e no `manifest.json`. Fica para a #71.
-- SVGs em uso: `src/app/icon.svg` (ícone da aba) já é mínimo, com um círculo e um retângulo; `grid-home.svg` e `grid-footer.svg` são exportações de editor sem metadados, só linhas e traços. Os 11 arquivos novos com SVG usam desenhos inline pequenos, com `aria-hidden`. Nada para otimizar sem trocar o desenho.
+- `imgs/grid-home.svg` não é mais citado: os metadados de compartilhamento usam as imagens geradas de Open Graph (#176) e o `manifest.json` do site antigo saiu na #132. Pode sair junto com os outros arquivos antigos na #74.
+- SVGs em uso: `src/app/icon.svg` (ícone da aba) já é mínimo, com o quadrado de fundo, um círculo e um retângulo; `grid-footer.svg` é exportação de editor sem metadados, só linhas e traços. Os 11 arquivos novos com SVG usam desenhos inline pequenos, com `aria-hidden`. Nada para otimizar sem trocar o desenho.
 - A Rubik Glitch da 404 pesa 73 KB (72 992 B) para renderizar só o numeral "404". Não foi alterada aqui.
 
 ## Noto Sans JP (#143)
