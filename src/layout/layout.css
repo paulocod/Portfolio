@@ -51,6 +51,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  overflow-wrap: break-word;
 }
 
 .site-skip-link {
@@ -205,6 +206,7 @@ body {
   padding: var(--space-1);
   color: var(--text-2);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .lang-switch__link[aria-current="true"] {

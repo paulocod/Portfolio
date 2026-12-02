@@ -45,6 +45,7 @@
 
 .ui-search__input {
   flex: 1;
+  align-self: stretch;
   width: 100%;
   min-width: 0;
   padding: 0;

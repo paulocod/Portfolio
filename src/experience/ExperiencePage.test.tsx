@@ -66,13 +66,15 @@ describe('página Experiência em português', () => {
   it('cada cargo abre e fecha sem JavaScript, por details e summary, e só o atual começa aberto', () => {
     const items = roles(html)
     for (const item of items) {
-      expect(item).toMatch(/<details class="experience-role__details"/)
+      expect(item).toMatch(
+        /<div class="experience-role__details"><details class="experience-role__disclosure"/,
+      )
       expect(item).toMatch(
         /<summary class="experience-role__summary"><h2 class="experience-role__company"/,
       )
     }
     expect(items[0]).toMatch(/^ experience-role--current"/)
-    expect(items[0]).toMatch(/<details class="experience-role__details" open="">/)
+    expect(items[0]).toMatch(/<details class="experience-role__disclosure" open="">/)
     for (const item of items.slice(1)) {
       expect(item).not.toContain('experience-role--current')
       expect(item).not.toMatch(/<details[^>]*open/)

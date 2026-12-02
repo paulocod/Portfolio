@@ -191,3 +191,9 @@ describe('movimento e tokens', () => {
     }
   })
 })
+
+describe('texto ampliado', () => {
+  it('o card encolhe dentro do item flex em vez de vazar da grade', () => {
+    expect(bodyOf('.project-card')).toContain('min-width: 0')
+  })
+})

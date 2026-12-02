@@ -127,3 +127,9 @@
     width: auto;
   }
 }
+
+@media (pointer: coarse) {
+  .contact-cta__email {
+    min-height: 44px;
+  }
+}
