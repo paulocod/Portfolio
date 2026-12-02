@@ -13,11 +13,13 @@ export default function manifest(): MetadataRoute.Manifest {
     display: 'standalone',
     theme_color: background,
     background_color: background,
-    icons: [192, 512].map((size) => ({
-      src: `/icon-${size}.png`,
-      sizes: `${size}x${size}`,
-      type: 'image/png',
-      purpose: 'any' as const,
-    })),
+    icons: (['any', 'maskable'] as const).flatMap((purpose) =>
+      [192, 512].map((size) => ({
+        src: `/icon-${size}.png`,
+        sizes: `${size}x${size}`,
+        type: 'image/png',
+        purpose,
+      })),
+    ),
   }
 }

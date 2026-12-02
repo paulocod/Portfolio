@@ -23,10 +23,12 @@ describe('manifest', () => {
     expect(data.background_color).toBe(brand.background)
   })
 
-  it('traz os ícones PNG de 192 e 512 com propósito any', () => {
+  it('traz os ícones PNG de 192 e 512 como any e, em entradas separadas, como maskable', () => {
     expect(data.icons).toEqual([
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ])
   })
 

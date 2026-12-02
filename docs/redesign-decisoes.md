@@ -223,6 +223,6 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 
 - Ícone conforme o artboard Favicon: o sol do rodapé (`--accent` do tema escuro) com a faixa em `--bg`, sobre um quadrado `--bg` do tema escuro, com o sol ocupando 72% do lado. Troca o laranja fixo `#ff4d00` e o fundo transparente da #89; o ícone não acompanha o tema claro.
 - Arquivos: `favicon.ico` (16, 32 e 48), `icon.svg`, `apple-icon.png` (180, opaco; o iOS arredonda os cantos) na raiz de `src/app`, e `public/icon-192.png` e `public/icon-512.png` para instalação. Todos saem de `npm run icones` (`scripts/gerar-icones.mjs`), que lê as cores de `tokens.css`.
-- Sem ícone maskable: o artboard não tem uma versão com margem de segurança.
+- Os mesmos PNG de 192 e 512 entram no manifest também como `maskable`, em entradas separadas das `any`: o fundo vai de borda a borda e o sol tem raio de 33,6% do lado, dentro da zona segura de 40%, então nenhum recorte do sistema corta o sol.
 - Manifest em `src/app/manifest.ts` (servido em `/manifest.webmanifest` e ligado pelo Next no `<head>`); saíram o `public/manifest.json` do site antigo e o `manifest:` do layout. Nome "Paulo Campos", descrição igual à frase do Open Graph em PT, sem idioma, screenshots nem categorias.
 - `theme_color` e `background_color` são o `--bg` do tema escuro, lidos de `tokens.css` por `src/seo/brand.ts`, para a barra do navegador e a tela de abertura seguirem o fundo do site.
