@@ -143,6 +143,7 @@
 
 .mobile-menu__link[aria-current="page"] {
   color: var(--text-2);
+  font-weight: 700;
 }
 
 .mobile-menu__link[aria-current="page"] .mobile-menu__number {

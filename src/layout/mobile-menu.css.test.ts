@@ -161,6 +161,12 @@ describe('itens do menu', () => {
     )
   })
 
+  it('a página atual tem uma marca além da cor: negrito, como o link ativo da navbar', () => {
+    const current = baseOf('.mobile-menu__link[aria-current="page"]')
+    expect(current).toMatch(/font-weight:\s*700/)
+    expect(current).toContain('color: var(--text-2)')
+  })
+
   it('o contato ocupa a largura toda, em laranja, com texto escuro e borda de 2 px', () => {
     const cta = baseOf('.mobile-menu__cta')
     expect(cta).toContain('background: var(--accent)')
