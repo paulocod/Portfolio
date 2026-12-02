@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { activeSection } from './spy'
 import '../motion/side-index.css'
 
-type Item = { id: string; number: string; label: string }
+type Item = { id: string; label: string }
 
 type Props = {
   items: readonly Item[]
@@ -60,7 +60,7 @@ const CaseNav = ({ items, title }: Props) => {
               href={`#${item.id}`}
               aria-current={active === item.id ? 'location' : undefined}
             >
-              <b className="case-nav__number">{item.number}</b> {item.label}
+              {item.label}
             </a>
           </li>
         ))}

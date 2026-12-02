@@ -76,7 +76,7 @@ describe('índice lateral', () => {
     const active = bodyOf('.case-nav__link[aria-current="location"]')
     expect(active).toContain('border-left-color: var(--accent)')
     expect(active).toContain('color: var(--text)')
-    expect(bodyOf('.case-nav__number')).toContain('color: var(--accent-text)')
+    expect(css).not.toContain('.case-nav__number')
   })
 })
 

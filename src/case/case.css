@@ -73,10 +73,6 @@
   color: var(--text);
 }
 
-.case-nav__number {
-  color: var(--accent-text);
-}
-
 .case__tags {
   display: none;
   flex-wrap: wrap;
