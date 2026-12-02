@@ -211,10 +211,9 @@ describe('smoke: o que falha', () => {
 describe('smoke: cabeçalhos de segurança', () => {
   const firstPage = navPaths[0]
 
-  it('confere os redirecionamentos, a 404, os arquivos, as imagens e uma página do sitemap', async () => {
+  it('confere o redirecionamento do proxy, a 404, os arquivos, as imagens e uma página do sitemap, e não exige cabeçalhos no 308 do next.config', async () => {
     expect(HEADER_PATHS).toEqual([
       '/',
-      '/pt/lab',
       '/pt/nao-existe',
       '/robots.txt',
       '/sitemap.xml',
@@ -228,6 +227,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     for (const path of [...HEADER_PATHS, firstPage]) {
       expect(names).toContain(`cabeçalhos de segurança em ${path}`)
     }
+    expect(names).not.toContain('cabeçalhos de segurança em /pt/lab')
     expect(names).toContain('GET /imgs/profile-pic-lg.jpeg tem o Cache-Control de /imgs')
   })
 

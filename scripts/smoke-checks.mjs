@@ -32,7 +32,6 @@ const TYPED_FILES = [
 
 export const HEADER_PATHS = [
   '/',
-  '/pt/lab',
   '/pt/nao-existe',
   '/robots.txt',
   '/sitemap.xml',

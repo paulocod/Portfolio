@@ -57,7 +57,9 @@ npm run csp
 
 `CSP_BASE` troca o endereço (padrão `http://localhost:3000`). O script abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista`, nos temas escuro e claro, em 1440, 768 e 390 px. Em 390 abre e fecha o menu; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema pelo botão duas vezes; em `/pt/journal` preenche a busca e envia. Imprime as violações agrupadas por diretiva, origem bloqueada e rota, e sai com código 1 se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy-Report-Only` ou se as rotas inexistentes não devolverem 404.
 
-O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/lab`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.mjs`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
+O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.mjs`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
+
+O redirecionamento 308 de `/pt/lab` (vem do `redirects()` do `next.config.mjs`) NÃO entra nessa checagem: medido em `next start` local em 2026-12-02, ele sai sem nenhum dos cabeçalhos de segurança, ao contrário do 307 de `/` (que vem do proxy) e dos 404. É uma resposta sem corpo, e o navegador segue para a página, que tem todos os cabeçalhos. Na Vercel, o staging serve o `Referrer-Policy` nesse 308 (observado em 2026-12-02), então o comportamento difere entre o `next start` e a plataforma. O destino e o status do 308 continuam conferidos pelo smoke.
 
 ## Fase 2
 
