@@ -263,7 +263,7 @@ button.experience-role__summary {
   content: "+";
 }
 
-.experience-role__details[open] .experience-role__toggle::before,
+.experience-role__disclosure[open] .experience-role__toggle::before,
 .experience-role__details[data-open] .experience-role__toggle::before {
   content: "–";
 }
@@ -275,13 +275,14 @@ button.experience-role__summary {
   padding-block: var(--space-2) var(--space-4);
 }
 
-.experience-role__details[open] .experience-role__body,
-.experience-role__details[data-toggled] .experience-role__body {
-  animation: experience-rise 420ms ease-out both;
-}
-
+.experience-role__disclosure:not([open]) + .experience-role__body,
 .experience-role__body[hidden] {
   display: none;
+}
+
+.experience-role__disclosure[open] + .experience-role__body,
+.experience-role__details[data-toggled][data-open] .experience-role__body {
+  animation: experience-rise 420ms ease-out both;
 }
 
 .experience-role__text,
@@ -499,8 +500,8 @@ button.experience-role__summary {
   .experience-timeline__rail,
   .experience-timeline__fill,
   .experience-role--current .experience-role__dot,
-  .experience-role__details[open] .experience-role__body,
-  .experience-role__details[data-toggled] .experience-role__body {
+  .experience-role__disclosure[open] + .experience-role__body,
+  .experience-role__details[data-toggled][data-open] .experience-role__body {
     animation: none;
   }
 
@@ -518,7 +519,9 @@ html[data-motion="reduced"] .experience-role__year {
 html[data-motion="reduced"] .experience-timeline__rail,
 html[data-motion="reduced"] .experience-timeline__fill,
 html[data-motion="reduced"] .experience-role--current .experience-role__dot,
-html[data-motion="reduced"] .experience-role__details[open] .experience-role__body,
-html[data-motion="reduced"] .experience-role__details[data-toggled] .experience-role__body {
+html[data-motion="reduced"] .experience-role__disclosure[open] + .experience-role__body,
+html[data-motion="reduced"]
+  .experience-role__details[data-toggled][data-open]
+  .experience-role__body {
   animation: none;
 }

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { cssBody } from '../ui/cssRules'
 import { RoleDisclosureView } from './RoleDisclosure'
 
 const render = (enhanced: boolean, expanded: boolean, toggled = false) =>
@@ -19,10 +20,14 @@ const render = (enhanced: boolean, expanded: boolean, toggled = false) =>
     </RoleDisclosureView>,
   )
 
+const body = '<div id="role-x" class="experience-role__body"><p>conteúdo</p></div>'
+
 describe('cargo sem JavaScript', () => {
   it('abre e fecha por details e summary, com o título da empresa no summary', () => {
     const html = render(false, true)
-    expect(html).toMatch(/^<details class="experience-role__details" open="">/)
+    expect(html).toMatch(
+      /^<div class="experience-role__details"><details class="experience-role__disclosure" open="">/,
+    )
     expect(html).toMatch(
       /<summary class="experience-role__summary"><h2 class="experience-role__company">Empresa<\/h2>/,
     )
@@ -39,32 +44,42 @@ describe('cargo com JavaScript', () => {
     )
   })
 
-  it('fechado, o corpo fica oculto; aberto, aparece e marca o estado', () => {
-    expect(render(true, false)).toMatch(/<div id="role-x" class="experience-role__body" hidden="">/)
+  it('só o cabeçalho muda: o corpo é o mesmo nó, último filho, nos dois modos', () => {
+    for (const html of [render(false, true), render(true, true), render(true, false)])
+      expect(html.endsWith(`${body}</div>`)).toBe(true)
+  })
+
+  it('aberto, marca o estado; a animação só vale depois de um clique', () => {
     const open = render(true, true)
-    expect(open).toMatch(/<div class="experience-role__details" data-open="">/)
+    expect(open).toMatch(/^<div class="experience-role__details" data-open="">/)
     expect(open).toContain('aria-expanded="true"')
-    expect(open).toMatch(/<div id="role-x" class="experience-role__body">/)
-  })
-
-  it('o corpo só anima depois de um clique, não ao trocar o details pelo botão', () => {
-    expect(render(true, true)).not.toContain('data-toggled')
+    expect(open).not.toContain('data-toggled')
     expect(render(true, true, true)).toContain('data-toggled=""')
-  })
-
-  it('troca para o botão só depois da hidratação e o clique alterna o estado', () => {
-    const source = readFileSync('src/experience/RoleDisclosure.tsx', 'utf8')
-    expect(source.startsWith("'use client'")).toBe(true)
-    expect(source).toMatch(/useEffect\(\(\) => \{\s*setEnhanced\(true\)/)
   })
 })
 
-describe('estilo do cargo com JavaScript', () => {
+describe('troca para o botão depois da hidratação', () => {
+  const source = readFileSync('src/experience/RoleDisclosure.tsx', 'utf8')
+
+  it('é cliente e parte do estado que o details tem na hora, não só da prop', () => {
+    expect(source.startsWith("'use client'")).toBe(true)
+    expect(source).toContain('setExpanded(details.current?.open ?? open)')
+    expect(source).toContain('setEnhanced(true)')
+  })
+
+  it('se o foco estava no summary, volta para o botão', () => {
+    expect(source).toContain('document.activeElement === summary.current')
+    expect(source).toContain('button.current?.focus()')
+  })
+})
+
+describe('estilo do cargo', () => {
   const css = readFileSync('src/experience/experience.css', 'utf8')
+  const rule = cssBody('src/experience/experience.css')
 
   it('o botão herda a tipografia e ocupa a linha como o summary', () => {
-    const button = /\nbutton\.experience-role__summary \{([^}]*)\}/.exec(css)?.[1] ?? ''
-    for (const rule of [
+    const button = rule('button.experience-role__summary')
+    for (const item of [
       'width: 100%',
       'border: 0',
       'background: none',
@@ -72,22 +87,26 @@ describe('estilo do cargo com JavaScript', () => {
       'font: inherit',
       'text-align: start',
     ])
-      expect(button).toContain(rule)
-    expect(/\n\.experience-role__heading \{([^}]*)\}/.exec(css)?.[1]).toContain('margin: 0')
+      expect(button).toContain(item)
+    expect(rule('.experience-role__heading')).toContain('margin: 0')
   })
 
-  it('o corpo oculto some mesmo com display próprio de flex ou grade', () => {
-    expect(/\n\.experience-role__body\[hidden\] \{([^}]*)\}/.exec(css)?.[1]).toContain(
+  it('sem JavaScript o corpo some com o details fechado', () => {
+    expect(rule('.experience-role__disclosure:not([open]) + .experience-role__body')).toContain(
       'display: none',
     )
   })
 
+  it('o corpo oculto some mesmo com display próprio de flex ou grade', () => {
+    expect(rule('.experience-role__body[hidden]')).toContain('display: none')
+  })
+
   it('o sinal e a animação valem para os dois modos', () => {
     expect(css).toMatch(
-      /\.experience-role__details\[open\] \.experience-role__toggle::before,\s*\.experience-role__details\[data-open\] \.experience-role__toggle::before \{/,
+      /\.experience-role__disclosure\[open\] \.experience-role__toggle::before,\s*\.experience-role__details\[data-open\] \.experience-role__toggle::before \{/,
     )
     expect(css).toMatch(
-      /\.experience-role__details\[open\] \.experience-role__body,\s*\.experience-role__details\[data-toggled\] \.experience-role__body \{\s*animation/,
+      /\.experience-role__disclosure\[open\] \+ \.experience-role__body,\s*\.experience-role__details\[data-toggled\]\[data-open\] \.experience-role__body \{\s*animation/,
     )
   })
 })

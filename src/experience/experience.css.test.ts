@@ -118,13 +118,13 @@ describe('linhas que abrem', () => {
     expect(bodyOf('.experience-role__summary')).toContain('list-style: none')
     expect(bodyOf('.experience-role__summary::-webkit-details-marker')).toContain('display: none')
     expect(bodyOf('.experience-role__toggle::before')).toContain('content: "+"')
-    expect(bodyOf('.experience-role__details[open] .experience-role__toggle::before')).toContain(
+    expect(bodyOf('.experience-role__disclosure[open] .experience-role__toggle::before')).toContain(
       'content: "–"',
     )
   })
 
   it('o detalhe entra com fade e subida de 10 px em 420 ms', () => {
-    expect(bodyOf('.experience-role__details[open] .experience-role__body')).toMatch(
+    expect(bodyOf('.experience-role__disclosure[open] + .experience-role__body')).toMatch(
       /animation:\s*experience-rise 420ms ease-out both/,
     )
     expect(css).toMatch(
@@ -144,7 +144,8 @@ describe('movimento parado', () => {
     '.experience-timeline__rail',
     '.experience-timeline__fill',
     '.experience-role--current .experience-role__dot',
-    '.experience-role__details[open] .experience-role__body',
+    '.experience-role__disclosure[open] + .experience-role__body',
+    '.experience-role__details[data-toggled][data-open] .experience-role__body',
   ]
 
   it.each(stopped)('%s não anima com reduzir movimento', (selector) => {
