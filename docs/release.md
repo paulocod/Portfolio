@@ -83,12 +83,13 @@ Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`. A b
 - [ ] Sitemap: `curl -s https://paulocampos.dev.br/sitemap.xml` com URLs em `https://paulocampos.dev.br`, não em `*.vercel.app`.
 - [ ] Robots: `curl -s https://paulocampos.dev.br/robots.txt` aponta para o sitemap do domínio.
 - [ ] Manifest: `curl -sI https://paulocampos.dev.br/manifest.webmanifest` responde 200 com `application/manifest+json`.
-- [ ] `www`: `curl -sI https://www.paulocampos.dev.br` responde 308 (permanente) para o apex.
 - [ ] Preview de compartilhamento: `docs/seo-preview.md`.
 
 ## Rollback
 
 ### Instant Rollback da Vercel (primeiro recurso)
+
+Antes da virada, o deploy de produção bom é `dpl_13dRw9dMmuNdJkv2Ysqy3WNa2ona` (commit `ad68615`, site antigo), marcado como candidato a rollback em 2026-12-02. O projeto na Vercel se chama `portfolio-dev`.
 
 1. Painel da Vercel, projeto, aba **Deployments**.
 2. Achar o deploy de produção anterior que estava bom.
@@ -138,9 +139,9 @@ No repositório:
 
 ## O que conferir no painel da Vercel
 
-- [ ] **Production Branch** = `main`.
-- [ ] **Node.js Version**: o repositório declara `engines` `24.x`. Que ele vença a versão escolhida no painel é a conferir no painel (não verificado).
+- [ ] **Production Branch** = `main`. Os deploys de produção existentes saem da `main`; a configuração em si não foi lida.
+- [x] **Node.js Version** = `24.x` no projeto `portfolio-dev`, conferido pelo MCP da Vercel em 2026-12-02 (estava `22.x`).
 - [ ] A conferir no painel (não verificado): **System Environment Variables** expostas (opção "Automatically expose System Environment Variables"), para `VERCEL_ENV` e `VERCEL_URL` chegarem ao build. Sem `VERCEL_ENV`, o build de produção usaria `http://localhost:3000` como URL do site (a não ser que `NEXT_PUBLIC_SITE_URL` esteja definida). Que `VERCEL_ENV` chegue ao `next build` também é a conferir no primeiro build de produção.
-- [ ] `NEXT_PUBLIC_SITE_URL`: opcional, só para sobrescrever a URL calculada. Se existir uma antiga no painel, conferir se ainda é desejada, porque ela vence a regra por ambiente.
-- [ ] Domínios: `www.paulocampos.dev.br` redirecionando para o apex com redirecionamento permanente (308). Respondia 307 no `curl -I` de 2026-12-02; a conferir no painel.
+- [x] `NEXT_PUBLIC_SITE_URL` em Production vale `https://paulocampos.dev.br`, conferido em 2026-12-02. Ela vence a regra por ambiente; se o domínio mudar, atualizar aqui e no painel.
+- [x] Domínios: só o apex `paulocampos.dev.br` está no projeto, verificado (2026-12-02). Não há `www`, de propósito: sem registro DNS para ele e sem redirecionamento.
 - [ ] Install Command e Build Command vêm do `vercel.json` (`npm ci` e `npm run build`); conferir que o painel não sobrescreve.
