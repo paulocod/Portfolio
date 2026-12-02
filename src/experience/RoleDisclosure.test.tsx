@@ -80,13 +80,18 @@ describe('troca para o botão depois da hidratação', () => {
   })
 
   it('aberto, o clique no corpo fecha o cargo, pela regra que poupa links, botões e seleção', () => {
-    expect(source).toContain("import { shouldCloseOnBodyClick } from './bodyClick'")
+    expect(source).toContain("import { createBodyClickCloser } from './bodyClick'")
+    expect(source).toContain("readSelection: () => window.getSelection()?.toString() ?? ''")
     expect(source).toContain("node.addEventListener('click', close)")
     expect(source).toContain("node.removeEventListener('click', close)")
     expect(source).toMatch(/if \(!enhanced \|\| !expanded \|\| !node\) return/)
-    expect(source).toContain(
-      "shouldCloseOnBodyClick(target, window.getSelection()?.toString() ?? '')",
-    )
+  })
+
+  it('o fechamento é adiado, o duplo clique cancela e o cleanup limpa o timer', () => {
+    expect(source).toContain('closer.click({ detail: event.detail, target })')
+    expect(source).toContain("node.addEventListener('dblclick', closer.cancel)")
+    expect(source).toContain("node.removeEventListener('dblclick', closer.cancel)")
+    expect(source).toMatch(/return \(\) => \{\s*closer\.cancel\(\)/)
   })
 
   it('fechado, o corpo fica oculto até ser achado pela busca da página, que abre o cargo', () => {

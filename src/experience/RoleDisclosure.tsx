@@ -1,7 +1,7 @@
 'use client'
 
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { shouldCloseOnBodyClick } from './bodyClick'
+import { createBodyClickCloser } from './bodyClick'
 
 interface RoleDisclosureProps {
   id: string
@@ -109,14 +109,24 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
   useEffect(() => {
     const node = body.current
     if (!enhanced || !expanded || !node) return
+    const closer = createBodyClickCloser({
+      readSelection: () => window.getSelection()?.toString() ?? '',
+      onClose: () => {
+        setExpanded(false)
+        setToggled(true)
+      },
+    })
     const close = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null
-      if (!shouldCloseOnBodyClick(target, window.getSelection()?.toString() ?? '')) return
-      setExpanded(false)
-      setToggled(true)
+      closer.click({ detail: event.detail, target })
     }
     node.addEventListener('click', close)
-    return () => node.removeEventListener('click', close)
+    node.addEventListener('dblclick', closer.cancel)
+    return () => {
+      closer.cancel()
+      node.removeEventListener('click', close)
+      node.removeEventListener('dblclick', closer.cancel)
+    }
   }, [enhanced, expanded])
 
   useEffect(() => {
