@@ -48,6 +48,13 @@ const headerProblems = (response) => {
 
 const MISSING = ['/pt/nao-existe', '/manifest.json', '/icons/aws.svg']
 
+const NOT_FOUND_PAGES = LOCALES.map((locale) => ({ locale, path: `/${locale}/nao-existe` }))
+
+const isSiteNotFound = (html, locale) =>
+  !html.includes('next-error-h1') &&
+  html.includes('notfound') &&
+  new RegExp(`<html[^>]*\\slang="${locale}"`).test(html)
+
 export const parseSitemap = (xml) =>
   [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((match) => match[1])
 
@@ -133,6 +140,14 @@ export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
     if (error) results.push(fail(name, error))
     else if (response.status === 404) results.push(pass(name, 'recebeu 404'))
     else results.push(fail(name, `recebeu ${response.status}`))
+  }
+
+  for (const { locale, path } of NOT_FOUND_PAGES) {
+    const name = `GET ${path} mostra a 404 do site em ${locale}`
+    const { response, error } = await request(path)
+    if (error) results.push(fail(name, error))
+    else if (isSiteNotFound(await response.clone().text(), locale)) results.push(pass(name))
+    else results.push(fail(name, 'a resposta não é a página 404 do site'))
   }
 
   for (const path of [...HEADER_PATHS, ...(sitemap ?? []).slice(0, 1)]) {

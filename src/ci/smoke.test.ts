@@ -38,6 +38,9 @@ const navPaths = routing.locales.flatMap((locale) =>
   [homeItem, ...navItems].map((item) => localizedHref(locale, item.href)),
 )
 
+const siteNotFound = (locale: string) =>
+  `<!DOCTYPE html><html class="font" lang="${locale}"><body><section class="notfound"></section></body></html>`
+
 const healthy = (): Map<string, Reply> => {
   const routes = new Map<string, Reply>()
   for (const path of navPaths) routes.set(path, { status: 200 })
@@ -62,6 +65,9 @@ const healthy = (): Map<string, Reply> => {
     headers: { 'content-type': 'image/jpeg', 'cache-control': staticAssetCache },
   })
   routes.set('/icon-192.png', { status: 200, headers: { 'content-type': 'image/png' } })
+  for (const locale of ['pt', 'en']) {
+    routes.set(`/${locale}/nao-existe`, { status: 404, body: siteNotFound(locale) })
+  }
   return routes
 }
 
@@ -151,8 +157,23 @@ describe('smoke: o que falha', () => {
 
   it('rota inexistente que não devolve 404', async () => {
     const routes = healthy()
-    routes.set('/pt/nao-existe', { status: 200 })
+    routes.set('/pt/nao-existe', { status: 200, body: siteNotFound('pt') })
     expect(await failures(routes)).toEqual(['GET /pt/nao-existe responde 404'])
+  })
+
+  it('404 com a página padrão do Next no lugar da página do site', async () => {
+    const routes = healthy()
+    routes.set('/pt/nao-existe', {
+      status: 404,
+      body: '<html lang="en"><body><h1 class="next-error-h1">404</h1></body></html>',
+    })
+    expect(await failures(routes)).toEqual(['GET /pt/nao-existe mostra a 404 do site em pt'])
+  })
+
+  it('404 do site no idioma errado', async () => {
+    const routes = healthy()
+    routes.set('/en/nao-existe', { status: 404, body: siteNotFound('pt') })
+    expect(await failures(routes)).toEqual(['GET /en/nao-existe mostra a 404 do site em en'])
   })
 
   it('arquivo antigo que voltou a ser servido', async () => {
@@ -262,6 +283,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     const routes = healthy()
     routes.set('/pt/nao-existe', {
       status: 404,
+      body: siteNotFound('pt'),
       extra: [['strict-transport-security', 'max-age=63072000']],
     })
     const { fetcher } = fakeFetch(routes)
