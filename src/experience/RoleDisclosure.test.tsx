@@ -71,6 +71,12 @@ describe('troca para o botão depois da hidratação', () => {
     expect(source).toContain('document.activeElement === summary.current')
     expect(source).toContain('button.current?.focus()')
   })
+
+  it('fechado, o corpo fica oculto até ser achado pela busca da página, que abre o cargo', () => {
+    expect(source).toContain("'onbeforematch' in node ? 'until-found' : ''")
+    expect(source).toContain("node.addEventListener('beforematch', reveal)")
+    expect(source).toContain("node.removeEventListener('beforematch', reveal)")
+  })
 })
 
 describe('estilo do cargo', () => {
@@ -91,14 +97,23 @@ describe('estilo do cargo', () => {
     expect(rule('.experience-role__heading')).toContain('margin: 0')
   })
 
+  it('o clique do mouse no botão não desenha o anel; o teclado desenha', () => {
+    expect(rule('button.experience-role__summary:focus:not(:focus-visible)')).toContain(
+      'outline: none',
+    )
+  })
+
   it('sem JavaScript o corpo some com o details fechado', () => {
     expect(rule('.experience-role__disclosure:not([open]) + .experience-role__body')).toContain(
       'display: none',
     )
   })
 
-  it('o corpo oculto some mesmo com display próprio de flex ou grade', () => {
-    expect(rule('.experience-role__body[hidden]')).toContain('display: none')
+  it('oculto sem busca some; oculto até achar fica sem altura', () => {
+    expect(rule('.experience-role__body[hidden]:not([hidden="until-found"])')).toContain(
+      'display: none',
+    )
+    expect(rule('.experience-role__body[hidden="until-found"]')).toContain('padding-block: 0')
   })
 
   it('o sinal e a animação valem para os dois modos', () => {

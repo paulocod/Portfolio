@@ -214,6 +214,10 @@ button.experience-role__summary {
   text-align: start;
 }
 
+button.experience-role__summary:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .experience-role__summary::-webkit-details-marker {
   display: none;
 }
@@ -276,8 +280,12 @@ button.experience-role__summary {
 }
 
 .experience-role__disclosure:not([open]) + .experience-role__body,
-.experience-role__body[hidden] {
+.experience-role__body[hidden]:not([hidden="until-found"]) {
   display: none;
+}
+
+.experience-role__body[hidden="until-found"] {
+  padding-block: 0;
 }
 
 .experience-role__disclosure[open] + .experience-role__body,

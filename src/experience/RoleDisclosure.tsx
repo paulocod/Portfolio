@@ -102,8 +102,16 @@ const RoleDisclosure = ({ open, ...props }: RoleDisclosureProps) => {
     const node = body.current
     if (!enhanced || !node) return
     if (expanded) node.removeAttribute('hidden')
-    else node.setAttribute('hidden', '')
+    else node.setAttribute('hidden', 'onbeforematch' in node ? 'until-found' : '')
   }, [enhanced, expanded])
+
+  useEffect(() => {
+    const node = body.current
+    if (!node) return
+    const reveal = () => setExpanded(true)
+    node.addEventListener('beforematch', reveal)
+    return () => node.removeEventListener('beforematch', reveal)
+  }, [])
 
   return (
     <RoleDisclosureView
