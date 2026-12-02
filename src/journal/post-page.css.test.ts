@@ -75,3 +75,17 @@ describe('tempo dos capítulos com fonte ampliada', () => {
     expect(css('.post-chapters__time')).toContain('white-space: nowrap')
   })
 })
+
+describe('data, autor e tempo', () => {
+  it('ficam empilhados à esquerda, em qualquer largura: data, autor e tempo', () => {
+    const meta = css('.post-page__meta')
+    expect(meta).toContain('flex-direction: column')
+    expect(meta).toContain('align-items: flex-start')
+    const desktop = css('.post-page__meta', DESKTOP)
+    expect(desktop).not.toContain('flex-direction: row')
+    expect(desktop).not.toContain('justify-content: space-between')
+    const byline = css('.post-page__byline')
+    expect(byline).toContain('flex-direction: column')
+    expect(byline).toContain('align-items: flex-start')
+  })
+})

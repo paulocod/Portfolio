@@ -44,7 +44,7 @@ const section = (html: string, className: string) => {
 }
 
 describe('cabeçalho do post', () => {
-  it('volta ao Journal, assunto, data e tipo, sem idioma, e à direita autor e tempo de leitura', async () => {
+  it('volta ao Journal, assunto, data e tipo, sem idioma, e embaixo da data o autor e depois o tempo de leitura', async () => {
     const { post, html } = await render('pt', ARTICLE)
     const back = /<a[^>]*class="post-page__back"[^>]*>[\s\S]*?<\/a>/.exec(html)?.[0] ?? ''
     expect(back).toContain('href="/pt/journal"')
@@ -56,7 +56,11 @@ describe('cabeçalho do post', () => {
     expect(visibleText(meta)).not.toMatch(/\b(PT|pt-BR|Português)\b/)
     const byline = section(meta, 'post-page__byline')
     expect(byline).toContain('class="post-author__photo"')
-    expect(visibleText(byline)).toBe(`Paulo Campos · ${post.readingMinutes} min`)
+    expect(visibleText(byline)).toBe(`Paulo Campos ${post.readingMinutes} min`)
+    expect(byline).toMatch(
+      /class="post-author__name"[\s\S]*<span class="post-page__minutes">\d+ min<\/span>/,
+    )
+    expect(meta.indexOf('<time')).toBeLessThan(meta.indexOf('post-page__byline'))
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe(post.title)
     expect(visibleText(section(html, 'post-page__summary'))).toBe(post.summary)
@@ -66,6 +70,9 @@ describe('cabeçalho do post', () => {
     const { html } = await render('pt', VIDEO)
     expect(visibleText(section(html, 'post-page__tags'))).toMatch(/^Infra.*vídeo$/)
     expect(section(html, 'post-page__byline')).toContain('class="post-author__photo"')
+    expect(section(html, 'post-page__byline')).toMatch(
+      /class="post-author__name"[\s\S]*<span class="post-page__minutes">\d+ min<\/span>/,
+    )
   })
 
   it('em inglês, o post e o link de volta do idioma', async () => {

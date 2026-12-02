@@ -66,7 +66,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
             <span className="post-page__byline">
               <PostAuthor id={post.author} />{' '}
               <span className="post-page__minutes">
-                · {t('ReadingTime', { minutes: post.readingMinutes })}
+                {t('ReadingTime', { minutes: post.readingMinutes })}
               </span>
             </span>
           </div>
