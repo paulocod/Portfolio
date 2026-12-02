@@ -227,7 +227,6 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Manifest em `src/app/manifest.ts` (servido em `/manifest.webmanifest` e ligado pelo Next no `<head>`); saíram o `public/manifest.json` do site antigo e o `manifest:` do layout. Nome "Paulo Campos", descrição igual à frase do Open Graph em PT, sem idioma, screenshots nem categorias.
 - `theme_color` e `background_color` são o `--bg` do tema escuro, lidos de `tokens.css` por `src/seo/brand.ts`. Só valem no app instalado (barra do app e tela de abertura), que fica sempre escuro, mesmo com o tema claro escolhido. Numa aba comum o navegador lê `<meta name="theme-color">`, que o layout não tem; uma meta por tema é outra issue.
 - O JSON-LD de pessoa ainda cita `/imgs/profile-pic-lg.jpeg`, foto do site antigo que a #74 mantém por esse uso. O teste de arquivos citados confere que ela existe, mas não a trata como do site antigo; trocar ou manter a foto é decisão do Paulo.
-||||||| parent of 4707b86 (docs: registra a remoção do site antigo e o reset próprio)
 
 ## Remoção do site antigo (#74)
 
