@@ -14,9 +14,9 @@ Como uma mudança sai da `dev` e chega à produção, o que conferir na virada d
 
 ### Tag por data
 
-Cada push na `main` ganha uma tag `vAAAA.MM.DD` (CalVer) com a data UTC do commit que disparou, por exemplo `v2026.12.02`. Um segundo lançamento no mesmo dia vira `v2026.12.02.2`, depois `.3`. Semver não diz nada num site: não há API nem consumidor para avisar de quebra, e a data responde o que importa, quando aquilo foi ao ar.
+O workflow `Release` dá a cada push na `main` que ele processa uma tag `vAAAA.MM.DD` (CalVer) com a data UTC do commit que disparou, por exemplo `v2026.12.02`. Um segundo lançamento no mesmo dia vira `v2026.12.02.2`, depois `.3`. Semver não diz nada num site: não há API nem consumidor para avisar de quebra, e a data responde o que importa, quando aquilo foi ao ar.
 
-O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/ci/releaseTag.test.ts`.
+O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Com `cancel-in-progress: false`, o GitHub mantém só um run pendente por grupo: com vários pushes seguidos na `main`, o do meio pode ser descartado e ficar sem tag e sem release. As notas do release seguinte cobrem os PRs dele, e o deploy na Vercel não é afetado. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/ci/releaseTag.test.ts`.
 
 ### Notas geradas dos PRs
 
@@ -49,7 +49,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 - `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
-- O Node vem do `.nvmrc` (24), o mesmo do `engines` do `package.json`, que a Vercel usa.
+- O Node vem do `.nvmrc` (24), o mesmo do `engines` do `package.json`. Que a Vercel use o `engines` em vez da versão do painel: a conferir no painel (não verificado).
 
 ### O que o smoke confere
 
@@ -102,6 +102,8 @@ O `prebuild` roda `scripts/verificar-conteudo.mjs`, que varre `src/content`, `co
 
 Volta em segundos, sem build novo. A `main` continua com o código ruim, então o passo seguinte é corrigir ou reverter no git antes do próximo merge.
 
+Depois de um Instant Rollback, a Vercel pode deixar de atribuir automaticamente os novos deploys de produção ao domínio (a conferir no painel, não verificado). Depois de corrigir, promova o novo deploy (**Promote**) ou desfaça o rollback no painel, e confira que o domínio aponta para ele.
+
 ### Reverter o merge na `main`
 
 Como o PR `dev` → `main` entra por merge commit, reverta o merge inteiro escolhendo o primeiro pai:
@@ -114,6 +116,11 @@ git revert -m 1 <hash-do-merge>
 
 O revert vai por PR para a `main`, com título convencional (`revert: ...`). Depois leve o mesmo revert para a `dev` (ou a correção), para as duas não divergirem; para relançar o que foi revertido, reverta o revert.
 
+## Limitações
+
+- Os testes do `release.yml` (`src/ci/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
+- O que este documento diz sobre o painel da Vercel e as configurações do GitHub vem de checklist, não de leitura do painel, salvo onde há data de checagem.
+
 ## Proteção de branch recomendada
 
 Lista para aplicar só com o ok do Paulo; nada aqui foi aplicado.
@@ -123,7 +130,7 @@ Para `dev` e `main`:
 - [ ] Exigir PR antes do merge, sem revisão obrigatória (o repositório tem um só mantenedor).
 - [ ] Checks obrigatórios: `Lint & Format Check` (lint-and-format), `Build Test` (build-test), `Security Analysis` (security), `Dependency Review` e CodeQL (o nome do check depende de como o CodeQL está ligado; conferir no último PR).
 - [ ] Exigir branch atualizada antes do merge.
-- [ ] Commit assinado: já está ligado; manter.
+- [ ] Commit assinado: estava ligado na checagem pela API do GitHub em 2026-12-02; conferir e manter.
 - [ ] Bloquear force push e exclusão da branch.
 
 Só na `main`:
@@ -138,9 +145,9 @@ No repositório:
 ## O que conferir no painel da Vercel
 
 - [ ] **Production Branch** = `main`.
-- [ ] **Node.js Version**: vem do `engines` do `package.json` (`24.x`); conferir que o painel não fixa outra.
-- [ ] **System Environment Variables** expostas (opção "Automatically expose System Environment Variables"), para `VERCEL_ENV` e `VERCEL_URL` chegarem ao build. Sem `VERCEL_ENV`, o build de produção usaria `http://localhost:3000` como URL do site (a não ser que `NEXT_PUBLIC_SITE_URL` esteja definida) e o aviso de conteúdo de exemplo não rodaria.
+- [ ] **Node.js Version**: o repositório declara `engines` `24.x`. Que ele vença a versão escolhida no painel é a conferir no painel (não verificado).
+- [ ] A conferir no painel (não verificado): **System Environment Variables** expostas (opção "Automatically expose System Environment Variables"), para `VERCEL_ENV` e `VERCEL_URL` chegarem ao build. Sem `VERCEL_ENV`, o build de produção usaria `http://localhost:3000` como URL do site (a não ser que `NEXT_PUBLIC_SITE_URL` esteja definida) e o aviso de conteúdo de exemplo não rodaria. Que `VERCEL_ENV` chegue ao `prebuild` e ao `next build` também é a conferir no primeiro build de produção (o aviso do `verificar-conteudo` no log do build é o sinal).
 - [ ] `NEXT_PUBLIC_SITE_URL`: opcional, só para sobrescrever a URL calculada. Se existir uma antiga no painel, conferir se ainda é desejada, porque ela vence a regra por ambiente.
 - [ ] `CONTENT_FINAL`: opcional, só em Production, quando o conteúdo estiver final.
-- [ ] Domínios: `www.paulocampos.dev.br` redirecionando para o apex com redirecionamento permanente (308). Hoje responde 307.
+- [ ] Domínios: `www.paulocampos.dev.br` redirecionando para o apex com redirecionamento permanente (308). Respondia 307 no `curl -I` de 2026-12-02; a conferir no painel.
 - [ ] Install Command e Build Command vêm do `vercel.json` (`npm ci` e `npm run build`); conferir que o painel não sobrescreve.
