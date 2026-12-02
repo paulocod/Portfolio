@@ -39,20 +39,11 @@ describe('página inicial', () => {
     expect(existsSync('public/icons')).toBe(false)
   })
 
-  it('as mensagens das seções antigas foram removidas dos dois idiomas', () => {
-    for (const messages of [pt, en]) {
-      const keys = Object.keys(messages.InfoText).filter((key) =>
-        /^(?:AboutSection|SkillsSection|FooterSection)/.test(key),
-      )
-      expect(keys).toEqual([])
-    }
-  })
-
-  it('as mensagens do hero antigo foram removidas dos dois idiomas', () => {
-    for (const messages of [pt, en]) {
-      const keys = Object.keys(messages.InfoText).filter((key) => key.startsWith('HomeSectionText'))
-      expect(keys).toEqual([])
-    }
+  it('o namespace InfoText do site antigo saiu: sem arquivo, sem export e sem uso', () => {
+    for (const locale of ['pt', 'en'])
+      expect(existsSync(`src/messages/${locale}/InfoText.json`)).toBe(false)
+    for (const messages of [pt, en]) expect(Object.keys(messages)).not.toContain('InfoText')
+    expect(readFileSync('src/messages/index.ts', 'utf8')).not.toContain('InfoText')
   })
 
   it('as seções novas vêm depois do hero, no servidor', () => {
