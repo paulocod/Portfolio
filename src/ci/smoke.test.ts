@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { buildCsp, securityHeaders, staticAssetCache } from '../../headers.config.mjs'
 import {
   formatReport,
+  HEADER_PATHS,
   NAV_PAGES,
   parseSitemap,
   runSmoke,
@@ -12,7 +14,20 @@ import { homeItem, localizedHref, navItems } from '../layout/nav'
 
 const BASE = 'http://localhost:3000'
 
-type Reply = { status: number; headers?: Record<string, string>; body?: string }
+type Reply = {
+  status: number
+  headers?: Record<string, string>
+  body?: string
+  drop?: string[]
+  extra?: [string, string][]
+}
+
+const secure = Object.fromEntries(
+  (securityHeaders as { key: string; value: string }[]).map((header) => [
+    header.key.toLowerCase(),
+    header.value,
+  ]),
+)
 
 const sitemapXml = (paths: string[]) =>
   `<?xml version="1.0" encoding="UTF-8"?><urlset>${paths
@@ -44,6 +59,11 @@ const healthy = (): Map<string, Reply> => {
     status: 200,
     headers: { 'content-type': 'application/rss+xml; charset=utf-8' },
   })
+  routes.set('/imgs/profile-pic-lg.jpeg', {
+    status: 200,
+    headers: { 'content-type': 'image/jpeg', 'cache-control': staticAssetCache },
+  })
+  routes.set('/icon-192.png', { status: 200, headers: { 'content-type': 'image/png' } })
   return routes
 }
 
@@ -53,7 +73,10 @@ const fakeFetch = (routes: Map<string, Reply>) => {
     calls.push({ url, redirect: init?.redirect })
     const { pathname } = new URL(url)
     const reply = routes.get(pathname) ?? { status: 404 }
-    return new Response(reply.body ?? null, { status: reply.status, headers: reply.headers })
+    const headers = new Headers({ ...secure, ...reply.headers })
+    for (const key of reply.drop ?? []) headers.delete(key)
+    for (const [key, value] of reply.extra ?? []) headers.append(key, value)
+    return new Response(reply.body ?? null, { status: reply.status, headers })
   }
   return { fetcher, calls }
 }
@@ -182,6 +205,115 @@ describe('smoke: o que falha', () => {
     expect(results.length).toBeGreaterThan(0)
     expect(results.every((result) => !result.ok)).toBe(true)
     expect(results[0].detail).toMatch(/ECONNREFUSED/)
+  })
+})
+
+describe('smoke: cabeçalhos de segurança', () => {
+  const firstPage = navPaths[0]
+
+  it('confere os redirecionamentos, a 404, os arquivos, as imagens e uma página do sitemap', async () => {
+    expect(HEADER_PATHS).toEqual([
+      '/',
+      '/pt/lab',
+      '/pt/nao-existe',
+      '/robots.txt',
+      '/sitemap.xml',
+      '/manifest.webmanifest',
+      '/imgs/profile-pic-lg.jpeg',
+      '/icon-192.png',
+    ])
+    const { fetcher } = fakeFetch(healthy())
+    const results = await runSmoke({ base: BASE, fetch: fetcher })
+    const names = results.map((result) => result.name)
+    for (const path of [...HEADER_PATHS, firstPage]) {
+      expect(names).toContain(`cabeçalhos de segurança em ${path}`)
+    }
+    expect(names).toContain('GET /imgs/profile-pic-lg.jpeg tem o Cache-Control de /imgs')
+  })
+
+  it('os valores esperados são os do headers.config.mjs', () => {
+    expect(Object.keys(secure)).toEqual([
+      'x-content-type-options',
+      'x-frame-options',
+      'strict-transport-security',
+      'permissions-policy',
+      'referrer-policy',
+      'cross-origin-opener-policy',
+      'content-security-policy-report-only',
+    ])
+  })
+
+  it('cabeçalho que falta no redirecionamento da raiz', async () => {
+    const routes = healthy()
+    routes.set('/', {
+      status: 307,
+      headers: { location: '/en' },
+      drop: ['cross-origin-opener-policy'],
+    })
+    expect(await failures(routes)).toEqual(['cabeçalhos de segurança em /'])
+  })
+
+  it('valor diferente do headers.config.mjs', async () => {
+    const routes = healthy()
+    routes.set('/robots.txt', {
+      status: 200,
+      headers: { 'content-type': 'text/plain', 'referrer-policy': 'origin-when-cross-origin' },
+    })
+    expect(await failures(routes)).toEqual(['cabeçalhos de segurança em /robots.txt'])
+  })
+
+  it('X-XSS-Protection de volta', async () => {
+    const routes = healthy()
+    routes.set('/sitemap.xml', {
+      ...(routes.get('/sitemap.xml') as Reply),
+      extra: [['x-xss-protection', '1; mode=block']],
+    })
+    expect(await failures(routes)).toEqual(['cabeçalhos de segurança em /sitemap.xml'])
+  })
+
+  it('HSTS repetido', async () => {
+    const routes = healthy()
+    routes.set('/pt/nao-existe', {
+      status: 404,
+      extra: [['strict-transport-security', 'max-age=63072000']],
+    })
+    const { fetcher } = fakeFetch(routes)
+    const results = await runSmoke({ base: BASE, fetch: fetcher })
+    const failed = results.filter((result) => !result.ok)
+    expect(failed.map((result) => result.name)).toEqual([
+      'cabeçalhos de segurança em /pt/nao-existe',
+    ])
+    expect(failed[0]?.detail).toContain('mais de um strict-transport-security')
+  })
+
+  it('CSP servida com unsafe-eval', async () => {
+    const routes = healthy()
+    routes.set(firstPage, {
+      status: 200,
+      headers: { 'content-security-policy-report-only': buildCsp('development') },
+    })
+    const { fetcher } = fakeFetch(routes)
+    const results = await runSmoke({ base: BASE, fetch: fetcher })
+    const failed = results.filter((result) => !result.ok)
+    expect(failed.map((result) => result.name)).toEqual([`cabeçalhos de segurança em ${firstPage}`])
+    expect(failed[0]?.detail).toContain('CSP com unsafe-eval')
+  })
+
+  it('imagem de /imgs sem o cache de /imgs', async () => {
+    const routes = healthy()
+    routes.set('/imgs/profile-pic-lg.jpeg', {
+      status: 200,
+      headers: { 'content-type': 'image/jpeg' },
+    })
+    expect(await failures(routes)).toEqual([
+      'GET /imgs/profile-pic-lg.jpeg tem o Cache-Control de /imgs',
+    ])
+  })
+
+  it('imagem e ícone que somem falham pelo tipo', async () => {
+    const routes = healthy()
+    routes.delete('/icon-192.png')
+    expect(await failures(routes)).toEqual(['GET /icon-192.png responde 200 com image/png'])
   })
 })
 

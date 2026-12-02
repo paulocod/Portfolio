@@ -1,3 +1,5 @@
+import { securityHeaders, staticAssetCache } from '../headers.config.mjs'
+
 const LOCALES = ['en', 'pt']
 const NAV_HREFS = ['', '/sobre', '/projetos', '/experiencia', '/journal', '/contato']
 
@@ -24,7 +26,40 @@ const TYPED_FILES = [
   { path: '/sitemap.xml', type: 'application/xml' },
   { path: '/manifest.webmanifest', type: 'application/manifest+json' },
   { path: '/pt/journal/feed.xml', type: 'application/rss+xml' },
+  { path: '/imgs/profile-pic-lg.jpeg', type: 'image/jpeg' },
+  { path: '/icon-192.png', type: 'image/png' },
 ]
+
+export const HEADER_PATHS = [
+  '/',
+  '/pt/lab',
+  '/pt/nao-existe',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/manifest.webmanifest',
+  '/imgs/profile-pic-lg.jpeg',
+  '/icon-192.png',
+]
+
+const IMAGE_CACHE_PATH = '/imgs/profile-pic-lg.jpeg'
+
+const headerProblems = (response) => {
+  const problems = []
+  for (const { key, value } of securityHeaders) {
+    const served = response.headers.get(key)
+    if (served === null) problems.push(`falta ${key}`)
+    else if (served !== value) problems.push(`${key} diferente: ${served}`)
+  }
+  const hsts = response.headers.get('strict-transport-security')
+  if (hsts !== null && hsts.split(',').length > 1) {
+    problems.push('mais de um strict-transport-security')
+  }
+  if (response.headers.has('x-xss-protection')) problems.push('x-xss-protection presente')
+  if ((response.headers.get('content-security-policy-report-only') ?? '').includes('unsafe-eval')) {
+    problems.push('CSP com unsafe-eval')
+  }
+  return problems
+}
 
 const MISSING = ['/pt/nao-existe', '/manifest.json', '/icons/aws.svg']
 
@@ -50,10 +85,13 @@ const pass = (name, detail = '') => ({ name, ok: true, detail })
 const fail = (name, detail) => ({ name, ok: false, detail })
 
 export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
+  const seen = new Map()
   const request = async (path) => {
     const signal = AbortSignal.timeout(timeoutMs)
     try {
-      return { response: await fetch(urlFor(base, path), { redirect: 'manual', signal }) }
+      const response = await fetch(urlFor(base, path), { redirect: 'manual', signal })
+      seen.set(path, response)
+      return { response }
     } catch (error) {
       if (signal.aborted) return { error: `tempo esgotado em ${path}` }
       return { error: describeError(error) }
@@ -110,6 +148,22 @@ export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
     if (error) results.push(fail(name, error))
     else if (response.status === 404) results.push(pass(name, 'recebeu 404'))
     else results.push(fail(name, `recebeu ${response.status}`))
+  }
+
+  for (const path of [...HEADER_PATHS, ...(sitemap ?? []).slice(0, 1)]) {
+    const response = seen.get(path)
+    if (!response) continue
+    const name = `cabeçalhos de segurança em ${path}`
+    const problems = headerProblems(response)
+    results.push(problems.length === 0 ? pass(name) : fail(name, problems.join('; ')))
+  }
+
+  const image = seen.get(IMAGE_CACHE_PATH)
+  if (image) {
+    const name = `GET ${IMAGE_CACHE_PATH} tem o Cache-Control de /imgs`
+    const cache = image.headers.get('cache-control')
+    if (cache === staticAssetCache) results.push(pass(name))
+    else results.push(fail(name, `recebeu ${cache ?? 'sem cache-control'}`))
   }
 
   return results
