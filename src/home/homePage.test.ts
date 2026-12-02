@@ -34,6 +34,11 @@ describe('página inicial', () => {
     expect(existsSync('src/data/contactButtons.ts')).toBe(false)
   })
 
+  it('a lista de habilidades antiga e os ícones dela saíram do repositório', () => {
+    expect(existsSync('src/data/skills.ts')).toBe(false)
+    expect(existsSync('public/icons')).toBe(false)
+  })
+
   it('as mensagens das seções antigas foram removidas dos dois idiomas', () => {
     for (const messages of [pt, en]) {
       const keys = Object.keys(messages.InfoText).filter((key) =>
