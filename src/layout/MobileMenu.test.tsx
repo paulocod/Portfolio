@@ -34,7 +34,12 @@ describe('botão que abre o menu', () => {
   it('é o IconButton dos componentes base, com o ícone de três linhas', () => {
     const opener = /<div class="mobile-menu__opener">([\s\S]*?)<\/button>/.exec(html)?.[1] ?? ''
     expect(opener).toContain('class="ui-icon-button"')
-    expect(opener).toContain('d="M4 7h16M4 12h16M4 17h16"')
+    expect(opener).toMatch(/<svg\b[^>]*class="menu-icon"/)
+    expect([...opener.matchAll(/<path\b[^>]*d="([^"]*)"/g)].map(([, d]) => d)).toEqual([
+      'M4 7h16',
+      'M4 12h16',
+      'M4 17h16',
+    ])
   })
 
   it('o nome segue o idioma', () => {
@@ -148,5 +153,18 @@ describe('botão de fechar', () => {
     const html = render('pt', '/pt')
     expect(panelOf(html)).toMatch(/<button[^>]*aria-label="Fechar menu"/)
     expect(panelOf(html)).toMatch(/<button[^>]*class="mobile-menu__close"/)
+  })
+
+  it('usa as mesmas linhas do ícone de abrir, na variante que o CSS cruza em X', () => {
+    const close =
+      /<button[^>]*class="mobile-menu__close"[^>]*>([\s\S]*?)<\/button>/.exec(
+        panelOf(render('pt', '/pt')),
+      )?.[1] ?? ''
+    expect(close).toMatch(/^<svg\b[^>]*class="menu-icon menu-icon--close"[^>]*aria-hidden="true"/)
+    expect([...close.matchAll(/<path\b[^>]*d="([^"]*)"/g)].map(([, d]) => d)).toEqual([
+      'M4 7h16',
+      'M4 12h16',
+      'M4 17h16',
+    ])
   })
 })
