@@ -64,16 +64,15 @@ A saída lista cada checagem com `ok` ou `FALHA` e o motivo, e o código de saí
 
 ## Variáveis de ambiente
 
-| Variável                        | Quem define                  | O que faz                                                                                                                                                             |
-| ------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`          | opcional, projeto ou máquina | Sobrescreve a URL do site (canonical, sitemap, Open Graph, RSS). Se definida, vence sempre.                                                                           |
-| `VERCEL_ENV`                    | Vercel (variável do sistema) | `production`, `preview` ou `development`. Escolhe a URL do site e liga o aviso de conteúdo de exemplo no build de produção.                                           |
-| `VERCEL_PROJECT_PRODUCTION_URL` | Vercel (variável do sistema) | Domínio de produção do projeto. Em produção a URL vira `https://<valor>`; sem ela, cai em `PRODUCTION_URL` (`https://paulocampos.dev.br`, em `src/utils/siteUrl.ts`). |
-| `VERCEL_URL`                    | Vercel (variável do sistema) | Host do deploy. Em preview e development a URL vira `https://<valor>`.                                                                                                |
-| `CONTENT_FINAL`                 | opcional, projeto ou máquina | Com `1` ou `true`, o build para se houver conteúdo de exemplo (ver "Trava de conteúdo de exemplo").                                                                   |
-| `SMOKE_BASE`                    | quem roda o smoke            | Base do `npm run smoke`. Padrão `http://localhost:3000`.                                                                                                              |
+| Variável               | Quem define                  | O que faz                                                                                                                                                                                                                     |
+| ---------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | opcional, projeto ou máquina | Sobrescreve a URL do site (canonical, sitemap, Open Graph, RSS). Se definida, vence sempre.                                                                                                                                   |
+| `VERCEL_ENV`           | Vercel (variável do sistema) | `production`, `preview` ou `development`. Em `production` a URL do site é sempre `PRODUCTION_URL` (`https://paulocampos.dev.br`, em `src/utils/siteUrl.ts`); também liga o aviso de conteúdo de exemplo no build de produção. |
+| `VERCEL_URL`           | Vercel (variável do sistema) | Host do deploy. Em preview e development a URL vira `https://<valor>` (`http://` se o valor começa com `localhost`).                                                                                                          |
+| `CONTENT_FINAL`        | opcional, projeto ou máquina | Com `1` ou `true`, o build para se houver conteúdo de exemplo (ver "Trava de conteúdo de exemplo").                                                                                                                           |
+| `SMOKE_BASE`           | quem roda o smoke            | Base do `npm run smoke`. Padrão `http://localhost:3000`.                                                                                                                                                                      |
 
-Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`.
+Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`. A barra final de qualquer valor é removida. `VERCEL_PROJECT_PRODUCTION_URL` não é lida de propósito: ela pode ser um `*.vercel.app`, e o build congelaria canonical, sitemap, Open Graph e RSS nesse endereço.
 
 ### Trava de conteúdo de exemplo
 
@@ -140,7 +139,7 @@ No repositório:
 
 - [ ] **Production Branch** = `main`.
 - [ ] **Node.js Version**: vem do `engines` do `package.json` (`24.x`); conferir que o painel não fixa outra.
-- [ ] **System Environment Variables** expostas (opção "Automatically expose System Environment Variables"), para `VERCEL_ENV`, `VERCEL_URL` e `VERCEL_PROJECT_PRODUCTION_URL` chegarem ao build. Sem elas, produção cai no domínio fixo e o aviso de conteúdo de exemplo não roda.
+- [ ] **System Environment Variables** expostas (opção "Automatically expose System Environment Variables"), para `VERCEL_ENV` e `VERCEL_URL` chegarem ao build. Sem `VERCEL_ENV`, o build de produção usaria `http://localhost:3000` como URL do site (a não ser que `NEXT_PUBLIC_SITE_URL` esteja definida) e o aviso de conteúdo de exemplo não rodaria.
 - [ ] `NEXT_PUBLIC_SITE_URL`: opcional, só para sobrescrever a URL calculada. Se existir uma antiga no painel, conferir se ainda é desejada, porque ela vence a regra por ambiente.
 - [ ] `CONTENT_FINAL`: opcional, só em Production, quando o conteúdo estiver final.
 - [ ] Domínios: `www.paulocampos.dev.br` redirecionando para o apex com redirecionamento permanente (308). Hoje responde 307.

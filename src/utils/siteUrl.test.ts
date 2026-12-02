@@ -32,7 +32,6 @@ describe('resolveSiteUrl', () => {
       resolveSiteUrl({
         NEXT_PUBLIC_SITE_URL: 'https://exemplo.dev',
         VERCEL_ENV: 'production',
-        VERCEL_PROJECT_PRODUCTION_URL: 'outro.dev',
         VERCEL_URL: 'deploy.vercel.app',
       }),
     ).toBe('https://exemplo.dev')
@@ -45,33 +44,46 @@ describe('resolveSiteUrl', () => {
     ).toBe('https://exemplo.dev')
   })
 
-  it('em produção na Vercel usa o domínio de produção do projeto', () => {
-    expect(
-      resolveSiteUrl({
-        VERCEL_ENV: 'production',
-        VERCEL_PROJECT_PRODUCTION_URL: 'paulocampos.dev.br',
-        VERCEL_URL: 'portfolio-abc.vercel.app',
-      }),
-    ).toBe('https://paulocampos.dev.br')
-  })
-
-  it('em produção na Vercel sem a variável do sistema cai no domínio fixo', () => {
+  it('em produção na Vercel usa sempre o domínio próprio', () => {
     expect(resolveSiteUrl({ VERCEL_ENV: 'production', VERCEL_URL: 'portfolio.vercel.app' })).toBe(
       PRODUCTION_URL,
     )
-    expect(resolveSiteUrl({ VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: ' ' })).toBe(
-      PRODUCTION_URL,
+  })
+
+  it('em produção, um domínio de produção .vercel.app no projeto não troca o domínio próprio', () => {
+    const env = {
+      VERCEL_ENV: 'production',
+      VERCEL_PROJECT_PRODUCTION_URL: 'portfolio-paulo.vercel.app',
+      VERCEL_URL: 'portfolio-abc.vercel.app',
+    }
+    expect(resolveSiteUrl(env)).toBe('https://paulocampos.dev.br')
+  })
+
+  it('não lê VERCEL_PROJECT_PRODUCTION_URL', () => {
+    expect(readFileSync('src/utils/siteUrl.ts', 'utf8')).not.toContain(
+      'VERCEL_PROJECT_PRODUCTION_URL',
     )
   })
 
   it.each([['preview'], ['development']])('no ambiente %s da Vercel usa a URL do deploy', (env) => {
-    expect(
-      resolveSiteUrl({
-        VERCEL_ENV: env,
-        VERCEL_PROJECT_PRODUCTION_URL: 'paulocampos.dev.br',
-        VERCEL_URL: 'portfolio-git-dev.vercel.app',
-      }),
-    ).toBe('https://portfolio-git-dev.vercel.app')
+    expect(resolveSiteUrl({ VERCEL_ENV: env, VERCEL_URL: 'portfolio-git-dev.vercel.app' })).toBe(
+      'https://portfolio-git-dev.vercel.app',
+    )
+  })
+
+  it('VERCEL_URL em localhost é local, com http', () => {
+    expect(resolveSiteUrl({ VERCEL_ENV: 'development', VERCEL_URL: 'localhost:3000' })).toBe(
+      'http://localhost:3000',
+    )
+  })
+
+  it.each([
+    [{ NEXT_PUBLIC_SITE_URL: 'https://exemplo.dev/' }, 'https://exemplo.dev'],
+    [{ NEXT_PUBLIC_SITE_URL: 'https://exemplo.dev//' }, 'https://exemplo.dev'],
+    [{ VERCEL_ENV: 'preview', VERCEL_URL: 'deploy.vercel.app/' }, 'https://deploy.vercel.app'],
+    [{ VERCEL_ENV: 'development', VERCEL_URL: 'localhost:3000/' }, 'http://localhost:3000'],
+  ])('tira a barra final (%o)', (env, expected) => {
+    expect(resolveSiteUrl(env)).toBe(expected)
   })
 
   it('fora da Vercel, sem a variável, cai em localhost para dev, testes e build local', () => {
