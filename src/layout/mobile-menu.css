@@ -155,6 +155,12 @@
   color: var(--on-accent);
 }
 
+.mobile-menu__cta[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw);
+  text-underline-offset: var(--space-1);
+}
+
 .mobile-menu__footer {
   position: relative;
   display: flex;

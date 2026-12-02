@@ -167,6 +167,17 @@ describe('itens do menu', () => {
     expect(current).toContain('color: var(--text-2)')
   })
 
+  it('o contato na página atual ganha sublinhado em token e mantém o texto escuro sobre o laranja', () => {
+    const current = baseOf('.mobile-menu__cta[aria-current="page"]')
+    expect(current).toMatch(/text-decoration:\s*underline/)
+    expect(current).toMatch(/text-underline-offset:\s*var\(--space-1\)/)
+    expect(current).toMatch(/text-decoration-thickness:\s*var\(--bw\)/)
+    expect(current).toContain('color: var(--on-accent)')
+    expect(current).not.toMatch(
+      /(?:^|[;\s])(?:background|padding|margin|border|width|min-height|height):/,
+    )
+  })
+
   it('o contato ocupa a largura toda, em laranja, com texto escuro e borda de 2 px', () => {
     const cta = baseOf('.mobile-menu__cta')
     expect(cta).toContain('background: var(--accent)')
