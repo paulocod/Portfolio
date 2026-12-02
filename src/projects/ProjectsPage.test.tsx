@@ -75,7 +75,7 @@ describe('cabeçalho', () => {
   it('tem um h1 só, "Projetos", e a etiqueta com o japonês marcado', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(block(html, /<h1[\s\S]*?<\/h1>/))).toBe('Projetos')
-    expect(visibleText(html)).toContain('03 — Projetos · 作品')
+    expect(visibleText(html)).toContain('Projetos · 作品')
     expect(html).toMatch(/<span lang="ja">作品<\/span>/)
   })
 

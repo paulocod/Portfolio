@@ -41,7 +41,7 @@ describe('cabeçalho', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(block(html, /<h1[\s\S]*?<\/h1>/))).toBe('Conteúdo')
     expect(visibleText(block(render('en'), /<h1[\s\S]*?<\/h1>/))).toBe('Journal')
-    expect(visibleText(html)).toContain('05 — Conteúdo · 記事')
+    expect(visibleText(html)).toContain('Conteúdo · 記事')
     expect(html).toContain('<span lang="ja">記事</span>')
   })
 

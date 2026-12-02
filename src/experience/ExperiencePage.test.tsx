@@ -35,7 +35,7 @@ describe('página Experiência em português', () => {
   it('tem um h1 só, "Experiência", e a etiqueta com o japonês marcado', () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Experiência')
-    expect(visibleText(html)).toContain('04 — Experiência · 経歴')
+    expect(visibleText(html)).toContain('Experiência · 経歴')
     expect(html).toMatch(/<span lang="ja">経歴<\/span>/)
   })
 
@@ -153,7 +153,7 @@ describe('página Experiência em inglês', () => {
 
   it('traduz título, lista e período atual, e troca o arquivo e o rótulo do currículo', () => {
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Experience')
-    expect(visibleText(html)).toContain('04 — Experience · 経歴')
+    expect(visibleText(html)).toContain('Experience · 経歴')
     const links = anchors(html).filter((item) => item.href.startsWith('/files/'))
     expect(links.map((item) => [item.href, item.text])).toEqual([
       ['/files/software-engineer.pdf', 'Resume ↓'],

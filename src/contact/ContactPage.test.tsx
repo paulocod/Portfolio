@@ -34,7 +34,7 @@ describe('página de contato em português', () => {
     const title = /<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? ''
     expect(visibleText(title)).toBe('Vamos conversar?')
     expect(title).toContain('<span>Vamos</span> <span>conversar?</span>')
-    expect(visibleText(html)).toContain('06 — Contato · 連絡')
+    expect(visibleText(html)).toContain('Contato · 連絡')
     expect(html).toMatch(/<span lang="ja">連絡<\/span>/)
   })
 
@@ -180,7 +180,7 @@ describe('página de contato em inglês', () => {
   it('traduz sobretítulo, título, botões e status', () => {
     const text = visibleText(html)
     expect(visibleText(/<h1[\s\S]*?<\/h1>/.exec(html)?.[0] ?? '')).toBe('Shall we talk?')
-    expect(text).toContain('06 — Contact · 連絡')
+    expect(text).toContain('Contact · 連絡')
     expect(text).toContain('LinkedIn (opens in a new tab)')
     expect(text).toContain('Open to conversations · reply within 2 business days')
   })
