@@ -25,3 +25,10 @@ describe('regras que seguem do CSS antigo da Home', () => {
     expect(section('.home-section')).toContain('color: var(--text)')
   })
 })
+
+describe('alvo de toque do e-mail no convite final', () => {
+  it('no toque o link do e-mail tem 44 px de altura', () => {
+    const contact = cssBody('src/home/home-contact.css')
+    expect(contact('.contact-cta__email', '@media (pointer: coarse)')).toContain('min-height: 44px')
+  })
+})
