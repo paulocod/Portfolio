@@ -40,7 +40,10 @@ describe('cabeçalhos de segurança em todas as rotas', () => {
     ['X-Content-Type-Options', 'nosniff'],
     ['X-Frame-Options', 'DENY'],
     ['Strict-Transport-Security', 'max-age=31536000; includeSubDomains'],
-    ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'],
+    [
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), accelerometer=(), gyroscope=(), magnetometer=()',
+    ],
     ['Referrer-Policy', 'strict-origin-when-cross-origin'],
     ['Cross-Origin-Opener-Policy', 'same-origin'],
   ])('%s vale %s', (key, value) => {
@@ -72,6 +75,10 @@ describe('cabeçalhos de segurança em todas as rotas', () => {
 
   it('a regra de todas as rotas vem antes das regras de caminho específico', () => {
     expect(rules[0]?.source).toBe('/(.*)')
+  })
+
+  it('a Permissions-Policy não bloqueia tela cheia nem autoplay do vídeo', () => {
+    expect(headerValue('Permissions-Policy')).not.toMatch(/fullscreen|autoplay/)
   })
 
   it('o HSTS não pede preload', () => {
