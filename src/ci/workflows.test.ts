@@ -319,6 +319,13 @@ describe('release.yml: tag e release', () => {
     expect(create).toContain('--latest')
   })
 
+  it('as notas começam na tag v* anterior ao commit, quando ela existe', () => {
+    expect(script).toMatch(/git describe --tags --abbrev=0 --match 'v\*' "\$TAG\^"/)
+    const create = script.split('\n').find((line) => line.includes('gh release create'))
+    expect(script).toContain('--notes-start-tag "$previous"')
+    expect(create).toMatch(/"\$\{start\[@\]\}"$/)
+  })
+
   it('não publica artefato', () => {
     expect(script).not.toContain('gh release upload')
     expect(steps.filter((step) => step.uses?.startsWith('actions/upload-artifact'))).toEqual([])
