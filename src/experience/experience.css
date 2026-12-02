@@ -261,6 +261,10 @@ button.experience-role__summary:focus:not(:focus-visible) {
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--fs-body);
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
 }
 
 .experience-role__toggle::before {
@@ -270,6 +274,12 @@ button.experience-role__summary:focus:not(:focus-visible) {
 .experience-role__disclosure[open] .experience-role__toggle::before,
 .experience-role__details[data-open] .experience-role__toggle::before {
   content: "–";
+}
+
+.experience-role__summary:focus-visible .experience-role__toggle {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .experience-role__body {
@@ -396,6 +406,12 @@ button.experience-role__summary:focus:not(:focus-visible) {
 }
 
 @media (hover: hover) {
+  .experience-role__summary:hover .experience-role__toggle {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
   .experience-role:hover .experience-role__dot {
     background: var(--accent);
     transform: scale(1.15);

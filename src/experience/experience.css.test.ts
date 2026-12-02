@@ -132,6 +132,21 @@ describe('linhas que abrem', () => {
     )
   })
 
+  it('no hover do cabeçalho só o botão Ver fica laranja, sem pintar a linha', () => {
+    const toggle = bodyOf('.experience-role__summary:hover .experience-role__toggle', HOVER)
+    expect(toggle).toContain('border-color: var(--accent)')
+    expect(toggle).toContain('background: var(--accent)')
+    expect(toggle).toContain('color: var(--on-accent)')
+    expect(bodyOf('.experience-role__summary:hover', HOVER)).toBe('')
+    expect(css).not.toMatch(/\.experience-role__(details|summary):hover\s*\{/)
+  })
+
+  it('o foco por teclado no cabeçalho também pinta o botão Ver', () => {
+    const toggle = bodyOf('.experience-role__summary:focus-visible .experience-role__toggle')
+    expect(toggle).toContain('background: var(--accent)')
+    expect(toggle).toContain('color: var(--on-accent)')
+  })
+
   it('o foco do summary tem anel visível', () => {
     expect(bodyOf('.experience-role__summary:focus-visible')).toMatch(
       /outline:\s*3px solid var\(--focus\)/,
