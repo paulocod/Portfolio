@@ -2,11 +2,8 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
-  "installCommand": "npm install",
+  "installCommand": "npm ci",
   "outputDirectory": ".next",
-  "env": {
-    "NEXT_PUBLIC_SITE_URL": "https://paulocampos.dev.br"
-  },
   "functions": {
     "src/app/**/*.tsx": {
       "maxDuration": 30

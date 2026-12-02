@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/verificar-conteudo.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "biome check .",
@@ -16,7 +20,8 @@
     "test": "vitest run",
     "medir:vitals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/medir-web-vitals.mjs",
     "fonte:jp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/subset-fonte-jp.mjs",
-    "icones": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/gerar-icones.mjs"
+    "icones": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/gerar-icones.mjs",
+    "smoke": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/smoke.mjs"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",

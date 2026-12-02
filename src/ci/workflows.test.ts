@@ -9,15 +9,23 @@ interface Step {
   with?: Record<string, unknown>
   'continue-on-error'?: boolean
   if?: string
+  env?: Record<string, string>
+  'timeout-minutes'?: number
 }
 
 interface Job {
   steps: Step[]
+  if?: string
+  permissions?: Record<string, string>
   'continue-on-error'?: boolean
 }
 
 interface Workflow {
-  on: { push?: { branches?: string[] }; pull_request?: { branches?: string[] } | null }
+  on: {
+    push?: { branches?: string[] }
+    pull_request?: { branches?: string[] } | null
+    workflow_dispatch?: unknown
+  }
   env?: Record<string, string>
   concurrency?: { group?: string; 'cancel-in-progress'?: boolean }
   permissions?: Record<string, string>
@@ -28,6 +36,8 @@ const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/$
 
 const ci = load('ci.yml')
 const review = load('dependency-review.yml')
+const release = load('release.yml')
+const releaseRaw = readFileSync('.github/workflows/release.yml', 'utf8')
 
 const stepsOf = (workflow: Workflow): Step[] =>
   Object.values(workflow.jobs).flatMap((job) => job.steps)
@@ -60,16 +70,27 @@ describe('ci.yml: o que roda', () => {
 })
 
 describe('ci.yml: Node e cache', () => {
-  it('usa Node 22 ou superior', () => {
-    const major = Number.parseInt(ci.env?.NODE_VERSION ?? '0', 10)
-    expect(major).toBeGreaterThanOrEqual(22)
+  const nvmrc = readFileSync('.nvmrc', 'utf8').trim()
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+
+  it('o .nvmrc fixa o Node 24', () => {
+    expect(nvmrc).toBe('24')
   })
 
-  it('todo setup-node usa a versão do env e cache de npm', () => {
+  it('o engines do package.json bate com o .nvmrc', () => {
+    expect(pkg.engines?.node).toBe(`${nvmrc}.x`)
+  })
+
+  it('o CI não guarda versão do Node no env', () => {
+    expect(ci.env?.NODE_VERSION).toBeUndefined()
+  })
+
+  it('todo setup-node lê o .nvmrc e usa cache de npm', () => {
     const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
-    expect(setups.length).toBeGreaterThan(0)
+    expect(setups.length).toBe(Object.keys(ci.jobs).length)
     for (const step of setups) {
-      expect(String(step.with?.['node-version'])).toMatch(/\benv\.NODE_VERSION\b/)
+      expect(step.with?.['node-version-file']).toBe('.nvmrc')
+      expect(step.with?.['node-version']).toBeUndefined()
       expect(step.with?.cache).toBe('npm')
     }
   })
@@ -145,6 +166,7 @@ describe('falha não é escondida', () => {
   it.each([
     ['ci.yml', ci],
     ['dependency-review.yml', review],
+    ['release.yml', release],
   ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
     for (const [name, job] of Object.entries(workflow.jobs)) {
       expect(job['continue-on-error'], name).not.toBe(true)
@@ -172,8 +194,146 @@ describe('falha não é escondida', () => {
   })
 })
 
+describe('ci.yml: smoke depois do build', () => {
+  const steps = ci.jobs['build-test'].steps
+  const buildIndex = steps.findIndex((step) => step.run === 'npm run build')
+  const smokeIndex = steps.findIndex((step) => step.run?.includes('npm run smoke'))
+  const smoke = steps[smokeIndex]
+
+  it('roda o smoke depois do build, no mesmo job', () => {
+    expect(buildIndex).toBeGreaterThanOrEqual(0)
+    expect(smokeIndex).toBeGreaterThan(buildIndex)
+  })
+
+  it('sobe o servidor de produção em segundo plano na porta 3000 e guarda o PID', () => {
+    expect(smoke.run).toMatch(/next start --port 3000[^\n]*&\s*$/m)
+    expect(smoke.run).toMatch(/SERVER_PID=\$!/)
+  })
+
+  it('encerra o servidor pelo PID mesmo quando o smoke falha', () => {
+    const run = smoke.run ?? ''
+    expect(run).toMatch(/trap '[^']*kill "\$SERVER_PID"[^']*' EXIT/)
+    expect(run.indexOf('trap')).toBeLessThan(run.indexOf('npm run smoke'))
+  })
+
+  it('espera o servidor com limite de 60 s antes do smoke', () => {
+    const run = smoke.run ?? ''
+    const wait = run.match(/curl [^\n]*--retry-max-time (\d+)[^\n]*/)
+    expect(wait?.[0]).toMatch(/--retry-connrefused/)
+    expect(wait?.[0]).toMatch(/--fail/)
+    expect(Number(wait?.[1])).toBeLessThanOrEqual(60)
+    expect(run.indexOf(wait?.[0] ?? '')).toBeLessThan(run.indexOf('npm run smoke'))
+    expect(smoke['timeout-minutes']).toBeLessThanOrEqual(5)
+  })
+
+  it('aponta o smoke para o servidor local', () => {
+    expect(smoke.env?.SMOKE_BASE).toBe('http://localhost:3000')
+  })
+
+  it('o smoke não esconde a falha', () => {
+    expect(smoke.run).not.toMatch(/\|\|/)
+    expect(smoke.run).not.toMatch(/set \+e/)
+  })
+})
+
+describe('ci.yml: cache do build do Next', () => {
+  const gh = (expression: string) => `$\{{ ${expression} }}`
+  const steps = ci.jobs['build-test'].steps
+  const cacheIndex = steps.findIndex((step) => step.uses === 'actions/cache@v4')
+  const cache = steps[cacheIndex]
+
+  it('guarda .next/cache antes do build', () => {
+    expect(cacheIndex).toBeGreaterThanOrEqual(0)
+    expect(cacheIndex).toBeLessThan(steps.findIndex((step) => step.run === 'npm run build'))
+    expect(cache.with?.path).toBe('.next/cache')
+  })
+
+  it('a chave muda com o lock e com o código, e a restauração parcial só usa o lock', () => {
+    expect(cache.with?.key).toBe(
+      `${gh('runner.os')}-next-${gh("hashFiles('package-lock.json')")}-${gh("hashFiles('src/**')")}`,
+    )
+    expect(String(cache.with?.['restore-keys']).trim()).toBe(
+      `${gh('runner.os')}-next-${gh("hashFiles('package-lock.json')")}-`,
+    )
+  })
+})
+
 describe('ci.yml: push', () => {
   it('roda em push na main e na dev', () => {
     expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))
+  })
+})
+
+describe('release.yml: gatilho', () => {
+  it('roda em push na main e por disparo manual, nunca em PR', () => {
+    expect(release.on.push?.branches).toEqual(['main'])
+    expect(release.on).toHaveProperty('workflow_dispatch')
+    expect(release.on).not.toHaveProperty('pull_request')
+  })
+
+  it('o disparo manual só lança a partir da main', () => {
+    for (const job of Object.values(release.jobs))
+      expect(job.if).toBe("github.ref == 'refs/heads/main'")
+  })
+
+  it('não cancela um lançamento em andamento', () => {
+    expect(release.concurrency?.group).toContain('github.workflow')
+    expect(release.concurrency?.['cancel-in-progress']).toBe(false)
+  })
+})
+
+describe('release.yml: permissões', () => {
+  it('só este workflow escreve no conteúdo', () => {
+    expect(release.permissions).toEqual({ contents: 'write' })
+    for (const workflow of [ci, review]) {
+      expect(Object.values(workflow.permissions ?? {})).not.toContain('write')
+      for (const job of Object.values(workflow.jobs))
+        expect(Object.values(job.permissions ?? {})).not.toContain('write')
+    }
+  })
+
+  it('usa só o token do próprio workflow, sem segredo novo', () => {
+    expect(releaseRaw).not.toMatch(/secrets\./)
+    expect(releaseRaw).toMatch(/GH_TOKEN: \$\{\{ github\.token \}\}/)
+  })
+})
+
+describe('release.yml: tag e release', () => {
+  const steps = stepsOf(release)
+  const checkout = steps.find((step) => step.uses?.startsWith('actions/checkout'))
+  const script = commands(release).join('\n')
+
+  it('faz checkout com todo o histórico e as tags', () => {
+    expect(checkout?.uses).toBe('actions/checkout@v4')
+    expect(checkout?.with?.['fetch-depth']).toBe(0)
+    expect(checkout?.with?.['fetch-tags']).toBe(true)
+  })
+
+  it('não cria tag se o commit já tem uma v*', () => {
+    expect(script).toMatch(/git tag --points-at "\$GITHUB_SHA" --list 'v\*'/)
+  })
+
+  it('calcula a tag pela data UTC do commit com o script testado', () => {
+    expect(script).toMatch(/git show -s --format=%cI "\$GITHUB_SHA"/)
+    expect(script).toContain('node scripts/release-tag.mjs')
+  })
+
+  it('cria o release com notas geradas, a tag já publicada e marcado como o mais recente', () => {
+    const create = script.split('\n').find((line) => line.includes('gh release create'))
+    expect(create).toContain('--generate-notes')
+    expect(create).toContain('--verify-tag')
+    expect(create).toContain('--latest')
+  })
+
+  it('as notas começam na tag v* anterior ao commit, quando ela existe', () => {
+    expect(script).toMatch(/git describe --tags --abbrev=0 --match 'v\*' "\$TAG\^"/)
+    const create = script.split('\n').find((line) => line.includes('gh release create'))
+    expect(script).toContain('--notes-start-tag "$previous"')
+    expect(create).toMatch(/"\$\{start\[@\]\}"$/)
+  })
+
+  it('não publica artefato', () => {
+    expect(script).not.toContain('gh release upload')
+    expect(steps.filter((step) => step.uses?.startsWith('actions/upload-artifact'))).toEqual([])
   })
 })

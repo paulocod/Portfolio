@@ -1,6 +1,6 @@
 # Conferir o preview de compartilhamento
 
-Passo manual, feito depois do deploy na Vercel com `NEXT_PUBLIC_SITE_URL` apontando para o domínio público. Os robôs do LinkedIn e do WhatsApp não acessam `localhost` nem preview protegido por senha.
+Passo manual, feito depois do deploy de produção na Vercel. A URL do site sai de `src/utils/siteUrl.ts`: `NEXT_PUBLIC_SITE_URL` se definida; senão, em produção (`VERCEL_ENV=production`), sempre `https://paulocampos.dev.br`; em preview, a URL do deploy (`VERCEL_URL`). Os robôs do LinkedIn e do WhatsApp não acessam `localhost` nem preview protegido por senha.
 
 ## O que conferir em cada link
 
@@ -28,7 +28,7 @@ O WhatsApp não tem ferramenta pública de depuração; ele usa a mesma leitura 
 ## Se algo estiver errado
 
 - Sem imagem: abra `<url>/opengraph-image` no navegador; precisa responder PNG de 1200×630.
-- Domínio errado na imagem ou na URL: confira `NEXT_PUBLIC_SITE_URL` no projeto da Vercel e faça um novo deploy.
+- Domínio errado na imagem ou na URL: confira se o deploy é de produção, se `VERCEL_ENV` chega ao build e se há uma `NEXT_PUBLIC_SITE_URL` sobrescrevendo; depois faça um novo deploy.
 - Validação dos dados estruturados: https://search.google.com/test/rich-results com a URL da Home e de um post.
 
 ## Título e resumo fora do alfabeto latino
