@@ -6,6 +6,8 @@ const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
 
 const SATORI_FONT_FAMILY = ['src/seo/ogImage.tsx']
+const RESET = 'src/styles/reset.css'
+const RESET_LITERALS = ['cor hexadecimal', 'família de fonte']
 
 const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/
@@ -59,6 +61,7 @@ describe('cor e fonte vêm só dos tokens', () => {
   it.each(LITERALS)('nenhum arquivo usa %s', (_label, pattern) => {
     const offenders = sources
       .filter((path) => _label !== 'família de fonte' || !SATORI_FONT_FAMILY.includes(path))
+      .filter((path) => path !== RESET || !RESET_LITERALS.includes(_label))
       .filter((path) => pattern.test(readFileSync(path, 'utf8')))
     expect(offenders).toEqual([])
   })
@@ -66,6 +69,10 @@ describe('cor e fonte vêm só dos tokens', () => {
   it('a imagem de compartilhamento só dispensa a família de fonte, que o next/og exige por nome', () => {
     for (const path of SATORI_FONT_FAMILY)
       expect(matches(path).filter((label) => label !== 'família de fonte')).toEqual([])
+  })
+
+  it('o reset copiado do preflight só dispensa a cor hexadecimal e a família de fonte padrão dele', () => {
+    expect(matches(RESET).filter((label) => !RESET_LITERALS.includes(label))).toEqual([])
   })
 })
 
