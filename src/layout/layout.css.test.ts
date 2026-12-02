@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { contrastRatio } from '../styles/contrast'
 import { readTokens } from '../styles/parseTokens'
 
 const css = readFileSync('src/layout/layout.css', 'utf8')
@@ -183,11 +184,31 @@ describe('cabeçalho nas medidas do artboard Navbar', () => {
     expect(link).not.toMatch(/border|min-height:\s*44px/)
   })
 
-  it('o item ativo fica laranja, sem sublinhado', () => {
+  it('o item ativo fica laranja, sem borda nem sublinhado de texto no próprio link', () => {
     const active = bodiesOf('.site-nav__link[aria-current="page"]')
     expect(active).toContain('color: var(--accent-text)')
     expect(active).not.toMatch(/border|text-decoration:\s*underline/)
     expect(css).not.toContain('.site-nav__number')
+  })
+
+  it('o item ativo ganha uma linha laranja de --bw embaixo, num pseudo-elemento fora do fluxo', () => {
+    expect(baseOf('.site-nav__link')).toMatch(/position:\s*relative/)
+    const line = bodiesOf('.site-nav__link[aria-current="page"]::after')
+    expect(line).toMatch(/content:\s*""/)
+    expect(line).toMatch(/position:\s*absolute/)
+    expect(line).toMatch(/inset-inline:\s*0/)
+    expect(line).toMatch(/top:\s*100%/)
+    expect(line).toMatch(/height:\s*var\(--bw\)/)
+    expect(line).toMatch(/background:\s*var\(--accent\)/)
+    expect(line).not.toMatch(/transition|animation/)
+    expect(bodiesOf('.site-nav__link::after')).toBe('')
+  })
+
+  it('a linha do item ativo tem contraste de pelo menos 3:1 contra o fundo nos dois temas', () => {
+    const { dark, light } = readTokens()
+    for (const theme of [dark, light]) {
+      expect(contrastRatio(theme.accent, theme.bg)).toBeGreaterThanOrEqual(3)
+    }
   })
 
   it('o idioma são dois textos: o atual laranja e bold, o outro em --text-2', () => {

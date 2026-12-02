@@ -137,6 +137,7 @@ body {
 }
 
 .site-nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   color: var(--text);
@@ -155,6 +156,15 @@ body {
 .site-nav__link[aria-current="page"] {
   color: var(--accent-text);
   font-weight: 700;
+}
+
+.site-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: var(--bw);
+  background: var(--accent);
 }
 
 .site-header__tools {
