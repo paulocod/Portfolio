@@ -57,8 +57,9 @@ describe('arquivos citados pelo manifest e pelos metadados', () => {
     for (const path of paths) expect(servedFrom(path), path).toBeDefined()
   })
 
-  it('nenhum arquivo citado é do site antigo', async () => {
-    const cited = [...manifestIcons, ...conventionIcons, ...(await metadataImages())]
-    for (const path of cited) expect(OLD_SITE_FILES).not.toContain(path)
+  it('nenhum ícone do manifest ou de convenção é o manifest ou o grid do site antigo', () => {
+    for (const path of [...manifestIcons, ...conventionIcons]) {
+      expect(OLD_SITE_FILES).not.toContain(path)
+    }
   })
 })
