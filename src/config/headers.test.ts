@@ -212,8 +212,12 @@ describe('um lugar só para os cabeçalhos', () => {
 describe('next.config.mjs', () => {
   const config = readFileSync('next.config.mjs', 'utf8')
 
-  it('usa as regras do módulo, sem cabeçalho próprio', () => {
-    expect(config).toContain("from './headers.config.mjs'")
+  it('o config final, já com o plugin do next-intl, serve as regras do módulo', async () => {
+    const { default: nextConfig } = await import('../../next.config.mjs')
+    expect(await nextConfig.headers?.()).toEqual(rules)
+  })
+
+  it('não define cabeçalho próprio', () => {
     expect(config).not.toContain('Cache-Control')
     expect(config).not.toContain('immutable')
     expect(config).not.toMatch(/Content-Security-Policy|Strict-Transport-Security|X-Frame-Options/)
