@@ -179,3 +179,32 @@ Decisões do Paulo sobre as pendências de design e acessibilidade registradas n
 - **Campo de busca no toque.** A caixa fica em 46 px de altura, como no artboard, com 42 px de área clicável no campo. O mínimo do WCAG 2.5.8 é 24 px.
 - **Cena do hero no celular.** Abaixo de 768 px a cena sangra a tela como no `HomeM` (`margin-inline: calc(-1 * var(--page-margin))`): 390 px de largura em 390, em vez dos 358 px do contêiner. A seção do hero corta o que sobra (`overflow: hidden`), e de 768 px para cima nada muda.
 - **Sombra dura do tema claro.** Não muda por enquanto: o Paulo decide olhando o site rodando, ao lado do artboard `HomeClaro`.
+
+## Ajustes da revisão do Paulo (#184)
+
+O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do artboard, o pedido manda.
+
+**Home**
+- Sem scroll storytelling: o hero é estático como o `HomeFinal` e o item seguinte (a faixa de palavras) sobe para logo abaixo. Saíram `HeroStory`, `HeroScene`, `story.ts`, `hero-story.css`, a elevação da câmera pelo scroll (`withScroll`) e os testes deles.
+- Faixa de palavras: quatro conjuntos e deslocamento de exatamente um conjunto (`-25%`) por volta, sem vão em qualquer largura.
+- Etiquetas das seções sem número e todas com o japonês ao lado (Trajetória 経歴, Projetos 作品, Posts 記事, Contato 連絡, hero 表紙). O artboard mostra números e japonês só em Contato. Usa-se 記事, e não 記録, porque o caractere 録 não está no recorte da fonte (`src/fonts/noto-sans-jp.txt`). As etiquetas dos títulos das páginas (Sobre, Projetos, Experiência, Conteúdo, Contato) também perderam o "NN —".
+- Trajetória sem o "resultado em uma linha" (o campo `headline` segue em `src/content/roles.ts`, sem uso).
+- Projeto em destaque: no hover e no foco o wireframe e a borda ficam laranja e o quadrado sobe 2 px (só transform e cor, desligado em movimento reduzido).
+- Tema claro: "Campos" (a palavra vazada) passa a ser preenchida com `--bg` para cobrir a cena, que é escura nos dois temas. No escuro continua vazada como no artboard.
+
+**Navegação e rodapé**
+- Rodapé sem "Bilíngue · PT / EN", sem "Tema escuro · claro" e sem numeração em "Navegar". O artboard tinha os dois rótulos.
+- Navbar: o item da página atual ganha uma linha laranja (`--bw`, `--accent`) colada embaixo, além da cor e do negrito. O artboard marca só com a cor. Contraste da barra de pelo menos 3:1 contra `--bg` nos dois temas.
+- "Journal" em português vira "Conteúdo" em todo texto visível (menu, rodapé, título, metadados, feed, Home); a rota `/journal`, as chaves e o inglês ("Journal") não mudam.
+- Animações desligadas (pausa do site ou sistema): a troca de página é instantânea, sem cortina nem o fade de 60 + 60 ms que existia.
+- O menu mobile mantém os números 01 a 06 (não estava no pedido).
+
+**Projetos, caso, Experiência e Conteúdo**
+- Lista de Projetos: o hover não pinta mais a linha de laranja; a seta redonda "Ver" fica laranja (como o cursor "Ver" do grid) e a linha ganha fundo `--elevated`. No foco por teclado a seta também fica laranja.
+- Caso: índice lateral sem números (os números dos títulos das seções ficam). "Anterior" e "Próximo" são botões de contorno quadrado no desktop.
+- Grade de Projetos: o destaque usa duas colunas iguais com o mesmo gap da grade, e o texto começa na mesma distância do texto dos cartões de baixo. Saiu o 1,2fr/1fr do artboard.
+- Experiência: o "+/–" do cabeçalho fica laranja no hover e no foco. Com o cargo aberto, clicar no corpo fecha o cargo, exceto sobre links, botões, campos, mídia ou com texto selecionado (`src/experience/bodyClick.ts`). O botão do cabeçalho segue como o controle acessível; o corpo não ganha papel nem tabindex.
+- Botão do currículo (Experiência) e "Escrever" do fim de Projetos usam o `MagneticButton` da Home (o efeito de atração). O caso não tem botão "escrever".
+- Conteúdo em grade: os cartões com capa ganham o quadrado de 44 px com o wireframe no canto da imagem, como os de Projetos.
+- Artigo e vídeo: assunto e data, depois autor e depois o tempo, empilhados à esquerda. O vídeo mostra os minutos de leitura, não a duração real (não há campo de duração).
+
