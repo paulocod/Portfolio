@@ -105,7 +105,7 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
     for (const item of navItems) expect(folders, item.href).toContain(item.href.slice(1))
   })
 
-  it('o Lab saiu da tabela: /lab é redirecionado antes do proxy', () => {
+  it('o Lab saiu da tabela: /lab cai na 404', () => {
     expect(notFoundTarget('/pt/lab')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
   })
 
