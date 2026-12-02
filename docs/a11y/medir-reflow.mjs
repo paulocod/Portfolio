@@ -61,7 +61,24 @@ const measure = () => {
       return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
     })
     .map(label)
+  const short = [
+    ...document.body.querySelectorAll('a, button, time, [class*="tag"], [class*="chip"]'),
+  ].filter((el) => {
+    const text = el.textContent.trim()
+    if (!text || /\s/.test(text) || text.length > 12 || el.children.length > 0) return false
+    const rect = el.getBoundingClientRect()
+    if (rect.width === 0 || el.closest('[aria-hidden="true"]')) return false
+    const style = getComputedStyle(el)
+    if (style.clipPath !== 'none' || rect.width <= 2) return false
+    const size = Number.parseFloat(style.fontSize)
+    const line = style.lineHeight === 'normal' ? size * 1.2 : Number.parseFloat(style.lineHeight)
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    return range.getBoundingClientRect().height > line * 1.6
+  })
+  const broken = short.map((el) => `${label(el)}"${el.textContent.trim()}"`)
   return {
+    broken: [...new Set(broken)].slice(0, 6),
     overflow: root.scrollWidth - width,
     roots: [...new Set([...roots, ...texts])].slice(0, 6),
     clipped: [...new Set(clipped)].slice(0, 6),
@@ -101,7 +118,7 @@ for (const size of WIDTHS) {
         await settle(page)
         const result = await page.evaluate(measure)
         checks += 1
-        if (result.overflow > 0 || result.clipped.length > 0) {
+        if (result.overflow > 0 || result.clipped.length > 0 || result.broken.length > 0) {
           failures.push({ route, width: size.width, scale, spacing, ...result })
         }
       }
@@ -112,7 +129,9 @@ for (const size of WIDTHS) {
 await browser.close()
 for (const f of failures) {
   process.stdout.write(
-    `${f.route} ${f.width}px fonte ${f.scale}%${f.spacing ? ' +1.4.12' : ''}: rolagem ${f.overflow}px ${f.roots.join(' ')}${f.clipped.length ? ` cortado: ${f.clipped.join(' ')}` : ''}\n`,
+    `${f.route} ${f.width}px fonte ${f.scale}%${f.spacing ? ' +1.4.12' : ''}: rolagem ${f.overflow}px ${f.roots.join(' ')}${f.clipped.length ? ` cortado: ${f.clipped.join(' ')}` : ''}${f.broken.length ? ` palavra quebrada: ${f.broken.join(' ')}` : ''}\n`,
   )
 }
-process.stdout.write(`${checks} medições, ${failures.length} com rolagem horizontal ou corte\n`)
+process.stdout.write(
+  `${checks} medições, ${failures.length} com rolagem horizontal, corte ou palavra curta quebrada\n`,
+)
