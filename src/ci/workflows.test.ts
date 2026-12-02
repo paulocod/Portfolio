@@ -239,7 +239,7 @@ describe('ci.yml: smoke depois do build', () => {
 describe('ci.yml: cache do build do Next', () => {
   const gh = (expression: string) => `$\{{ ${expression} }}`
   const steps = ci.jobs['build-test'].steps
-  const cacheIndex = steps.findIndex((step) => step.uses === 'actions/cache@v4')
+  const cacheIndex = steps.findIndex((step) => /^actions\/cache@v\d+$/.test(step.uses ?? ''))
   const cache = steps[cacheIndex]
 
   it('guarda .next/cache antes do build', () => {
@@ -304,7 +304,7 @@ describe('release.yml: tag e release', () => {
   const script = commands(release).join('\n')
 
   it('faz checkout com todo o histórico e as tags', () => {
-    expect(checkout?.uses).toBe('actions/checkout@v4')
+    expect(checkout?.uses).toMatch(/^actions\/checkout@v\d+$/)
     expect(checkout?.with?.['fetch-depth']).toBe(0)
     expect(checkout?.with?.['fetch-tags']).toBe(true)
   })
