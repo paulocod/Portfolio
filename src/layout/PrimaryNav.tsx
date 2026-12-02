@@ -4,7 +4,7 @@ import type { Locale } from '../i18n/routing'
 import MotionToggle from '../motion/MotionToggle'
 import ThemeToggle from '../theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
-import { ctaItem, isActive, localizedHref, mainItems } from './nav'
+import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 
 interface PrimaryNavProps {
   locale: Locale
@@ -17,7 +17,7 @@ export const PrimaryNav = ({ locale, pathname }: PrimaryNavProps) => {
 
   return (
     <nav aria-label={t('NavLabel')} className="site-nav">
-      {mainItems.map((item) => (
+      {[homeItem, ...mainItems].map((item) => (
         <Link
           key={item.key}
           className="site-nav__link"

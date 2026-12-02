@@ -28,9 +28,9 @@ const internalLinks = (html: string) =>
   )
 
 describe('prefetch dos destinos que ainda não existem', () => {
-  it('o menu principal não faz prefetch dos cinco destinos', () => {
+  it('o menu principal não faz prefetch dos seis destinos, com o Início', () => {
     const links = internalLinks(withIntl(<PrimaryNav locale="en" pathname="/en" />))
-    expect(links).toHaveLength(5)
+    expect(links).toHaveLength(6)
     for (const link of links) expect(link.prefetch, link.href).toBe('false')
   })
 

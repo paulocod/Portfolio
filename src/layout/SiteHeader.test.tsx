@@ -69,11 +69,12 @@ describe('botões de tema e de pausa', () => {
 })
 
 describe('menu', () => {
-  it('tem cinco itens, com o contato como CTA no fim', () => {
+  it('tem seis itens, do Início ao contato como CTA no fim', () => {
     const items = links(render('pt', '/pt'), NAV).filter(
       (item) => !item.tag.includes('lang-switch'),
     )
     expect(items.map((item) => item.href)).toEqual([
+      '/pt',
       '/pt/sobre',
       '/pt/projetos',
       '/pt/experiencia',
@@ -89,8 +90,15 @@ describe('menu', () => {
       links(render(locale, `/${locale}`), NAV)
         .filter((item) => !item.tag.includes('lang-switch'))
         .map((item) => item.text)
-    expect(texts('pt')).toEqual(['Sobre', 'Projetos', 'Experiência', 'Conteúdo', 'Contato →'])
-    expect(texts('en')).toEqual(['About', 'Projects', 'Experience', 'Journal', 'Contact →'])
+    expect(texts('pt')).toEqual([
+      'Início',
+      'Sobre',
+      'Projetos',
+      'Experiência',
+      'Conteúdo',
+      'Contato →',
+    ])
+    expect(texts('en')).toEqual(['Home', 'About', 'Projects', 'Experience', 'Journal', 'Contact →'])
     expect(render('pt', '/pt')).not.toContain('site-nav__number')
   })
 
@@ -98,7 +106,7 @@ describe('menu', () => {
     for (const item of links(render('en', '/en'), NAV).filter(
       (entry) => !entry.tag.includes('lang-switch'),
     ))
-      expect(item.href).toMatch(/^\/en\//)
+      expect(item.href).toMatch(/^\/en(\/|$)/)
   })
 
   it('o CTA é um link chapado, sem o botão magnético', () => {
@@ -128,8 +136,12 @@ describe('item ativo', () => {
     expect(activeOf('/pt/contato')).toEqual(['/pt/contato'])
   })
 
-  it('na home e em rota desconhecida nenhum fica ativo', () => {
-    expect(activeOf('/pt')).toEqual([])
+  it('na home é o Início que fica ativo, só ele', () => {
+    expect(activeOf('/pt')).toEqual(['/pt'])
+    expect(activeOf('/pt/sobre')).not.toContain('/pt')
+  })
+
+  it('em rota desconhecida nenhum fica ativo', () => {
     expect(activeOf('/pt/qualquer-coisa')).toEqual([])
   })
 })

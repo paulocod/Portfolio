@@ -1,12 +1,14 @@
 import { localeFromPathname } from '../i18n/switchLocale'
 
-export type NavKey = 'about' | 'projects' | 'experience' | 'journal' | 'contact'
+export type NavKey = 'home' | 'about' | 'projects' | 'experience' | 'journal' | 'contact'
 
 export interface NavItem {
   key: NavKey
   href: string
   number: string
 }
+
+export const homeItem: NavItem = { key: 'home', href: '/', number: '01' }
 
 export const navItems: NavItem[] = [
   { key: 'about', href: '/sobre', number: '02' },
@@ -31,4 +33,5 @@ export const isActive = (pathname: string, href: string): boolean => {
   return rest === href || rest.startsWith(`${href}/`)
 }
 
-export const localizedHref = (locale: string, href: string): string => `/${locale}${href}`
+export const localizedHref = (locale: string, href: string): string =>
+  href === '/' ? `/${locale}` : `/${locale}${href}`
