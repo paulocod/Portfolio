@@ -147,12 +147,12 @@ describe('item ativo', () => {
 })
 
 describe('logo', () => {
-  it('leva à home do idioma e fica ativo na home', () => {
+  it('leva à home do idioma e não duplica a marca de página atual do item Início', () => {
     const html = render('pt', '/pt')
     const logo = /<a\b[^>]*class="site-logo"[^>]*>/.exec(html)?.[0] ?? ''
     expect(logo).toContain('href="/pt"')
-    expect(logo).toContain('aria-current="page"')
-    expect(render('pt', '/pt/sobre')).not.toMatch(/class="site-logo"[^>]*aria-current/)
+    expect(logo).not.toContain('aria-current')
+    expect(html.match(/aria-current="page"/g)).toHaveLength(2)
   })
 })
 
