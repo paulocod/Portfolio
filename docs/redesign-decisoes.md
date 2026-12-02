@@ -168,3 +168,14 @@ A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `Proje
 
 - Sem esqueleto de carregamento na listagem. O artboard `EstadosPagina` mostra um esqueleto para a lista de posts, mas `/journal` é dinâmica por causa da busca e dos filtros na URL; com `loading.tsx` o Next manda a lista escondida (`<div hidden>`) atrás do esqueleto e só a mostra depois do script, o que quebra o uso sem JavaScript. Como em Projetos, a lista vem pronta no HTML. Um teste barra `loading.tsx` em `src/app/[locale]/journal` e em `journal/[slug]`.
 - `JOURNAL_SLUGS` é calculada pelo `next.config.mjs` (`journal.config.mjs`) quando o servidor sobe, e o proxy usa essa lista para saber quais posts existem. Post novo, ou rascunho publicado, exige reiniciar o `next dev`; no deploy o build recalcula sozinho.
+
+## Página atual, busca e cena no celular (#181)
+
+Decisões do Paulo sobre as pendências de design e acessibilidade registradas nas #164, #134 e #180.
+
+- **Exceção do laranja.** `--accent-text` sobre `--elevated` no tema claro (`#C2410C` sobre `#E8E4DA`, 4,08:1) fica abaixo de 4,5:1 e é aceito como exceção conhecida. Nenhum texto pequeno usa o par, e `src/styles/accentOnElevated.test.ts` falha se algum passar a usar.
+- **Página atual no menu mobile.** Além da cor `--text-2` e do `aria-current="page"`, o link da página atual ganha `font-weight: 700`, como o link ativo da navbar (#164). A cor não muda.
+- **"Contato →" na página atual.** O botão laranja não mudava em `/contato`. Na navbar (`.site-cta`) e no menu mobile (`.mobile-menu__cta`) ele passa a ser sublinhado na página atual, com espessura `--bw` e afastamento `--space-1`. Cor, fundo, contraste (`--on-accent` sobre `--accent`), tamanho e alvo de toque continuam os mesmos.
+- **Campo de busca no toque.** A caixa fica em 46 px de altura, como no artboard, com 42 px de área clicável no campo. O mínimo do WCAG 2.5.8 é 24 px.
+- **Cena do hero no celular.** Abaixo de 768 px a cena sangra a tela como no `HomeM` (`margin-inline: calc(-1 * var(--page-margin))`): 390 px de largura em 390, em vez dos 358 px do contêiner. A seção do hero corta o que sobra (`overflow: hidden`), e de 768 px para cima nada muda.
+- **Sombra dura do tema claro.** Não muda por enquanto: o Paulo decide olhando o site rodando, ao lado do artboard `HomeClaro`.
