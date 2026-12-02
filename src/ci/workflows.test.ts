@@ -15,11 +15,16 @@ interface Step {
 
 interface Job {
   steps: Step[]
+  permissions?: Record<string, string>
   'continue-on-error'?: boolean
 }
 
 interface Workflow {
-  on: { push?: { branches?: string[] }; pull_request?: { branches?: string[] } | null }
+  on: {
+    push?: { branches?: string[] }
+    pull_request?: { branches?: string[] } | null
+    workflow_dispatch?: unknown
+  }
   env?: Record<string, string>
   concurrency?: { group?: string; 'cancel-in-progress'?: boolean }
   permissions?: Record<string, string>
@@ -30,6 +35,8 @@ const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/$
 
 const ci = load('ci.yml')
 const review = load('dependency-review.yml')
+const release = load('release.yml')
+const releaseRaw = readFileSync('.github/workflows/release.yml', 'utf8')
 
 const stepsOf = (workflow: Workflow): Step[] =>
   Object.values(workflow.jobs).flatMap((job) => job.steps)
@@ -158,6 +165,7 @@ describe('falha não é escondida', () => {
   it.each([
     ['ci.yml', ci],
     ['dependency-review.yml', review],
+    ['release.yml', release],
   ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
     for (const [name, job] of Object.entries(workflow.jobs)) {
       expect(job['continue-on-error'], name).not.toBe(true)
@@ -252,5 +260,67 @@ describe('ci.yml: cache do build do Next', () => {
 describe('ci.yml: push', () => {
   it('roda em push na main e na dev', () => {
     expect(ci.on.push?.branches).toEqual(expect.arrayContaining(['main', 'dev']))
+  })
+})
+
+describe('release.yml: gatilho', () => {
+  it('roda em push na main e por disparo manual, nunca em PR', () => {
+    expect(release.on.push?.branches).toEqual(['main'])
+    expect(release.on).toHaveProperty('workflow_dispatch')
+    expect(release.on).not.toHaveProperty('pull_request')
+  })
+
+  it('não cancela um lançamento em andamento', () => {
+    expect(release.concurrency?.group).toContain('github.workflow')
+    expect(release.concurrency?.['cancel-in-progress']).toBe(false)
+  })
+})
+
+describe('release.yml: permissões', () => {
+  it('só este workflow escreve no conteúdo', () => {
+    expect(release.permissions).toEqual({ contents: 'write' })
+    for (const workflow of [ci, review]) {
+      expect(Object.values(workflow.permissions ?? {})).not.toContain('write')
+      for (const job of Object.values(workflow.jobs))
+        expect(Object.values(job.permissions ?? {})).not.toContain('write')
+    }
+  })
+
+  it('usa só o token do próprio workflow, sem segredo novo', () => {
+    expect(releaseRaw).not.toMatch(/secrets\./)
+    expect(releaseRaw).toMatch(/GH_TOKEN: \$\{\{ github\.token \}\}/)
+  })
+})
+
+describe('release.yml: tag e release', () => {
+  const steps = stepsOf(release)
+  const checkout = steps.find((step) => step.uses?.startsWith('actions/checkout'))
+  const script = commands(release).join('\n')
+
+  it('faz checkout com todo o histórico e as tags', () => {
+    expect(checkout?.uses).toBe('actions/checkout@v4')
+    expect(checkout?.with?.['fetch-depth']).toBe(0)
+    expect(checkout?.with?.['fetch-tags']).toBe(true)
+  })
+
+  it('não cria tag se o commit já tem uma v*', () => {
+    expect(script).toMatch(/git tag --points-at "\$GITHUB_SHA" --list 'v\*'/)
+  })
+
+  it('calcula a tag pela data UTC do commit com o script testado', () => {
+    expect(script).toMatch(/git show -s --format=%cI "\$GITHUB_SHA"/)
+    expect(script).toContain('node scripts/release-tag.mjs')
+  })
+
+  it('cria o release com notas geradas, a tag já publicada e marcado como o mais recente', () => {
+    const create = script.split('\n').find((line) => line.includes('gh release create'))
+    expect(create).toContain('--generate-notes')
+    expect(create).toContain('--verify-tag')
+    expect(create).toContain('--latest')
+  })
+
+  it('não publica artefato', () => {
+    expect(script).not.toContain('gh release upload')
+    expect(steps.filter((step) => step.uses?.startsWith('actions/upload-artifact'))).toEqual([])
   })
 })
