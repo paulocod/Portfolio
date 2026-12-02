@@ -62,7 +62,9 @@ const measure = () => {
     })
     .map(label)
   const short = [
-    ...document.body.querySelectorAll('a, button, time, [class*="tag"], [class*="chip"]'),
+    ...document.body.querySelectorAll(
+      'a, button, time, [class*="tag"], [class*="chip"], [class*="number"], h2 > span, .mobile-menu__number',
+    ),
   ].filter((el) => {
     const text = el.textContent.trim()
     if (!text || /\s/.test(text) || text.length > 12 || el.children.length > 0) return false
