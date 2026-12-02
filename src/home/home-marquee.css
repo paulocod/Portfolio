@@ -41,7 +41,7 @@
 
 @keyframes home-marquee {
   to {
-    transform: translateX(-25%);
+    transform: translateX(-20%);
   }
 }
 

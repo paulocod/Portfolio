@@ -42,8 +42,8 @@ describe('faixa de palavras', () => {
     )
   })
 
-  it('repete o conjunto o bastante para cobrir uma tela de 4K: fora o que sai, sobram três conjuntos', () => {
-    expect(MARQUEE_SETS).toBe(4)
+  it('repete o conjunto o bastante para cobrir uma tela de 4K: fora o que sai, sobram quatro conjuntos', () => {
+    expect(MARQUEE_SETS).toBe(5)
     const sets = copies(html)
     expect(sets).toHaveLength(MARQUEE_SETS)
     for (const set of sets) expect(set).toBe(sets[0])

@@ -4,7 +4,7 @@ import './home-marquee.css'
 
 type MarqueeWord = { text: string; outline: boolean }
 
-export const MARQUEE_SETS = 4
+export const MARQUEE_SETS = 5
 
 const COPIES = Array.from({ length: MARQUEE_SETS }, (_, index) => `set-${index}`)
 
