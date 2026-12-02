@@ -15,6 +15,7 @@ interface Step {
 
 interface Job {
   steps: Step[]
+  if?: string
   permissions?: Record<string, string>
   'continue-on-error'?: boolean
 }
@@ -268,6 +269,11 @@ describe('release.yml: gatilho', () => {
     expect(release.on.push?.branches).toEqual(['main'])
     expect(release.on).toHaveProperty('workflow_dispatch')
     expect(release.on).not.toHaveProperty('pull_request')
+  })
+
+  it('o disparo manual só lança a partir da main', () => {
+    for (const job of Object.values(release.jobs))
+      expect(job.if).toBe("github.ref == 'refs/heads/main'")
   })
 
   it('não cancela um lançamento em andamento', () => {
