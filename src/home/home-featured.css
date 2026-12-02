@@ -191,15 +191,22 @@
   margin-top: var(--space-4);
 }
 
+:where(.featured__card:focus-within) .featured__wire {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+}
+
+:where(.featured__card:focus-within) .featured__wire .wireframe {
+  color: var(--accent);
+}
+
 @media (hover: hover) {
-  .featured__card:hover .featured__wire,
-  .featured__card:focus-within .featured__wire {
+  .featured__card:hover .featured__wire {
     transform: translate(-2px, -2px);
     border-color: var(--accent);
   }
 
-  .featured__card:hover .featured__wire .wireframe,
-  .featured__card:focus-within .featured__wire .wireframe {
+  .featured__card:hover .featured__wire .wireframe {
     color: var(--accent);
   }
 

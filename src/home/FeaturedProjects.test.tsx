@@ -146,16 +146,18 @@ describe('estilo dos projetos', () => {
     expect(wire).toContain('height: 44px')
   })
 
-  it('com o ponteiro sobre o destaque ou o foco dentro dele, o wireframe acende em laranja e o quadrado sobe um pouco', () => {
+  it('com o ponteiro sobre o destaque ou o foco dentro dele, mesmo sem hover no aparelho, o wireframe acende em laranja e o quadrado sobe um pouco', () => {
     const HOVER = '@media (hover: hover)'
-    for (const state of [':hover', ':focus-within']) {
-      const wire = body(`.featured__card${state} .featured__wire`, HOVER)
+    for (const [card, media] of [
+      ['.featured__card:hover', HOVER],
+      [':where(.featured__card:focus-within)', null],
+    ] as const) {
+      const wire = body(`${card} .featured__wire`, media)
       expect(wire).toMatch(/transform:\s*translate\(-\d+px, -\d+px\)/)
       expect(wire).toContain('border-color: var(--accent)')
-      expect(body(`.featured__card${state} .featured__wire .wireframe`, HOVER)).toContain(
-        'color: var(--accent)',
-      )
+      expect(body(`${card} .featured__wire .wireframe`, media)).toContain('color: var(--accent)')
     }
+    expect(body('.featured__card:focus-within .featured__wire', HOVER)).toBe('')
     expect(body('.featured__wire')).not.toMatch(/transform:/)
   })
 
