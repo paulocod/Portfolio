@@ -131,3 +131,10 @@ describe('tokens', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/)
   })
 })
+
+describe('títulos de seção com fonte ampliada', () => {
+  it('a palavra do título quebra dentro da linha flex em vez de vazar', () => {
+    const rule = /\n\.case-section__title \{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(rule).toContain('overflow-wrap: anywhere')
+  })
+})
