@@ -46,7 +46,7 @@ describe('ordem do layout raiz', () => {
 
 describe('landmarks únicos', () => {
   it.each([
-    ['main', 1],
+    ['main', 2],
     ['footer', 1],
   ])('há exatamente um <%s> no código', (tag, expected) => {
     expect(count(tag)).toBe(expected)

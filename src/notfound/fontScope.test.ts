@@ -28,12 +28,12 @@ describe('a Rubik Glitch só carrega na rota da 404', () => {
     expect(readFileSync('src/notfound/rubik.ts', 'utf8')).toContain("from 'next/font/google'")
   })
 
-  it('só a página da 404 importa o rubik.ts, estática ou dinamicamente, e nenhum layout', () => {
-    expect(importers('rubik')).toEqual(['src/app/[locale]/nao-encontrada/page.tsx'])
+  it('só a 404 global importa o rubik.ts, estática ou dinamicamente, e nenhum layout', () => {
+    expect(importers('rubik')).toEqual(['src/app/global-not-found.tsx'])
   })
 
-  it('só a página da 404 importa a NotFoundPage, de qualquer forma, e só o CSS dela lê a variável da fonte', () => {
-    expect(importers('NotFoundPage')).toEqual(['src/app/[locale]/nao-encontrada/page.tsx'])
+  it('só a 404 global importa a NotFoundPage, de qualquer forma, e só o CSS dela lê a variável da fonte', () => {
+    expect(importers('NotFoundPage')).toEqual(['src/app/global-not-found.tsx'])
     expect(using(/var\(--font-rubik-glitch\)/)).toEqual(['src/notfound/notfound.css'])
     expect(using(/notfound\.css'/)).toEqual(['src/notfound/NotFoundPage.tsx'])
   })

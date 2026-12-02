@@ -1,17 +1,18 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { notFoundTarget } from './i18n/knownRoutes'
-import { routing } from './i18n/routing'
+import { isLocale, routing } from './i18n/routing'
 
 const intl = createMiddleware(routing)
 
 export default function proxy(request: NextRequest) {
   const target = notFoundTarget(request.nextUrl.pathname)
   if (target === null) return intl(request)
-  return NextResponse.rewrite(new URL(target, request.url), {
-    status: 404,
-    headers: { 'x-robots-tag': 'noindex' },
-  })
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-site-locale', target.split('/')[1])
+  const init = { request: { headers: requestHeaders }, headers: { 'x-robots-tag': 'noindex' } }
+  if (isLocale(request.nextUrl.pathname.split('/')[1])) return NextResponse.next(init)
+  return NextResponse.rewrite(new URL(target, request.url), init)
 }
 
 export const config = {

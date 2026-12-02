@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-describe('página de 404 do idioma', () => {
-  const path = 'src/app/[locale]/nao-encontrada/page.tsx'
+describe('404 global', () => {
+  const path = 'src/app/global-not-found.tsx'
   const page = readFileSync(path, 'utf8')
 
   it('é de servidor, sem framer-motion, e usa a página nova com a fonte experimental', () => {
@@ -13,17 +13,26 @@ describe('página de 404 do idioma', () => {
     expect(page).toContain('glitchClassName={rubikGlitch.variable}')
   })
 
-  it('o título é o da própria página, sem generateMetadata, porque a 404 reescrita não aplica os metadados da rota', () => {
+  it('o título é o da própria página, sem generateMetadata', () => {
     expect(page).not.toContain('generateMetadata')
-    expect(page).not.toContain('getLocale')
   })
 
-  it('fixa o idioma da URL dentro da própria página, porque o proxy reescrito não manda o cabeçalho do next-intl', () => {
-    const validated = page.indexOf('requireLocale(')
-    const fixed = page.indexOf('setRequestLocale(locale)')
-    expect(validated).toBeGreaterThan(-1)
-    expect(fixed).toBeGreaterThan(validated)
-    expect(page).toContain('await params')
+  it('lê o idioma do cabeçalho x-site-locale do proxy e o fixa antes de renderizar', () => {
+    expect(page).toContain("get('x-site-locale')")
+    expect(page).toContain('isLocale(requested)')
+    expect(page.indexOf('setRequestLocale(locale)')).toBeGreaterThan(page.indexOf('isLocale('))
+  })
+
+  it('traz o casco do site: skip link, cabeçalho, main e rodapé, com o idioma no html', () => {
+    expect(page).toContain('site-skip-link')
+    expect(page).toContain('<SiteHeader')
+    expect(page).toMatch(/<main\s+id="main-content"/)
+    expect(page).toContain('<SiteFooter')
+    expect(page).toContain('lang={locale}')
+  })
+
+  it('a flag experimental está ligada', () => {
+    expect(readFileSync('next.config.mjs', 'utf8')).toContain('globalNotFound: true')
   })
 
   it('a fonte experimental é carregada só aqui, sem preload', () => {
@@ -36,9 +45,17 @@ describe('página de 404 do idioma', () => {
     expect(layout).not.toContain('Rubik')
   })
 
-  it('não há catch-all, not-found de rota nem loading.tsx: a 404 é decidida no proxy', () => {
+  it('não há catch-all, rota nao-encontrada, not-found de rota nem loading.tsx', () => {
     expect(existsSync('src/app/[locale]/[...rest]')).toBe(false)
+    expect(existsSync('src/app/[locale]/nao-encontrada')).toBe(false)
     expect(existsSync('src/app/[locale]/not-found.tsx')).toBe(false)
     expect(existsSync('src/app/[locale]/loading.tsx')).toBe(false)
+  })
+
+  it('o cartão de projeto e o post só aceitam os slugs conhecidos, para o resto cair na 404 global', () => {
+    for (const route of ['projetos', 'journal']) {
+      const source = readFileSync(`src/app/[locale]/${route}/[slug]/page.tsx`, 'utf8')
+      expect(source).toContain('export const dynamicParams = false')
+    }
   })
 })
