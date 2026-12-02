@@ -12,6 +12,10 @@ describe('vercel.json', () => {
     expect(vercel.env?.NEXT_PUBLIC_SITE_URL).toBeUndefined()
   })
 
+  it('não define cabeçalhos: eles vivem só em headers.config.mjs', () => {
+    expect(vercel).not.toHaveProperty('headers')
+  })
+
   it('só publica a main e a dev', () => {
     expect(vercel.git?.deploymentEnabled).toEqual({ main: true, dev: true, '**': false })
   })

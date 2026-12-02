@@ -188,6 +188,20 @@ describe('cache de arquivos estáticos', () => {
   })
 })
 
+describe('um lugar só para os cabeçalhos', () => {
+  const vercel = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers?: Rule[] }
+  const vercelKeys = (vercel.headers ?? []).flatMap((rule) =>
+    rule.headers.map((header) => header.key.toLowerCase()),
+  )
+
+  it('nenhum cabeçalho do headers.config.mjs se repete no vercel.json', () => {
+    const configKeys = rules.flatMap((rule) =>
+      rule.headers.map((header) => header.key.toLowerCase()),
+    )
+    expect(configKeys.filter((key) => vercelKeys.includes(key))).toEqual([])
+  })
+})
+
 describe('next.config.mjs', () => {
   const config = readFileSync('next.config.mjs', 'utf8')
 
