@@ -143,7 +143,12 @@
 
 .mobile-menu__link[aria-current="page"] {
   color: var(--text-2);
-  font-weight: 700;
+}
+
+.mobile-menu__link[aria-current="page"] .mobile-menu__label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw);
+  text-underline-offset: var(--space-1);
 }
 
 .mobile-menu__link[aria-current="page"] .mobile-menu__number {
