@@ -36,6 +36,7 @@ Tabela final das animações do site, conferida contra o artboard `Movimento` do
 | Índice lateral                        | Sobre, projeto aberto e artigo                   | 200 ms                                         | ease-out                                                                    | color, border-left-color                                                | destaque direto                   | `html:not([data-motion="reduced"])` em `src/motion/side-index.css`                                            | nova (#131)       |
 | Copiar e-mail                         | Contato                                          | rótulo por 2 s (`FEEDBACK_MS`), troca imediata | n/a                                                                         | texto                                                                   | igual, sem movimento              | n/a                                                                                                           | nova              |
 | Troca de tema                         | Menu                                             | 200 ms                                         | ease-out                                                                    | cores (background-color, color, border-color, fill, stroke, box-shadow) | troca direta                      | `:not([data-motion="reduced"])` em `src/theme/theme-fade.css`                                                 | nova              |
+| Ícone do menu                         | Botões de abrir e fechar o menu do celular       | 240 ms                                         | ease-in-out                                                                 | transform, opacity                                                      | troca direta de ícone             | `html:not([data-motion="reduced"])` em `src/layout/menu-icon.css`                                             | nova (#131)       |
 
 ## Trocar vista, filtrar e buscar sem JavaScript
 
@@ -45,11 +46,11 @@ Limite: com recarga, os itens que saem não somem em fade antes de a lista fecha
 
 ## Fora desta tabela
 
-Não implementados (aguardam decisão do Paulo):
+Não implementados:
 
-- Morphing do ícone do menu em X e sol da cortina de transição virando quadrado (artboard: 240 ms, ease-in-out): não existem no código. O menu abre um painel em tela cheia com botão de fechar próprio, e a cortina não tem sol.
-- Fundo pontilhado andando a 5% do scroll: não existe; os pontos são estáticos.
-- Saída em fade dos itens ao filtrar: a troca é por recarga do formulário GET, então só a lista nova entra em fade; os itens que saem não somem antes.
+- Sol da cortina de transição virando quadrado: descartado pelo Paulo (2026-12-02); a cortina já fica instantânea com a animação desligada.
+- Fundo pontilhado andando a 5% do scroll: descartado (2026-12-02); os pontos são estáticos.
+- Saída em fade dos itens ao filtrar: descartada (2026-12-02); a troca é por recarga do formulário GET, então só a lista nova entra em fade.
 - Esqueleto de carregamento (artboard: 1400 ms, linear, "Listas de posts"): não é usado. A listagem do Journal é renderizada no servidor e o `loading.tsx` quebraria o uso sem JavaScript (decisão da #172).
 
 Divergência de tempo:

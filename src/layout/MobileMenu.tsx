@@ -8,6 +8,7 @@ import MotionToggle from '../motion/MotionToggle'
 import ThemeToggle from '../theme/ThemeToggle'
 import IconButton from '../ui/IconButton'
 import { LanguageSwitch } from './LanguageSwitch'
+import { MenuIcon } from './MenuIcon'
 import {
   focusTargetOnTab,
   isEscape,
@@ -24,20 +25,6 @@ interface MobileMenuProps {
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
-
-const MenuIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="square"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d="M4 7h16M4 12h16M4 17h16" />
-  </svg>
-)
 
 export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   const t = useTranslations('Layout')
@@ -149,9 +136,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
             aria-label={t('MenuClose')}
             onClick={() => close(true)}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <MenuIcon variant="close" />
           </button>
         </div>
         <nav aria-label={t('NavLabel')} className="mobile-menu__nav">
