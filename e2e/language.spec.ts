@@ -1,10 +1,14 @@
 import { expect, test } from 'playwright/test'
+import layout from '../src/messages/pt/Layout.json'
 import { hydrated } from './hydration'
 
 test('trocar de idioma mantém o caminho, a query e o hash', async ({ page }) => {
   await page.goto('/pt/experiencia?vista=teste#main-content')
 
-  const english = page.locator('a.lang-switch__link[lang="en"]:visible').first()
+  const english = page
+    .getByRole('link', { name: layout.LanguageEn })
+    .filter({ visible: true })
+    .first()
   await hydrated(english)
   await english.click()
 
