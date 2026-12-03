@@ -98,7 +98,15 @@ jobs:
         run: npm audit --omit=dev --audit-level=moderate
 
       - name: Verify registry signatures
-        run: npm audit signatures
+        timeout-minutes: 5
+        run: |
+          for attempt in 1 2 3; do
+            if npm audit signatures; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
 
   full-audit:
     name: Full Audit (informational)
