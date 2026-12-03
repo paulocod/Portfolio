@@ -23,13 +23,7 @@ Uma pasta só importa de pasta de camada com número **menor**. Pastas da mesma 
 
 ## Exceções temporárias
 
-Cada uma é um `override` por arquivo no `biome.json` que libera só a pasta da exceção; qualquer outro import proibido nesses arquivos continua barrado.
-
-| Aresta | Arquivos | Sai em |
-|---|---|---|
-| `seo → journal` | `seo/jsonLd.tsx`, `seo/ogCard.ts`, `seo/sitemap.ts` | #235 |
-
-Ao tirar uma exceção, remova a linha em `EXCEPTIONS` do teste e o `override` do arquivo no `biome.json` (o que sobra do arquivo passa a seguir a regra da pasta). O teste falha se uma exceção continuar listada sem ser usada, e também se sobrar um override de arquivo sem uso.
+Nenhuma no momento. Quando for preciso abrir uma, ela é um `override` por arquivo no `biome.json` que libera só a pasta da exceção (qualquer outro import proibido naquele arquivo continua barrado), mais uma linha em `EXCEPTIONS` em `src/repo/importLayers.test.ts` com a issue que a remove. O teste falha se uma exceção continuar listada sem ser usada, e também se sobrar um override de arquivo sem uso.
 
 ## Aresta nova
 
