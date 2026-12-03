@@ -72,8 +72,4 @@ describe('link de cada item da stack', () => {
       expect(visibleText(stack).split(' · '), `${item.id} → ${slug}`).toContain(item.name)
     }
   })
-
-  it.todo(
-    'quando o destino é a lista (/projetos), o destino cita o item: só vale para casos até os cartões de /projetos (#158) lerem a stack de getProject(...).stack em vez das tags de Projects.json',
-  )
 })
