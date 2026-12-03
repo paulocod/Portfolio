@@ -45,7 +45,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 
 ### O que o CI confere em cada PR e push
 
-- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`.
+- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`. O Biome não verifica Markdown (`!!**/*.md` em `biome.json`, decisão do Paulo em 2026-12-03, #244): o portão de produção não deve travar por alinhamento de tabela em documentação, e a revisão cobre os `.md`. O `src/config/biomeMarkdown.test.ts` trava isso e confirma que código mal formatado continua falhando.
 - `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
