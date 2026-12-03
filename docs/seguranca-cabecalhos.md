@@ -34,7 +34,7 @@ frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'sel
 object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 ```
 
-- Em `development` o `script-src` ganha `'unsafe-eval'` (o React usa `eval` para depuração só em desenvolvimento) e `https://va.vercel-scripts.com`, de onde o `@vercel/analytics` e o `@vercel/speed-insights` carregam o script de depuração. No build de produção os dois carregam de `/_vercel/...`, mesma origem.
+- Em `development` o `script-src` ganha `'unsafe-eval'` (o React usa `eval` para depuração só em desenvolvimento) e `https://va.vercel-scripts.com`, de onde o `@vercel/analytics` e o `@vercel/speed-insights` carregam o script de depuração. No build de produção os dois carregam de um caminho de 16 caracteres hexadecimais com `/script.js` no fim, na mesma origem (v2; a v1 usava `/_vercel/...`).
 - `frame-src` libera só o embed do YouTube sem cookies, usado pelo vídeo do Journal depois do clique.
 - As fontes vêm do `next/font` (self-host) e as imagens do `next/image` sem origem remota, por isso `font-src` e `img-src` ficam em `'self'`.
 - `upgrade-insecure-requests` não entra: em Report-Only ele é ignorado.
