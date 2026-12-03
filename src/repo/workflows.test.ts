@@ -14,6 +14,7 @@ type Step = {
 }
 
 type Job = {
+  name?: string
   steps: Step[]
   if?: string
   permissions?: Record<string, string>
@@ -31,6 +32,8 @@ type Workflow = {
   permissions?: Record<string, string>
   jobs: Record<string, Job>
 }
+
+const INFORMATIVE_JOB = 'full-audit'
 
 const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/${file}`, 'utf8'))
 
@@ -61,11 +64,54 @@ describe('ci.yml: o que roda', () => {
     expect(pkg.scripts.build).toBe('next build')
   })
 
-  it('nenhum passo ou job ignora falha', () => {
-    for (const job of Object.values(ci.jobs)) {
-      expect(job['continue-on-error']).not.toBe(true)
+  it('nenhum passo ou job ignora falha, exceto a auditoria completa informativa', () => {
+    for (const [name, job] of Object.entries(ci.jobs)) {
+      if (name !== INFORMATIVE_JOB) expect(job['continue-on-error'], name).not.toBe(true)
       for (const step of job.steps) expect(step['continue-on-error']).not.toBe(true)
     }
+  })
+})
+
+describe('ci.yml: auditoria de dependências', () => {
+  const gate = ci.jobs.security
+  const informative = ci.jobs[INFORMATIVE_JOB]
+
+  it('o portão audita só o que vai para produção, a partir da severidade moderada', () => {
+    expect(commands({ ...ci, jobs: { gate } })).toContain(
+      'npm audit --omit=dev --audit-level=moderate',
+    )
+  })
+
+  it('o portão confere as assinaturas do registro', () => {
+    expect(commands({ ...ci, jobs: { gate } })).toContain('npm audit signatures')
+  })
+
+  it('o portão mantém o nome que a proteção de branch vai exigir', () => {
+    expect(gate?.name).toBe('Security Analysis')
+  })
+
+  it('a auditoria completa é um job à parte, informativo e sem bloquear', () => {
+    expect(informative).toBeDefined()
+    expect(informative['continue-on-error']).toBe(true)
+    expect(commands({ ...ci, jobs: { informative } })).toEqual(['npm audit --audit-level=moderate'])
+  })
+
+  it('o portão não roda a auditoria completa', () => {
+    expect(commands({ ...ci, jobs: { gate } })).not.toContain('npm audit --audit-level=moderate')
+  })
+})
+
+describe('instalação sem scripts de dependências', () => {
+  it('o .npmrc desliga os scripts de ciclo de vida das dependências', () => {
+    expect(readFileSync('.npmrc', 'utf8')).toMatch(/^ignore-scripts=true$/m)
+  })
+
+  it('o projeto não depende de script de ciclo de vida próprio', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+    const lifecycle = Object.keys(pkg.scripts).filter(
+      (name) => /^(pre|post)/.test(name) || /^(install|prepare|publish)$/.test(name),
+    )
+    expect(lifecycle).toEqual([])
   })
 })
 
@@ -169,7 +215,8 @@ describe('falha não é escondida', () => {
     ['release.yml', release],
   ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
     for (const [name, job] of Object.entries(workflow.jobs)) {
-      expect(job['continue-on-error'], name).not.toBe(true)
+      if (!(workflow === ci && name === INFORMATIVE_JOB))
+        expect(job['continue-on-error'], name).not.toBe(true)
       for (const step of job.steps) {
         expect(step.run ?? '').not.toMatch(/\|\|\s*true/)
         expect(step['continue-on-error']).not.toBe(true)

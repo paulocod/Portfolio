@@ -15,6 +15,7 @@ type Update = {
   'open-pull-requests-limit': number
   groups?: Record<string, { 'update-types'?: string[]; 'exclude-patterns'?: string[] }>
   ignore?: Ignore[]
+  cooldown?: { 'default-days'?: number }
 }
 
 const config = parse(readFileSync('.github/dependabot.yml', 'utf8')) as {
@@ -60,5 +61,12 @@ describe('dependabot', () => {
     expect(group[0]['exclude-patterns']?.sort()).toEqual(
       ['three', '@types/three', '@react-three/*'].sort(),
     )
+  })
+
+  it.each([
+    ['npm', npm],
+    ['github-actions', actions],
+  ])('%s espera 7 dias antes de propor uma versão recém-publicada', (_name, update) => {
+    expect(update.cooldown?.['default-days']).toBe(7)
   })
 })
