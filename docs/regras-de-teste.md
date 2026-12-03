@@ -18,6 +18,15 @@ Fora de escopo por ora. A cena 3D e as animações tornam a captura instável, e
 
 Os testes renderizam no servidor, sem navegador. Medido em 2026-12-03: 50 arquivos usam `renderToString` e 1 usa `renderToStaticMarkup`. A issue #251 pede registrar `renderToStaticMarkup` como o método para páginas estáticas; a prática do repositório é a outra. A escolha fica pendente de decisão do Paulo, e este documento não impõe nenhuma das duas até lá.
 
+## E2E (Playwright)
+
+Cinco fluxos em `e2e/`, só no Chromium, contra o build de produção (`next start`): tema persistente depois de recarregar, troca de idioma mantendo caminho, query e hash, abrir e fechar o cargo por teclado e pelo clique no corpo, cópia do e-mail e artigo com vídeo. Foram escolhidos a partir de `docs/testes-que-leem-codigo.md`: são comportamentos de cliente sem prova em navegador.
+
+- Para rodar local: `npx playwright install chromium` (uma vez), `npm run build` e `npm run e2e`. Com um `next start` já rodando na porta 3000, a configuração o reaproveita.
+- No CI é o job `E2E` do `ci.yml`: `npm ci` completo (o Playwright é dependência de desenvolvimento), Chromium com cache, build e `npm run e2e`, com limite de 10 minutos. **Não é check obrigatório** da proteção de branch: depende do download do Chromium e de rede externa, e um flake não deve travar merge. Se falhar, aparece vermelho no PR. Decidir se vira obrigatório depois de algumas semanas estável.
+- Sem `retries`, de propósito, para enxergar flake. Animações reduzidas no contexto de teste. Sem regressão visual e sem cobertura como portão.
+- Armadilhas já encontradas: o Chromium de teste usa esquema de cor claro (o site segue o sistema; o spec do tema fixa `colorScheme: 'dark'`); clicar antes da hidratação não aciona o JavaScript (`e2e/hydration.ts` espera o React marcar o elemento); o nome acessível do botão de copiar muda depois do clique, então o localizador aceita os dois nomes.
+
 ## Limites conhecidos
 
 - `src/about/stackHref.test.tsx` prova que o destino de cada item da stack lista o item só quando o destino é um estudo de caso. Quando o destino é `/projetos` (lista inteira ou filtrada por tema), os cartões mostram `tags` escolhidas à mão e não a `stack` do projeto, então o destino não garante que o item apareça. O `it.todo` que descrevia isso foi removido em 2026-12-03 porque o teste não passaria hoje; o comportamento fica como limite conhecido, não como pendência.
