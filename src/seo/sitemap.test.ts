@@ -56,6 +56,6 @@ describe('sitemap.xml e robots.txt do site', () => {
   it('o robots libera o site e aponta o sitemap na URL do site', () => {
     const rules = robots()
     expect(rules.sitemap).toBe(`${siteUrl.replace(/\/+$/, '')}/sitemap.xml`)
-    expect(rules.rules).toMatchObject({ userAgent: '*', allow: '/' })
+    expect(rules.rules).toContainEqual(expect.objectContaining({ userAgent: '*', allow: '/' }))
   })
 })
