@@ -4,15 +4,12 @@ import { evaluate } from '@mdx-js/mdx'
 import matter from 'gray-matter'
 import type { MDXContent } from 'mdx/types'
 import * as runtime from 'react/jsx-runtime'
+import type { Frontmatter, PostSummary } from '../content/journalPost'
 import { type Locale, routing } from '../i18n/routing'
 import { type Heading, remarkOutline } from './outline'
-import { type Frontmatter, parseFrontmatter } from './schema'
+import { parseFrontmatter } from './schema'
 
-export type PostSummary = Omit<Frontmatter, 'draft'> & {
-  slug: string
-  locale: Locale
-  readingMinutes: number
-}
+export type { PostSummary }
 
 export type Post = PostSummary & { Body: MDXContent; headings: Heading[] }
 
