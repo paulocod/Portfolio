@@ -116,26 +116,27 @@ O revert vai por PR para a `main`, com título convencional (`revert: ...`). Dep
 - Os testes do `release.yml` (`src/repo/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
 - O que este documento diz sobre o painel da Vercel e as configurações do GitHub vem de checklist, não de leitura do painel, salvo onde há data de checagem.
 
-## Proteção de branch recomendada
+## Proteção de branch
 
-Lista para aplicar só com o ok do Paulo; nada aqui foi aplicado.
+Aplicada em 2026-12-03 na `main` e na `dev` e conferida pela API do GitHub (REST e GraphQL):
 
-Para `dev` e `main`:
+- PR antes do merge, sem revisão obrigatória (o repositório tem um só mantenedor).
+- Checks obrigatórios: `Lint & Format Check` (lint-and-format), `Build Test` (build-test) e `Security Analysis` (security), com branch atualizada antes do merge (`strict`).
+- Commits assinados exigidos.
+- Force push bloqueado para todos, inclusive para o dono: a lista de quem podia burlar o bloqueio foi esvaziada. Exclusão da branch bloqueada.
+- Histórico linear só na `dev`. Na `main` não, porque o PR `dev` → `main` entra por merge commit.
+- `enforce_admins` desligado: o dono ainda consegue contornar um check que quebre. É o escape deliberado.
 
-- [ ] Exigir PR antes do merge, sem revisão obrigatória (o repositório tem um só mantenedor).
-- [ ] Checks obrigatórios: `Lint & Format Check` (lint-and-format), `Build Test` (build-test), `Security Analysis` (security), `Dependency Review` e CodeQL (o nome do check depende de como o CodeQL está ligado; conferir no último PR).
-- [ ] Exigir branch atualizada antes do merge.
-- [ ] Commit assinado: estava ligado na checagem pela API do GitHub em 2026-12-02; conferir e manter.
-- [ ] Bloquear force push e exclusão da branch.
+Fora dos checks obrigatórios, de propósito: `Dependency Review`, que só roda em PR e deixaria um push esperando um check que não existe, e o CodeQL, cujo nome do check depende de como ele está ligado. Os dois seguem rodando e aparecendo no PR.
 
-Só na `main`:
+O merge commit na `main` é convenção, não regra imposta: o GitHub só restringe o método de merge por repositório, e proibir o squash na `dev` desfaria o fluxo atual (PRs por squash na `dev`, `dev` → `main` por merge commit). Quem abrir o PR `dev` → `main` precisa escolher "Create a merge commit".
 
-- [ ] Não exigir histórico linear, porque o PR `dev` → `main` entra por merge commit.
+Se um check obrigatório falhar por causa do registro npm e não do código, reexecutar o job falho resolve. O passo de assinaturas já tenta 3 vezes.
 
-No repositório:
+No repositório, conferido pela API em 2026-12-03:
 
-- [ ] Permitir merge commit (além do squash), com a mensagem padrão do merge commit sendo o título do PR, para o histórico da `main` seguir Conventional Commits.
-- [ ] Se houver regra protegendo tags `v*`, permitir que o GitHub Actions crie a tag; senão o workflow `Release` falha no `git push` da tag.
+- Merge commit, squash e rebase estão permitidos, e o título padrão do merge commit e do squash é o título do PR, para o histórico seguir Conventional Commits.
+- O ruleset `Protected Tags` (todas as tags, sem exceção de quem burla) bloqueia apagar, mover, atualizar e exige assinatura, mas não bloqueia criar. O workflow `Release` continua criando a tag: os últimos cinco releases passaram com essa regra ativa.
 
 ## O que conferir no painel da Vercel
 
