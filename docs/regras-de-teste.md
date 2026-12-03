@@ -8,7 +8,7 @@ O `isolate` fica ligado (o padrão do Vitest). Há estado de módulo no código 
 
 ## Cobertura
 
-Não há cobertura configurada e ela não é portão do CI. Muitos testes leem código-fonte como texto (`readFileSync`, 99 arquivos na medição da #248): a cobertura contaria como "coberta" uma linha que só foi procurada num texto, sem executar nada. Cobertura de linhas só passaria a valer depois de a #248 separar o que prova comportamento do que prova conformidade de arquivo.
+Não há cobertura configurada e ela não é portão do CI. Muitos testes leem código-fonte como texto (`readFileSync`, 101 arquivos em 2026-12-03, classificados em `docs/testes-que-leem-codigo.md`): a cobertura contaria como "coberta" uma linha que só foi procurada num texto, sem executar nada. Cobertura de linhas só passaria a valer depois de a #248 separar o que prova comportamento do que prova conformidade de arquivo.
 
 ## Regressão visual
 
@@ -21,4 +21,5 @@ Os testes renderizam no servidor, sem navegador. Medido em 2026-12-03: 50 arquiv
 ## Limites conhecidos
 
 - `src/about/stackHref.test.tsx` prova que o destino de cada item da stack lista o item só quando o destino é um estudo de caso. Quando o destino é `/projetos` (lista inteira ou filtrada por tema), os cartões mostram `tags` escolhidas à mão e não a `stack` do projeto, então o destino não garante que o item apareça. O `it.todo` que descrevia isso foi removido em 2026-12-03 porque o teste não passaria hoje; o comportamento fica como limite conhecido, não como pendência.
+- A regra de ler código-fonte (só conformidade de arquivo e regra de CSS) e a lista dos testes candidatos a E2E estão em `docs/testes-que-leem-codigo.md`.
 - Comportamento de cliente (foco devolvido ao botão, `beforematch`, tema persistente depois de recarregar) não roda em navegador nos testes unitários. As issues #248 e #249 tratam de classificar os testes que leem código-fonte e de cobrir esses fluxos com Playwright.
