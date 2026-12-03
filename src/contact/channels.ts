@@ -1,4 +1,4 @@
-import { contactLinks } from '../data/contactLinks'
+import { contactLinks } from '../content/contactLinks'
 import { footerLinks } from '../layout/footerLinks'
 
 export type Channel =

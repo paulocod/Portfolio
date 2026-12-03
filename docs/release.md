@@ -16,7 +16,7 @@ Como uma mudança sai da `dev` e chega à produção, o que conferir na virada d
 
 O workflow `Release` dá a cada push na `main` que ele processa uma tag `vAAAA.MM.DD` (CalVer) com a data UTC do commit que disparou, por exemplo `v2026.12.02`. Um segundo lançamento no mesmo dia vira `v2026.12.02.2`, depois `.3`. Semver não diz nada num site: não há API nem consumidor para avisar de quebra, e a data responde o que importa, quando aquilo foi ao ar.
 
-O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Com `cancel-in-progress: false`, o GitHub mantém só um run pendente por grupo: com vários pushes seguidos na `main`, o do meio pode ser descartado e ficar sem tag e sem release. As notas do release seguinte cobrem os PRs dele, e o deploy na Vercel não é afetado. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/ci/releaseTag.test.ts`.
+O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Com `cancel-in-progress: false`, o GitHub mantém só um run pendente por grupo: com vários pushes seguidos na `main`, o do meio pode ser descartado e ficar sem tag e sem release. As notas do release seguinte cobrem os PRs dele, e o deploy na Vercel não é afetado. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/repo/releaseTag.test.ts`.
 
 ### Notas geradas dos PRs
 
@@ -45,7 +45,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 
 ### O que o CI confere em cada PR e push
 
-- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`. O Biome não verifica Markdown (`!!**/*.md` em `biome.json`, decisão do Paulo em 2026-12-03, #244): o portão de produção não deve travar por alinhamento de tabela em documentação, e a revisão cobre os `.md`. O `src/config/biomeMarkdown.test.ts` trava isso e confirma que código mal formatado continua falhando.
+- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`. O Biome não verifica Markdown (`!!**/*.md` em `biome.json`, decisão do Paulo em 2026-12-03, #244): o portão de produção não deve travar por alinhamento de tabela em documentação, e a revisão cobre os `.md`. O `src/repo/biomeMarkdown.test.ts` trava isso e confirma que código mal formatado continua falhando.
 - `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. Com o servidor local, o smoke também lê `.next/prerender-manifest.json` e falha se uma página do sitemap deixar de ser pré-renderizada (home, sobre, experiência, contato, artigos e projetos); as listas `/journal` e `/projetos` ficam de fora enquanto leem `searchParams` (#257). As 404 (`/fr`, rota desconhecida) precisam vir com a página do site e `x-robots-tag: noindex`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
@@ -113,7 +113,7 @@ O revert vai por PR para a `main`, com título convencional (`revert: ...`). Dep
 
 ## Limitações
 
-- Os testes do `release.yml` (`src/ci/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
+- Os testes do `release.yml` (`src/repo/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
 - O que este documento diz sobre o painel da Vercel e as configurações do GitHub vem de checklist, não de leitura do painel, salvo onde há data de checagem.
 
 ## Proteção de branch recomendada
