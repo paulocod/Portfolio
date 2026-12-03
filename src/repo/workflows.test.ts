@@ -18,6 +18,7 @@ type Step = {
 
 type Job = {
   name?: string
+  'timeout-minutes'?: number
   steps: Step[]
   if?: string
   permissions?: Record<string, string>
@@ -53,12 +54,14 @@ const commands = (workflow: Workflow): string[] =>
     .filter((run): run is string => Boolean(run))
 
 describe('ci.yml: o que roda', () => {
-  it.each([['npm run lint'], ['npm run type-check'], ['npm test'], ['npm run build']])(
-    'executa %s',
-    (command) => {
-      expect(commands(ci)).toContain(command)
-    },
-  )
+  it.each([['npm run lint'], ['npm run type-check'], ['npm test']])('executa %s', (command) => {
+    expect(commands(ci)).toContain(command)
+  })
+
+  it('o Build Test executa npm run build', () => {
+    const run = ci.jobs['build-test'].steps.map((step) => step.run)
+    expect(run).toContain('npm run build')
+  })
 
   it('o lint do pacote é o biome', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -153,6 +156,48 @@ describe('ci.yml: auditoria de dependências', () => {
 
   it('o portão não roda a auditoria completa', () => {
     expect(commands({ ...ci, jobs: { gate } })).not.toContain('npm audit --audit-level=moderate')
+  })
+})
+
+describe('ci.yml: E2E', () => {
+  const e2e = ci.jobs.e2e
+  const commandsOf = (job: Job): string[] =>
+    job.steps.map((step) => step.run).filter((run): run is string => Boolean(run))
+
+  it('é um job à parte, chamado E2E, que falha o workflow e não é informativo', () => {
+    expect(e2e?.name).toBe('E2E')
+    expect(e2e['continue-on-error']).not.toBe(true)
+    expect(INFORMATIVE_JOBS).not.toContain('e2e')
+  })
+
+  it('instala tudo, porque o Playwright é dependência de desenvolvimento', () => {
+    expect(commandsOf(e2e)).toContain('npm ci')
+  })
+
+  it('instala só o Chromium, com as dependências do sistema', () => {
+    expect(commandsOf(e2e)).toContain('npx playwright install --with-deps chromium')
+  })
+
+  it('guarda o cache dos navegadores pela versão do lock', () => {
+    const cache = e2e.steps.find((step) => step.uses?.startsWith('actions/cache'))
+    expect(cache?.with?.path).toBe('~/.cache/ms-playwright')
+    expect(String(cache?.with?.key)).toContain("hashFiles('package-lock.json')")
+  })
+
+  it('constrói a aplicação e roda o npm run e2e depois do build', () => {
+    const run = commandsOf(e2e)
+    const build = run.indexOf('npm run build')
+    expect(build).toBeGreaterThanOrEqual(0)
+    expect(run.indexOf('npm run e2e')).toBeGreaterThan(build)
+  })
+
+  it('tem limite de tempo de 10 minutos', () => {
+    expect(e2e['timeout-minutes']).toBe(10)
+  })
+
+  it('o script e2e do pacote roda o playwright test', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+    expect(pkg.scripts.e2e).toBe('playwright test')
   })
 })
 
