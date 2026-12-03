@@ -17,9 +17,7 @@ const EDGE = ['app', 'proxy']
 const OUT_OF_PRODUCTION = ['repo', 'perf']
 const SUBFOLDERS: Readonly<Record<string, readonly string[]>> = { content: ['data'] }
 
-const EXCEPTIONS = [
-  { from: 'seo', to: 'journal', issue: '#235' },
-]
+const EXCEPTIONS = [{ from: 'seo', to: 'journal', issue: '#235' }]
 
 const layerOf = new Map(LAYERS.flatMap((folders, index) => folders.map((f) => [f, index] as const)))
 

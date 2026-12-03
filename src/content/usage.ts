@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/routing'
+import type { Locale } from '../utils/locale'
 import { getProjects, type Project } from './projects'
 import { getRoles, type Role } from './roles'
 import type { StackId } from './stack'

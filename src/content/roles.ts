@@ -1,4 +1,4 @@
-import type { Locale } from '../i18n/routing'
+import type { Locale } from '../utils/locale'
 import { ROLES_DATA } from './data/roles'
 import type { Localized } from './localized'
 import { resolveStack, type StackId, type StackItem } from './stack'

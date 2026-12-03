@@ -1,5 +1,5 @@
-import type { Locale } from '../../i18n/routing'
 import { OPEN_SOURCE_URL } from '../../projects/projects'
+import type { Locale } from '../../utils/locale'
 import type { ProjectContent, ProjectHighlight, ProjectSection } from '../projects'
 
 const SAMPLE_SECTION: Readonly<Record<Locale, string>> = {

@@ -1,5 +1,5 @@
-import type { Locale } from '../i18n/routing'
 import type { ProjectKind, ProjectTheme } from '../projects/projects'
+import type { Locale } from '../utils/locale'
 import { PROJECTS_DATA } from './data/projects'
 import type { Localized } from './localized'
 import { resolveStack, type StackId, type StackItem } from './stack'
