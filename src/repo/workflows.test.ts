@@ -105,7 +105,12 @@ describe('ci.yml: auditoria de dependências', () => {
     const run = (passAt: number) => {
       rmSync(counter, { force: true })
       const result = spawnSync('bash', ['-e', '-c', script], {
-        env: { PATH: `${bin}:${process.env.PATH}`, COUNTER: counter, PASS_AT: String(passAt) },
+        env: {
+          ...process.env,
+          PATH: `${bin}:${process.env.PATH}`,
+          COUNTER: counter,
+          PASS_AT: String(passAt),
+        },
         encoding: 'utf8',
       })
       return { status: result.status, calls: Number(readFileSync(counter, 'utf8')) }
