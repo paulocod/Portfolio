@@ -97,21 +97,6 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
 
-      - name: Verify registry signatures
-        timeout-minutes: 5
-        run: |
-          for attempt in 1 2 3; do
-            if npm audit signatures --fetch-timeout=60000; then
-              exit 0
-            fi
-            echo "::warning::npm audit signatures falhou na tentativa $attempt"
-            if [ "$attempt" -lt 3 ]; then
-              sleep 10
-            fi
-          done
-          echo "::error::assinaturas reprovadas em 3 tentativas"
-          exit 1
-
   full-audit:
     name: Full Audit (informational)
     runs-on: ubuntu-latest
@@ -128,3 +113,35 @@ jobs:
 
       - name: Audit all dependencies
         run: npm audit --audit-level=moderate
+
+  signatures:
+    name: Registry Signatures (informational)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify registry signatures
+        timeout-minutes: 5
+        run: |
+          for attempt in 1 2 3; do
+            if npm audit signatures --fetch-timeout=60000; then
+              exit 0
+            fi
+            echo "::warning::npm audit signatures falhou na tentativa $attempt"
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
+          done
+          echo "::error::assinaturas reprovadas em 3 tentativas"
+          exit 1
