@@ -1,5 +1,5 @@
-import { OPEN_SOURCE_URL } from '../../projects/projects'
 import type { Locale } from '../../utils/locale'
+import { contactLinks } from '../contactLinks'
 import type { ProjectContent, ProjectHighlight, ProjectSection } from '../projects'
 
 const SAMPLE_SECTION: Readonly<Record<Locale, string>> = {
@@ -195,7 +195,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     year: '[AAAA]',
     featured: false,
     stack: ['rust', 'clickhouse', 'kubernetes', 'react', 'nextjs'],
-    repository: OPEN_SOURCE_URL,
+    repository: contactLinks.github,
     visual: { kind: 'none' },
     text: {
       pt: {
