@@ -1,6 +1,6 @@
 # Cabeçalhos de segurança
 
-Todos os cabeçalhos de segurança saem de um lugar só: `headers.config.mjs`, usado pelo `next.config.mjs` em `headers`. O `vercel.json` não define cabeçalhos; o teste `src/ci/vercel.test.ts` falha se voltar a definir, e `src/config/headers.test.ts` confere cada valor e que nenhum cabeçalho se repete entre os dois arquivos.
+Todos os cabeçalhos de segurança saem de um lugar só: `headers.config.mjs`, usado pelo `next.config.mjs` em `headers`. O `vercel.json` não define cabeçalhos; o teste `src/conformidade/vercel.test.ts` falha se voltar a definir, e `src/conformidade/headers.test.ts` confere cada valor e que nenhum cabeçalho se repete entre os dois arquivos.
 
 A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:path*`) depois. Pela doc do Next (`next.config.js` > `headers`, "Header Overriding Behavior"), quando duas regras casam o mesmo caminho e definem a mesma chave, vale a última. Hoje as chaves não se cruzam; a ordem garante que uma regra específica futura possa sobrescrever a geral.
 
