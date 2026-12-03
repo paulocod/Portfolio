@@ -68,16 +68,16 @@ describe('rotas da varredura', () => {
 })
 
 describe('resposta de cada rota', () => {
-  const csp = { 'content-security-policy-report-only': "default-src 'self'" }
+  const csp = { 'content-security-policy': "default-src 'self'" }
 
-  it('página com a CSP Report-Only e status certo não tem problema', () => {
+  it('página com a CSP aplicada e status certo não tem problema', () => {
     expect(responseProblems('/pt', { status: 200, headers: csp })).toEqual([])
     expect(responseProblems('/pt/nao-existe', { status: 404, headers: csp })).toEqual([])
   })
 
-  it('falta da CSP Report-Only é problema', () => {
+  it('falta da CSP é problema', () => {
     expect(responseProblems('/pt', { status: 200, headers: {} })).toEqual([
-      '/pt: sem content-security-policy-report-only',
+      '/pt: sem content-security-policy',
     ])
   })
 

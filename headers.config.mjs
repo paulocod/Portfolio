@@ -36,7 +36,7 @@ export const buildCsp = (env) =>
     .map(([name, sources]) => [name, ...sources].join(' '))
     .join('; ')
 
-export const cspReportOnly = buildCsp(process.env.NODE_ENV)
+export const csp = buildCsp(process.env.NODE_ENV)
 
 export const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -58,7 +58,7 @@ export const securityHeaders = [
   },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-  { key: 'Content-Security-Policy-Report-Only', value: cspReportOnly },
+  { key: 'Content-Security-Policy', value: csp },
 ]
 
 export const headers = async () => [
