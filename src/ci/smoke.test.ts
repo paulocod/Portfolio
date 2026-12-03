@@ -4,6 +4,7 @@ import { buildCsp, securityHeaders, staticAssetCache } from '../../headers.confi
 import {
   formatReport,
   HEADER_PATHS,
+  missingPrerendered,
   NAV_PAGES,
   parseSitemap,
   runSmoke,
@@ -71,11 +72,17 @@ const healthy = (): Map<string, Reply> => {
   for (const [path, locale] of [
     ['/nao-existe', 'en'],
     ['/en/nao-existe', 'en'],
+    ['/fr', 'en'],
+    ['/en/projetos/nao-existe', 'en'],
     ['/pt/nao-existe', 'pt'],
     ['/pt/projetos/nao-existe', 'pt'],
     ['/pt/journal/nao-existe', 'pt'],
   ]) {
-    routes.set(path, { status: 404, body: siteNotFound(locale) })
+    routes.set(path, {
+      status: 404,
+      headers: { 'x-robots-tag': 'noindex' },
+      body: siteNotFound(locale),
+    })
   }
   return routes
 }
@@ -204,6 +211,16 @@ describe('smoke: o que falha', () => {
     },
   )
 
+  it.each(['/fr', '/en/projetos/nao-existe', '/pt/nao-existe'])(
+    '%s sem noindex na 404',
+    async (path) => {
+      const routes = healthy()
+      const locale = path.startsWith('/pt') ? 'pt' : 'en'
+      routes.set(path, { status: 404, body: siteNotFound(locale) })
+      expect(await failures(routes)).toEqual([`GET ${path} mostra a 404 do site em ${locale}`])
+    },
+  )
+
   it('404 do site no idioma errado', async () => {
     const routes = healthy()
     routes.set('/en/nao-existe', { status: 404, body: siteNotFound('pt') })
@@ -317,6 +334,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     const routes = healthy()
     routes.set('/pt/nao-existe', {
       status: 404,
+      headers: { 'x-robots-tag': 'noindex' },
       body: siteNotFound('pt'),
       extra: [['strict-transport-security', 'max-age=63072000']],
     })
@@ -421,5 +439,40 @@ describe('smoke: script npm', () => {
     expect(pkg.scripts.smoke).toBe(
       'node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/smoke.mjs',
     )
+  })
+})
+
+describe('smoke: páginas pré-renderizadas', () => {
+  const sitemap = ['/en', '/en/sobre', '/en/journal', '/en/journal/artigo', '/pt/projetos/caso']
+  const built = ['/en', '/en/sobre', '/en/journal/artigo', '/pt/projetos/caso']
+
+  it('não exige as listas de journal e projetos, que leem searchParams', () => {
+    expect(missingPrerendered(sitemap, built)).toEqual([])
+  })
+
+  it('aponta a página do sitemap que deixou de ser pré-renderizada', () => {
+    expect(missingPrerendered(sitemap, ['/en', '/en/journal/artigo', '/pt/projetos/caso'])).toEqual(
+      ['/en/sobre'],
+    )
+  })
+
+  it('aponta artigo e projeto que viraram dinâmicos', () => {
+    expect(missingPrerendered(sitemap, ['/en', '/en/sobre'])).toEqual([
+      '/en/journal/artigo',
+      '/pt/projetos/caso',
+    ])
+  })
+
+  it('o smoke falha com a rota dinâmica e passa com todas pré-renderizadas', async () => {
+    const run = async (prerendered: string[]) => {
+      const { fetcher } = fakeFetch(healthy())
+      const results = await runSmoke({ base: BASE, fetch: fetcher, prerendered })
+      return results.filter((result) => !result.ok).map((result) => result.name)
+    }
+    const all = [...navPaths, '/pt/projetos/caso']
+    expect(await run(all)).toEqual([])
+    expect(await run(all.filter((path) => path !== '/en/sobre'))).toEqual([
+      'páginas do sitemap pré-renderizadas no build',
+    ])
   })
 })

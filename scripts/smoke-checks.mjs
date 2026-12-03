@@ -36,6 +36,16 @@ export const HEADER_PATHS = [
   '/icon-192.png',
 ]
 
+const DYNAMIC_INDEXES = ['/journal', '/projetos']
+
+export const missingPrerendered = (sitemap, prerendered) => {
+  const built = new Set(prerendered)
+  return sitemap
+    .map((path) => path.replace(/\/$/, ''))
+    .filter((path) => !DYNAMIC_INDEXES.some((index) => path.endsWith(index)))
+    .filter((path) => !built.has(path))
+}
+
 const IMAGE_CACHE_PATH = '/imgs/profile-pic-lg.jpeg'
 
 const headerProblems = (response) => {
@@ -61,6 +71,8 @@ const MISSING = ['/pt/nao-existe', '/manifest.json', '/icons/aws.svg']
 const NOT_FOUND_PAGES = [
   { locale: 'en', path: '/nao-existe' },
   { locale: 'en', path: '/en/nao-existe' },
+  { locale: 'en', path: '/fr' },
+  { locale: 'en', path: '/en/projetos/nao-existe' },
   { locale: 'pt', path: '/pt/nao-existe' },
   { locale: 'pt', path: '/pt/projetos/nao-existe' },
   { locale: 'pt', path: '/pt/journal/nao-existe' },
@@ -92,7 +104,7 @@ const describeError = (error) => {
 const pass = (name, detail = '') => ({ name, ok: true, detail })
 const fail = (name, detail) => ({ name, ok: false, detail })
 
-export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
+export const runSmoke = async ({ base, fetch, timeoutMs = 15000, prerendered = new Array(0) }) => {
   const seen = new Map()
   const request = async (path) => {
     const signal = AbortSignal.timeout(timeoutMs)
@@ -163,8 +175,11 @@ export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
     const { response, error } = await request(path)
     if (error) results.push(fail(name, error))
     else if (response.status !== 404) results.push(fail(name, `recebeu ${response.status}`))
-    else if (isSiteNotFound(await response.clone().text(), locale)) results.push(pass(name))
-    else results.push(fail(name, 'a resposta não é a página 404 do site'))
+    else if (!isSiteNotFound(await response.clone().text(), locale)) {
+      results.push(fail(name, 'a resposta não é a página 404 do site'))
+    } else if (!(response.headers.get('x-robots-tag') ?? '').includes('noindex')) {
+      results.push(fail(name, 'a 404 não tem x-robots-tag noindex'))
+    } else results.push(pass(name))
   }
 
   for (const path of [...HEADER_PATHS, ...(sitemap ?? []).slice(0, 1)]) {
@@ -173,6 +188,12 @@ export const runSmoke = async ({ base, fetch, timeoutMs = 15000 }) => {
     const name = `cabeçalhos de segurança em ${path}`
     const problems = headerProblems(response)
     results.push(problems.length === 0 ? pass(name) : fail(name, problems.join('; ')))
+  }
+
+  if (prerendered.length > 0 && sitemap) {
+    const name = 'páginas do sitemap pré-renderizadas no build'
+    const missing = missingPrerendered(sitemap, prerendered)
+    results.push(missing.length === 0 ? pass(name) : fail(name, `dinâmicas: ${missing.join(', ')}`))
   }
 
   const image = seen.get(IMAGE_CACHE_PATH)
