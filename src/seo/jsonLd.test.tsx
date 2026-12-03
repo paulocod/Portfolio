@@ -40,7 +40,7 @@ describe('Person na Home', () => {
 
   it.each(['pt', 'en'] as const)('em %s, declara os temas de que o Paulo entende', (locale) => {
     const data = personJsonLd(locale) as { knowsAbout?: string[] }
-    expect(data.knowsAbout).toEqual((locale === 'pt' ? pt : en).Seo.KnowsAbout)
+    expect(data.knowsAbout).toEqual(Object.values((locale === 'pt' ? pt : en).Seo.KnowsAbout))
     expect(data.knowsAbout?.length).toBeGreaterThanOrEqual(5)
   })
 

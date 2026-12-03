@@ -9,13 +9,13 @@
     "contact": "Fale com Paulo Campos sobre backend, arquitetura e liderança técnica. Resposta em até 2 dias úteis.",
     "notFound": "O endereço não existe ou mudou de lugar. Volte para o começo ou veja os projetos."
   },
-  "KnowsAbout": [
-    "Backend e APIs",
-    "Arquitetura distribuída",
-    "Nuvem e infraestrutura",
-    "IoT e dispositivos",
-    "Liderança técnica"
-  ],
+  "KnowsAbout": {
+    "Backend": "Backend e APIs",
+    "Architecture": "Arquitetura distribuída",
+    "Cloud": "Nuvem e infraestrutura",
+    "Iot": "IoT e dispositivos",
+    "Leadership": "Liderança técnica"
+  },
   "Og": {
     "Tagline": "Engenheiro de software. Serviços, nuvem e dispositivos.",
     "Role": "Backend e tech lead",

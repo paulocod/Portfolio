@@ -9,13 +9,13 @@
     "contact": "Talk to Paulo Campos about backend, architecture and technical leadership. Reply within 2 business days.",
     "notFound": "This address does not exist or has moved. Go back to the start or see the projects."
   },
-  "KnowsAbout": [
-    "Backend and APIs",
-    "Distributed architecture",
-    "Cloud and infrastructure",
-    "IoT and devices",
-    "Technical leadership"
-  ],
+  "KnowsAbout": {
+    "Backend": "Backend and APIs",
+    "Architecture": "Distributed architecture",
+    "Cloud": "Cloud and infrastructure",
+    "Iot": "IoT and devices",
+    "Leadership": "Technical leadership"
+  },
   "Og": {
     "Tagline": "Software engineer. Services, cloud and devices.",
     "Role": "Backend and tech lead",
