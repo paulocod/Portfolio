@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { contactLinks } from '../data/contactLinks'
+import { contactLinks } from '../content/contactLinks'
 import PostPage from '../journal/PostPage'
 import { getNeighbors, getPost, getPosts } from '../journal/posts'
 import { en, pt } from '../messages'

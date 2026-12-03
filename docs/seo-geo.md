@@ -35,7 +35,7 @@ A lista fica em `src/seo/aiCrawlers.ts` e o `src/app/robots.ts` a publica em `/r
 
 ## Entidade
 
-O `Person` da home (`src/seo/jsonLd.tsx`) leva `name`, `url`, `jobTitle`, `description`, `image`, `knowsAbout` e `sameAs` (GitHub, LinkedIn, Medium, dev.to e TabNews), nos dois idiomas. Os endereços ficam em `src/data/contactLinks.ts` e os temas de `knowsAbout` em `Seo.KnowsAbout`.
+O `Person` da home (`src/seo/jsonLd.tsx`) leva `name`, `url`, `jobTitle`, `description`, `image`, `knowsAbout` e `sameAs` (GitHub, LinkedIn, Medium, dev.to e TabNews), nos dois idiomas. Os endereços ficam em `src/content/contactLinks.ts` e os temas de `knowsAbout` em `Seo.KnowsAbout`.
 
 ## O que não coube
 

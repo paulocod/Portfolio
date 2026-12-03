@@ -1,4 +1,4 @@
-import { contactLinks } from '../data/contactLinks'
+import { contactLinks } from '../content/contactLinks'
 import { HREFLANG, localizedUrl } from '../i18n/alternates'
 import type { Locale } from '../i18n/routing'
 import { getAuthor } from '../journal/authors'

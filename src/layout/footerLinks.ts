@@ -1,4 +1,4 @@
-import { contactLinks } from '../data/contactLinks'
+import { contactLinks } from '../content/contactLinks'
 
 export const footerLinks = {
   email: contactLinks.email,
