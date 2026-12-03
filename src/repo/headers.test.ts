@@ -9,12 +9,12 @@ import {
   staticAssetPaths,
 } from '../../headers.config.mjs'
 
-interface Header {
+type Header = {
   key: string
   value: string
 }
 
-interface Rule {
+type Rule = {
   source: string
   headers: Header[]
 }

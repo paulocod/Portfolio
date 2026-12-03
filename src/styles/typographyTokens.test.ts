@@ -6,7 +6,7 @@ const { base } = readTokens()
 const MIN_VIEWPORT = 390
 const MAX_VIEWPORT = 1440
 
-interface Style {
+type Style = {
   name: string
   min: number
   max: number

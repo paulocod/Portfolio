@@ -2,7 +2,7 @@ export const MENU_ID = 'menu-principal'
 
 export const MENU_DESKTOP_QUERY = '(min-width: 1024px)'
 
-interface TabInput {
+type TabInput = {
   index: number
   count: number
   shift: boolean
@@ -19,7 +19,7 @@ export const focusTargetOnTab = ({ index, count, shift }: TabInput): number | nu
 
 export const isEscape = ({ key }: { key: string }): boolean => key === 'Escape' || key === 'Esc'
 
-interface NavigationInput {
+type NavigationInput = {
   open: boolean
   previous: string
   current: string

@@ -3,7 +3,7 @@
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createBodyClickCloser, headerAboveViewport } from './bodyClick'
 
-interface RoleDisclosureProps {
+type RoleDisclosureProps = {
   id: string
   company: string
   title: string
@@ -12,7 +12,7 @@ interface RoleDisclosureProps {
   children: ReactNode
 }
 
-interface RoleDisclosureViewProps extends Omit<RoleDisclosureProps, 'open'> {
+type RoleDisclosureViewProps = Omit<RoleDisclosureProps, 'open'> & {
   enhanced: boolean
   expanded: boolean
   toggled: boolean

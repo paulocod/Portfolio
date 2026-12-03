@@ -2,12 +2,12 @@ import { isReduced, MOTION_KEY, type MotionState, resolveChoice } from './motion
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
 
-interface TabsLike {
+type TabsLike = {
   addEventListener: (type: 'storage', listener: (event: { key: string | null }) => void) => void
   removeEventListener: (type: 'storage', listener: (event: { key: string | null }) => void) => void
 }
 
-interface MediaLike {
+type MediaLike = {
   matches: boolean
   addEventListener: (type: 'change', listener: () => void) => void
   removeEventListener: (type: 'change', listener: () => void) => void

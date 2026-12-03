@@ -1,6 +1,6 @@
 import './menu-icon.css'
 
-interface MenuIconProps {
+type MenuIconProps = {
   variant?: 'menu' | 'close'
 }
 

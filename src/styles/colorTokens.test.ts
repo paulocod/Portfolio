@@ -4,7 +4,7 @@ import { readTokens, type TokenMap } from './parseTokens'
 
 type Theme = 'dark' | 'light'
 
-interface Pair {
+type Pair = {
   theme: Theme
   foreground: string
   background: string
@@ -74,7 +74,7 @@ const PAIRS: Pair[] = [
   { theme: 'light', foreground: 'error', background: 'elevated', minimum: UI },
 ]
 
-interface KnownException {
+type KnownException = {
   theme: Theme
   foreground: string
   background: string

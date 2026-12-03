@@ -1,14 +1,14 @@
-export interface LcpEntry {
+export type LcpEntry = {
   startTime: number
 }
 
-export interface ShiftEntry {
+export type ShiftEntry = {
   startTime: number
   value: number
   hadRecentInput: boolean
 }
 
-export interface EventEntry {
+export type EventEntry = {
   interactionId: number
   duration: number
 }
@@ -17,7 +17,7 @@ export type Metric = 'lcp' | 'inp' | 'cls'
 
 export type Rating = 'bom' | 'melhorar' | 'ruim' | '—'
 
-export interface VitalsSummary {
+export type VitalsSummary = {
   page: string
   profile: string
   runs: number

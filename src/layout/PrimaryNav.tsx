@@ -6,7 +6,7 @@ import ThemeToggle from '../theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 
-interface PrimaryNavProps {
+type PrimaryNavProps = {
   locale: Locale
   pathname: string
 }

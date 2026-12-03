@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { redirects } from '../../redirects.config.mjs'
 import { routing } from '../i18n/routing'
 
-interface Redirect {
+type Redirect = {
   source: string
   destination: string
   permanent: boolean
