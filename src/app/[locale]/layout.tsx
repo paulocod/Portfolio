@@ -12,6 +12,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { requireLocale } from '@/i18n/requireLocale'
+import { routing } from '@/i18n/routing'
 import Cursor from '@/layout/Cursor'
 import { fontVariableClasses } from '@/layout/fonts'
 import ScrollToTop from '@/layout/ScrollToTop'
@@ -22,6 +23,10 @@ import { revealBootScript } from '@/reveal/boot'
 import { themeBootScript } from '@/theme/theme'
 import PageCurtain from '@/transition/PageCurtain'
 import { siteUrl } from '@/utils/siteUrl'
+
+export const dynamicParams = false
+
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
