@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
+import { SUBJECTS } from '../content/journalSubjects'
 import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
 import ButtonLink from '../ui/ButtonLink'
@@ -16,7 +17,6 @@ import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
 import type { PostSummary } from './posts'
-import { SUBJECTS } from './subjects'
 import './journal.css'
 import '../motion/list-swap.css'
 

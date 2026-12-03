@@ -1,7 +1,7 @@
 import { createTranslator } from 'next-intl'
+import { subjectLabel } from '../content/journalSubjects'
 import type { Locale } from '../i18n/routing'
 import type { PostSummary } from '../journal/posts'
-import { subjectLabel } from '../journal/subjects'
 import { messages } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
 

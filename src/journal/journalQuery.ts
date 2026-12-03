@@ -1,8 +1,8 @@
+import { isSubject, subjectLabel } from '../content/journalSubjects'
 import type { Locale } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
 import type { PostSummary } from './posts'
 import type { PostType } from './schema'
-import { isSubject, subjectLabel } from './subjects'
 
 export const JOURNAL_TYPES = ['artigo', 'video'] as const
 

@@ -1,7 +1,7 @@
 import { contactLinks } from '../content/contactLinks'
+import { getAuthor } from '../content/journalAuthors'
 import { HREFLANG, localizedUrl } from '../i18n/alternates'
 import type { Locale } from '../i18n/routing'
-import { getAuthor } from '../journal/authors'
 import type { PostSummary } from '../journal/posts'
 import { messages } from '../messages'
 import { siteUrl } from '../utils/siteUrl'

@@ -1,6 +1,6 @@
+import { isAuthor } from '../content/journalAuthors'
+import { isSubject } from '../content/journalSubjects'
 import { outsideOgCharset } from '../seo/ogCharset'
-import { isAuthor } from './authors'
-import { isSubject } from './subjects'
 
 export const POST_TYPES = ['article', 'video'] as const
 
