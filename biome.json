@@ -48,9 +48,16 @@
         "noNonNullAssertion": "warn",
         "useFilenamingConvention": {
           "level": "error",
-          "options": { "filenameCases": ["camelCase", "kebab-case", "snake_case", "export"] }
+          "options": {
+            "filenameCases": ["camelCase", "kebab-case", "snake_case", "export"]
+          }
         },
-        "useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } }
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        }
       },
       "performance": {
         "noBarrelFile": "error"
@@ -94,6 +101,756 @@
         "rules": {
           "complexity": {
             "noImportantStyles": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/ui/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,utils}",
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,utils}/**",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,utils}",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,utils}/**"
+                    ],
+                    "message": "ui não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/utils/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui}",
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui}/**",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui}",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui}/**"
+                    ],
+                    "message": "utils não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition,ui,utils}",
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition,ui,utils}/**",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition,ui,utils}",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition,ui,utils}/**"
+                    ],
+                    "message": "styles não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/messages/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}",
+                      "**/../{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}/**",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}",
+                      "@/{about,app,case,contact,content,experience,fonts,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}/**"
+                    ],
+                    "message": "messages não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/fonts/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}",
+                      "**/../{about,app,case,contact,content,experience,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}/**",
+                      "@/{about,app,case,contact,content,experience,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}",
+                      "@/{about,app,case,contact,content,experience,home,i18n,journal,layout,messages,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,styles,theme,transition,ui,utils}/**"
+                    ],
+                    "message": "fonts não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/theme/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,content,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "**/../{about,app,case,contact,content,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**",
+                      "@/{about,app,case,contact,content,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "@/{about,app,case,contact,content,experience,home,i18n,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**"
+                    ],
+                    "message": "theme não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/motion/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,i18n,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "**/../{about,app,case,contact,experience,home,i18n,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**",
+                      "@/{about,app,case,contact,experience,home,i18n,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "@/{about,app,case,contact,experience,home,i18n,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**"
+                    ],
+                    "message": "motion não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/i18n/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**"
+                    ],
+                    "message": "i18n não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/reveal/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,scene,seo,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,scene,seo,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,scene,seo,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,scene,seo,transition}/**"
+                    ],
+                    "message": "reveal não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/scene/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,seo,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,seo,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,seo,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,seo,transition}/**"
+                    ],
+                    "message": "scene não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/transition/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,notfound,perf,projects,proxy,repo,reveal,scene,seo}/**"
+                    ],
+                    "message": "transition não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/layout/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo,reveal,scene,seo,transition}/**"
+                    ],
+                    "message": "layout não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/seo/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo}",
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo}/**",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo}",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,projects,proxy,repo}/**"
+                    ],
+                    "message": "seo não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/projects/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,proxy,repo}",
+                      "**/../{about,app,case,contact,experience,home,journal,notfound,perf,proxy,repo}/**",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,proxy,repo}",
+                      "@/{about,app,case,contact,experience,home,journal,notfound,perf,proxy,repo}/**"
+                    ],
+                    "message": "projects não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/case/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,contact,experience,home,journal,notfound,perf,projects,proxy,repo}",
+                      "**/../{about,app,contact,experience,home,journal,notfound,perf,projects,proxy,repo}/**",
+                      "@/{about,app,contact,experience,home,journal,notfound,perf,projects,proxy,repo}",
+                      "@/{about,app,contact,experience,home,journal,notfound,perf,projects,proxy,repo}/**"
+                    ],
+                    "message": "case não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/about/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{app,contact,experience,home,journal,notfound,perf,proxy,repo}",
+                      "**/../{app,contact,experience,home,journal,notfound,perf,proxy,repo}/**",
+                      "@/{app,contact,experience,home,journal,notfound,perf,proxy,repo}",
+                      "@/{app,contact,experience,home,journal,notfound,perf,proxy,repo}/**"
+                    ],
+                    "message": "about não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/contact/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,experience,home,journal,notfound,perf,proxy,repo}",
+                      "**/../{about,app,experience,home,journal,notfound,perf,proxy,repo}/**",
+                      "@/{about,app,experience,home,journal,notfound,perf,proxy,repo}",
+                      "@/{about,app,experience,home,journal,notfound,perf,proxy,repo}/**"
+                    ],
+                    "message": "contact não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/experience/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,contact,home,journal,notfound,perf,proxy,repo}",
+                      "**/../{about,app,contact,home,journal,notfound,perf,proxy,repo}/**",
+                      "@/{about,app,contact,home,journal,notfound,perf,proxy,repo}",
+                      "@/{about,app,contact,home,journal,notfound,perf,proxy,repo}/**"
+                    ],
+                    "message": "experience não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/journal/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,contact,experience,home,notfound,perf,proxy,repo}",
+                      "**/../{about,app,contact,experience,home,notfound,perf,proxy,repo}/**",
+                      "@/{about,app,contact,experience,home,notfound,perf,proxy,repo}",
+                      "@/{about,app,contact,experience,home,notfound,perf,proxy,repo}/**"
+                    ],
+                    "message": "journal não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/notfound/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,contact,experience,home,journal,perf,proxy,repo}",
+                      "**/../{about,app,contact,experience,home,journal,perf,proxy,repo}/**",
+                      "@/{about,app,contact,experience,home,journal,perf,proxy,repo}",
+                      "@/{about,app,contact,experience,home,journal,perf,proxy,repo}/**"
+                    ],
+                    "message": "notfound não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/home/**", "!**/*.test.ts", "!**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{app,perf,proxy,repo}",
+                      "**/../{app,perf,proxy,repo}/**",
+                      "@/{app,perf,proxy,repo}",
+                      "@/{app,perf,proxy,repo}/**"
+                    ],
+                    "message": "home não importa de camada igual ou maior (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/data/projects.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content só pode importar i18n, projects fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/localized.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content só pode importar i18n fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/projects.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content só pode importar i18n, projects fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/roles.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content só pode importar i18n fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/usage.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "**/../{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}",
+                      "@/{about,app,case,contact,experience,home,journal,layout,motion,notfound,perf,projects,proxy,repo,reveal,scene,seo,theme,transition}/**"
+                    ],
+                    "message": "content só pode importar i18n fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/seo/jsonLd.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**"
+                    ],
+                    "message": "seo só pode importar journal fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/seo/ogCard.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**"
+                    ],
+                    "message": "seo só pode importar journal fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/seo/sitemap.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "**/../{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}",
+                      "@/{about,app,case,contact,experience,home,notfound,perf,projects,proxy,repo}/**"
+                    ],
+                    "message": "seo só pode importar journal fora da hierarquia, como exceção temporária; o resto segue a regra (docs/camadas-de-import.md)"
+                  }
+                ]
+              }
+            }
           }
         }
       }
