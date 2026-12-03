@@ -18,8 +18,8 @@ Uma pasta só importa de pasta de camada com número **menor**. Pastas da mesma 
 
 ## Como é fiscalizada
 
-- `noRestrictedImports` no `biome.json`, um `override` por pasta, em `error`. Pega import relativo, alias `@/` e `import type`. O `npm run lint` e o CI a aplicam.
-- `src/repo/importLayers.test.ts` guarda a tabela: confere que as únicas arestas contra a hierarquia são as exceções abaixo e que o `biome.json` proíbe, para cada pasta, exatamente o que a tabela implica. Mudar a tabela sem mudar a config (ou o contrário) falha o teste.
+- `noRestrictedImports` no `biome.json`, um `override` por pasta, em `error`. Pega import relativo, alias `@/`, `import type` e `import()` dinâmico. O `npm run lint` e o CI a aplicam. O padrão olha o texto do import, então o relativo é ancorado na profundidade do arquivo (`../nome` para arquivos no primeiro nível da pasta, `../../nome` em `content/data/`): assim `../projects` dentro de `content/data/` é o irmão e passa, e `../../projects` é a camada e falha. Subpasta nova com código precisa de um override por profundidade; o teste avisa.
+- `src/repo/importLayers.test.ts` guarda a tabela: confere que as únicas arestas contra a hierarquia são as exceções abaixo, que toda pasta de `src/` está na tabela, que as quatro formas do padrão de cada override proíbem exatamente o que a tabela implica e que há um override por arquivo só para quem usa uma exceção. Mudar a tabela sem mudar a config (ou o contrário) falha o teste.
 
 ## Exceções temporárias
 
@@ -27,11 +27,11 @@ Cada uma é um `override` por arquivo no `biome.json` que libera só a pasta da 
 
 | Aresta | Arquivos | Sai em |
 |---|---|---|
-| `content → i18n` (só tipo) | `content/data/projects.ts`, `content/localized.ts`, `content/projects.ts`, `content/roles.ts`, `content/usage.ts` | #236 |
+| `content → i18n` (hoje só tipo; a config libera a pasta `i18n` inteira nesses arquivos) | `content/data/projects.ts`, `content/localized.ts`, `content/projects.ts`, `content/roles.ts`, `content/usage.ts` | #236 |
 | `content → projects` | `content/data/projects.ts`, `content/projects.ts` | #236 |
 | `seo → journal` | `seo/jsonLd.tsx`, `seo/ogCard.ts`, `seo/sitemap.ts` | #235 |
 
-Ao tirar uma exceção, remova o `override` do arquivo no `biome.json` e a linha em `EXCEPTIONS` do teste; o teste falha se uma exceção continuar listada sem ser usada.
+Ao tirar uma exceção, remova a linha em `EXCEPTIONS` do teste e o `override` do arquivo no `biome.json` (o que sobra do arquivo passa a seguir a regra da pasta). O teste falha se uma exceção continuar listada sem ser usada, e também se sobrar um override de arquivo sem uso.
 
 ## Aresta nova
 
