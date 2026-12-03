@@ -5,7 +5,7 @@ import { getResumePath } from '../utils/helpers'
 import { footerLinks } from './footerLinks'
 import { localizedHref, navItems } from './nav'
 
-interface SiteFooterProps {
+type SiteFooterProps = {
   locale: Locale
 }
 

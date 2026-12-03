@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 
-interface Step {
+type Step = {
   name?: string
   uses?: string
   run?: string
@@ -13,14 +13,14 @@ interface Step {
   'timeout-minutes'?: number
 }
 
-interface Job {
+type Job = {
   steps: Step[]
   if?: string
   permissions?: Record<string, string>
   'continue-on-error'?: boolean
 }
 
-interface Workflow {
+type Workflow = {
   on: {
     push?: { branches?: string[] }
     pull_request?: { branches?: string[] } | null

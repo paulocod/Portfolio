@@ -20,7 +20,7 @@ const writeStored = (storage: StorageLike, theme: Theme) => {
 
 export const THEME_FADE_MS = 200
 
-interface ThemeStoreOptions {
+type ThemeStoreOptions = {
   prefersLight?: () => boolean
 }
 

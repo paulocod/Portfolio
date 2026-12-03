@@ -1,6 +1,6 @@
 export type QualityLevel = 'high' | 'medium' | 'low'
 
-export interface GovernorOptions {
+export type GovernorOptions = {
   budgetMs?: number
   window?: number
   tolerance?: number

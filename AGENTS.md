@@ -31,4 +31,4 @@ Portfólio do Paulo Campos, em pt e en, com Next.js, TypeScript e CSS com tokens
 
 ## Mais
 
-Decisões e mapa de tokens em `docs/redesign-decisoes.md`; componentes em `docs/componentes-base.md`; movimento em `docs/movimento.md`; lançamento em `docs/release.md`.
+Convenções de nome de arquivo, `type` e barrel em `docs/convencoes-de-codigo.md`; decisões e mapa de tokens em `docs/redesign-decisoes.md`; componentes em `docs/componentes-base.md`; movimento em `docs/movimento.md`; lançamento em `docs/release.md`.

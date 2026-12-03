@@ -2,7 +2,7 @@ export const MOTION_KEY = 'pc-motion'
 
 export const SYSTEM_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-export interface MotionState {
+export type MotionState = {
   system: boolean
   paused: boolean
   reduced: boolean

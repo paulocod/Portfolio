@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 
-interface Ignore {
+type Ignore = {
   'dependency-name': string
   'update-types'?: string[]
 }
 
-interface Update {
+type Update = {
   'package-ecosystem': string
   'target-branch': string
   schedule: { interval: string }

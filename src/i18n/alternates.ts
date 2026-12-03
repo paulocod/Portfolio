@@ -2,7 +2,7 @@ import { type Locale, routing } from './routing'
 
 export const HREFLANG: Readonly<Record<Locale, string>> = { pt: 'pt-BR', en: 'en' }
 
-export interface Alternates {
+export type Alternates = {
   canonical: string
   languages: Record<string, string>
 }

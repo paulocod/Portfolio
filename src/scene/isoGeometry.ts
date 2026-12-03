@@ -2,13 +2,13 @@ export type Range = readonly [number, number]
 
 export type Tone = 'graphite' | 'orange' | 'offwhite'
 
-export interface IsoBox {
+export type IsoBox = {
   a: Range
   b: Range
   h: Range
 }
 
-export interface IsoBlock extends IsoBox {
+export type IsoBlock = IsoBox & {
   id: 'tower' | 'cassette' | 'base' | 'monitor' | 'keyboard'
   tone: Tone
 }

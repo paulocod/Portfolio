@@ -12,7 +12,7 @@ export const DEFAULT_PAGES = [
 
 export const PROFILE_NAMES = ['mobile', 'desktop']
 
-export interface Options {
+export type Options = {
   base: string
   runs: number
   pages: string[]

@@ -9,7 +9,7 @@ const ORDER: Locale[] = ['pt', 'en']
 
 const LABEL_KEY = { pt: 'LanguagePt', en: 'LanguageEn' } as const
 
-interface LanguageSwitchProps {
+type LanguageSwitchProps = {
   locale: Locale
   pathname: string
 }

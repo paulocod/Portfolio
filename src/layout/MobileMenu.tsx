@@ -19,7 +19,7 @@ import {
 import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 import './mobile-menu.css'
 
-interface MobileMenuProps {
+type MobileMenuProps = {
   locale: Locale
   pathname: string
 }
