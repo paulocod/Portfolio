@@ -41,9 +41,43 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 ### Por que sem nonce
 
-No build de produção (log da Vercel de 2026-12-02), as páginas índice (`/[locale]`, `sobre`, `experiencia`, `contato`, `journal` e `projetos`) saem como dinâmicas (`ƒ`) e renderizam a cada requisição; os posts, os casos, o feed e as imagens de compartilhamento são gerados no build (`●`). Nenhuma fica no CDN: medido em produção e no staging em 2026-12-02, o HTML sai com `Cache-Control: private, no-store`, `x-vercel-cache: MISS` e `set-cookie: NEXT_LOCALE`, por causa do cookie de idioma do next-intl. O cache de página é assunto da #135; não muda a razão abaixo.
+No build local de 2026-12-03, só `/[locale]/journal` e `/[locale]/projetos` saem como dinâmicas (`ƒ`), porque leem `searchParams`; `home`, `sobre`, `experiencia`, `contato`, os posts, os casos, o feed e as imagens de compartilhamento são gerados no build. A medição em produção de 2026-12-02 (HTML com `Cache-Control: private, no-store`, `x-vercel-cache: MISS` e `set-cookie: NEXT_LOCALE`) é anterior a esse ajuste e não foi refeita. O cache de página é assunto da #135; não muda a razão abaixo.
 
-O guia de CSP do Next (`node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md`, "Static vs Dynamic Rendering with CSP") diz que nonce exige renderização dinâmica de todas as páginas: o nonce é aplicado na renderização do servidor, e uma página gerada no build não tem requisição para receber um. Aqui posts, casos, feed e imagens são gerados no build, e o nonce obrigaria a renderizar cada um por requisição; nas páginas índice, que já renderizam por requisição, ele não custaria renderização extra. O argumento pesa mais quando a #135 tornar as índices estáticas, e o nonce deve ser decidido junto com ela. Por isso seguimos a seção "Without Nonces" do mesmo guia, com `'unsafe-inline'` para o script de abertura (tema, reveal e movimento). Nos estilos, `'unsafe-inline'` vale só para o atributo `style` (`style-src-attr`); folhas e `<style>` precisam vir da mesma origem (`style-src-elem 'self'`).
+O guia de CSP do Next (`node_modules/next/dist/docs/01-app/02-guides/content-security-policy.md`, "Static vs Dynamic Rendering with CSP") diz que nonce exige renderização dinâmica de todas as páginas: o nonce é aplicado na renderização do servidor, e uma página gerada no build não tem requisição para receber um. Aqui posts, casos, feed e imagens são gerados no build, e o nonce obrigaria a renderizar cada um por requisição; nas páginas índice, que já renderizam por requisição, ele não custaria renderização extra. Como a maior parte das páginas já é estática, o nonce desfaria esse ganho. Por isso seguimos a seção "Without Nonces" do mesmo guia, com `'unsafe-inline'` para o script de abertura (tema, reveal e movimento). Nos estilos, `'unsafe-inline'` vale só para o atributo `style` (`style-src-attr`); folhas e `<style>` precisam vir da mesma origem (`style-src-elem 'self'`).
+
+### Limite do `'unsafe-inline'`
+
+`script-src` em produção é `'self' 'unsafe-inline'` por causa do script de abertura do `<head>` em `src/app/[locale]/layout.tsx` (tema, reveal e movimento, num único `<script>` inline). Com `'unsafe-inline'` a CSP não barra um script inline injetado: ela continua barrando origens externas, `eval`, `object` e `frame-ancestors`, mas é fraca contra XSS por injeção de HTML. O risco real é baixo hoje, porque o site não tem formulário, login nem conteúdo de visitante renderizado como HTML.
+
+Saídas, em ordem de custo:
+
+1. Tirar o script inline: o tema precisa rodar antes da primeira pintura para não piscar, então isso exige trocá-lo por um `<script src>` bloqueante no `<head>` (custo: uma requisição a mais antes da pintura) ou aceitar o piscar.
+2. SRI com hash do script inline (`'sha256-...'` no `script-src`, sem `'unsafe-inline'`). Não foi verificado se os navegadores aceitam o hash para um script inline escrito à mão, nem como o hash acompanha a mudança do texto do script a cada build.
+
+Não decidido. Nonce não é saída: ver acima.
+
+## Terceiros em produção
+
+Conferido com `npm run csp` em 2026-12-03 no build de produção local: 39 rotas, 2 temas e 3 larguras, nenhuma violação.
+
+- `@vercel/analytics` e `@vercel/speed-insights` carregam de `/_vercel/*`, na mesma origem; ficam cobertos por `script-src 'self'`. `va.vercel-scripts.com` só abre em `development`.
+- YouTube só por `frame-src https://www.youtube-nocookie.com`, depois do clique no vídeo do Journal.
+- Fontes (`next/font`) e imagens (`next/image`) são da mesma origem. Sem script, estilo, fonte ou imagem de CDN de terceiro.
+- Sem formulário, segredo, login, Server Action nem endpoint que receba dado: não há fronteira de confiança no servidor. Se entrar formulário, passam a valer validação no servidor, CSRF, antispam e limite de taxa.
+
+## Duração das funções
+
+`vercel.json` fixa `maxDuration` de 30 s para `src/app/**/*.tsx`. O padrão não alcança `src/proxy.ts` nem as rotas de `route.ts` (feed, sitemap), e em página estática não há função para limitar. Na prática vale para as duas páginas dinâmicas (`journal` e `projetos`). Mantido: custo zero e protege essas duas contra uma invocação presa. Não foi verificado na Vercel qual é o limite padrão do plano hoje.
+
+## Cadeia de suprimento
+
+- `npm ci` com lockfile no CI e `dependency-review` em PR (barra a partir de `moderate`).
+- Portão de segurança do CI (`Security Analysis`): `npm audit --omit=dev --audit-level=moderate` e `npm audit signatures`. A auditoria completa roda no job `Full Audit (informational)`, que não bloqueia: ataques de cadeia de suprimento recentes atingem dependências de desenvolvimento por scripts de instalação, então o aviso importa, mas um alerta de ferramenta de build não deve travar o deploy do site.
+- `.npmrc` com `ignore-scripts=true`: as dependências não rodam script de instalação no CI, na Vercel nem na máquina de desenvolvimento. Testado em 2026-12-03 com `npm ci --ignore-scripts` completo e com `--omit=dev` (como a Vercel instala): build, `npm run smoke` (76 checagens) e `/_next/image` (200, o `sharp` usa binário pré-compilado) passaram. O projeto não tem script de ciclo de vida próprio, e o `playwright` baixa o navegador por `npx playwright install`, não por script de instalação. Se uma dependência futura precisar do script, a falha aparece no CI.
+- Dependabot com `cooldown: default-days: 7` no npm e nas actions: uma versão publicada há menos de 7 dias não vira PR. Vale só para atualizações de versão; as de segurança chegam sem espera. Valor escolhido sem medição. Não verificado: a interação do `cooldown` com `groups`.
+- `min-release-age` do npm (11.10.0 em diante) não foi adotado: bloquearia instalar à mão uma versão recém-publicada que se precise de propósito (uma correção de segurança, por exemplo), e o `cooldown` do Dependabot já cobre os PRs automáticos.
+- Secret scanning, push protection, alertas e atualizações de segurança do Dependabot estão ligados e sem alerta aberto (2026-12-03, conforme a #233). Os validity checks e os padrões fora de provedor ficam desligados: o projeto não tem segredo, então o custo de deixar assim é baixo.
+- 2FA em npm e GitHub: confirmado pelo Paulo em 2026-12-03.
 
 ## Como medir
 
