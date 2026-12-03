@@ -44,7 +44,14 @@ export const personJsonLd = (locale: Locale): JsonLdData => ({
   jobTitle: messages[locale].Seo.Og.Role,
   description: messages[locale].Seo.Descriptions.home,
   image: `${siteUrl.replace(/\/+$/, '')}/imgs/profile-pic-lg.jpeg`,
-  sameAs: [contactLinks.linkedin, contactLinks.medium, contactLinks.devto, contactLinks.tabnews],
+  knowsAbout: Object.values(messages[locale].Seo.KnowsAbout),
+  sameAs: [
+    contactLinks.github,
+    contactLinks.linkedin,
+    contactLinks.medium,
+    contactLinks.devto,
+    contactLinks.tabnews,
+  ],
 })
 
 export const postJsonLd = (
