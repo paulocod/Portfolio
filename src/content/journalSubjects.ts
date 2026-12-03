@@ -1,5 +1,5 @@
 import data from '../../content/journal/subjects.json'
-import type { Locale } from '../i18n/routing'
+import type { Locale } from '../utils/locale'
 
 export type Subject = { id: string; pt: string; en: string }
 

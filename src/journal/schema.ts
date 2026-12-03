@@ -1,33 +1,14 @@
+import { isAuthor } from '../content/journalAuthors'
+import {
+  type CitedLink,
+  type Cover,
+  type Frontmatter,
+  POST_TYPES,
+  type PostType,
+  type Video,
+} from '../content/journalPost'
+import { isSubject } from '../content/journalSubjects'
 import { outsideOgCharset } from '../seo/ogCharset'
-import { isAuthor } from './authors'
-import { isSubject } from './subjects'
-
-export const POST_TYPES = ['article', 'video'] as const
-
-export type PostType = (typeof POST_TYPES)[number]
-
-export type Cover = { src: string; width: number; height: number; alt: string }
-
-export type Chapter = { time: string; title: string }
-
-export type CitedLink = { label: string; url: string }
-
-export type VideoLink = CitedLink
-
-export type Video = { id: string; chapters: Chapter[]; links: VideoLink[] }
-
-export type Frontmatter = {
-  type: PostType
-  subject: string
-  date: string
-  author: string
-  title: string
-  summary: string
-  cover?: Cover
-  video?: Video
-  links: CitedLink[]
-  draft: boolean
-}
 
 type Data = Record<string, unknown>
 
