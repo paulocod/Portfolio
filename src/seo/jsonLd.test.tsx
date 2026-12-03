@@ -1,6 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { contactLinks } from '../data/contactLinks'
 import PostPage from '../journal/PostPage'
 import { getNeighbors, getPost, getPosts } from '../journal/posts'
@@ -8,6 +8,8 @@ import { en, pt } from '../messages'
 import { siteUrl } from '../utils/siteUrl'
 import JsonLd, { personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
+
+vi.mock('next-intl/server', () => ({ setRequestLocale: () => undefined }))
 
 const base = siteUrl.replace(/\/+$/, '')
 const ATTACK = '</script><script>alert(1)</script><!-- \u2028 & >'
@@ -46,9 +48,10 @@ describe('Person na Home', () => {
 
   it.each(['pt', 'en'] as const)('a Home em %s renderiza o Person do idioma', async (locale) => {
     const { default: Home } = await import('../app/[locale]/page')
+    const home = await Home({ params: Promise.resolve({ locale }) })
     const html = renderToString(
       <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-        <Home />
+        {home}
       </NextIntlClientProvider>,
     )
     expect(html).toContain(serializeJsonLd(personJsonLd(locale)))

@@ -1,14 +1,21 @@
 import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import Home from '../app/[locale]/page'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
 import ContactCta from './ContactCta'
 
-const render = (locale: 'en' | 'pt', node = <Home />) =>
+vi.mock('next-intl/server', () => ({ setRequestLocale: () => undefined }))
+
+const homes = {
+  en: await Home({ params: Promise.resolve({ locale: 'en' }) }),
+  pt: await Home({ params: Promise.resolve({ locale: 'pt' }) }),
+}
+
+const render = (locale: 'en' | 'pt', node = homes[locale]) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
       {node}

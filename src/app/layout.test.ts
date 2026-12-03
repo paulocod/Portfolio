@@ -14,3 +14,13 @@ describe('layout de [locale]', () => {
     expect(source).toContain('export const dynamicParams = false')
   })
 })
+
+describe('páginas estáticas de [locale]', () => {
+  it.each(['page', 'sobre/page', 'experiencia/page', 'contato/page'])(
+    '%s fixa o idioma da requisição antes de renderizar',
+    (route) => {
+      const source = readFileSync(`src/app/[locale]/${route}.tsx`, 'utf8')
+      expect(source).toContain('setRequestLocale(requireLocale(')
+    },
+  )
+})
