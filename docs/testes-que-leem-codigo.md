@@ -17,6 +17,10 @@ Nenhum teste foi removido ou alterado nesta issue. Os 12 candidatos continuam ro
 
 Cada arquivo recebeu uma classe pelo uso mais fraco que ele faz do código lido. A classe sai de três sinais: o que o arquivo lê (extensão e caminho), os títulos dos testes e uma amostra das afirmações sobre o texto lido. Não li cada afirmação dos 101 arquivos: nos 12 candidatos e nos casos de fronteira li o trecho; nos demais a classe vem do alvo e dos títulos. Arquivos que misturam testes de renderização com leitura de código foram classificados só pela leitura de código.
 
+**Critério dos casos de fronteira.** É **C** quando o texto lido afirma que um efeito, ouvinte, limpeza ou troca de estado existe, de modo que o comportamento só é provado pela presença do texto (`addEventListener`, `return () => ...dispose()`, `onError={... setAppear(0)}`). É **A** quando o texto afirma só um import, `'use client'`, a falta de uma biblioteca, ou a chamada de uma função que já tem teste de unidade próprio (`scrollBehavior(reducedMotion)` em `ScrollToTop`, o `useInViewOnce` em `RevealTitle` e `SectionHead`, `themeBootScript` em `theme.test.ts`, a janela passada ao store em `hooks.test.tsx`). Foi essa regra que rebaixou `theme.test.ts` e `RevealTitle` e subiu `IsoScene` e `ContactPage`, depois da revisão independente.
+
+**Recorte.** Entram só os arquivos que chamam `readFileSync` diretamente. Outros 12 testes leem código por helpers que o chamam (`cssBody` e `cssOrder` em `src/ui/cssRules.ts`, `readTokens` em `src/styles/parseTokens.ts`): `home/homeCss`, `journal/PostCard.wire`, `motion/capabilities`, `scene/sceneColors`, `seo/brand`, `styles/colorTokens`, `styles/isoTokens`, `styles/parseTokens`, `styles/scaleTokens`, `styles/typographyTokens`, `ui/Tag` e `ui/cssRules`. A revisão independente conferiu que nenhum é C; a maioria é regra de CSS ou de tokens, mas não os classifiquei um a um. A conta real de arquivos que leem fonte é, portanto, 113.
+
 | Classe | Arquivos |
 | --- | --- |
 | Conformidade de arquivo (fica) | 47 |
@@ -31,18 +35,18 @@ Ligados à issue do Playwright mínimo (#249). Cada linha diz o comportamento qu
 | --- | --- |
 | `src/about/behavior.test.ts` | os planos da página Sobre acompanham o ponteiro fino e o scroll só com movimento permitido, e as variáveis `--layer-x` e `--layer-y` somem ao sair |
 | `src/case/behavior.test.ts` | o índice lateral do caso marca a parte da leitura com `aria-current` ao rolar e chega à última parte no fim da página |
-| `src/experience/RoleDisclosure.test.tsx` | abrir e fechar o cargo devolve o foco ao botão, clicar no corpo sem seleção fecha, e `beforematch` (busca na página) abre o cargo |
+| `src/contact/ContactPage.test.tsx` | a cópia do e-mail limpa o timer ao desmontar o componente (o efeito de limpeza) |
+| `src/experience/RoleDisclosure.test.tsx` | se o foco estava no `summary` quando a página hidrata, ele passa ao botão; clicar no corpo sem seleção fecha o cargo; `beforematch` (busca na página) abre o cargo |
 | `src/i18n/switchLocale.test.ts` | trocar de idioma no navegador mantém o caminho, a query e o hash |
 | `src/layout/MobileMenu.behavior.test.ts` | abrir leva o foco ao botão de fechar, Esc fecha e devolve o foco, Tab e Shift+Tab ficam presos no painel |
 | `src/motion/MagneticButton.test.tsx` | o botão magnético só reage com ponteiro fino e movimento permitido, volta ao repouso e solta os ouvintes |
-| `src/motion/MotionToggle.test.tsx` | clicar alterna `data-motion` e `aria-pressed`, e a escolha vale depois de recarregar |
-| `src/projects/Wireframe.test.tsx` | o wireframe gira com o ponteiro só com movimento permitido e fica fora da ordem de Tab |
-| `src/reveal/RevealTitle.test.tsx` | o título aparece uma vez ao entrar na janela e, com movimento reduzido, já nasce inteiro |
-| `src/scene/IsoCanvas.test.ts` | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus (melhor candidato a teste de unidade, extraindo a conta para uma função pura) |
-| `src/theme/theme.test.ts` | o tema escolhido persiste ao recarregar e o script de abertura o aplica antes da pintura |
+| `src/motion/MotionToggle.test.tsx` | clicar alterna o estado de movimento (`aria-pressed` e ícone de pausa ou play); com o sistema pedindo menos movimento o botão fica pressionado, `aria-disabled` e mostra o rótulo do sistema |
+| `src/projects/Wireframe.test.tsx` | o wireframe só roda enquanto está na janela, acelera com o ponteiro ou o foco no cartão, desacelera ao soltar e volta ao desenho fixo ao parar, inclusive quando reduzir movimento liga com a página aberta |
+| `src/scene/IsoCanvas.test.ts` | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus, o SVG volta quando o contexto WebGL se perde e a cena redesenha quando ele volta, e a entrada dura até 800 ms (a conta da câmera é candidata a teste de unidade, extraindo uma função pura) |
+| `src/scene/IsoScene.test.tsx` | uma falha do canvas e a passagem para o plano `static` com a página aberta devolvem o SVG (o valor `appear` volta a zero) |
 | `src/transition/PageCurtain.test.tsx` | a cortina cobre a troca de página, reage a `popstate` e devolve o foco |
 
-Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (`switchLocale`), tema persistente (`theme.test.ts`) e abrir e fechar o `RoleDisclosure` com o foco devolvido. O menu do celular (`MobileMenu.behavior`) é um candidato a mais, fora da lista da #249. **Cópia do e-mail** e **artigo com vídeo** não aparecem entre os 12 candidatos: nenhum teste que lê código prova esse comportamento. Não verifiquei se há testes de renderização que cubram a estrutura deles; a cópia para a área de transferência, em particular, não tem prova automática.
+Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idioma (`switchLocale`) e abrir e fechar o `RoleDisclosure`. O fluxo de **tema persistente** não tem par aqui: `theme.test.ts` executa o script de abertura com fakes de `localStorage` e de `matchMedia` e só lê o `layout.tsx` para conferir que o script é embutido; falta a prova em navegador, não a prova da lógica. A **cópia do e-mail** tem a lógica executada em `src/contact/copyFeedback.test.ts` (com `navigator.clipboard.writeText` simulado, a falha, a seleção de reserva e a limpeza do timer); `ContactPage.test.tsx` é candidato só pelo cleanup do efeito. O **artigo com vídeo** tem `src/journal/videoSeek.test.ts` e `src/journal/PostPage.test.tsx`. Para esses três não há prova em navegador, e o E2E da #249 seria a primeira. O menu do celular (`MobileMenu.behavior`) é um candidato a mais, fora da lista da #249.
 
 ## Os 101 arquivos
 
@@ -55,16 +59,16 @@ Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (
 | `src/app/manifest.test.ts` | `public/manifest.json`, `src/app/[locale]/layout.tsx` | conformidade de arquivo |  |
 | `src/case/behavior.test.ts` | `src/case/CaseNav.tsx`, `src/app/[locale]/projetos/[slug]/page.tsx` | comportamento de cliente lido como texto | o índice lateral do caso marca a parte da leitura com `aria-current` ao rolar e chega à última parte no fim da página |
 | `src/case/case.css.test.ts` | `src/case/case.css` | regra de CSS |  |
-| `src/contact/ContactPage.test.tsx` | `src/contact/ContactPage.tsx`, `src/contact/CopyEmail.tsx` | conformidade de arquivo |  |
+| `src/contact/ContactPage.test.tsx` | `src/contact/ContactPage.tsx`, `src/contact/CopyEmail.tsx` | comportamento de cliente lido como texto | a cópia do e-mail limpa o timer ao desmontar o componente (o efeito de limpeza) |
 | `src/contact/contact.css.test.ts` | `src/contact/contact.css`, `src/contact/copy-email.css`, `src/contact/CopyEmail.tsx` | regra de CSS |  |
 | `src/contact/contactRoute.test.ts` | `src/app/[locale]/contato/page.tsx` | conformidade de arquivo |  |
 | `src/content/contactLinks.test.ts` | `src/content/contactLinks.ts`, `src/layout/SiteFooter.tsx`, `src/layout/footerLinks.ts` | conformidade de arquivo |  |
-| `src/experience/RoleDisclosure.test.tsx` | `src/experience/RoleDisclosure.tsx`, `src/experience/experience.css` | comportamento de cliente lido como texto | abrir e fechar o cargo devolve o foco ao botão, clicar no corpo sem seleção fecha, e `beforematch` (busca na página) abre o cargo |
+| `src/experience/RoleDisclosure.test.tsx` | `src/experience/RoleDisclosure.tsx`, `src/experience/experience.css` | comportamento de cliente lido como texto | se o foco estava no `summary` quando a página hidrata, ele passa ao botão; clicar no corpo sem seleção fecha o cargo; `beforematch` (busca na página) abre o cargo |
 | `src/experience/experience.css.test.ts` | `src/experience/experience.css` | regra de CSS |  |
 | `src/experience/experienceRoute.test.ts` | `src/app/[locale]/experiencia/page.tsx` | conformidade de arquivo |  |
 | `src/fonts/notoSansJp.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/home/FeaturedProjects.test.tsx` | `src/home/home-featured.css` | regra de CSS |  |
-| `src/home/Hero.test.tsx` | `src/home/Hero.tsx`, `src/home/HeroStory.tsx`, `src/home/hero-story.css` | conformidade de arquivo | também confere CSS literal |
+| `src/home/Hero.test.tsx` | `src/home/Hero.tsx` | conformidade de arquivo |  |
 | `src/home/HomeMarquee.test.tsx` | `src/home/home-marquee.css` | regra de CSS |  |
 | `src/home/HomeSections.test.tsx` | `src/fonts/noto-sans-jp.txt`, `src/home/home-contact.css` | conformidade de arquivo | também confere CSS literal |
 | `src/home/RecentPosts.test.tsx` | `src/home/home-posts.css`, `src/home/RecentPosts.tsx` | conformidade de arquivo | também confere CSS literal |
@@ -95,19 +99,19 @@ Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (
 | `src/layout/rootLayout.test.ts` | `src/app/[locale]/layout.tsx`, `src/layout/fonts.ts`, `src/app/global-not-found.tsx` | conformidade de arquivo |  |
 | `src/messages/messages.test.ts` | `src/i18n/request.ts`, `src/i18n/titles.ts` | conformidade de arquivo |  |
 | `src/motion/MagneticButton.test.tsx` | `src/motion/MagneticButton.tsx` | comportamento de cliente lido como texto | o botão magnético só reage com ponteiro fino e movimento permitido, volta ao repouso e solta os ouvintes |
-| `src/motion/MotionToggle.test.tsx` | `src/motion/MotionToggle.tsx`, `src/motion/motion-toggle.css` | comportamento de cliente lido como texto | clicar alterna `data-motion` e `aria-pressed`, e a escolha vale depois de recarregar |
+| `src/motion/MotionToggle.test.tsx` | `src/motion/MotionToggle.tsx`, `src/motion/motion-toggle.css` | comportamento de cliente lido como texto | clicar alterna o estado de movimento (`aria-pressed` e ícone de pausa ou play); com o sistema pedindo menos movimento o botão fica pressionado, `aria-disabled` e mostra o rótulo do sistema |
 | `src/motion/animatedProperties.test.ts` | `src/layout/layout.css`, `src/motion/motion-off.css` | regra de CSS |  |
 | `src/motion/hooks.test.tsx` | `src/motion/hooks.ts` | conformidade de arquivo |  |
 | `src/motion/listSwap.css.test.ts` | `src/motion/list-swap.css`, `src/projects/ProjectsPage.tsx`, `src/journal/JournalPage.tsx` | regra de CSS |  |
 | `src/motion/magnetic.css.test.ts` | `src/motion/magnetic.css` | regra de CSS |  |
 | `src/motion/motion-off.css.test.ts` | `src/motion/motion-off.css`, `src/app/[locale]/layout.tsx`, `src/reveal/reveal.css` | regra de CSS |  |
-| `src/motion/scriptMotion.test.ts` | `src/transition/controller.ts` | conformidade de arquivo |  |
+| `src/motion/scriptMotion.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/motion/sideIndex.css.test.ts` | `src/motion/side-index.css`, `src/case/CaseNav.tsx`, `src/journal/PostToc.tsx` | regra de CSS |  |
 | `src/notfound/NotFoundPage.test.tsx` | `src/notfound/NotFoundPage.tsx` | conformidade de arquivo |  |
 | `src/notfound/fontScope.test.ts` | `src/notfound/rubik.ts`, `src/app/global-not-found.tsx`, `src/notfound/notfound.css` | conformidade de arquivo |  |
 | `src/notfound/notFoundRoute.test.ts` | `src/app/global-not-found.tsx`, `next.config.mjs`, `src/notfound/rubik.ts` | conformidade de arquivo |  |
 | `src/notfound/notfound.css.test.ts` | `src/notfound/notfound.css` | regra de CSS |  |
-| `src/projects/Wireframe.test.tsx` | `src/projects/Wireframe.tsx` | comportamento de cliente lido como texto | o wireframe gira com o ponteiro só com movimento permitido e fica fora da ordem de Tab |
+| `src/projects/Wireframe.test.tsx` | `src/projects/Wireframe.tsx` | comportamento de cliente lido como texto | o wireframe só roda enquanto está na janela, acelera com o ponteiro ou o foco no cartão, desacelera ao soltar e volta ao desenho fixo ao parar, inclusive quando reduzir movimento liga com a página aberta |
 | `src/projects/projects.css.test.ts` | `src/projects/projects.css` | regra de CSS |  |
 | `src/projects/projectsRoute.test.ts` | `src/app/[locale]/projetos/page.tsx`, `src/components/Projects.tsx`, `src/components/ProjectCard.tsx` | conformidade de arquivo |  |
 | `src/projects/wireframe.css.test.ts` | `src/projects/wireframe.css`, `src/projects/Wireframe.tsx` | regra de CSS |  |
@@ -121,12 +125,12 @@ Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (
 | `src/repo/smoke.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/vercel.test.ts` | `vercel.json` | conformidade de arquivo |  |
 | `src/repo/workflows.test.ts` | `ci.yml`, `dependency-review.yml`, `release.yml` | conformidade de arquivo |  |
-| `src/reveal/RevealTitle.test.tsx` | `src/reveal/RevealTitle.tsx`, `src/reveal/useInViewOnce.ts` | comportamento de cliente lido como texto | o título aparece uma vez ao entrar na janela e, com movimento reduzido, já nasce inteiro |
+| `src/reveal/RevealTitle.test.tsx` | `src/reveal/RevealTitle.tsx`, `src/reveal/useInViewOnce.ts` | conformidade de arquivo |  |
 | `src/reveal/SectionHead.test.tsx` | `src/reveal/SectionHead.tsx` | conformidade de arquivo |  |
 | `src/reveal/reveal.css.test.ts` | `src/reveal/reveal.css` | regra de CSS |  |
-| `src/scene/IsoCanvas.test.ts` | `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus (melhor candidato a teste de unidade, extraindo a conta para uma função pura) |
+| `src/scene/IsoCanvas.test.ts` | `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus, o SVG volta quando o contexto WebGL se perde e a cena redesenha quando ele volta, e a entrada dura até 800 ms (a conta da câmera é candidata a teste de unidade, extraindo uma função pura) |
 | `src/scene/IsoFallback.test.tsx` | `src/scene/IsoFallback.tsx` | conformidade de arquivo |  |
-| `src/scene/IsoScene.test.tsx` | `src/scene/IsoScene.tsx`, `src/scene/IsoCanvas.tsx` | conformidade de arquivo |  |
+| `src/scene/IsoScene.test.tsx` | `src/scene/IsoScene.tsx`, `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | uma falha do canvas e a passagem para o plano `static` com a página aberta devolvem o SVG (o valor `appear` volta a zero) |
 | `src/scene/scene.css.test.ts` | `src/scene/scene.css` | regra de CSS |  |
 | `src/seo/og.test.tsx` | `src/seo/ogFonts.ts`, `src/seo/ogImage.tsx` | conformidade de arquivo |  |
 | `src/styles/accentOnElevated.test.ts` | varre `src/` (caminhos montados no teste) | regra de CSS |  |
@@ -141,7 +145,7 @@ Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (
 | `src/styles/wiring.test.ts` | `src/app/[locale]/layout.tsx`, `src/layout/fonts.ts`, `src/notfound/rubik.ts` | regra de CSS | lê as folhas de estilo e o código para conferir regras e importações |
 | `src/theme/ThemeToggle.test.tsx` | `src/theme/theme-toggle.css`, `src/layout/PrimaryNav.tsx` | conformidade de arquivo | também confere CSS literal |
 | `src/theme/theme-fade.css.test.ts` | `src/theme/theme-fade.css`, `src/app/[locale]/layout.tsx` | regra de CSS |  |
-| `src/theme/theme.test.ts` | `src/app/[locale]/layout.tsx` | comportamento de cliente lido como texto | o tema escolhido persiste ao recarregar e o script de abertura o aplica antes da pintura |
+| `src/theme/theme.test.ts` | `src/app/[locale]/layout.tsx` | conformidade de arquivo |  |
 | `src/transition/PageCurtain.test.tsx` | `src/transition/PageCurtain.tsx` | comportamento de cliente lido como texto | a cortina cobre a troca de página, reage a `popstate` e devolve o foco |
 | `src/ui/Button.test.tsx` | `src/ui/button.css`, `src/motion/motion-off.css` | regra de CSS |  |
 | `src/ui/FilterChip.test.tsx` | `src/ui/filter-chip.css`, `src/motion/motion-off.css` | regra de CSS |  |
@@ -153,5 +157,7 @@ Dos cinco fluxos que a #249 lista, três têm candidato acima: troca de idioma (
 ## Limites desta classificação
 
 - É uma leitura minha, com critério escrito acima, e não uma verificação automática: um arquivo de fronteira pode mudar de classe numa revisão.
+- Os cerca de 70 arquivos A e B fora da amostra conferida pela revisão independente foram classificados pelo alvo lido e pelos títulos, sem leitura das afirmações.
 - A coluna "Alvo lido" lista até três caminhos que aparecem como texto no teste; testes que montam o caminho em código aparecem como "varre `src/`".
 - Parte dos 12 candidatos mistura testes de renderização no servidor (que provam HTML, e ficam) com os que leem o texto do componente. Quando o E2E entrar, só os segundos são substituídos.
+- Os comportamentos descritos para os candidatos vêm do que o teste afirma; não conferi que o código faz o que o teste descreve.
