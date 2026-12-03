@@ -45,7 +45,15 @@
       },
       "style": {
         "useConst": "error",
-        "noNonNullAssertion": "warn"
+        "noNonNullAssertion": "warn",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": { "filenameCases": ["camelCase", "kebab-case", "snake_case", "export"] }
+        },
+        "useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } }
+      },
+      "performance": {
+        "noBarrelFile": "error"
       }
     }
   },
@@ -65,6 +73,16 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/*.test.ts", "**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["src/motion/motion-off.css", "src/theme/theme-fade.css"],
       "linter": {
