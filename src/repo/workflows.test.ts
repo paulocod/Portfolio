@@ -14,6 +14,7 @@ type Step = {
 }
 
 type Job = {
+  name?: string
   steps: Step[]
   if?: string
   permissions?: Record<string, string>
@@ -86,17 +87,16 @@ describe('ci.yml: auditoria de dependências', () => {
   })
 
   it('o portão mantém o nome que a proteção de branch vai exigir', () => {
-    expect(gate).toBeDefined()
-    expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toContain('name: Security Analysis')
+    expect(gate?.name).toBe('Security Analysis')
   })
 
   it('a auditoria completa é um job à parte, informativo e sem bloquear', () => {
     expect(informative).toBeDefined()
     expect(informative['continue-on-error']).toBe(true)
-    expect(commands({ ...ci, jobs: { informative } })).toContain('npm audit --audit-level=moderate')
+    expect(commands({ ...ci, jobs: { informative } })).toEqual(['npm audit --audit-level=moderate'])
   })
 
-  it('só o portão de segurança roda a auditoria sem --omit=dev como bloqueio', () => {
+  it('o portão não roda a auditoria completa', () => {
     expect(commands({ ...ci, jobs: { gate } })).not.toContain('npm audit --audit-level=moderate')
   })
 })
@@ -108,8 +108,8 @@ describe('instalação sem scripts de dependências', () => {
 
   it('o projeto não depende de script de ciclo de vida próprio', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
-    const lifecycle = Object.keys(pkg.scripts).filter((name) =>
-      /^(pre|post)?(install|prepare|publish)$/.test(name),
+    const lifecycle = Object.keys(pkg.scripts).filter(
+      (name) => /^(pre|post)/.test(name) || /^(install|prepare|publish)$/.test(name),
     )
     expect(lifecycle).toEqual([])
   })
