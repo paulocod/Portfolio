@@ -36,7 +36,7 @@ type Workflow = {
   jobs: Record<string, Job>
 }
 
-const INFORMATIVE_JOB = 'full-audit'
+const INFORMATIVE_JOBS = ['full-audit', 'signatures']
 
 const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/${file}`, 'utf8'))
 
@@ -69,7 +69,7 @@ describe('ci.yml: o que roda', () => {
 
   it('nenhum passo ou job ignora falha, exceto a auditoria completa informativa', () => {
     for (const [name, job] of Object.entries(ci.jobs)) {
-      if (name !== INFORMATIVE_JOB) expect(job['continue-on-error'], name).not.toBe(true)
+      if (!INFORMATIVE_JOBS.includes(name)) expect(job['continue-on-error'], name).not.toBe(true)
       for (const step of job.steps) expect(step['continue-on-error']).not.toBe(true)
     }
   })
@@ -77,7 +77,8 @@ describe('ci.yml: o que roda', () => {
 
 describe('ci.yml: auditoria de dependências', () => {
   const gate = ci.jobs.security
-  const informative = ci.jobs[INFORMATIVE_JOB]
+  const informative = ci.jobs['full-audit']
+  const signatures = ci.jobs.signatures
 
   it('o portão audita só o que vai para produção, a partir da severidade moderada', () => {
     expect(commands({ ...ci, jobs: { gate } })).toContain(
@@ -86,7 +87,7 @@ describe('ci.yml: auditoria de dependências', () => {
   })
 
   describe('assinaturas do registro', () => {
-    const step = gate.steps.find((item) => item.run?.includes('npm audit signatures'))
+    const step = signatures?.steps.find((item) => item.run?.includes('npm audit signatures'))
     const script = step?.run ?? ''
     const bin = mkdtempSync(join(tmpdir(), 'signatures-'))
     const counter = join(bin, 'calls')
@@ -116,8 +117,11 @@ describe('ci.yml: auditoria de dependências', () => {
       return { status: result.status, calls: Number(readFileSync(counter, 'utf8')) }
     }
 
-    it('o portão confere as assinaturas', () => {
+    it('as assinaturas são conferidas num job informativo, fora do portão', () => {
       expect(step).toBeDefined()
+      expect(signatures['continue-on-error']).toBe(true)
+      expect(commands({ ...ci, jobs: { gate } })).not.toContain('npm audit signatures')
+      expect(gate.steps.some((item) => item.run?.includes('npm audit signatures'))).toBe(false)
     })
 
     it.each([
@@ -266,7 +270,7 @@ describe('falha não é escondida', () => {
     ['release.yml', release],
   ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
     for (const [name, job] of Object.entries(workflow.jobs)) {
-      if (!(workflow === ci && name === INFORMATIVE_JOB))
+      if (!(workflow === ci && INFORMATIVE_JOBS.includes(name)))
         expect(job['continue-on-error'], name).not.toBe(true)
       for (const step of job.steps) {
         expect(step.run ?? '').not.toMatch(/\|\|\s*true/)
