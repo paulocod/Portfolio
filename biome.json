@@ -15,7 +15,8 @@
       "!!.playwright-mcp",
       "!!public",
       "!!**/*.yml",
-      "!!**/*.yaml"
+      "!!**/*.yaml",
+      "!!**/*.md"
     ]
   },
   "formatter": {
