@@ -1,5 +1,7 @@
 import { expect, test } from 'playwright/test'
 
+test.use({ colorScheme: 'dark' })
+
 test('o tema escolhido persiste depois de recarregar', async ({ page }) => {
   await page.goto('/pt')
   const html = page.locator('html')
