@@ -47,6 +47,7 @@ const healthy = (): Map<string, Reply> => {
   routes.set('/pt/projetos/caso', { status: 200 })
   routes.set('/', { status: 307, headers: { location: '/en' } })
   routes.set('/robots.txt', { status: 200, headers: { 'content-type': 'text/plain' } })
+  routes.set('/llms.txt', { status: 200, headers: { 'content-type': 'text/plain' } })
   routes.set('/sitemap.xml', {
     status: 200,
     headers: { 'content-type': 'application/xml' },

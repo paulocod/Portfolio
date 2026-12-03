@@ -9,6 +9,7 @@ const REDIRECTS = [{ path: '/', status: [307, 308], to: '/en', name: 'GET / redi
 
 const TYPED_FILES = [
   { path: '/robots.txt', type: 'text/plain' },
+  { path: '/llms.txt', type: 'text/plain' },
   { path: '/sitemap.xml', type: 'application/xml' },
   { path: '/manifest.webmanifest', type: 'application/manifest+json' },
   { path: '/pt/journal/feed.xml', type: 'application/rss+xml' },
