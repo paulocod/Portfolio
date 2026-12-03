@@ -54,12 +54,14 @@ const commands = (workflow: Workflow): string[] =>
     .filter((run): run is string => Boolean(run))
 
 describe('ci.yml: o que roda', () => {
-  it.each([['npm run lint'], ['npm run type-check'], ['npm test'], ['npm run build']])(
-    'executa %s',
-    (command) => {
-      expect(commands(ci)).toContain(command)
-    },
-  )
+  it.each([['npm run lint'], ['npm run type-check'], ['npm test']])('executa %s', (command) => {
+    expect(commands(ci)).toContain(command)
+  })
+
+  it('o Build Test executa npm run build', () => {
+    const run = ci.jobs['build-test'].steps.map((step) => step.run)
+    expect(run).toContain('npm run build')
+  })
 
   it('o lint do pacote é o biome', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -162,7 +164,7 @@ describe('ci.yml: E2E', () => {
   const commandsOf = (job: Job): string[] =>
     job.steps.map((step) => step.run).filter((run): run is string => Boolean(run))
 
-  it('é um job à parte, chamado E2E, que não bloqueia nem é informativo', () => {
+  it('é um job à parte, chamado E2E, que falha o workflow e não é informativo', () => {
     expect(e2e?.name).toBe('E2E')
     expect(e2e['continue-on-error']).not.toBe(true)
     expect(INFORMATIVE_JOBS).not.toContain('e2e')
