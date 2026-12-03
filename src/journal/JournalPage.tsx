@@ -12,7 +12,9 @@ import {
   journalHref,
   QUERY_MAX,
 } from './journalQuery'
-import { PostCard, PostFeature, PostRow } from './PostItems'
+import PostCard from './PostCard'
+import PostFeature from './PostFeature'
+import PostRow from './PostRow'
 import type { PostSummary } from './posts'
 import { SUBJECTS } from './subjects'
 import './journal.css'
