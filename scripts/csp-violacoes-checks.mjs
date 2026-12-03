@@ -20,7 +20,7 @@ export const SEARCH_TERM = 'idempotencia'
 
 export const THEME_ROUTE = '/pt'
 
-const CSP_HEADER = 'content-security-policy-report-only'
+const CSP_HEADER = 'content-security-policy'
 
 export const VIDEO_ROUTE = '/pt/journal/entrega-pelo-menos-uma-vez'
 

@@ -6,15 +6,15 @@ A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:
 
 ## Cabeçalhos
 
-| Cabeçalho                             | Valor                                 | Por quê                                                                                                 |
-| ------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `X-Content-Type-Options`              | `nosniff`                             | O navegador não adivinha o tipo do arquivo.                                                             |
-| `X-Frame-Options`                     | `DENY`                                | Nenhum site embute o nosso em iframe. Fica junto com `frame-ancestors 'none'` para navegadores antigos. |
-| `Strict-Transport-Security`           | `max-age=31536000; includeSubDomains` | Só HTTPS por um ano, subdomínios incluídos. Sem `preload`, de propósito.                                |
-| `Permissions-Policy`                  | ver abaixo                            | Desliga APIs que o site não usa.                                                                        |
-| `Referrer-Policy`                     | `strict-origin-when-cross-origin`     | Para outra origem vai só a origem, e nada de HTTPS para HTTP.                                           |
-| `Cross-Origin-Opener-Policy`          | `same-origin`                         | Isola a janela de páginas de outra origem abertas a partir dela.                                        |
-| `Content-Security-Policy-Report-Only` | ver abaixo                            | Fase 1: mede as violações sem bloquear nada.                                                            |
+| Cabeçalho                    | Valor                                 | Por quê                                                                                                 |
+| ---------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `X-Content-Type-Options`     | `nosniff`                             | O navegador não adivinha o tipo do arquivo.                                                             |
+| `X-Frame-Options`            | `DENY`                                | Nenhum site embute o nosso em iframe. Fica junto com `frame-ancestors 'none'` para navegadores antigos. |
+| `Strict-Transport-Security`  | `max-age=31536000; includeSubDomains` | Só HTTPS por um ano, subdomínios incluídos. Sem `preload`, de propósito.                                |
+| `Permissions-Policy`         | ver abaixo                            | Desliga APIs que o site não usa.                                                                        |
+| `Referrer-Policy`            | `strict-origin-when-cross-origin`     | Para outra origem vai só a origem, e nada de HTTPS para HTTP.                                           |
+| `Cross-Origin-Opener-Policy` | `same-origin`                         | Isola a janela de páginas de outra origem abertas a partir dela.                                        |
+| `Content-Security-Policy`    | ver abaixo                            | Aplicada: o navegador bloqueia o que a política não permite.                                            |
 
 `X-XSS-Protection` saiu: é obsoleto e os navegadores atuais o ignoram. A proteção equivalente é a CSP.
 
@@ -24,7 +24,7 @@ A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:
 
 ## CSP
 
-A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.mjs`; `cspReportOnly` é a política do ambiente do build.
+A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.mjs`; `csp` é a política do ambiente do build.
 
 ```
 default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self';
@@ -34,10 +34,10 @@ frame-src https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'sel
 object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 ```
 
-- Em `development` o `script-src` ganha `'unsafe-eval'` (o React usa `eval` para depuração só em desenvolvimento) e `https://va.vercel-scripts.com`, de onde o `@vercel/analytics` e o `@vercel/speed-insights` carregam o script de depuração. No build de produção os dois carregam de `/_vercel/...`, mesma origem.
+- Em `development` o `script-src` ganha `'unsafe-eval'` (o React usa `eval` para depuração só em desenvolvimento) e `https://va.vercel-scripts.com`, de onde o `@vercel/analytics` e o `@vercel/speed-insights` carregam o script de depuração. No build de produção os dois carregam de um caminho de 16 caracteres hexadecimais com `/script.js` no fim, na mesma origem (v2; a v1 usava `/_vercel/...`).
 - `frame-src` libera só o embed do YouTube sem cookies, usado pelo vídeo do Journal depois do clique.
 - As fontes vêm do `next/font` (self-host) e as imagens do `next/image` sem origem remota, por isso `font-src` e `img-src` ficam em `'self'`.
-- `upgrade-insecure-requests` não entra: em Report-Only ele é ignorado.
+- `upgrade-insecure-requests` não entra: o HSTS e o redirect da Vercel já levam tudo para HTTPS.
 
 ### Por que sem nonce
 
@@ -55,21 +55,15 @@ npx next start -p 3000
 npm run csp
 ```
 
-`CSP_BASE` troca o endereço (padrão `http://localhost:3000`). O script abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista`, nos temas escuro e claro, em 1440, 768 e 390 px. Em 390 abre e fecha o menu; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema pelo botão duas vezes; em `/pt/journal` preenche a busca e envia. Imprime as violações agrupadas por diretiva, origem bloqueada e rota, e sai com código 1 se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy-Report-Only` ou se as rotas inexistentes não devolverem 404.
+`CSP_BASE` troca o endereço (padrão `http://localhost:3000`). O script abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista`, nos temas escuro e claro, em 1440, 768 e 390 px. Em 390 abre e fecha o menu; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema pelo botão duas vezes; em `/pt/journal` preenche a busca e envia. Imprime as violações agrupadas por diretiva, origem bloqueada e rota, e sai com código 1 se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy` ou se as rotas inexistentes não devolverem 404.
 
 O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.mjs`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
 
 ## Fase 2
 
-Depois de `npm run csp` sem violação, o cabeçalho passa de `Content-Security-Policy-Report-Only` para `Content-Security-Policy`, com o ok do Paulo.
+Aplicada em 2026-12-02: o cabeçalho passou de `Content-Security-Policy-Report-Only` para `Content-Security-Policy`, com a mesma política, depois de `npm run csp` sem violação em produção. O `npm run csp` segue valendo: as violações aparecem como eventos no navegador, com a política aplicada ou não.
 
-Ordem:
-
-1. Merge na `dev`.
-2. `CSP_BASE=<url do staging> npm run csp` contra o deploy da `dev` na Vercel (público, sem Deployment Protection).
-3. Só com zero violações, `dev` para `main`, e `npm run csp` de novo contra o domínio.
-
-Volta, se a CSP quebrar algo em produção:
+Se a CSP quebrar algo em produção:
 
 1. Instant Rollback na Vercel primeiro: os cabeçalhos ficam gravados no build de cada deployment, então voltar o deployment volta os cabeçalhos.
 2. Revert do commit na `dev`, depois `dev` para `main`.

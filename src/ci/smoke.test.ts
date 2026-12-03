@@ -272,7 +272,7 @@ describe('smoke: cabeçalhos de segurança', () => {
       'permissions-policy',
       'referrer-policy',
       'cross-origin-opener-policy',
-      'content-security-policy-report-only',
+      'content-security-policy',
     ])
   })
 
@@ -324,7 +324,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     const routes = healthy()
     routes.set(firstPage, {
       status: 200,
-      headers: { 'content-security-policy-report-only': buildCsp('development') },
+      headers: { 'content-security-policy': buildCsp('development') },
     })
     const { fetcher } = fakeFetch(routes)
     const results = await runSmoke({ base: BASE, fetch: fetcher })
