@@ -8,7 +8,9 @@ import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
 import ContactCta from './ContactCta'
 
-vi.mock('next-intl/server', () => ({ setRequestLocale: () => undefined }))
+const setRequestLocale = vi.hoisted(() => vi.fn())
+
+vi.mock('next-intl/server', () => ({ setRequestLocale }))
 
 const homes = {
   en: await Home({ params: Promise.resolve({ locale: 'en' }) }),
@@ -24,6 +26,12 @@ const render = (locale: 'en' | 'pt', node = homes[locale]) =>
 
 describe('ordem da Home', () => {
   const html = render('pt')
+
+  it.each(['pt', 'en'] as const)('fixa o idioma %s recebido nos params', async (locale) => {
+    setRequestLocale.mockClear()
+    await Home({ params: Promise.resolve({ locale }) })
+    expect(setRequestLocale).toHaveBeenCalledExactlyOnceWith(locale)
+  })
 
   it('hero, faixa de palavras, trajetória, projetos, posts e "Vamos conversar?", nessa ordem', () => {
     const order = [

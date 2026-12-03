@@ -9,7 +9,9 @@ import { siteUrl } from '../utils/siteUrl'
 import JsonLd, { personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
 
-vi.mock('next-intl/server', () => ({ setRequestLocale: () => undefined }))
+const setRequestLocale = vi.hoisted(() => vi.fn())
+
+vi.mock('next-intl/server', () => ({ setRequestLocale }))
 
 const base = siteUrl.replace(/\/+$/, '')
 const ATTACK = '</script><script>alert(1)</script><!-- \u2028 & >'
@@ -54,6 +56,7 @@ describe('Person na Home', () => {
         {home}
       </NextIntlClientProvider>,
     )
+    expect(setRequestLocale).toHaveBeenCalledWith(locale)
     expect(html).toContain(serializeJsonLd(personJsonLd(locale)))
   })
 })
