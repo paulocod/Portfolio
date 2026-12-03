@@ -157,7 +157,7 @@ A página segue os artboards `SobreFinal` e `SobreM`, com a seção "Filosofia d
 
 ## Projetos em grade e lista (#158)
 
-A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `ProjetosListaM` e lê os projetos de `src/content` (`getProjects`). A lista antiga em `src/projects/projects.ts` e o namespace `Projects.Items` continuam para a Home e o título da página do caso.
+A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `ProjetosListaM` e lê os projetos de `src/content` (`getProjects`).
 
 - Filtros: Todos, Backend, IoT e Infra, como no desenho. Sai o chip "Open source"; `?tema=open-source` cai em Todos. O projeto open source aparece em Todos, com borda tracejada e link externo.
 - Destaque da grade: o primeiro estudo de caso marcado com `featured` no filtro atual; sem nenhum marcado, o primeiro caso do filtro. Os demais viram cartões em 2 colunas.

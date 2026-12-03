@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { contactLinks } from '../content/contactLinks'
 import type { Project } from '../content/projects'
 import { localizedHref } from '../layout/nav'
 import Tag from '../ui/Tag'
-import { OPEN_SOURCE_URL } from './projects'
 
 type Props = {
   project: Project
@@ -41,7 +41,7 @@ const ProjectCard = ({ project }: Props) => {
       {isOpen ? (
         <a
           className="project-card project-card--open"
-          href={project.repository ?? OPEN_SOURCE_URL}
+          href={project.repository ?? contactLinks.github}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="view"

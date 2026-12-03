@@ -1,5 +1,4 @@
-import type { Locale } from '../i18n/routing'
-import type { ProjectKind, ProjectTheme } from '../projects/projects'
+import type { Locale } from '../utils/locale'
 import { PROJECTS_DATA } from './data/projects'
 import type { Localized } from './localized'
 import { resolveStack, type StackId, type StackItem } from './stack'
@@ -60,6 +59,10 @@ export type ProjectText = {
   readonly highlight: ProjectHighlight
   readonly sections: Readonly<Record<ProjectSection, readonly string[]>>
 }
+
+export type ProjectKind = 'case' | 'open'
+
+export type ProjectTheme = 'backend' | 'infra' | 'iot' | 'open-source'
 
 export type ProjectContent = {
   readonly slug: string

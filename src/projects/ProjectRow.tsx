@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { contactLinks } from '../content/contactLinks'
 import type { Project } from '../content/projects'
 import { localizedHref } from '../layout/nav'
-import { OPEN_SOURCE_URL } from './projects'
 
 type Props = {
   project: Project
@@ -43,7 +43,7 @@ const ProjectRow = ({ project }: Props) => {
       {project.kind === 'open' ? (
         <a
           className="project-row"
-          href={project.repository ?? OPEN_SOURCE_URL}
+          href={project.repository ?? contactLinks.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-labelledby={`${titleId} ${newTabId}`}
