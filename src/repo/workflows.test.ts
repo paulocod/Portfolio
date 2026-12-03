@@ -82,8 +82,29 @@ describe('ci.yml: auditoria de dependências', () => {
     )
   })
 
-  it('o portão confere as assinaturas do registro', () => {
-    expect(commands({ ...ci, jobs: { gate } })).toContain('npm audit signatures')
+  describe('assinaturas do registro', () => {
+    const step = gate.steps.find((item) => item.run?.includes('npm audit signatures'))
+    const script = step?.run ?? ''
+
+    it('o portão confere as assinaturas', () => {
+      expect(step).toBeDefined()
+    })
+
+    it('tenta 3 vezes por causa de falha transitória do registro', () => {
+      expect(script).toMatch(/for \w+ in 1 2 3/)
+    })
+
+    it('depois da última tentativa o passo falha', () => {
+      expect(script.trim().split('\n').at(-1)?.trim()).toBe('exit 1')
+    })
+
+    it('uma tentativa que passa encerra o passo com sucesso', () => {
+      expect(script).toMatch(/if npm audit signatures; then\s+exit 0/)
+    })
+
+    it('o passo tem limite de tempo', () => {
+      expect(step?.['timeout-minutes']).toBeGreaterThan(0)
+    })
   })
 
   it('o portão mantém o nome que a proteção de branch vai exigir', () => {
