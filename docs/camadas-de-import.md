@@ -27,8 +27,6 @@ Cada uma é um `override` por arquivo no `biome.json` que libera só a pasta da 
 
 | Aresta | Arquivos | Sai em |
 |---|---|---|
-| `content → i18n` (hoje só tipo; a config libera a pasta `i18n` inteira nesses arquivos) | `content/data/projects.ts`, `content/localized.ts`, `content/projects.ts`, `content/roles.ts`, `content/usage.ts` | #236 |
-| `content → projects` | `content/data/projects.ts`, `content/projects.ts` | #236 |
 | `seo → journal` | `seo/jsonLd.tsx`, `seo/ogCard.ts`, `seo/sitemap.ts` | #235 |
 
 Ao tirar uma exceção, remova a linha em `EXCEPTIONS` do teste e o `override` do arquivo no `biome.json` (o que sobra do arquivo passa a seguir a regra da pasta). O teste falha se uma exceção continuar listada sem ser usada, e também se sobrar um override de arquivo sem uso.
