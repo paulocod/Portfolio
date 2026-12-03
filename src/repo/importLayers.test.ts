@@ -18,8 +18,6 @@ const OUT_OF_PRODUCTION = ['repo', 'perf']
 const SUBFOLDERS: Readonly<Record<string, readonly string[]>> = { content: ['data'] }
 
 const EXCEPTIONS = [
-  { from: 'content', to: 'i18n', issue: '#236' },
-  { from: 'content', to: 'projects', issue: '#236' },
   { from: 'seo', to: 'journal', issue: '#235' },
 ]
 
