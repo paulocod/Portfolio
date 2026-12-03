@@ -34,8 +34,14 @@ describe('Person na Home', () => {
       name: 'Paulo Campos',
       url: `${base}/${locale}`,
       image: `${base}/imgs/profile-pic-lg.jpeg`,
-      sameAs: expect.arrayContaining([contactLinks.linkedin]),
+      sameAs: expect.arrayContaining([contactLinks.linkedin, contactLinks.github]),
     })
+  })
+
+  it.each(['pt', 'en'] as const)('em %s, declara os temas de que o Paulo entende', (locale) => {
+    const data = personJsonLd(locale) as { knowsAbout?: string[] }
+    expect(data.knowsAbout).toEqual((locale === 'pt' ? pt : en).Seo.KnowsAbout)
+    expect(data.knowsAbout?.length).toBeGreaterThanOrEqual(5)
   })
 
   it.each(['pt', 'en'] as const)('a Home em %s renderiza o Person do idioma', async (locale) => {
