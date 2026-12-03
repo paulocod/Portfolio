@@ -32,7 +32,7 @@ Designed and developed with attention to engineering practices, visual identity,
 | Framework  | Next.js 16   |
 | Language   | TypeScript 7 |
 | Deployment | Vercel       |
-| Tooling    | npm, ESLint  |
+| Tooling    | npm, Biome   |
 
 ## Getting Started
 
