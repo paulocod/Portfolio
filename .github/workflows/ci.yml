@@ -101,11 +101,15 @@ jobs:
         timeout-minutes: 5
         run: |
           for attempt in 1 2 3; do
-            if npm audit signatures; then
+            if npm audit signatures --fetch-timeout=60000; then
               exit 0
             fi
-            sleep 10
+            echo "::warning::npm audit signatures falhou na tentativa $attempt"
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
           done
+          echo "::error::assinaturas reprovadas em 3 tentativas"
           exit 1
 
   full-audit:
