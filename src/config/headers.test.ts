@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   buildCsp,
+  csp,
   cspDirectives,
-  cspReportOnly,
   headers,
   staticAssetCache,
   staticAssetPaths,
@@ -50,13 +50,15 @@ describe('cabeçalhos de segurança em todas as rotas', () => {
     expect(headerValue(key)).toBe(value)
   })
 
-  it('a CSP sai em Report-Only, com a política exportada', () => {
-    expect(headerValue('Content-Security-Policy-Report-Only')).toBe(cspReportOnly)
+  it('a CSP é aplicada de verdade, com a política exportada', () => {
+    expect(headerValue('Content-Security-Policy')).toBe(csp)
   })
 
-  it('nesta fase nenhuma regra aplica a CSP de verdade', () => {
+  it('nenhuma regra serve a CSP em Report-Only', () => {
     for (const rule of rules) {
-      expect(rule.headers.map((header) => header.key)).not.toContain('Content-Security-Policy')
+      expect(rule.headers.map((header) => header.key)).not.toContain(
+        'Content-Security-Policy-Report-Only',
+      )
     }
   })
 
@@ -115,7 +117,7 @@ describe('política de CSP', () => {
   })
 
   it('a constante é a política montada pelo ambiente atual', () => {
-    expect(cspReportOnly).toBe(buildCsp(process.env.NODE_ENV))
+    expect(csp).toBe(buildCsp(process.env.NODE_ENV))
   })
 
   it('a política é a lista de diretivas unida por ponto e vírgula', () => {
@@ -141,7 +143,7 @@ describe('política de CSP', () => {
     expect(development.get('connect-src')).toBe("'self'")
   })
 
-  it('não usa upgrade-insecure-requests, que o Report-Only ignora', () => {
+  it('não usa upgrade-insecure-requests', () => {
     expect(buildCsp('production')).not.toContain('upgrade-insecure-requests')
     expect(buildCsp('development')).not.toContain('upgrade-insecure-requests')
   })

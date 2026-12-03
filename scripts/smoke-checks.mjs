@@ -40,7 +40,7 @@ const headerProblems = (response) => {
     problems.push('mais de um strict-transport-security')
   }
   if (response.headers.has('x-xss-protection')) problems.push('x-xss-protection presente')
-  if ((response.headers.get('content-security-policy-report-only') ?? '').includes('unsafe-eval')) {
+  if ((response.headers.get('content-security-policy') ?? '').includes('unsafe-eval')) {
     problems.push('CSP com unsafe-eval')
   }
   return problems
