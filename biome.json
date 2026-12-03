@@ -78,7 +78,12 @@
       "linter": {
         "rules": {
           "style": {
-            "useFilenamingConvention": "off"
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["camelCase", "kebab-case", "snake_case", "PascalCase", "export"]
+              }
+            }
           }
         }
       }
