@@ -12,7 +12,7 @@ test('copiar o e-mail põe o endereço na área de transferência e avisa', asyn
   await expect(async () => {
     await copy.click()
     await expect(copy).toContainText('Copiado', { timeout: 1000 })
-  }).toPass()
+  }).toPass({ intervals: [250, 500, 1000], timeout: 10_000 })
 
   const copied = await page.evaluate(() => navigator.clipboard.readText())
   expect(copied).toBe(contactLinks.email.replace('mailto:', ''))
