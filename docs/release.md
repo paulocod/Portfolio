@@ -138,6 +138,18 @@ No repositório, conferido pela API em 2026-12-03:
 - Merge commit, squash e rebase estão permitidos, e o título padrão do merge commit e do squash é o título do PR, para o histórico seguir Conventional Commits.
 - O ruleset `Protected Tags` (todas as tags, sem exceção de quem burla) bloqueia apagar, mover, atualizar e exige assinatura, mas não bloqueia criar. O workflow `Release` continua criando a tag: os últimos cinco releases passaram com essa regra ativa.
 
+## Portão de produção na Vercel
+
+Os Deployment Checks do projeto `portfolio-dev` estão **desativados**, de propósito (estado informado pelo Paulo em 2026-12-03; o MCP da Vercel não lê essa configuração). O motivo da issue #245: o commit `ba89e27` foi promovido ao domínio com o job `Lint & Format Check` vermelho, mas ele entrou por push direto na `main`, antes da proteção de branch.
+
+O que cobre hoje o mesmo risco é a proteção de branch (seção acima): a `main` não aceita PR com `Lint & Format Check`, `Build Test` ou `Security Analysis` vermelhos, e não aceita force push. O que sobra descoberto é o push direto de um admin, porque `enforce_admins` está desligado.
+
+Por que não ligar o recurso: o painel (Deployment Checks, "Connect GitHub Actions") não listou os jobs do Actions ao buscar pelo SHA `488b792`, apesar de os check runs existirem no commit com os nomes certos. A Vercel só aceita checks que o workflow avisa a ela com `vercel/repository-dispatch/actions/status@v1`, que a própria tela descreve para workflows disparados por `repository_dispatch`. O `ci.yml` roda em `push` e `pull_request`; ligar o portão exigiria um workflow novo que roda lint e build de novo a cada deployment. Não foi montado nem testado.
+
+Reabrir a decisão se houver um novo push direto na `main` com CI vermelho.
+
+Se um dia os Deployment Checks forem ligados, o deployment ainda é criado e só a promoção do domínio de produção fica retida; a saída de emergência descrita na documentação da Vercel é o **Force Promote** do painel, que promove o deployment mesmo com check falhando. Não foi testado aqui. Hoje, sem checks, o **Promote** e o Instant Rollback da seção Rollback bastam.
+
 ## O que conferir no painel da Vercel
 
 - [ ] **Production Branch** = `main`. Os deploys de produção existentes saem da `main`; a configuração em si não foi lida.
