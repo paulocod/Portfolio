@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 
 type Step = {
@@ -82,8 +85,56 @@ describe('ci.yml: auditoria de dependências', () => {
     )
   })
 
-  it('o portão confere as assinaturas do registro', () => {
-    expect(commands({ ...ci, jobs: { gate } })).toContain('npm audit signatures')
+  describe('assinaturas do registro', () => {
+    const step = gate.steps.find((item) => item.run?.includes('npm audit signatures'))
+    const script = step?.run ?? ''
+    const bin = mkdtempSync(join(tmpdir(), 'signatures-'))
+    const counter = join(bin, 'calls')
+
+    beforeAll(() => {
+      writeFileSync(
+        join(bin, 'npm'),
+        '#!/bin/bash\nn=$(cat "$COUNTER" 2>/dev/null || echo 0)\nn=$((n+1))\necho "$n" > "$COUNTER"\n[ "$n" -ge "$PASS_AT" ]\n',
+        { mode: 0o755 },
+      )
+      writeFileSync(join(bin, 'sleep'), '#!/bin/bash\nexit 0\n', { mode: 0o755 })
+    })
+
+    afterAll(() => rmSync(bin, { recursive: true, force: true }))
+
+    const run = (passAt: number) => {
+      rmSync(counter, { force: true })
+      const result = spawnSync('bash', ['-e', '-c', script], {
+        env: {
+          ...process.env,
+          PATH: `${bin}:${process.env.PATH}`,
+          COUNTER: counter,
+          PASS_AT: String(passAt),
+        },
+        encoding: 'utf8',
+      })
+      return { status: result.status, calls: Number(readFileSync(counter, 'utf8')) }
+    }
+
+    it('o portão confere as assinaturas', () => {
+      expect(step).toBeDefined()
+    })
+
+    it.each([
+      [1, 1],
+      [2, 2],
+      [3, 3],
+    ])('passa quando a conferência passa na tentativa %i, com %i chamadas', (passAt, calls) => {
+      expect(run(passAt)).toEqual({ status: 0, calls })
+    })
+
+    it('falha depois de 3 tentativas quando a conferência nunca passa', () => {
+      expect(run(99)).toEqual({ status: 1, calls: 3 })
+    })
+
+    it('o passo tem limite de tempo', () => {
+      expect(step?.['timeout-minutes']).toBeGreaterThan(0)
+    })
   })
 
   it('o portão mantém o nome que a proteção de branch vai exigir', () => {
