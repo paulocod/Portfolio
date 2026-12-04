@@ -1,10 +1,9 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import { publishedJournalSlugs } from './journal.config.mjs'
 
 export default defineConfig({
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    tsconfigPaths: true,
   },
   test: {
     environment: 'node',
