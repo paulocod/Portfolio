@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { isEntering, revealPhase } from './phase'
 
 describe('revealPhase', () => {
-  it('antes de medir, o título está pendente: visível sem JavaScript, escondido com ele', () => {
+  it('antes de medir, está pendente: visível sem JavaScript, escondido com ele', () => {
     expect(revealPhase({ reducedMotion: false, measured: false, revealed: false })).toBe('pending')
   })
 
-  it('medido e ainda fora da tela, as linhas esperam abaixo da máscara', () => {
+  it('medido e ainda fora da tela, fica armado', () => {
     expect(revealPhase({ reducedMotion: false, measured: true, revealed: false })).toBe('armed')
   })
 
-  it('medido e já na tela, as linhas sobem', () => {
+  it('medido e já na tela, é mostrado', () => {
     expect(revealPhase({ reducedMotion: false, measured: true, revealed: true })).toBe('shown')
   })
 
