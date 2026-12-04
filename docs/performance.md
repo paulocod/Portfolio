@@ -173,6 +173,21 @@ O script corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e g
 
 Sem linha de base da `dev` medida na mesma hora: esta tabela não prova "sem piora". O INP no mobile de 136 a 552 ms, contra 48 a 112 ms em 2026-11-30, indica máquina carregada durante a medição; FCP e LCP também saíram acima dos de 2026-11-30 em parte das páginas. Para validar: medir a `dev` e esta branch em seguida, na mesma máquina ociosa. O CLS ficou "bom" em todas as páginas. O da 404 no desktop (0,0103, contra 0,0044 em 2026-11-30) vem quase todo de um deslocamento de 0,0100 no `p.notfound__numeral` aos cerca de 440 ms, a troca da Rubik Glitch, e não dos rótulos em japonês.
 
+## Cache da CDN em produção (#231)
+
+Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v2026.12.04` (commit 4a8eb7e, deploy `dpl_Dhk9LbWcZmRrfbbz4SeLpTEWKUtV`), com `curl -I` duas vezes por rota. A linha de base de 2026-11-30, acima, foi medida com as páginas dinâmicas; esta seção é o que a Vercel entrega depois das páginas estáticas (#260).
+
+| Rota | `x-vercel-cache` (1ª e 2ª) | `cache-control` |
+| --- | --- | --- |
+| `/en`, `/pt`, `/pt/sobre`, `/pt/experiencia`, `/pt/contato` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos/plataforma-de-servicos` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/journal/observabilidade-na-pratica`, `/pt/journal/feed.xml` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos`, `/pt/journal` | `MISS`, `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` |
+
+- As páginas estáticas saem do CDN. As duas listas são dinâmicas, porque o filtro vem na query (`?tipo=`, `?vista=`); a decisão sobre onde mora o filtro está na #257.
+- O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`. Ele não impede o cache das estáticas, então `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas dinâmicas.
+- Fica na #135: refazer FCP e LCP em produção (`npm run medir:vitals`) e comparar com a linha de base de 2026-11-30. A medição de FCP e LCP não foi refeita nesta seção.
+
 ## Speed Insights
 
 - O componente `<SpeedInsights />` e o pacote `@vercel/speed-insights` já estão no layout raiz (`src/app/[locale]/layout.tsx`). Fora da Vercel o script `/_vercel/speed-insights/script.js` devolve 404, e isso é esperado.
