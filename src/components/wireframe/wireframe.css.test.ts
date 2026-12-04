@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const css = readFileSync('src/features/projects/wireframe.css', 'utf8')
+const css = readFileSync('src/components/wireframe/wireframe.css', 'utf8')
 
 const bodyOf = (selector: string): string =>
   [...css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
@@ -23,7 +23,7 @@ describe('wireframe', () => {
   })
 
   it('o componente importa o próprio CSS, para qualquer página que o use', () => {
-    const source = readFileSync('src/features/projects/Wireframe.tsx', 'utf8')
+    const source = readFileSync('src/components/wireframe/Wireframe.tsx', 'utf8')
     expect(source).toContain("import './wireframe.css'")
   })
 

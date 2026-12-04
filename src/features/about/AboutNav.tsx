@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { activeSection } from '../case/spy'
+import { activeSection } from '../../lib/spy/spy'
 import '../../lib/motion/side-index.css'
 
 type Item = { id: string; label: string }

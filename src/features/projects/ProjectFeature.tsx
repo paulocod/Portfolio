@@ -3,8 +3,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../../components/layout/nav'
 import ButtonLink from '../../components/ui/ButtonLink'
 import Tag from '../../components/ui/Tag'
+import Wireframe from '../../components/wireframe/Wireframe'
 import type { Project } from '../../lib/content/projects'
-import Wireframe from './Wireframe'
 
 type Props = {
   project: Project

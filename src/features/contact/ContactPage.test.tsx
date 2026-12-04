@@ -140,7 +140,7 @@ describe('copiar e-mail', () => {
 
 describe('componentes', () => {
   const page = readFileSync('src/features/contact/ContactPage.tsx', 'utf8')
-  const client = readFileSync('src/features/contact/CopyEmail.tsx', 'utf8')
+  const client = readFileSync('src/components/copy-email/CopyEmail.tsx', 'utf8')
 
   it('a página fica no servidor; só o botão de copiar é de cliente', () => {
     expect(page).not.toContain("'use client'")
@@ -148,7 +148,7 @@ describe('componentes', () => {
   })
 
   it('o botão usa o Button da base e limpa o timer ao desmontar', () => {
-    expect(client).toContain("from '../../components/ui/Button'")
+    expect(client).toContain("from '../ui/Button'")
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 

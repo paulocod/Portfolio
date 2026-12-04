@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { pt } from '../../messages'
 import ContactPage from './ContactPage'
 
-vi.mock('./CopyEmail', () => ({
+vi.mock('../../components/copy-email/CopyEmail', () => ({
   default: ({ targetId, email }: { targetId: string; email: string }) => (
     <span data-copy-target={targetId} data-copy-email={email} />
   ),

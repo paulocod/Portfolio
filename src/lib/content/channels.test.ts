@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { footerLinks } from '../../components/layout/footerLinks'
-import { contactLinks } from '../../lib/content/contactLinks'
 import { channels, displayFor, otherNetworks, withData } from './channels'
+import { contactLinks } from './contactLinks'
 
 describe('canais', () => {
   it('são e-mail, LinkedIn e GitHub, nesta ordem, com os endereços do módulo de contato', () => {

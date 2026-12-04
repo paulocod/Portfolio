@@ -1,4 +1,4 @@
-import type { ProjectKind, ProjectTheme } from '../../lib/content/projects'
+import type { ProjectKind, ProjectTheme } from '../content/projects'
 
 export const PROJECT_THEMES = ['backend', 'iot', 'infra'] as const satisfies readonly ProjectTheme[]
 

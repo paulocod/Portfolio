@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../../components/layout/nav'
 import ButtonLink from '../../components/ui/ButtonLink'
+import Wireframe from '../../components/wireframe/Wireframe'
 import { pageDescription } from '../../lib/i18n/descriptions'
 import { isLocale, routing } from '../../lib/i18n/routing'
 import { pageTitle } from '../../lib/i18n/titles'
-import Wireframe from '../projects/Wireframe'
 import './notfound.css'
 
 type Props = {

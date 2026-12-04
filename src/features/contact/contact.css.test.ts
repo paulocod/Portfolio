@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { en, pt } from '../../messages'
 
 const css = readFileSync('src/features/contact/contact.css', 'utf8')
-const copyCss = readFileSync('src/features/contact/copy-email.css', 'utf8')
+const copyCss = readFileSync('src/components/copy-email/copy-email.css', 'utf8')
 
 const DESKTOP = '@media (min-width: 1024px)'
 
@@ -181,7 +181,7 @@ describe('regras gerais', () => {
   })
 
   it('o CSS do botão de copiar vem com o próprio componente', () => {
-    expect(readFileSync('src/features/contact/CopyEmail.tsx', 'utf8')).toContain(
+    expect(readFileSync('src/components/copy-email/CopyEmail.tsx', 'utf8')).toContain(
       "import './copy-email.css'",
     )
   })

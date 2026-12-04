@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import Wireframe from './Wireframe'
 import { edgesPath, STATIC_ANGLE } from './wireframe'
 
-const source = readFileSync('src/features/projects/Wireframe.tsx', 'utf8')
+const source = readFileSync('src/components/wireframe/Wireframe.tsx', 'utf8')
 
 describe('wireframe no servidor', () => {
   const html = renderToString(<Wireframe />)

@@ -1,5 +1,5 @@
 import { footerLinks } from '../../components/layout/footerLinks'
-import { contactLinks } from '../../lib/content/contactLinks'
+import { contactLinks } from './contactLinks'
 
 export type Channel =
   | { key: 'email'; href: string; newTab: false }

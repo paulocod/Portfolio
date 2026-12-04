@@ -6,10 +6,15 @@ import ViewToggle from '../../components/ui/ViewToggle'
 import { getProjects } from '../../lib/content/projects'
 import { isLocale, routing } from '../../lib/i18n/routing'
 import MagneticButton from '../../lib/motion/MagneticButton'
+import {
+  filterProjects,
+  PROJECT_THEMES,
+  type ProjectsQuery,
+  pickFeatured,
+} from '../../lib/projectsQuery/projectsQuery'
 import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
-import { filterProjects, PROJECT_THEMES, type ProjectsQuery, pickFeatured } from './projectsQuery'
 import '../../lib/motion/list-swap.css'
 import './projects.css'
 
