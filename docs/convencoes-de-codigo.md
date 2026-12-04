@@ -28,7 +28,7 @@ Decisão do Paulo, 2026-12-04: **código em inglês; scripts e fixtures em portu
 - `src/` é em inglês. As exceções conhecidas em 2026-12-04 são as cinco funções de página que espelham o nome da pasta da rota: `Sobre`, `Experiencia`, `Projetos`, `Contato` e `Caso` (a de `projetos/[slug]`), em `src/app/[locale]/`. `Home` e `Journal` já são iguais nos dois idiomas.
 - As pastas de rota em português (`sobre`, `experiencia`, `projetos`, `contato`) e o segmento `nao-encontrada` (`src/i18n/knownRoutes.ts`) vêm da decisão de URL, abaixo.
 - Testes de `src/repo` com nome em português (`cspViolacoes.test.ts`, `semTailwind.test.ts`) e variáveis locais de teste seguem o nome do script ou do assunto que testam; não se renomeiam. Nome novo de teste, de variável e de função em `src/` segue em inglês.
-- `scripts/` pode ter nome em português. Hoje: `gerar-icones`, `csp-violacoes`, `medir-web-vitals` e `subset-fonte-jp`; os de nome em inglês (`release-tag`, `smoke`) continuam como estão. Não se renomeia o que já existe.
+- `scripts/` pode ter nome em português. Hoje: `gerar-icones`, `csp-violacoes` e `subset-fonte-jp`; os de nome em inglês (`release-tag`, `smoke`) continuam como estão. Não se renomeia o que já existe.
 - Fixtures de teste podem ter nome em português, como `src/journal/fixtures/cabecalho-invalido/`.
 - Motivo: renomear as quatro páginas e os scripts mexeria em imports, `npm run` e documentação, sem ganho de leitura. Código novo em `src/` segue em inglês.
 

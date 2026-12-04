@@ -39,7 +39,7 @@ O matcher do proxy tem dois itens: toda rota de página sem ponto, fora `_next` 
 
 ## Resultado
 
-Mediana de 5 rodadas, `npm run medir:vitals` no build de produção. Dados em `docs/perf/2026-11-30-404-global-mobile.json` e `docs/perf/2026-11-30-404-global-desktop.json`.
+Mediana de 5 rodadas, medição própria (script removido, ver `docs/performance.md`) no build de produção. Dados em `docs/perf/2026-11-30-404-global-mobile.json` e `docs/perf/2026-11-30-404-global-desktop.json`.
 
 | Página                   | Perfil  | FCP antes | FCP depois | CLS depois |
 | ------------------------ | ------- | --------- | ---------- | ---------- |

@@ -4,18 +4,7 @@ Issue #70. Procedimento para medir as três métricas por página em build de pr
 
 ## Como medir
 
-1. Gerar e subir o build de produção, com o endereço do site apontando para a porta usada: `NEXT_PUBLIC_SITE_URL=http://localhost:3000 npm run build && npm run start`.
-2. Ter o Node 22.18 ou mais novo (o script importa `.ts` do projeto direto) e o Chromium do Playwright: `npx playwright install chromium` (uma vez).
-3. Rodar `npm run medir:vitals`. Opções, depois de `--`:
-   - `--base http://localhost:3000`: endereço do site (padrão).
-   - `--runs 5`: rodadas por página e perfil (padrão 5); o resultado é a mediana.
-   - `--pages /pt,/pt/sobre`: lista de caminhos (padrão: as 9 páginas da linha de base).
-   - `--profile mobile` ou `--profile desktop`: um perfil só (padrão: os dois).
-   - `--paused`: liga o botão de parar as animações (`pc-motion=reduced`) antes de carregar.
-   - `--no-throttle`: sem limite de rede e de CPU.
-   - `--json arquivo.json`: grava as rodadas brutas, com os deslocamentos de layout e os elementos que os causaram.
-
-A saída é uma tabela em markdown, com a classificação "bom", "melhorar" ou "ruim" pelos limites públicos do Web Vitals (LCP 2,5 s e 4 s; INP 200 ms e 500 ms; CLS 0,1 e 0,25). Sem meta numérica própria nesta fase.
+O script `npm run medir:vitals` foi removido em 2026-12-04 (última versão no commit `282aaf1`). Daqui para a frente a medição é feita à mão, com Lighthouse ou PageSpeed Insights, e não se compara direto com os números abaixo, que vieram do script. As seções seguintes descrevem como esses números foram obtidos.
 
 ### O que cada rodada faz
 
@@ -25,7 +14,6 @@ A saída é uma tabela em markdown, com a classificação "bom", "melhorar" ou "
 - Abre a página, espera o carregamento e mais 3 s. O **LCP** é lido nesse ponto, antes de qualquer interação. O **FCP** vem do evento de pintura.
 - Depois interage: no mobile abre o menu, aciona tema e animações e fecha com Esc; no desktop aciona tema e animações duas vezes cada; nos dois, 3 Tab. O **INP** vem dessas interações: a mais lenta, ou a de posição `n/50` com 50 ou mais.
 - O **CLS** soma os deslocamentos de layout sem entrada recente, na pior janela de sessão (lacuna de 1 s, teto de 5 s).
-- As contas estão em `src/perf/vitals.ts`, com testes. Elas ficam em `src/perf/` e não em `scripts/` de propósito: o Vitest só roda `src/**/*.test.*`, e o `tsc` e o Biome já cobrem `src/`; mover para `scripts/` exigiria ampliar o `include` do Vitest e o `tsconfig` só para trocar de lugar dois arquivos (decisão de 2026-12-03, #237).
 
 ### Limites do método
 
@@ -186,7 +174,7 @@ Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v20
 
 - **Medido:** as páginas estáticas saem do CDN. `/pt/projetos` e `/pt/journal` saem `MISS` com `no-store`. O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`, então ele não impede o cache das estáticas e `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas.
 - **Lido no código, não medido:** as duas listas fazem `await searchParams` (`src/app/[locale]/projetos/page.tsx`, `src/app/[locale]/journal/page.tsx`), e isso as torna dinâmicas. `/pt/projetos` lê `?tema=` e `?vista=`; `/pt/journal` lê `?tipo=`, `?assunto=`, `?q=` e `?vista=`. Onde mora o filtro é a decisão da #257. Não foi medido o cache com query string.
-- **Não refeito aqui:** FCP e LCP. Ficam na #135. Rodar `medir:vitals` contra produção (`--base https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
+- **Não refeito aqui:** FCP e LCP. Ficam na #135. Medir contra produção (`https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
 
 ## Onde mora o filtro de `/journal` e `/projetos` (#257)
 

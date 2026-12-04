@@ -14,7 +14,7 @@ Uma pasta só importa de pasta de camada com número **menor**. Pastas da mesma 
 | 7, composição | `home` |
 | 8, borda | `app`, `proxy.ts` |
 
-`app` e `proxy.ts` são a borda e importam de qualquer camada; ninguém importa deles. `repo` (testes do repositório) e `perf` (contas que só o script `medir-web-vitals` usa) não são importadas por código de produção.
+`app` e `proxy.ts` são a borda e importam de qualquer camada; ninguém importa deles. `repo` (testes do repositório) não é importada por código de produção.
 
 ## Como é fiscalizada
 

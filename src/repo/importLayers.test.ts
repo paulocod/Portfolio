@@ -32,7 +32,7 @@ const FIXTURE: Readonly<Record<string, string>> = {
   }),
   'src/home/Hero.ts': 'export const Hero = 1\n',
   'src/app/layout.ts': 'export const layout = 1\n',
-  'src/perf/vitals.ts': 'export const vitals = 1\n',
+  'src/repo/helper.ts': 'export const helper = 1\n',
   'src/utils/siteUrl.ts': 'export const siteUrl = 1\n',
   'src/ui/Button.ts': 'export const Button = 1\n',
   'src/ui/Tag.ts': 'export const Tag = 1\n',
@@ -42,7 +42,7 @@ const FIXTURE: Readonly<Record<string, string>> = {
   'src/ui/dynamic.ts': "export const load = () => import('../home/Hero')\n",
   'src/ui/edge.ts': "import { layout } from '@/app/layout'\n\nexport const b = layout\n",
   'src/ui/peer.ts': "import { siteUrl } from '../utils/siteUrl'\n\nexport const c = siteUrl\n",
-  'src/home/perf.ts': "import { vitals } from '../perf/vitals'\n\nexport const d = vitals\n",
+  'src/home/repo.ts': "import { helper } from '../repo/helper'\n\nexport const d = helper\n",
   'src/home/lower.ts': "import { Button } from '../ui/Button'\n\nexport const e = Button\n",
   'src/ui/own.ts': "import { Tag } from './Tag'\n\nexport const f = Tag\n",
   'src/content/data/nested.ts':
@@ -65,7 +65,7 @@ describe('camadas de import entre pastas de src', () => {
 
   it('import para camada igual ou maior, da borda ou de fora de produção é violação, por qualquer forma', () => {
     expect(edges(cruise(root, 'src'))).toEqual([
-      'src/home/perf.ts -> src/perf/vitals.ts',
+      'src/home/repo.ts -> src/repo/helper.ts',
       'src/ui/alias.ts -> src/home/Hero.ts',
       'src/ui/dynamic.ts -> src/home/Hero.ts',
       'src/ui/edge.ts -> src/app/layout.ts',

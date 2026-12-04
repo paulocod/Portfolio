@@ -11,7 +11,7 @@ export const layers = [
 
 export const edge = ['app', 'proxy']
 
-export const outOfProduction = ['repo', 'perf']
+export const outOfProduction = ['repo']
 
 const TESTS = '\\.test\\.tsx?$'
 
