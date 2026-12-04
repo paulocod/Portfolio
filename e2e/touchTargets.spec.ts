@@ -13,12 +13,10 @@ const ROUTES = [
   '/pt/journal/observabilidade-na-pratica',
 ]
 
-const KNOWN = ['a.site-footer__link', 'input.ui-search__input']
-
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
 for (const route of ROUTES) {
-  test(`${route} tem alvos de toque de ${MIN}px, fora os conhecidos`, async ({ page }) => {
+  test(`${route} tem alvos de toque de ${MIN}px`, async ({ page }) => {
     await page.goto(route)
     const small = await page.evaluate((min) => {
       const found: string[] = []
@@ -37,7 +35,6 @@ for (const route of ROUTES) {
       }
       return found
     }, MIN)
-    const unknown = small.filter((item) => !KNOWN.some((known) => item.startsWith(known)))
-    expect(unknown).toEqual([])
+    expect(small).toEqual([])
   })
 }
