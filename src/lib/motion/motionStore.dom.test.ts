@@ -1,7 +1,15 @@
-import { describe, expect, it, vi } from 'vitest'
-import { brokenStorage, createFakeDocument, createFakeStorage } from '@/lib/theme/fakes'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MOTION_KEY } from './motion'
 import { createMotionStore } from './motionStore'
+
+const brokenStorage = {
+  getItem: () => {
+    throw new Error('bloqueado')
+  },
+  setItem: () => {
+    throw new Error('bloqueado')
+  },
+}
 
 const createFakeMedia = (matches: boolean) => {
   const listeners = new Set<() => void>()
@@ -24,91 +32,72 @@ const createFakeMedia = (matches: boolean) => {
   }
 }
 
-const createFakeEvents = () => {
-  const listeners = new Set<(event: { key: string | null }) => void>()
-  return {
-    events: {
-      addEventListener: (_type: 'storage', listener: (event: { key: string | null }) => void) => {
-        listeners.add(listener)
-      },
-      removeEventListener: (
-        _type: 'storage',
-        listener: (event: { key: string | null }) => void,
-      ) => {
-        listeners.delete(listener)
-      },
-    },
-    emit: (key: string | null) => {
-      for (const listener of [...listeners]) listener({ key })
-    },
-    count: () => listeners.size,
-  }
+const otherTab = (key: string | null, value?: string) => {
+  if (key === MOTION_KEY && value !== undefined) localStorage.setItem(key, value)
+  window.dispatchEvent(new StorageEvent('storage', { key }))
 }
 
-const setup = ({
-  system = false,
-  stored = {},
-}: {
-  system?: boolean
-  stored?: Record<string, string>
-} = {}) => {
-  const storage = createFakeStorage(stored)
-  const doc = createFakeDocument()
+const motion = () => document.documentElement.dataset.motion
+
+const setup = ({ system = false }: { system?: boolean } = {}) => {
   const fake = createFakeMedia(system)
-  const tabs = createFakeEvents()
-  const store = createMotionStore(storage, doc, fake.media, tabs.events)
-  return { storage, doc, fake, store, tabs }
+  const store = createMotionStore(localStorage, document, fake.media, window)
+  return { fake, store }
 }
+
+beforeEach(() => {
+  localStorage.clear()
+  Reflect.deleteProperty(document.documentElement.dataset, 'motion')
+})
 
 describe('estado inicial', () => {
   it('sem preferência nem escolha, o movimento fica completo', () => {
-    const { store } = setup()
-    expect(store.get()).toEqual({ system: false, paused: false, reduced: false })
+    expect(setup().store.get()).toEqual({ system: false, paused: false, reduced: false })
   })
 
   it('o sistema pedindo menos movimento reduz, e a pessoa não parou nada', () => {
-    const { store } = setup({ system: true })
-    expect(store.get()).toEqual({ system: true, paused: false, reduced: true })
+    expect(setup({ system: true }).store.get()).toEqual({
+      system: true,
+      paused: false,
+      reduced: true,
+    })
   })
 
   it('a escolha guardada de parar vale no próximo carregamento', () => {
-    const { store } = setup({ stored: { [MOTION_KEY]: 'reduced' } })
-    expect(store.get()).toEqual({ system: false, paused: true, reduced: true })
+    localStorage.setItem(MOTION_KEY, 'reduced')
+    expect(setup().store.get()).toEqual({ system: false, paused: true, reduced: true })
   })
 
   it('armazenamento quebrado não derruba', () => {
-    const store = createMotionStore(
-      brokenStorage,
-      createFakeDocument(),
-      createFakeMedia(false).media,
-      createFakeEvents().events,
-    )
+    const store = createMotionStore(brokenStorage, document, createFakeMedia(false).media, window)
     expect(store.get().reduced).toBe(false)
   })
 })
 
 describe('toggle', () => {
   it('para, grava e marca o documento', () => {
-    const { store, storage, doc } = setup()
+    const { store } = setup()
     store.toggle()
     expect(store.get()).toEqual({ system: false, paused: true, reduced: true })
-    expect(storage.getItem(MOTION_KEY)).toBe('reduced')
-    expect(doc.documentElement.dataset.motion).toBe('reduced')
+    expect(localStorage.getItem(MOTION_KEY)).toBe('reduced')
+    expect(motion()).toBe('reduced')
   })
 
   it('volta a animar, grava "full" e marca o documento', () => {
-    const { store, storage, doc } = setup({ stored: { [MOTION_KEY]: 'reduced' } })
+    localStorage.setItem(MOTION_KEY, 'reduced')
+    const { store } = setup()
     store.toggle()
     expect(store.get().reduced).toBe(false)
-    expect(storage.getItem(MOTION_KEY)).toBe('full')
-    expect(doc.documentElement.dataset.motion).toBe('full')
+    expect(localStorage.getItem(MOTION_KEY)).toBe('full')
+    expect(motion()).toBe('full')
   })
 
   it('com o sistema pedindo menos movimento, o botão não desfaz a preferência', () => {
-    const { store, storage } = setup({ system: true })
+    const { store } = setup({ system: true })
     store.toggle()
     expect(store.get()).toEqual({ system: true, paused: false, reduced: true })
-    expect(storage.getItem(MOTION_KEY)).toBeNull()
+    expect(localStorage.getItem(MOTION_KEY)).toBeNull()
+    expect(motion()).toBeUndefined()
   })
 
   it('avisa todos os assinantes, e quem saiu não é avisado', () => {
@@ -133,81 +122,79 @@ describe('toggle', () => {
   })
 
   it('armazenamento quebrado não impede de parar', () => {
-    const doc = createFakeDocument()
-    const store = createMotionStore(
-      brokenStorage,
-      doc,
-      createFakeMedia(false).media,
-      createFakeEvents().events,
-    )
+    const store = createMotionStore(brokenStorage, document, createFakeMedia(false).media, window)
     store.toggle()
     expect(store.get().reduced).toBe(true)
-    expect(doc.documentElement.dataset.motion).toBe('reduced')
+    expect(motion()).toBe('reduced')
   })
 })
 
 describe('outras abas', () => {
   it('parar em uma aba para as outras, e animar de novo também', () => {
-    const { store, storage, doc, tabs } = setup()
+    const { store } = setup()
     const listener = vi.fn()
-    store.subscribe(listener)
-    storage.setItem(MOTION_KEY, 'reduced')
-    tabs.emit(MOTION_KEY)
+    const off = store.subscribe(listener)
+    otherTab(MOTION_KEY, 'reduced')
     expect(store.get()).toEqual({ system: false, paused: true, reduced: true })
-    expect(doc.documentElement.dataset.motion).toBe('reduced')
+    expect(motion()).toBe('reduced')
     expect(listener).toHaveBeenCalledTimes(1)
-    storage.setItem(MOTION_KEY, 'full')
-    tabs.emit(MOTION_KEY)
+    otherTab(MOTION_KEY, 'full')
     expect(store.get().reduced).toBe(false)
+    expect(motion()).toBe('full')
+    off()
   })
 
   it('ignora outras chaves e mudanças que não alteram o estado', () => {
-    const { store, storage, tabs } = setup()
+    const { store } = setup()
     const listener = vi.fn()
-    store.subscribe(listener)
-    storage.setItem(MOTION_KEY, 'reduced')
-    tabs.emit('outra')
+    const off = store.subscribe(listener)
+    localStorage.setItem(MOTION_KEY, 'reduced')
+    otherTab('outra')
     expect(listener).not.toHaveBeenCalled()
     expect(store.get().paused).toBe(false)
-    storage.setItem(MOTION_KEY, 'full')
-    tabs.emit(MOTION_KEY)
+    otherTab(MOTION_KEY, 'full')
     expect(listener).not.toHaveBeenCalled()
+    off()
   })
 
   it('limpar o armazenamento (chave nula) volta ao que está guardado', () => {
-    const { store, tabs, storage } = setup({ stored: { [MOTION_KEY]: 'reduced' } })
-    store.subscribe(() => {})
-    storage.setItem(MOTION_KEY, 'full')
-    tabs.emit(null)
+    localStorage.setItem(MOTION_KEY, 'reduced')
+    const { store } = setup()
+    const off = store.subscribe(() => {})
+    localStorage.setItem(MOTION_KEY, 'full')
+    otherTab(null)
     expect(store.get().paused).toBe(false)
+    off()
   })
 
-  it('só ouve o armazenamento enquanto há assinantes', () => {
-    const { store, tabs } = setup()
-    expect(tabs.count()).toBe(0)
+  it('só ouve as outras abas enquanto há assinantes', () => {
+    const { store } = setup()
+    otherTab(MOTION_KEY, 'reduced')
+    expect(store.get().paused).toBe(false)
     const off = store.subscribe(() => {})
-    expect(tabs.count()).toBe(1)
     off()
-    expect(tabs.count()).toBe(0)
+    otherTab(MOTION_KEY, 'reduced')
+    expect(store.get().paused).toBe(false)
   })
 })
 
 describe('preferência do sistema', () => {
   it('acompanha a mudança enquanto há quem assine, atualiza o documento e avisa', () => {
-    const { store, doc, fake } = setup()
+    const { store, fake } = setup()
     const listener = vi.fn()
     store.subscribe(listener)
     fake.set(true)
     expect(store.get()).toEqual({ system: true, paused: false, reduced: true })
-    expect(doc.documentElement.dataset.motion).toBe('reduced')
+    expect(motion()).toBe('reduced')
     expect(listener).toHaveBeenCalledTimes(1)
     fake.set(false)
     expect(store.get().reduced).toBe(false)
-    expect(doc.documentElement.dataset.motion).toBe('full')
+    expect(motion()).toBe('full')
   })
 
   it('a escolha de parar sobrevive ao sistema voltar a permitir movimento', () => {
-    const { store, fake } = setup({ stored: { [MOTION_KEY]: 'reduced' } })
+    localStorage.setItem(MOTION_KEY, 'reduced')
+    const { store, fake } = setup()
     store.subscribe(() => {})
     fake.set(true)
     fake.set(false)
