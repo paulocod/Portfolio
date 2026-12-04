@@ -23,9 +23,11 @@ O axe cobre o que os scripts não verificam: validade de ARIA (papéis, atributo
 
 Limite da comparação: foi feita pela leitura dos scripts e das regras, não rodando os dois sobre as mesmas rotas. O que os scripts acham a mais ou a menos no site hoje não foi medido.
 
-## Exceção conhecida
+## Exceções conhecidas
 
-`landmark-complementary-is-top-level` (best-practice, moderada) acusa `<aside>` dentro de `<article>` em `src/case/CasePage.tsx` e `src/journal/PostPage.tsx`. A exceção vale só para o alvo `aside` dessas duas famílias de rota, em `KNOWN` no spec, e o spec exige que esse alvo ainda seja acusado, uma vez: se o `<aside>` for corrigido, remover a exceção passa a ser obrigatório. A correção está na #277 e depende de OK visual.
+Nenhuma hoje. `KNOWN` no spec está vazio. A única que existiu, `landmark-complementary-is-top-level` (`<aside>` dentro de `<article>` em projeto e artigo), foi removida na #277: em `CasePage` o `<article>` virou a coluna principal, irmã do `<aside>`, e em `PostPage` o cabeçalho ficou fora do `<article>`, que se nomeia pelo `h1` com `aria-labelledby`. O DOM mudou de ordem, mas as classes e os filhos do grid são os mesmos, e nenhum CSS do repo seleciona por tipo de elemento (`article`, `aside`, `div`), então a renderização não muda. Conferido uma vez, na #277, com screenshot antes e depois (duas páginas, 1440 e 390 px, tema escuro e claro): zero pixel de diferença. Essa captura não está versionada. No post, data, autor e resumo ficam fora do `<article>`, que se nomeia pelo `h1`: é a troca por não mexer no CSS.
+
+Uma exceção nova só entra em `KNOWN` com o alvo exato, e o spec exige que esse alvo ainda seja acusado, uma vez: se for corrigido, remover a exceção passa a ser obrigatório. Ela precisa de issue própria registrada aqui.
 
 ## O que a automação não prova
 

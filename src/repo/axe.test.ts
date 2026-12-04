@@ -15,11 +15,11 @@ describe('axe no CI', () => {
     expect(readFileSync('e2e/axe.ts', 'utf8')).toContain(`'${tag}'`)
   })
 
-  it('a única exceção do spec está registrada na documentação com a issue que a remove', () => {
+  it('toda exceção do spec tem a regra registrada na documentação', () => {
+    const spec = readFileSync('e2e/a11y.spec.ts', 'utf8')
     const doc = readFileSync('docs/acessibilidade-axe.md', 'utf8')
-    expect(doc).toContain('#277')
-    expect(readFileSync('e2e/a11y.spec.ts', 'utf8')).toContain(
-      'landmark-complementary-is-top-level',
-    )
+    const known = /const KNOWN: Record<string, Known> = \{([\s\S]*?)\n\}/.exec(spec)?.[1] ?? ''
+    const rules = [...known.matchAll(/rule:\s*'([^']+)'/g)].map((match) => match[1])
+    for (const rule of rules) expect(doc).toContain(rule)
   })
 })
