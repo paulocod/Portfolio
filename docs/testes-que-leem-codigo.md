@@ -1,6 +1,6 @@
 # Testes que leem código-fonte
 
-Classificação dos testes que usam `readFileSync` (issue #248). Medido em 2026-12-03 no commit 02835ea: **101 arquivos de teste e 291 ocorrências** (a issue citava 99 e 282, no commit ba89e27). O Vitest roda em `node`, sem DOM.
+Classificação dos testes que usam `readFileSync` (issue #248). Medido em 2026-12-03 no commit 02835ea: **101 arquivos de teste e 291 ocorrências** (a issue citava 99 e 282, no commit ba89e27). O Vitest roda em `node`, sem DOM. Depois da medição, a #289 removeu o reveal de títulos (código sem uso) e os 3 testes dele desta lista.
 
 ## Regra
 
@@ -104,7 +104,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/motion/hooks.test.tsx` | `src/motion/hooks.ts` | conformidade de arquivo |  |
 | `src/motion/listSwap.css.test.ts` | `src/motion/list-swap.css`, `src/projects/ProjectsPage.tsx`, `src/journal/JournalPage.tsx` | regra de CSS |  |
 | `src/motion/magnetic.css.test.ts` | `src/motion/magnetic.css` | regra de CSS |  |
-| `src/motion/motion-off.css.test.ts` | `src/motion/motion-off.css`, `src/app/[locale]/layout.tsx`, `src/reveal/reveal.css` | regra de CSS |  |
+| `src/motion/motion-off.css.test.ts` | `src/motion/motion-off.css`, `src/app/[locale]/layout.tsx`, `src/home/home-trajectory.css`, `src/contact/copy-email.css`, `src/reveal/boot.ts` | regra de CSS |  |
 | `src/motion/scriptMotion.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/motion/sideIndex.css.test.ts` | `src/motion/side-index.css`, `src/case/CaseNav.tsx`, `src/journal/PostToc.tsx` | regra de CSS |  |
 | `src/notfound/NotFoundPage.test.tsx` | `src/notfound/NotFoundPage.tsx` | conformidade de arquivo |  |
@@ -125,9 +125,6 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/repo/smoke.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/vercel.test.ts` | `vercel.json` | conformidade de arquivo |  |
 | `src/repo/workflows.test.ts` | `ci.yml`, `dependency-review.yml`, `release.yml` | conformidade de arquivo |  |
-| `src/reveal/RevealTitle.test.tsx` | `src/reveal/RevealTitle.tsx`, `src/reveal/useInViewOnce.ts` | conformidade de arquivo |  |
-| `src/reveal/SectionHead.test.tsx` | `src/reveal/SectionHead.tsx` | conformidade de arquivo |  |
-| `src/reveal/reveal.css.test.ts` | `src/reveal/reveal.css` | regra de CSS |  |
 | `src/scene/IsoCanvas.test.ts` | `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus, o SVG volta quando o contexto WebGL se perde e a cena redesenha quando ele volta, e a entrada dura até 800 ms (a conta da câmera é candidata a teste de unidade, extraindo uma função pura) |
 | `src/scene/IsoFallback.test.tsx` | `src/scene/IsoFallback.tsx` | conformidade de arquivo |  |
 | `src/scene/IsoScene.test.tsx` | `src/scene/IsoScene.tsx`, `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | uma falha do canvas e a passagem para o plano `static` com a página aberta devolvem o SVG (o valor `appear` volta a zero) |
