@@ -113,7 +113,7 @@ O revert vai por PR para a `main`, com título convencional (`revert: ...`). Dep
 
 ## Limitações
 
-- Os testes do `release.yml` (`src/repo/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
+- Os testes do `release.yml` (`src/repo/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o passo que calcula a tag é executado de verdade, em `src/repo/releaseTag.test.ts`, num repositório git temporário com um `origin` local. A primeira execução real do workflow será observada na aba Actions.
 - O que este documento diz sobre o painel da Vercel e as configurações do GitHub vem de checklist, não de leitura do painel, salvo onde há data de checagem.
 
 ## Proteção de branch

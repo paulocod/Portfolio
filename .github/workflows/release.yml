@@ -29,7 +29,14 @@ jobs:
         run: |
           tag=$(git tag --points-at "$GITHUB_SHA" --list 'v*' | head -n 1)
           if [ -z "$tag" ]; then
-            tag=$(node scripts/release-tag.mjs "$(git show -s --format=%cI "$GITHUB_SHA")")
+            base="v$(date -u -d "$(git show -s --format=%cI "$GITHUB_SHA")" +%Y.%m.%d)"
+            last=$(git tag --list "$base" "$base.*" | awk -v base="$base" '
+              { n = 0 }
+              $0 == base { n = 1 }
+              index($0, base ".") == 1 { s = substr($0, length(base) + 2); if (s ~ /^[0-9]+$/) n = s + 0 }
+              n > max { max = n }
+              END { print max + 0 }')
+            if [ "$last" -eq 0 ]; then tag="$base"; else tag="$base.$((last + 1))"; fi
             git tag "$tag" "$GITHUB_SHA"
             git push origin "refs/tags/$tag"
           fi

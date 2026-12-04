@@ -455,9 +455,9 @@ describe('release.yml: tag e release', () => {
     expect(script).toMatch(/git tag --points-at "\$GITHUB_SHA" --list 'v\*'/)
   })
 
-  it('calcula a tag pela data UTC do commit com o script testado', () => {
+  it('calcula a tag pela data UTC do commit, no próprio workflow', () => {
     expect(script).toMatch(/git show -s --format=%cI "\$GITHUB_SHA"/)
-    expect(script).toContain('node scripts/release-tag.mjs')
+    expect(script).not.toContain('scripts/release-tag')
   })
 
   it('cria o release com notas geradas, a tag já publicada e marcado como o mais recente', () => {
