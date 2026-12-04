@@ -216,26 +216,21 @@ describe('instalação sem scripts de dependências', () => {
 })
 
 describe('ci.yml: Node e cache', () => {
-  const nvmrc = readFileSync('.nvmrc', 'utf8').trim()
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 
-  it('o .nvmrc fixa o Node 24', () => {
-    expect(nvmrc).toBe('24')
-  })
-
-  it('o engines do package.json bate com o .nvmrc', () => {
-    expect(pkg.engines?.node).toBe(`${nvmrc}.x`)
+  it('o engines do package.json fixa o Node 24', () => {
+    expect(pkg.engines?.node).toBe('24.x')
   })
 
   it('o CI não guarda versão do Node no env', () => {
     expect(ci.env?.NODE_VERSION).toBeUndefined()
   })
 
-  it('todo setup-node lê o .nvmrc e usa cache de npm', () => {
+  it('todo setup-node lê o package.json e usa cache de npm', () => {
     const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
     expect(setups.length).toBe(Object.keys(ci.jobs).length)
     for (const step of setups) {
-      expect(step.with?.['node-version-file']).toBe('.nvmrc')
+      expect(step.with?.['node-version-file']).toBe('package.json')
       expect(step.with?.['node-version']).toBeUndefined()
       expect(step.with?.cache).toBe('npm')
     }

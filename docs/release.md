@@ -49,7 +49,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 - `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. Com o servidor local, o smoke também lê `.next/prerender-manifest.json` e falha se uma página do sitemap deixar de ser pré-renderizada (home, sobre, experiência, contato, artigos e projetos); as listas `/journal` e `/projetos` ficam de fora enquanto leem `searchParams` (#257). As 404 (`/fr`, rota desconhecida) precisam vir com a página do site e `x-robots-tag: noindex`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
-- O Node vem do `.nvmrc` (24), o mesmo do `engines` do `package.json`. Que a Vercel use o `engines` em vez da versão do painel: a conferir no painel (não verificado).
+- O Node vem do `engines` do `package.json` (24.x), que o CI lê em cada `setup-node`. Que a Vercel use o `engines` em vez da versão do painel: a conferir no painel (não verificado).
 
 ### O que o smoke confere
 
