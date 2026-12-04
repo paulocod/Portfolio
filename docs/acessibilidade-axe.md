@@ -25,7 +25,7 @@ Limite da comparação: foi feita pela leitura dos scripts e das regras, não ro
 
 ## Exceções conhecidas
 
-Nenhuma hoje. `KNOWN` no spec está vazio. A única que existiu, `landmark-complementary-is-top-level` (`<aside>` dentro de `<article>` em projeto e artigo), foi removida na #277: em `CasePage` o `<article>` virou a coluna principal, irmã do `<aside>`, e em `PostPage` o cabeçalho ficou fora do `<article>`, que se nomeia pelo `h1` com `aria-labelledby`. O DOM mudou de ordem, mas as classes e os filhos do grid são os mesmos, e a comparação de screenshot antes e depois (duas páginas, 1440 e 390 px, tema escuro e claro) deu zero pixel de diferença.
+Nenhuma hoje. `KNOWN` no spec está vazio. A única que existiu, `landmark-complementary-is-top-level` (`<aside>` dentro de `<article>` em projeto e artigo), foi removida na #277: em `CasePage` o `<article>` virou a coluna principal, irmã do `<aside>`, e em `PostPage` o cabeçalho ficou fora do `<article>`, que se nomeia pelo `h1` com `aria-labelledby`. O DOM mudou de ordem, mas as classes e os filhos do grid são os mesmos, e nenhum CSS do repo seleciona por tipo de elemento (`article`, `aside`, `div`), então a renderização não muda. Conferido uma vez, na #277, com screenshot antes e depois (duas páginas, 1440 e 390 px, tema escuro e claro): zero pixel de diferença. Essa captura não está versionada. No post, data, autor e resumo ficam fora do `<article>`, que se nomeia pelo `h1`: é a troca por não mexer no CSS.
 
 Uma exceção nova só entra em `KNOWN` com o alvo exato, e o spec exige que esse alvo ainda seja acusado, uma vez: se for corrigido, remover a exceção passa a ser obrigatório. Ela precisa de issue própria registrada aqui.
 
