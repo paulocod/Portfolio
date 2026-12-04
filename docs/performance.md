@@ -121,7 +121,7 @@ Os rótulos em japonês (`<span lang="ja">`) usam a Noto Sans JP num subset loca
 ### O que fica no repositório
 
 - `src/fonts/NotoSansJP-subset.woff2`: o subset, um arquivo variável com o eixo de peso cortado em 400 a 700 (o peso 400 nos eyebrows, o 700 no 作品集 do rodapé e do menu).
-- `src/fonts/noto-sans-jp.txt`: os caracteres do subset, tirados do código.
+- `src/fonts/noto-sans-jp.txt`: os caracteres do subset, tirados de `src/` e `content/` (artigos em MDX). Um artigo com japonês fora da lista reprova o `npm test` até o subset ser regerado.
 - `src/fonts/NotoSansJP-OFL.txt`: a licença da fonte (SIL Open Font License 1.1).
 - `scripts/subset-fonte-jp.mjs`: gera os dois primeiros a partir do código e da fonte original.
 - `src/fonts/notoSansJp.ts`: a busca dos caracteres japoneses (Han, hiragana, katakana e pontuação japonesa) em `src`, fora dos testes, em `.ts`, `.tsx`, `.json`, `.css` e `.mdx`. Inclui as mensagens de `src/messages`.
