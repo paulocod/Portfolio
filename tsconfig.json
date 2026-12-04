@@ -42,7 +42,6 @@
     "vitest.config.ts",
     "vitest.dom.setup.ts",
     "e2e",
-    "playwright.config.ts",
-    "tests/repo"
+    "playwright.config.ts"
   ]
 }
