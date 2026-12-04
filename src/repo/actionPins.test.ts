@@ -8,9 +8,7 @@ const workflow = (...uses: string[]) =>
 describe('pinagem das actions', () => {
   it('aceita por tag as actions de actions/*', () => {
     expect(
-      thirdPartyActionsByTag(
-        workflow('actions/checkout@v7', 'actions/dependency-review-action@v5'),
-      ),
+      thirdPartyActionsByTag(workflow('actions/checkout@v7', 'actions/setup-node@v6')),
     ).toEqual([])
   })
 

@@ -42,7 +42,6 @@ const INFORMATIVE_JOBS = ['full-audit', 'signatures']
 const load = (file: string): Workflow => parse(readFileSync(`.github/workflows/${file}`, 'utf8'))
 
 const ci = load('ci.yml')
-const review = load('dependency-review.yml')
 const release = load('release.yml')
 const releaseRaw = readFileSync('.github/workflows/release.yml', 'utf8')
 
@@ -253,20 +252,18 @@ describe('ci.yml: build como na Vercel', () => {
   })
 })
 
-describe.each([
-  ['ci.yml', ci],
-  ['dependency-review.yml', review],
-])('%s: gatilho', (_name, workflow) => {
+describe('ci.yml: gatilho', () => {
+  const workflow = ci
+
   it('roda em PR contra qualquer branch', () => {
     expect(workflow.on.pull_request).toBeDefined()
     expect(workflow.on.pull_request?.branches).toBeUndefined()
   })
 })
 
-describe.each([
-  ['ci.yml', ci],
-  ['dependency-review.yml', review],
-])('%s: concorrência', (_name, workflow) => {
+describe('ci.yml: concorrência', () => {
+  const workflow = ci
+
   it('cancela execuções antigas do mesmo PR', () => {
     expect(workflow.concurrency?.['cancel-in-progress']).toBe(true)
   })
@@ -306,7 +303,6 @@ describe('ci.yml: artefatos', () => {
 describe('falha não é escondida', () => {
   it.each([
     ['ci.yml', ci],
-    ['dependency-review.yml', review],
     ['release.yml', release],
   ])('%s não usa || true, always() nem continue-on-error', (_name, workflow) => {
     for (const [name, job] of Object.entries(workflow.jobs)) {
@@ -318,13 +314,6 @@ describe('falha não é escondida', () => {
         expect(step.if ?? '').not.toMatch(/always\(\)/)
       }
     }
-  })
-
-  it('o dependency-review barra a partir da severidade moderada', () => {
-    const step = stepsOf(review).find((item) =>
-      item.uses?.startsWith('actions/dependency-review-action'),
-    )
-    expect(['low', 'moderate']).toContain(step?.with?.['fail-on-severity'])
   })
 
   it('o build roda depois da instalação de produção, no mesmo job', () => {
@@ -404,7 +393,7 @@ describe('release.yml: gatilho', () => {
 describe('release.yml: permissões', () => {
   it('só este workflow escreve no conteúdo', () => {
     expect(release.permissions).toEqual({ contents: 'write' })
-    for (const workflow of [ci, review]) {
+    for (const workflow of [ci]) {
       expect(Object.values(workflow.permissions ?? {})).not.toContain('write')
       for (const job of Object.values(workflow.jobs))
         expect(Object.values(job.permissions ?? {})).not.toContain('write')
