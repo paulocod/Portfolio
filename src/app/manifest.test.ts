@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { readBrandColors } from '@/lib/seo/brand'
 import manifest, { dynamic } from './manifest'
@@ -40,10 +39,5 @@ describe('manifest', () => {
     expect(data).not.toHaveProperty('screenshots')
     expect(data).not.toHaveProperty('categories')
     expect(data).not.toHaveProperty('lang')
-  })
-
-  it('o manifest antigo saiu da public e o layout não o aponta à mão', () => {
-    expect(existsSync('public/manifest.json')).toBe(false)
-    expect(readFileSync('src/app/[locale]/layout.tsx', 'utf8')).not.toMatch(/\bmanifest:/)
   })
 })

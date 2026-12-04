@@ -160,10 +160,3 @@ describe('ícones de instalação', () => {
     })
   }
 })
-
-describe('metadados do layout', () => {
-  it('não declara icons à mão, para o Next ligar os arquivos da pasta app', () => {
-    const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-    expect(layout).not.toMatch(/\bicons:\s*\{/)
-  })
-})

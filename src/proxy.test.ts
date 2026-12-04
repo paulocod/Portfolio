@@ -51,4 +51,28 @@ describe('proxy', () => {
     const response = await call('/pt/xx')
     expect(response.headers.get('x-robots-tag')).toBe('noindex')
   })
+
+  it.each([
+    ['pt-BR,pt;q=0.9', '/pt'],
+    ['en-US,en;q=0.9', '/en'],
+  ])('a raiz com Accept-Language %s vai para %s', async (language, target) => {
+    const response = await proxy(
+      new NextRequest('http://localhost/', { headers: { 'accept-language': language } }),
+    )
+    expect([307, 308]).toContain(response.status)
+    expect(new URL(response.headers.get('location') ?? '').pathname).toBe(target)
+  })
+
+  it.each(['/pt/xx', '/xx'])('a 404 de %s também não é indexada', async (path) => {
+    expect((await call(path)).headers.get('x-robots-tag')).toBe('noindex')
+  })
+
+  it.each(['/pt/sobre', '/en/journal'])(
+    'a página %s não leva noindex nem idioma da 404',
+    async (path) => {
+      const response = await call(path)
+      expect(response.headers.get('x-robots-tag')).toBeNull()
+      expect(response.headers.get('x-middleware-request-x-site-locale')).toBeNull()
+    },
+  )
 })

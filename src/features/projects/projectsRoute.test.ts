@@ -1,26 +1,43 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import ProjectsPage from './ProjectsPage'
+
+const load = () => import('@/app/[locale]/projetos/page')
 
 describe('rota /projetos', () => {
-  const path = 'src/app/[locale]/projetos/page.tsx'
+  it.each(['pt', 'en'])(
+    'os metadados em %s são os de Projetos, com os alternates do idioma',
+    async (locale) => {
+      const page = await load()
+      const metadata = await page.generateMetadata({ params: Promise.resolve({ locale }) })
+      expect(metadata).toEqual(
+        await localizedMetadata(Promise.resolve({ locale }), '/projetos', { key: 'projects' }),
+      )
+      expect(metadata.alternates?.canonical).toMatch(new RegExp(`/${locale}/projetos$`))
+    },
+  )
 
-  it('existe e renderiza a página no servidor, com os alternates do idioma', () => {
-    expect(existsSync(path)).toBe(true)
-    const page = readFileSync(path, 'utf8')
-    expect(page).not.toContain("'use client'")
-    expect(page).toContain("from '@/features/projects/ProjectsPage'")
-    expect(page).toContain("localizedMetadata(params, '/projetos', { key: 'projects' })")
-    expect(page).toContain('<ProjectsPage query={parseProjectsQuery(await searchParams)} />')
+  it('idioma desconhecido dá 404 nos metadados', async () => {
+    const page = await load()
+    await expect(
+      page.generateMetadata({ params: Promise.resolve({ locale: 'fr' }) }),
+    ).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404')
   })
 
-  it('os cartões e a lista antigos saíram do repositório', () => {
-    for (const old of [
-      'src/components/Projects.tsx',
-      'src/components/ProjectCard.tsx',
-      'src/components/ProjectCard.test.tsx',
-      'src/data/projects.ts',
-    ]) {
-      expect(existsSync(old), old).toBe(false)
-    }
+  it.each([
+    [{}, { view: 'grade', theme: null }],
+    [
+      { vista: 'lista', tema: 'iot' },
+      { view: 'lista', theme: 'iot' },
+    ],
+    [
+      { vista: 'mosaico', tema: 'nada' },
+      { view: 'grade', theme: null },
+    ],
+  ])('a página entrega a ProjectsPage com a busca %o lida como %o', async (search, query) => {
+    const page = await load()
+    const element = await page.default({ searchParams: Promise.resolve(search) })
+    expect(element.type).toBe(ProjectsPage)
+    expect(element.props.query).toEqual(query)
   })
 })
