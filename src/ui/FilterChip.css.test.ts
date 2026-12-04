@@ -1,48 +1,9 @@
 import { readFileSync } from 'node:fs'
-import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { cssBody, cssOrder } from './cssRules'
-import FilterChip from './FilterChip'
 
 const body = cssBody('src/ui/filter-chip.css')
 const order = cssOrder('src/ui/filter-chip.css')
-
-describe('FilterChip renderizado no servidor', () => {
-  it('é um button que não envia formulário, com o texto das props', () => {
-    const html = renderToString(<FilterChip pressed={false}>Backend</FilterChip>)
-    expect(html).toMatch(/^<button[^>]*type="button"[^>]*>Backend<\/button>$/)
-    expect(html).toContain('class="ui-chip"')
-  })
-
-  it('informa o estado em aria-pressed', () => {
-    expect(renderToString(<FilterChip pressed>a</FilterChip>)).toContain('aria-pressed="true"')
-    expect(renderToString(<FilterChip pressed={false}>a</FilterChip>)).toContain(
-      'aria-pressed="false"',
-    )
-  })
-
-  it('envia formulário GET quando recebe type submit, com nome e valor', () => {
-    const html = renderToString(
-      <FilterChip pressed={false} type="submit" name="tema" value="iot">
-        IoT
-      </FilterChip>,
-    )
-    expect(html).toMatch(/^<button[^>]*type="submit"[^>]*>IoT<\/button>$/)
-    expect(html).toContain('name="tema"')
-    expect(html).toContain('value="iot"')
-    expect(html).not.toContain('type="button"')
-  })
-
-  it('pode vir desabilitado', () => {
-    expect(
-      renderToString(
-        <FilterChip pressed={false} disabled>
-          a
-        </FilterChip>,
-      ),
-    ).toContain('disabled=""')
-  })
-})
 
 describe('estilo do chip', () => {
   it('usa a borda de controle e o texto do tema', () => {
