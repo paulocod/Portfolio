@@ -173,6 +173,21 @@ O script corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e g
 
 Sem linha de base da `dev` medida na mesma hora: esta tabela não prova "sem piora". O INP no mobile de 136 a 552 ms, contra 48 a 112 ms em 2026-11-30, indica máquina carregada durante a medição; FCP e LCP também saíram acima dos de 2026-11-30 em parte das páginas. Para validar: medir a `dev` e esta branch em seguida, na mesma máquina ociosa. O CLS ficou "bom" em todas as páginas. O da 404 no desktop (0,0103, contra 0,0044 em 2026-11-30) vem quase todo de um deslocamento de 0,0100 no `p.notfound__numeral` aos cerca de 440 ms, a troca da Rubik Glitch, e não dos rótulos em japonês.
 
+## Cache da CDN em produção (#231)
+
+Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v2026.12.04` (commit 4a8eb7e), com `curl -I` duas vezes por rota. Só registra o que a Vercel entrega nos cabeçalhos. **Não é comparável com a linha de base de 2026-11-30**, que foi medida em `next start` local, sem CDN (ver "Limites do método") e antes das páginas estáticas (#260).
+
+| Rota | `x-vercel-cache` (1ª e 2ª) | `cache-control` |
+| --- | --- | --- |
+| `/en`, `/pt`, `/pt/sobre`, `/pt/experiencia`, `/pt/contato` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos/plataforma-de-servicos` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/journal/observabilidade-na-pratica`, `/pt/journal/feed.xml` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos`, `/pt/journal` | `MISS`, `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` |
+
+- **Medido:** as páginas estáticas saem do CDN. `/pt/projetos` e `/pt/journal` saem `MISS` com `no-store`. O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`, então ele não impede o cache das estáticas e `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas.
+- **Lido no código, não medido:** as duas listas fazem `await searchParams` (`src/app/[locale]/projetos/page.tsx`, `src/app/[locale]/journal/page.tsx`), e isso as torna dinâmicas. `/pt/projetos` lê `?tema=` e `?vista=`; `/pt/journal` lê `?tipo=`, `?assunto=`, `?q=` e `?vista=`. Onde mora o filtro é a decisão da #257. Não foi medido o cache com query string.
+- **Não refeito aqui:** FCP e LCP. Ficam na #135. Rodar `medir:vitals` contra produção (`--base https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
+
 ## Speed Insights
 
 - O componente `<SpeedInsights />` e o pacote `@vercel/speed-insights` já estão no layout raiz (`src/app/[locale]/layout.tsx`). Fora da Vercel o script `/_vercel/speed-insights/script.js` devolve 404, e isso é esperado.
