@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from 'playwright/test'
-import layout from '../src/messages/pt/Layout.json'
+import layout from '../src/messages/pt/Layout.json' with { type: 'json' }
 import { hydrated } from './hydration'
 
 const THEMES = ['dark', 'light'] as const
