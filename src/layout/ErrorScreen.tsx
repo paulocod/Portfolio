@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import Button from '../ui/Button'
 import './error-screen.css'
 
@@ -46,9 +45,9 @@ const ErrorScreen = ({
         <p className="error-screen__lead">{copy.Description}</p>
         <div className="error-screen__actions">
           <Button onClick={onRetry}>{copy.Retry}</Button>
-          <Link className="error-screen__home" href={homeHref} prefetch={false}>
+          <a className="error-screen__home" href={homeHref}>
             <span className="error-screen__home-text">{copy.Home}</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

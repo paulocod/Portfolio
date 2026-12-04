@@ -31,7 +31,7 @@
   margin: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: var(--ls-label);
   line-height: 1.5;
   text-transform: uppercase;
@@ -40,10 +40,10 @@
 .error-screen__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  letter-spacing: var(--ls-h2);
+  line-height: 1;
 }
 
 .error-screen__lead {
@@ -51,7 +51,7 @@
   max-width: 520px;
   color: var(--text-2);
   font-family: var(--font-body);
-  font-size: 1.1875rem;
+  font-size: var(--fs-body-l);
   line-height: 1.7;
 }
 
@@ -69,7 +69,7 @@
   min-height: 44px;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--fs-button);
   font-weight: 700;
   letter-spacing: var(--ls-button);
   text-decoration: none;
@@ -107,7 +107,5 @@
 
   .error-screen__title {
     max-width: 640px;
-    font-size: 2.75rem;
-    line-height: 1;
   }
 }
