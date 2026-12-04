@@ -252,8 +252,7 @@ describe('vista em grade', () => {
       '[AAAA] · Caso Rede de máquinas conectadas Identidade, sincronização e atualização de dispositivos em campo. IoT AWS Edge',
     )
     for (const card of cards) {
-      expect(card.attributes).toMatch(/aria-labelledby="project-[a-z-]+-title/)
-      expect(card.attributes).toMatch(/aria-describedby="project-[a-z-]+-text"/)
+      expect(card.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
       expect(card.attributes).toContain('data-cursor="view"')
     }
   })
@@ -265,15 +264,15 @@ describe('vista em grade', () => {
     expect(open?.href).toBe('https://github.com/paulocod')
     expect(open?.attributes).toContain('target="_blank"')
     expect(open?.attributes).toContain('rel="noopener noreferrer"')
-    expect(open?.attributes).toContain(
-      'aria-labelledby="project-projeto-pessoal-title project-projeto-pessoal-newtab"',
-    )
+    expect(open?.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     expect(open?.text).toContain('[AAAA] · Open source')
     expect(open?.text).toContain('(abre em nova aba)')
+    expect(gridOf(html)).toContain('<span class="visually-hidden">(abre em nova aba)</span></a>')
+    expect(gridOf(html)).not.toMatch(/ id="project-[a-z-]+-(?:text|newtab)"/)
   })
 
   it('cada título é um h2, sem pular nível', () => {
-    expect(gridOf(html).match(/<h2 id="project-[a-z-]+-title"/g)).toHaveLength(all.length - 1)
+    expect(gridOf(html).match(/<h2 class="project-card__title">/g)).toHaveLength(all.length - 1)
     expect(html).not.toContain('<h3')
   })
 
@@ -326,40 +325,29 @@ describe('vista em lista', () => {
     expect(rows).toHaveLength(all.length)
     expect(rows[0].href).toBe('/pt/projetos/plataforma-de-servicos')
     expect(rows[0].attributes).toContain('class="project-row"')
-    expect(rows[0].attributes).toContain(
-      'aria-labelledby="project-row-plataforma-de-servicos-title"',
-    )
+    expect(rows[0].attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     expect(rows[0].text).toBe(
       '[AAAA] · Caso Plataforma de serviços TypeScript · Eventos · Postgres ↗',
     )
-    expect(list).toMatch(
-      /<h2 id="project-row-plataforma-de-servicos-title" class="project-row__title">/,
-    )
+    expect(list).toMatch(/<h2 class="project-row__title">/)
   })
 
-  it('ano, tipo e etiquetas descrevem o link de cada linha', () => {
+  it('o nome de cada linha vem do conteúdo do link, sem ids de nome nem de descrição', () => {
     for (const row of anchors(list)) {
-      const slug = /aria-labelledby="project-row-([a-z-]+)-title/.exec(row.attributes)?.[1]
-      expect(row.attributes).toContain(
-        `aria-describedby="project-row-${slug}-meta project-row-${slug}-tags"`,
-      )
+      expect(row.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     }
-    expect(list).toMatch(
-      /<span id="project-row-plataforma-de-servicos-meta" class="project-row__meta">/,
-    )
-    expect(list).toMatch(
-      /<span id="project-row-plataforma-de-servicos-tags" class="project-row__tags">TypeScript · Eventos · Postgres<\/span>/,
-    )
+    expect(list).toMatch(/<span class="project-row__meta">/)
+    expect(list).toMatch(/<span class="project-row__tags">TypeScript · Eventos · Postgres<\/span>/)
+    expect(list).not.toMatch(/ id="project-row-/)
   })
 
   it('o open source abre em nova aba e avisa', () => {
     const open = anchors(list).find((item) => item.href.startsWith('https://'))
     expect(open?.attributes).toContain('target="_blank"')
-    expect(open?.attributes).toContain(
-      'aria-labelledby="project-row-projeto-pessoal-title project-row-projeto-pessoal-newtab"',
-    )
+    expect(open?.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     expect(open?.text).toContain('Open source')
     expect(open?.text).toContain('(abre em nova aba)')
+    expect(list).toContain('<span class="visually-hidden">(abre em nova aba)</span></a>')
   })
 })
 
