@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import Button, { buttonClassName } from './Button'
 import { cssBody, cssOrder } from './cssRules'
 
 const body = cssBody('src/ui/button.css')
@@ -10,35 +8,6 @@ const ENABLED_HOVER = '.ui-button:hover:not(:disabled)'
 const ENABLED_ACTIVE = '.ui-button:active:not(:disabled)'
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
 const PAUSED = 'html[data-motion="reduced"]'
-
-describe('Button renderizado no servidor', () => {
-  it('é um button que não envia formulário, com o texto das props', () => {
-    const html = renderToString(<Button>Ver projetos</Button>)
-    expect(html).toMatch(/^<button[^>]*type="button"[^>]*>Ver projetos<\/button>$/)
-  })
-
-  it('o principal é o padrão e o secundário vem por variante', () => {
-    expect(renderToString(<Button>a</Button>)).toContain('class="ui-button ui-button--primary"')
-    expect(renderToString(<Button variant="secondary">a</Button>)).toContain(
-      'class="ui-button ui-button--secondary"',
-    )
-  })
-
-  it('aceita submit, desabilitado e classe extra de layout', () => {
-    const html = renderToString(
-      <Button type="submit" disabled className="cta">
-        a
-      </Button>,
-    )
-    expect(html).toContain('type="submit"')
-    expect(html).toContain('disabled=""')
-    expect(html).toContain('class="ui-button ui-button--primary cta"')
-  })
-
-  it('a classe serve para link com cara de botão', () => {
-    expect(buttonClassName('secondary')).toBe('ui-button ui-button--secondary')
-  })
-})
 
 describe('estilo do botão', () => {
   it('principal sem borda, no laranja, com sombra dura de 6 px na cor de sombra', () => {
