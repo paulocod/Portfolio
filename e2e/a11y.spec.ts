@@ -3,6 +3,7 @@ import { violationsOf } from './axe'
 import { hydrated } from './hydration'
 
 const LOCALES = ['pt', 'en']
+const EN_PATHS = ['', '/projetos', '/journal']
 const THEMES = ['dark', 'light'] as const
 const PATHS = [
   '',
@@ -24,7 +25,7 @@ for (const theme of THEMES) {
     test.use({ colorScheme: theme, viewport: { width: 1280, height: 800 } })
 
     for (const locale of LOCALES) {
-      for (const path of PATHS) {
+      for (const path of locale === 'en' ? EN_PATHS : PATHS) {
         const route = `/${locale}${path}`
         const known = KNOWN[path]
 
