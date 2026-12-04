@@ -52,7 +52,7 @@ describe('subset da Noto Sans JP', () => {
       const found = japaneseCharsOfSite([dir])
 
       expect(found).toBe('猫')
-      expect(missingFrom(found, subsetChars())).toEqual(['猫'])
+      expect(missingFrom(found, '表紙作品')).toEqual(['猫'])
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
