@@ -47,14 +47,18 @@ describe('ordem do layout raiz', () => {
 
 describe('landmarks únicos', () => {
   it.each([
-    ['main', 2],
+    ['main', 3],
     ['footer', 1],
   ])('há exatamente um <%s> no código', (tag, expected) => {
     expect(count(tag)).toBe(expected)
   })
 
-  it('o <main> fica só no layout e na 404 global, um em cada', () => {
-    const owners = ['src/app/[locale]/layout.tsx', 'src/app/global-not-found.tsx']
+  it('o <main> fica só no layout, na 404 global e no global-error, um em cada', () => {
+    const owners = [
+      'src/app/[locale]/layout.tsx',
+      'src/app/global-not-found.tsx',
+      'src/app/global-error.tsx',
+    ]
     for (const path of owners) {
       expect(readFileSync(path, 'utf8').match(/<main[\s>]/g)).toHaveLength(1)
     }
