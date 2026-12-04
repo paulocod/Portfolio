@@ -36,6 +36,7 @@
     "**/*.test.tsx",
     "vitest.config.mts",
     "e2e",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "src/repo"
   ]
 }

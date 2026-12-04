@@ -13,7 +13,7 @@ const read = (file: string): TsConfig => JSON.parse(readFileSync(file, 'utf8'))
 const DEV_ONLY = ['e2e', 'playwright.config.ts', 'src/repo']
 
 describe('tsconfig: o build não checa o que depende de devDependency', () => {
-  it.each(DEV_ONLY)('o tsconfig.json exclui %s, que importa o Playwright', (entry) => {
+  it.each(DEV_ONLY)('o tsconfig.json exclui %s, que depende de devDependency', (entry) => {
     expect(read('tsconfig.json').exclude).toContain(entry)
   })
 
