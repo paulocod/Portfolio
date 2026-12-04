@@ -21,6 +21,20 @@ Motivo: o projeto não usa `declare module`, `declare global` nem `.d.ts`, entã
 
 `noBarrelFile` proíbe `export * from` e `export { x } from`, mesmo num módulo que também tem código. Reexportar só tipo (`export type { X } from`) é permitido. Importe do arquivo de origem. `src/messages/index.ts` não é barrel: monta dado, e o lint não o aponta, então não há exceção.
 
-## O que não entra aqui
+## Idioma dos nomes (#239)
 
-O idioma dos nomes (português ou inglês) e o das URLs seguem em decisão à parte.
+Decisão do Paulo, 2026-12-04: **código em inglês; scripts e fixtures em português.** É exceção escrita, não esquecimento.
+
+- `src/` é em inglês. A exceção são as quatro funções de página que espelham o nome da pasta da rota: `Sobre`, `Experiencia`, `Projetos` e `Contato` (em `src/app/[locale]/`). `Home` e `Journal` já são iguais nos dois idiomas.
+- `scripts/` pode ter nome em português. Hoje: `gerar-icones`, `csp-violacoes`, `medir-web-vitals` e `subset-fonte-jp`; os de nome em inglês (`release-tag`, `smoke`) continuam como estão. Não se renomeia o que já existe.
+- Fixtures de teste podem ter nome em português, como `src/journal/fixtures/cabecalho-invalido/`.
+- Motivo: renomear as quatro páginas e os scripts mexeria em imports, `npm run` e documentação, sem ganho de leitura. Código novo em `src/` segue em inglês.
+
+## Idioma dos caminhos da URL (#239)
+
+Decisão do Paulo, 2026-12-04: **manter os caminhos em português nos dois idiomas** (`/en/sobre`, `/en/projetos/...`, `/en/experiencia`, `/en/contato`). Os artigos usam o mesmo slug em `nome.pt.mdx` e `nome.en.mdx`. É escolha, não esquecimento.
+
+- Traduzir os cinco caminhos estáticos exigiria `pathnames` no `defineRouting` do next-intl, redirects permanentes dos caminhos atuais e ajustes no Proxy (`knownRoutes`), no `buildAlternates` e no sitemap. Traduzir o slug de artigo exigiria uma chave explícita entre os dois arquivos. Risco médio e URLs já indexadas, com ganho pequeno num portfólio.
+- O que a recomendação do Google diz sobre URL no idioma do público **não foi pesquisado** nesta decisão. Se a audiência em inglês passar a pesar, reabrir com a fonte primária e a data.
+- Se for traduzir um dia: issue de implementação com teste vermelho, redirects permanentes dos caminhos antigos e conferência do hreflang e do sitemap.
+- Conferido em produção em 2026-12-04, em `https://paulocampos.dev.br`: `canonical` e `hreflang` (`en`, `pt-BR` e `x-default`) de `/pt`, `/en/sobre` e `/pt/projetos/plataforma-de-servicos` saem com o domínio real, e o HTML de `/pt` não tem `localhost`; o sitemap tem 34 URLs, todas no domínio. **Não conferido:** a URL emitida pelas previews da Vercel (`siteUrl` usa `NEXT_PUBLIC_SITE_URL`, depois `VERCEL_ENV`, depois `VERCEL_URL`), que exigiria um deploy de preview.
