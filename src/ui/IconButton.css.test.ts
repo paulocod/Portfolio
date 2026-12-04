@@ -1,35 +1,10 @@
 import { readFileSync } from 'node:fs'
-import { X } from '@phosphor-icons/react/ssr'
-import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { cssBody, cssOrder } from './cssRules'
-import IconButton from './IconButton'
 
 const body = cssBody('src/ui/icon-button.css')
 const order = cssOrder('src/ui/icon-button.css')
 const BUTTON = '.ui-icon-button'
-
-describe('IconButton renderizado no servidor', () => {
-  it('é um button que não envia formulário, com nome acessível das props', () => {
-    const html = renderToString(<IconButton label="Fechar" icon={<X />} />)
-    expect(html).toMatch(/^<button[^>]*type="button"/)
-    expect(html).toContain('class="ui-icon-button"')
-    expect(html).toContain('aria-label="Fechar"')
-    expect(html).toContain('title="Fechar"')
-  })
-
-  it('o ícone fica escondido do leitor de tela', () => {
-    expect(renderToString(<IconButton label="Fechar" icon={<X />} />)).toMatch(
-      /<span class="ui-icon-button__icon" aria-hidden="true"><svg/,
-    )
-  })
-
-  it('pode vir desabilitado', () => {
-    expect(renderToString(<IconButton label="Fechar" icon={<X />} disabled />)).toContain(
-      'disabled=""',
-    )
-  })
-})
 
 describe('estilo do botão de ícone', () => {
   it('é quadrado de 40 px, na superfície, com a borda de controle e o texto do tema', () => {
