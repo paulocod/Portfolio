@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import ErrorScreen from '@/layout/ErrorScreen'
+import ErrorScreen from '@/components/layout/ErrorScreen'
 
 type Props = {
   error: unknown

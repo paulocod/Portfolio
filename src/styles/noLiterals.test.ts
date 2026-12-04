@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
 
-const SATORI_FONT_FAMILY = ['src/seo/ogImage.tsx']
+const SATORI_FONT_FAMILY = ['src/lib/seo/ogImage.tsx']
 const RESET = 'src/styles/reset.css'
 const RESET_ALLOWED = [
   'border-color: #e5e7eb;',

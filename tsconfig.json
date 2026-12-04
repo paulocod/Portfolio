@@ -42,6 +42,6 @@
     "vitest.config.ts",
     "e2e",
     "playwright.config.ts",
-    "src/repo"
+    "tests/repo"
   ]
 }

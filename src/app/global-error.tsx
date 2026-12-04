@@ -1,15 +1,15 @@
 'use client'
 
 import '../styles/tokens.css'
-import '../layout/layout.css'
+import '../components/layout/layout.css'
 import '../styles/reset.css'
 import './[locale]/globals.css'
 import { useEffect, useState } from 'react'
-import ErrorScreen from '@/layout/ErrorScreen'
-import { fontVariableClasses } from '@/layout/fonts'
+import ErrorScreen from '@/components/layout/ErrorScreen'
+import { fontVariableClasses } from '@/components/layout/fonts'
+import { prefersLightOf, resolveTheme, THEME_KEY, type Theme } from '@/lib/theme/theme'
 import en from '@/messages/en/Error.json'
 import pt from '@/messages/pt/Error.json'
-import { prefersLightOf, resolveTheme, THEME_KEY, type Theme } from '@/theme/theme'
 
 type Props = {
   error: unknown

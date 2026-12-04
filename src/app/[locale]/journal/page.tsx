@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { requireLocale } from '@/i18n/requireLocale'
-import JournalPage from '@/journal/JournalPage'
-import { parseJournalQuery } from '@/journal/journalQuery'
-import { getPosts } from '@/journal/posts'
+import JournalPage from '@/features/journal/JournalPage'
+import { parseJournalQuery } from '@/features/journal/journalQuery'
+import { getPosts } from '@/features/journal/posts'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { requireLocale } from '@/lib/i18n/requireLocale'
 
 type Params = Promise<{ locale: string }>
 

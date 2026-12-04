@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { notFoundTarget } from './i18n/knownRoutes'
-import { isLocale, routing } from './i18n/routing'
+import { notFoundTarget } from './lib/i18n/knownRoutes'
+import { isLocale, routing } from './lib/i18n/routing'
 
 const intl = createMiddleware(routing)
 

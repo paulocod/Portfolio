@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { readBrandColors } from '../lib/seo/brand'
 import { messages } from '../messages'
-import { readBrandColors } from '../seo/brand'
 
 export const dynamic = 'force-static'
 

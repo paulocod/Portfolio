@@ -3,7 +3,7 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import { headers } from './headers.config.ts'
 import { publishedJournalSlugs } from './journal.config.ts'
 
-const withNextIntl = createNextIntlPlugin()
+const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts')
 
 const nextConfig: NextConfig = {
   compress: true,
@@ -21,8 +21,11 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingIncludes: {
     '/**': ['./content/journal/**/*'],
-    '/[locale]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
-    '/[locale]/journal/[slug]/opengraph-image': ['./src/fonts/og/**/*', './src/styles/tokens.css'],
+    '/[locale]/opengraph-image': ['./src/lib/fonts/og/**/*', './src/styles/tokens.css'],
+    '/[locale]/journal/[slug]/opengraph-image': [
+      './src/lib/fonts/og/**/*',
+      './src/styles/tokens.css',
+    ],
   },
   env: {
     JOURNAL_SLUGS: publishedJournalSlugs().join(','),

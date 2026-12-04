@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import Hero from '@/home/Hero'
-import HomeSections from '@/home/HomeSections'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { requireLocale } from '@/i18n/requireLocale'
-import PersonJsonLd from '@/seo/PersonJsonLd'
+import Hero from '@/features/home/Hero'
+import HomeSections from '@/features/home/HomeSections'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { requireLocale } from '@/lib/i18n/requireLocale'
+import PersonJsonLd from '@/lib/seo/PersonJsonLd'
 
 export const generateMetadata = ({
   params,

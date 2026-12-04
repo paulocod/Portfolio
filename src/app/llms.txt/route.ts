@@ -1,5 +1,5 @@
-import { buildLlmsTxt } from '@/seo/llms'
-import { siteUrl } from '@/utils/siteUrl'
+import { buildLlmsTxt } from '@/lib/seo/llms'
+import { siteUrl } from '@/lib/utils/siteUrl'
 
 export const dynamic = 'force-static'
 

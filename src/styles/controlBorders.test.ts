@@ -9,7 +9,7 @@ const bodyOf = (path: string, selector: string): string => {
 }
 
 describe('links contornados só pela borda usam a borda de controle', () => {
-  it.each([['src/projects/projects.css', '.project-card--open', 'dashed']])(
+  it.each([['src/features/projects/projects.css', '.project-card--open', 'dashed']])(
     '%s %s',
     (path, selector, style) => {
       expect(bodyOf(path, selector)).toContain(`border: var(--bw) ${style} var(--border);`)

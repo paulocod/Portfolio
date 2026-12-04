@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import ExperiencePage from '@/experience/ExperiencePage'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { requireLocale } from '@/i18n/requireLocale'
+import ExperiencePage from '@/features/experience/ExperiencePage'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { requireLocale } from '@/lib/i18n/requireLocale'
 
 export const generateMetadata = ({
   params,
