@@ -40,16 +40,9 @@ describe('posts recentes', () => {
     const first = items[0][1]
     expect(first).toContain(`href="/pt/journal/${articles[0].slug}"`)
     expect(first).not.toContain('target="_blank"')
-    expect(first).toMatch(
-      new RegExp(
-        `<a class="posts__link"[^>]* aria-labelledby="post-${articles[0].slug}-title"[^>]*>`,
-      ),
-    )
-    expect(first).toMatch(
-      new RegExp(
-        `<div class="posts__body">[\\s\\S]*<h3 id="post-${articles[0].slug}-title" class="posts__title">`,
-      ),
-    )
+    expect(first).toMatch(/<a class="posts__link"[^>]*>/)
+    expect(first).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
+    expect(first).toMatch(/<div class="posts__body">[\s\S]*<h3 class="posts__title">/)
     expect(first).not.toContain('<span class="posts__body">')
     const text = visibleText(first.replace(/></g, '> <'))
     expect(text).toContain(articles[0].title)
