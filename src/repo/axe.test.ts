@@ -15,7 +15,7 @@ describe('axe no CI', () => {
     expect(readFileSync('e2e/axe.ts', 'utf8')).toContain(`'${tag}'`)
   })
 
-  it('as exceções do spec têm a issue que as remove citada na documentação', () => {
+  it('a única exceção do spec está registrada na documentação com a issue que a remove', () => {
     const doc = readFileSync('docs/acessibilidade-axe.md', 'utf8')
     expect(doc).toContain('#277')
     expect(readFileSync('e2e/a11y.spec.ts', 'utf8')).toContain(

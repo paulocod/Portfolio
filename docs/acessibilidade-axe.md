@@ -6,12 +6,13 @@ As regras são as das tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa
 
 ## Por que os scripts de `docs/a11y/` continuam
 
-O axe entra para barrar regressão a cada PR. Os scripts ficam para a matriz completa sob demanda (36 rotas, 3 larguras, 2 temas, zoom e espaçamento), porque verificam coisas que as regras do axe não cobrem. Comparação feita lendo os scripts e a lista de regras da 4.10.2 (as 99 acima):
+O axe entra para barrar regressão a cada PR. Os scripts ficam para a matriz completa sob demanda. Na rodada de 2026-12-01: `auditar-dom.mjs` em 36 rotas do sitemap, 3 larguras e 2 temas; `medir-reflow.mjs` nas mesmas rotas em 6 larguras, com zoom e espaçamento, sem variar o tema, porque verificam coisas que as regras do axe não cobrem. Comparação feita lendo os scripts e a lista de regras da 4.10.2 (as 99 acima):
 
 | O que | Script | Axe 4.10.2 |
 | --- | --- | --- |
 | Reflow em 320 px e zoom de 400% (1.4.10), espaçamento de texto (1.4.12), texto cortado, palavra quebrada | `medir-reflow.mjs` | Não mede. `avoid-inline-spacing` só olha `!important` inline |
-| Contraste de borda de controle e do traço de texto só com contorno (1.4.11, 3:1) | `auditar-dom.mjs` | Não cobre contraste de elemento não textual |
+| Contraste da borda de controle (1.4.11, 3:1) | `auditar-dom.mjs` | Não cobre contraste de elemento não textual |
+| Contraste do traço de texto só com contorno | `auditar-dom.mjs` | `color-contrast` usa `-webkit-text-stroke-color` como cor do texto quando o traço tem 0,03em ou mais (`axe.js`, opção `textStrokeEmMin`); abaixo disso não cobre |
 | Alvo de toque de 44 px | `auditar-dom.mjs` | `target-size` confere o mínimo de 24 px do WCAG 2.2 |
 | Trecho em japonês com `lang="ja"` | `auditar-dom.mjs` | `valid-lang` valida o valor do atributo, não exige que ele exista |
 | `lang` da página igual ao prefixo da rota (`/pt`, `/en`) | `auditar-dom.mjs` | `html-has-lang` e `html-lang-valid` só checam que existe e é válido |
@@ -24,11 +25,12 @@ Limite da comparação: foi feita pela leitura dos scripts e das regras, não ro
 
 ## Exceção conhecida
 
-`landmark-complementary-is-top-level` (best-practice, moderada) acusa `<aside>` dentro de `<article>` em `src/case/CasePage.tsx` e `src/journal/PostPage.tsx`. A exceção vale só para essas duas famílias de rota, em `KNOWN` no spec, e o spec exige que a violação ainda exista: se o `<aside>` for corrigido, remover a exceção passa a ser obrigatório. A correção está na #277 e depende de OK visual.
+`landmark-complementary-is-top-level` (best-practice, moderada) acusa `<aside>` dentro de `<article>` em `src/case/CasePage.tsx` e `src/journal/PostPage.tsx`. A exceção vale só para o alvo `aside` dessas duas famílias de rota, em `KNOWN` no spec, e o spec exige que esse alvo ainda seja acusado, uma vez: se o `<aside>` for corrigido, remover a exceção passa a ser obrigatório. A correção está na #277 e depende de OK visual.
 
 ## O que a automação não prova
 
 - Não há leitor de tela real (NVDA, VoiceOver, Orca, TalkBack) no CI nem na rodada manual.
 - O axe automatizado cobre só parte dos critérios do WCAG, e quanto não foi medido neste projeto. Foco visível, ordem de foco, sentido do texto alternativo, legendas, uso de cor e teclado precisam de olho humano.
+- O spec vê só o estado inicial da página: menu móvel fechado, vídeo ainda sem `iframe` (o `frame-title` não roda nessas rotas), cena 3D no plano estático por causa do movimento reduzido do teste. O `incomplete` do axe (por exemplo, contraste de texto sobre a cena) é descartado.
 - Uma largura (1280 px) e as rotas principais: o resto fica na matriz sob demanda dos scripts.
 - Passar no axe não é conformidade com o WCAG 2.2 AA.
