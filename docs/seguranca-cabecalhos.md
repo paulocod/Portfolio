@@ -60,7 +60,7 @@ Nonce não é saída: ver acima.
 
 ## Terceiros em produção
 
-Conferido com `npm run csp` em 2026-12-03 no build de produção local: 39 rotas, 2 temas e 3 larguras, nenhuma violação.
+Conferido com a varredura por script (hoje `npm run csp`, spec do Playwright) em 2026-12-03 no build de produção local: 39 rotas, 2 temas e 3 larguras, nenhuma violação.
 
 - `@vercel/analytics` e `@vercel/speed-insights` carregam da mesma origem (`/_vercel/*` no build local; na Vercel, um caminho com prefixo próprio, ver a seção CSP) e ficam cobertos por `script-src 'self'`. `va.vercel-scripts.com` só abre em `development`.
 - YouTube só por `frame-src https://www.youtube-nocookie.com`, depois do clique no vídeo do Journal.
@@ -89,11 +89,10 @@ Com o build de produção rodando:
 
 ```
 npx next build --webpack
-npx next start -p 3000
 npm run csp
 ```
 
-`CSP_BASE` troca o endereço (padrão `http://localhost:3000`). O script abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista`, nos temas escuro e claro, em 1440, 768 e 390 px. Em 390 abre e fecha o menu; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema pelo botão duas vezes; em `/pt/journal` preenche a busca e envia. Imprime as violações agrupadas por diretiva, origem bloqueada e rota, e sai com código 1 se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy` ou se as rotas inexistentes não devolverem 404.
+`npm run csp` roda `e2e/csp.spec.ts`, que sobe o `next start` na porta 3100; `E2E_BASE` aponta para outro endereço e não sobe servidor. Um coletor de `securitypolicyviolation` entra em cada página antes dos scripts dela. O spec abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista` em 1280 px, com movimento ativo; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema duas vezes; em `/pt/journal` preenche a busca e envia; em 390 px abre e fecha o menu. Falha se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy` ou se as rotas inexistentes não devolverem 404. Um teste provoca uma violação de propósito para provar que o coletor enxerga. A matriz de dois temas e três larguras do script antigo saiu.
 
 O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.ts`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
 

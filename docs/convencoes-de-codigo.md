@@ -8,7 +8,7 @@ As três primeiras seções são regras travadas no Biome (`biome.json`, nível 
 
 - Componente em Pascal: o nome do arquivo é o de um dos seus exports (`PostCard.tsx` exporta `PostCard`). A regra não limita a um componente por arquivo; dividir quando um arquivo exporta vários componentes independentes é convenção de revisão, não do Biome.
 - Módulo `.ts`: camel (`posts.ts`, `usePost.ts`).
-- Reservados do Next e scripts: kebab (`opengraph-image.tsx`, `global-not-found.tsx`, `csp-violacoes-checks.mjs`). Config como `*.config.mjs`.
+- Reservados do Next e scripts: kebab (`opengraph-image.tsx`, `global-not-found.tsx`, `subset-fonte-jp.mjs`). Config como `*.config.mjs`.
 - Testes (`*.test.ts` e `*.test.tsx`) aceitam também Pascal, porque levam o nome do componente que testam (`Button.test.tsx`), e esse arquivo já é conferido. Fora dos padrões, como `foo_Bar-baz.test.ts`, reprova.
 
 ## `type`, não `interface`
@@ -27,8 +27,8 @@ Decisão do Paulo, 2026-12-04: **código em inglês; scripts e fixtures em portu
 
 - `src/` é em inglês. As exceções conhecidas em 2026-12-04 são as cinco funções de página que espelham o nome da pasta da rota: `Sobre`, `Experiencia`, `Projetos`, `Contato` e `Caso` (a de `projetos/[slug]`), em `src/app/[locale]/`. `Home` e `Journal` já são iguais nos dois idiomas.
 - As pastas de rota em português (`sobre`, `experiencia`, `projetos`, `contato`) e o segmento `nao-encontrada` (`src/i18n/knownRoutes.ts`) vêm da decisão de URL, abaixo.
-- Testes de `src/repo` com nome em português (`cspViolacoes.test.ts`, `semTailwind.test.ts`) e variáveis locais de teste seguem o nome do script ou do assunto que testam; não se renomeiam. Nome novo de teste, de variável e de função em `src/` segue em inglês.
-- `scripts/` pode ter nome em português. Hoje: `csp-violacoes` e `subset-fonte-jp`; não se renomeia o que já existe.
+- Testes de `src/repo` com nome em português (`semTailwind.test.ts`) e variáveis locais de teste seguem o nome do script ou do assunto que testam; não se renomeiam. Nome novo de teste, de variável e de função em `src/` segue em inglês.
+- `scripts/` pode ter nome em português. Hoje: `subset-fonte-jp`; não se renomeia o que já existe.
 - Fixtures de teste podem ter nome em português, como `src/journal/fixtures/cabecalho-invalido/`.
 - Motivo: renomear as quatro páginas e os scripts mexeria em imports, `npm run` e documentação, sem ganho de leitura. Código novo em `src/` segue em inglês.
 

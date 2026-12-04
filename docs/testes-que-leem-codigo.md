@@ -115,7 +115,6 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/projects/projects.css.test.ts` | `src/projects/projects.css` | regra de CSS |  |
 | `src/projects/projectsRoute.test.ts` | `src/app/[locale]/projetos/page.tsx`, `src/components/Projects.tsx`, `src/components/ProjectCard.tsx` | conformidade de arquivo |  |
 | `src/projects/wireframe.css.test.ts` | `src/projects/wireframe.css`, `src/projects/Wireframe.tsx` | regra de CSS |  |
-| `src/repo/cspViolacoes.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/dependabot.test.ts` | `.github/dependabot.yml` | conformidade de arquivo |  |
 | `src/repo/headers.test.ts` | `vercel.json`, `next.config.ts` | conformidade de arquivo |  |
 | `src/repo/imageSizes.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |

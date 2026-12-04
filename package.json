@@ -21,7 +21,7 @@
     "test": "vitest run",
     "fonte:jp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/subset-fonte-jp.mjs",
     "smoke": "playwright test e2e/smoke.spec.ts",
-    "csp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/csp-violacoes.mjs",
+    "csp": "playwright test e2e/csp.spec.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

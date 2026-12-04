@@ -54,7 +54,7 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 
 ### O que o smoke confere
 
-`npm run smoke` (`e2e/smoke.spec.ts`, Playwright) pede as rotas sem seguir redirecionamento e com limite de 15 s por pedido. Com `SMOKE_BASE` definida, usa essa base e não sobe servidor; sem ela, sobe o `next start` na porta 3100:
+`npm run smoke` (`e2e/smoke.spec.ts`, Playwright) pede as rotas sem seguir redirecionamento e com limite de 15 s por pedido. Com `E2E_BASE` definida, usa essa base e não sobe servidor; sem ela, sobe o `next start` na porta 3100:
 
 - `/` redireciona para `/en`.
 - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` e `/pt/journal/feed.xml` respondem 200 com o tipo certo.
@@ -70,7 +70,7 @@ A saída é a lista do Playwright, com o motivo de cada falha, e o código de sa
 | `NEXT_PUBLIC_SITE_URL` | opcional, projeto ou máquina | Sobrescreve a URL do site (canonical, sitemap, Open Graph, RSS). Se definida, vence sempre.                                                                  |
 | `VERCEL_ENV`           | Vercel (variável do sistema) | `production`, `preview` ou `development`. Em `production` a URL do site é sempre `PRODUCTION_URL` (`https://paulocampos.dev.br`, em `src/utils/siteUrl.ts`). |
 | `VERCEL_URL`           | Vercel (variável do sistema) | Host do deploy. Em preview e development a URL vira `https://<valor>` (`http://` se o valor começa com `localhost`).                                         |
-| `SMOKE_BASE`           | quem roda o smoke            | Base do `npm run smoke`. Sem ela, sobe o servidor local.                                                                                                   |
+| `E2E_BASE`           | quem roda o smoke ou o csp   | Base do `npm run smoke` e do `npm run csp`. Sem ela, sobe o servidor local.                                                                                                   |
 
 Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`. A barra final de qualquer valor é removida. `VERCEL_PROJECT_PRODUCTION_URL` não é lida de propósito: ela pode ser um `*.vercel.app`, e o build congelaria canonical, sitemap, Open Graph e RSS nesse endereço.
 
@@ -79,7 +79,7 @@ Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`. A b
 - [ ] O domínio `paulocampos.dev.br` já aponta para o projeto na Vercel.
 - [ ] O CI da `dev` está verde e o preview da `dev` foi conferido.
 - [ ] PR `dev` → `main` mesclado por merge commit; o deploy de produção saiu da `main` e está `Ready` no painel.
-- [ ] Smoke contra o domínio: `SMOKE_BASE=https://paulocampos.dev.br npm run smoke`.
+- [ ] Smoke contra o domínio: `E2E_BASE=https://paulocampos.dev.br npm run smoke`.
 - [ ] Cabeçalhos: `curl -I https://paulocampos.dev.br/en` (HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`).
 - [ ] Sitemap: `curl -s https://paulocampos.dev.br/sitemap.xml` com URLs em `https://paulocampos.dev.br`, não em `*.vercel.app`.
 - [ ] Robots: `curl -s https://paulocampos.dev.br/robots.txt` aponta para o sitemap do domínio.

@@ -4,7 +4,7 @@ Registro do que o site mede, do que não mede e das decisões sobre erro e alert
 
 ## O que existe hoje
 
-- **Smoke de 404** (`npm run smoke`): toda URL de `NOT_FOUND_PAGES` precisa responder 404 com a página do site no idioma certo e `x-robots-tag: noindex`, incluindo `/fr` e `/en/projetos/nao-existe` (#261). Contra produção: `SMOKE_BASE=https://paulocampos.dev.br npm run smoke`. A #197 mostrou que a Vercel já se comportou diferente do local, então a conferência em produção continua obrigatória depois de cada release.
+- **Smoke de 404** (`npm run smoke`): toda URL de `NOT_FOUND_PAGES` precisa responder 404 com a página do site no idioma certo e `x-robots-tag: noindex`, incluindo `/fr` e `/en/projetos/nao-existe` (#261). Contra produção: `E2E_BASE=https://paulocampos.dev.br npm run smoke`. A #197 mostrou que a Vercel já se comportou diferente do local, então a conferência em produção continua obrigatória depois de cada release.
 - **Speed Insights e Analytics** carregados no layout. Os dados de campo ficam no painel da Vercel; esta página não registra números.
 - **Logs de runtime**: só o que roda em função (Proxy e `/_next/image`). No plano Hobby a retenção é de 1 hora, então um erro que ninguém viu na hora some.
 - **Resumo de erros** da Vercel: janela de até 7 dias.
@@ -34,9 +34,9 @@ No plano Hobby não há alerta configurado, e os logs de função duram 1 hora. 
 
 ### CSP sem endpoint de relatório
 
-A CSP não tem `report-to` nem `report-uri`: um endpoint seria infra nova e receberia dado de visitante (`docs/seguranca-cabecalhos.md`). Se um dia houver, `report-to` é a opção. Até lá, `scripts/csp-violacoes.mjs` segue como análise local.
+A CSP não tem `report-to` nem `report-uri`: um endpoint seria infra nova e receberia dado de visitante (`docs/seguranca-cabecalhos.md`). Se um dia houver, `report-to` é a opção. Até lá, `npm run csp` (`e2e/csp.spec.ts`) segue como análise, local e no CI.
 
 ## Pendente de produção
 
-- Rodar `SMOKE_BASE=https://paulocampos.dev.br npm run smoke` depois da release que levar a #229 para a `main` (na data deste registro a `main` está 23 commits atrás da `dev`) e registrar a saída na #242.
+- Rodar `E2E_BASE=https://paulocampos.dev.br npm run smoke` depois da release que levar a #229 para a `main` (na data deste registro a `main` está 23 commits atrás da `dev`) e registrar a saída na #242.
 - Conferir no painel da Vercel, com o domínio real, se o Speed Insights recebe dados de campo e de quais rotas.

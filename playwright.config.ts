@@ -1,7 +1,7 @@
 import { defineConfig, devices } from 'playwright/test'
 
 const PORT = 3100
-const remote = process.env.SMOKE_BASE
+const remote = process.env.E2E_BASE
 
 export default defineConfig({
   testDir: 'e2e',
