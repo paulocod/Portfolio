@@ -47,8 +47,6 @@ const healthy = (): Map<string, Reply> => {
   for (const path of navPaths) routes.set(path, { status: 200 })
   routes.set('/pt/projetos/caso', { status: 200 })
   routes.set('/', { status: 307, headers: { location: '/en' } })
-  routes.set('/lab', { status: 308, headers: { location: '/en/journal' } })
-  routes.set('/escrita', { status: 308, headers: { location: '/en/journal' } })
   routes.set('/robots.txt', { status: 200, headers: { 'content-type': 'text/plain' } })
   routes.set('/llms.txt', { status: 200, headers: { 'content-type': 'text/plain' } })
   routes.set('/sitemap.xml', {
@@ -147,12 +145,6 @@ describe('smoke: o que falha', () => {
     const routes = healthy()
     routes.set('/', { status: 307, headers: { location: '/pt' } })
     expect(await failures(routes)).toEqual(['GET / redireciona para /en'])
-  })
-
-  it.each(['/lab', '/escrita'])('%s que volta a dar 404 em vez de redirecionar', async (path) => {
-    const routes = healthy()
-    routes.set(path, { status: 404 })
-    expect(await failures(routes)).toEqual([`GET ${path} redireciona para /en/journal`])
   })
 
   it('raiz que responde 200 em vez de redirecionar', async () => {

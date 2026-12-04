@@ -1,7 +1,6 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 import { headers } from './headers.config.mjs'
 import { publishedJournalSlugs } from './journal.config.mjs'
-import { redirects } from './redirects.config.mjs'
 
 const withNextIntl = createNextIntlPlugin()
 
@@ -16,7 +15,6 @@ const nextConfig = {
     minimumCacheTTL: 60,
   },
   headers,
-  redirects,
   experimental: {
     globalNotFound: true,
   },
