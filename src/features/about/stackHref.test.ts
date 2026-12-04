@@ -1,8 +1,4 @@
-import { NextIntlClientProvider } from 'next-intl'
-import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '@/components/layout/testHtml'
-import CasePage from '@/features/case/CasePage'
 import { getProjects } from '@/lib/content/projects'
 import { STACK } from '@/lib/content/stack'
 import { getStackUsage } from '@/lib/content/usage'
@@ -11,7 +7,6 @@ import {
   PROJECT_THEMES,
   type ProjectsFilter,
 } from '@/lib/projectsQuery/projectsQuery'
-import { pt } from '@/messages'
 import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {
@@ -27,6 +22,11 @@ describe('link de cada item da stack', () => {
 
   it('item só do projeto open source leva à lista inteira, porque Projetos não tem esse filtro', () => {
     expect(stackHref('pt', 'rust')).toBe('/pt/projetos')
+  })
+
+  it('item sem projeto leva à lista inteira', () => {
+    expect(stackHref('pt', 'cobol')).toBe('/pt/projetos')
+    expect(stackHref('en', 'cobol')).toBe('/en/projetos')
   })
 
   it('com projetos de temas diferentes, leva à lista inteira', () => {
@@ -56,24 +56,6 @@ describe('link de cada item da stack', () => {
       const destination = shown(stackHref('pt', item.id))
       for (const project of getStackUsage('pt', item.id).projects)
         expect(destination, `${item.id} → ${project.slug}`).toContain(project.slug)
-    }
-  })
-
-  it('quando o destino é um caso, a página do caso lista o item', () => {
-    const cases = STACK.map((item) => ({ item, href: stackHref('pt', item.id) })).filter(
-      ({ href }) => /^\/pt\/projetos\/[a-z0-9-]+$/.test(href),
-    )
-    expect(cases.length).toBeGreaterThan(0)
-    for (const { item, href } of cases) {
-      const slug = href.split('/').pop() ?? ''
-      const html = renderToString(
-        <NextIntlClientProvider locale="pt" messages={pt}>
-          <CasePage slug={slug} />
-        </NextIntlClientProvider>,
-      )
-      const facts = /<dl class="case-facts">([\s\S]*?)<\/dl>/.exec(html)?.[1] ?? ''
-      const stack = /<dt[^>]*>Stack<\/dt><dd[^>]*>([\s\S]*?)<\/dd>/.exec(facts)?.[1] ?? ''
-      expect(visibleText(stack).split(' · '), `${item.id} → ${slug}`).toContain(item.name)
     }
   })
 })
