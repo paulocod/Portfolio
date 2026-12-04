@@ -1,6 +1,6 @@
 # Cabeçalhos de segurança
 
-Todos os cabeçalhos de segurança saem de um lugar só: `headers.config.mjs`, usado pelo `next.config.mjs` em `headers`. O `vercel.json` não define cabeçalhos; o teste `src/repo/vercel.test.ts` falha se voltar a definir, e `src/repo/headers.test.ts` confere cada valor e que nenhum cabeçalho se repete entre os dois arquivos.
+Todos os cabeçalhos de segurança saem de um lugar só: `headers.config.ts`, usado pelo `next.config.ts` em `headers`. O `vercel.json` não define cabeçalhos; o teste `src/repo/vercel.test.ts` falha se voltar a definir, e `src/repo/headers.test.ts` confere cada valor e que nenhum cabeçalho se repete entre os dois arquivos.
 
 A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:path*`) depois. Pela doc do Next (`next.config.js` > `headers`, "Header Overriding Behavior"), quando duas regras casam o mesmo caminho e definem a mesma chave, vale a última. Hoje as chaves não se cruzam; a ordem garante que uma regra específica futura possa sobrescrever a geral.
 
@@ -24,7 +24,7 @@ A regra de `/(.*)` vem primeiro e as de caminho específico (o cache de `/imgs/:
 
 ## CSP
 
-A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.mjs`; `csp` é a política do ambiente do build.
+A política vem de `cspDirectives(env)` e `buildCsp(env)` em `headers.config.ts`; `csp` é a política do ambiente do build.
 
 ```
 default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self';
@@ -95,7 +95,7 @@ npm run csp
 
 `CSP_BASE` troca o endereço (padrão `http://localhost:3000`). O script abre cada rota do `/sitemap.xml`, `/pt/nao-existe`, `/en/nao-existe`, `/pt/journal?vista=lista`, `/pt/journal?q=idempotencia` e `/pt/projetos?vista=lista`, nos temas escuro e claro, em 1440, 768 e 390 px. Em 390 abre e fecha o menu; em `/pt/journal/entrega-pelo-menos-uma-vez` clica no play e espera o iframe; em `/pt` troca o tema pelo botão duas vezes; em `/pt/journal` preenche a busca e envia. Imprime as violações agrupadas por diretiva, origem bloqueada e rota, e sai com código 1 se houver alguma violação, se alguma resposta vier sem `Content-Security-Policy` ou se as rotas inexistentes não devolverem 404.
 
-O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.mjs`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
+O `npm run smoke` (também no CI) confere, nas respostas de `/`, `/pt/nao-existe`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/imgs/profile-pic-lg.jpeg`, `/icon-192.png` e da primeira página do sitemap, cada cabeçalho com o valor do `headers.config.ts`, um só `Strict-Transport-Security`, a ausência de `X-XSS-Protection` e de `unsafe-eval` na CSP, e o `Cache-Control` de `/imgs`.
 
 ## Fase 2
 
@@ -118,5 +118,5 @@ Se a CSP quebrar algo em produção:
 ## Riscos abertos
 
 - HSTS com `includeSubDomains` obriga HTTPS em todo subdomínio do domínio por um ano. Quais subdomínios existem ou vão existir é decisão do Paulo.
-- A Vercel serve o próprio HSTS (`max-age=63072000`) em `www`, em `/_vercel/*` e no redirect de http para https; ali o valor não vem do `headers.config.mjs`.
+- A Vercel serve o próprio HSTS (`max-age=63072000`) em `www`, em `/_vercel/*` e no redirect de http para https; ali o valor não vem do `headers.config.ts`.
 - A `main` antiga serve `Cache-Control` imutável em 307, 404, sitemap, robots e imagens (o catch-all antigo). Quem visitou guarda essas respostas no navegador por até um ano. A `dev` já corrige; o efeito some conforme esses caches expiram.

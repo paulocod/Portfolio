@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import matter from 'gray-matter'
 
-const refuse = () => {
+const refuse = (): never => {
   throw new Error('Journal: o cabeçalho só aceita YAML (---); ---js não é permitido')
 }
 

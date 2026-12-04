@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config'
-import { publishedJournalSlugs } from './journal.config.mjs'
+import { publishedJournalSlugs } from './journal.config.ts'
 
 export default defineConfig({
   resolve: {

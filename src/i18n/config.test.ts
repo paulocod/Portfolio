@@ -45,7 +45,7 @@ describe('uma só configuração de i18n', () => {
   })
 
   it('o plugin usa o caminho padrão, sem apontar para um arquivo antigo', () => {
-    const config = readFileSync('next.config.mjs', 'utf8')
+    const config = readFileSync('next.config.ts', 'utf8')
     expect(config).toMatch(/createNextIntlPlugin\(\s*\)/)
   })
 })

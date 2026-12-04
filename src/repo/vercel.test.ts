@@ -12,7 +12,7 @@ describe('vercel.json', () => {
     expect(vercel.env?.NEXT_PUBLIC_SITE_URL).toBeUndefined()
   })
 
-  it('não define cabeçalhos: eles vivem só em headers.config.mjs', () => {
+  it('não define cabeçalhos: eles vivem só em headers.config.ts', () => {
     expect(vercel).not.toHaveProperty('headers')
   })
 

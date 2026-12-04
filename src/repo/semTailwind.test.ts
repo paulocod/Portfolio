@@ -37,7 +37,7 @@ describe('sem Tailwind, framer-motion nem Swiper', () => {
 
   it('a checagem de config pega qualquer extensão', () => {
     const names = ['postcss.config.cjs', 'postcss.config.mts', 'tailwind.config.json']
-    expect(configsIn([...names, 'next.config.mjs', 'postcss.config.cjs.bak'])).toEqual(names)
+    expect(configsIn([...names, 'next.config.ts', 'postcss.config.cjs.bak'])).toEqual(names)
   })
 
   it('não há config do Tailwind nem do PostCSS, e o Next usa o PostCSS padrão dele', () => {

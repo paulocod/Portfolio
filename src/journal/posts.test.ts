@@ -193,7 +193,7 @@ describe('autor e assuntos', () => {
 
 describe('cabeçalho executável', () => {
   it('recusa cabeçalho ---js sem executar o código, no carregador e na lista do build', async () => {
-    const { publishedJournalSlugs } = await import('../../journal.config.mjs')
+    const { publishedJournalSlugs } = await import('../../journal.config.ts')
     const scope = globalThis as { __journalJs?: string }
     delete scope.__journalJs
     expect(() => createJournal(fixtures('engine-js')).getPosts('pt')).toThrow(/só aceita YAML/)

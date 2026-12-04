@@ -83,7 +83,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/i18n/switchLocale.test.ts` | `src/layout/LanguageSwitch.tsx` | comportamento de cliente lido como texto | trocar de idioma no navegador mantém o caminho, a query e o hash |
 | `src/journal/JournalPage.test.tsx` | `src/app/[locale]/journal/page.tsx`, `src/app/[locale]/journal/loading.tsx`, `src/app/[locale]/journal/[slug]/loading.tsx` | conformidade de arquivo |  |
 | `src/journal/journal.css.test.ts` | `src/journal/journal.css`, `src/journal/post-page.css`, `src/ui/filter-chip.css` | regra de CSS |  |
-| `src/journal/journalConfig.test.ts` | `next.config.mjs` | conformidade de arquivo |  |
+| `src/journal/journalConfig.test.ts` | `next.config.ts` | conformidade de arquivo |  |
 | `src/journal/post-page.css.test.ts` | `src/journal/post-page.css` | regra de CSS |  |
 | `src/journal/post-parts.css.test.ts` | `src/journal/post-parts.css`, `src/journal/journal.css`, `src/home/RecentPosts.tsx` | regra de CSS |  |
 | `src/layout/Cursor.test.tsx` | `src/layout/Cursor.tsx` | conformidade de arquivo |  |
@@ -109,7 +109,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/motion/sideIndex.css.test.ts` | `src/motion/side-index.css`, `src/case/CaseNav.tsx`, `src/journal/PostToc.tsx` | regra de CSS |  |
 | `src/notfound/NotFoundPage.test.tsx` | `src/notfound/NotFoundPage.tsx` | conformidade de arquivo |  |
 | `src/notfound/fontScope.test.ts` | `src/notfound/rubik.ts`, `src/app/global-not-found.tsx`, `src/notfound/notfound.css` | conformidade de arquivo |  |
-| `src/notfound/notFoundRoute.test.ts` | `src/app/global-not-found.tsx`, `next.config.mjs`, `src/notfound/rubik.ts` | conformidade de arquivo |  |
+| `src/notfound/notFoundRoute.test.ts` | `src/app/global-not-found.tsx`, `next.config.ts`, `src/notfound/rubik.ts` | conformidade de arquivo |  |
 | `src/notfound/notfound.css.test.ts` | `src/notfound/notfound.css` | regra de CSS |  |
 | `src/projects/Wireframe.test.tsx` | `src/projects/Wireframe.tsx` | comportamento de cliente lido como texto | o wireframe só roda enquanto está na janela, acelera com o ponteiro ou o foco no cartão, desacelera ao soltar e volta ao desenho fixo ao parar, inclusive quando reduzir movimento liga com a página aberta |
 | `src/projects/projects.css.test.ts` | `src/projects/projects.css` | regra de CSS |  |
@@ -117,7 +117,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/projects/wireframe.css.test.ts` | `src/projects/wireframe.css`, `src/projects/Wireframe.tsx` | regra de CSS |  |
 | `src/repo/cspViolacoes.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/dependabot.test.ts` | `.github/dependabot.yml` | conformidade de arquivo |  |
-| `src/repo/headers.test.ts` | `vercel.json`, `next.config.mjs` | conformidade de arquivo |  |
+| `src/repo/headers.test.ts` | `vercel.json`, `next.config.ts` | conformidade de arquivo |  |
 | `src/repo/imageSizes.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/repo/importLayers.test.ts` | `dependency-cruiser.config.mjs`, lista `src/` (fixtures criadas no teste) | conformidade de arquivo |  |
 | `src/repo/semTailwind.test.ts` | `package.json`, `biome.json`, `src/app/[locale]/globals.css` | conformidade de arquivo |  |

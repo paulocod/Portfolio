@@ -2,7 +2,7 @@ export const staticAssetPaths = ['/imgs/:path*']
 
 export const staticAssetCache = 'public, max-age=86400, stale-while-revalidate=604800'
 
-export const cspDirectives = (env) => {
+export const cspDirectives = (env: string | undefined): [string, string[]][] => {
   const development = env === 'development'
   return [
     ['default-src', ["'self'"]],
@@ -31,7 +31,7 @@ export const cspDirectives = (env) => {
   ]
 }
 
-export const buildCsp = (env) =>
+export const buildCsp = (env: string | undefined) =>
   cspDirectives(env)
     .map(([name, sources]) => [name, ...sources].join(' '))
     .join('; ')

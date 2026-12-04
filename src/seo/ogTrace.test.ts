@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import config from '../../next.config.mjs'
+import config from '../../next.config.ts'
 
 const ROUTES = ['/[locale]/opengraph-image', '/[locale]/journal/[slug]/opengraph-image']
 

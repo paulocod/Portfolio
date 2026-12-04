@@ -167,7 +167,7 @@ A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `Proje
 ## Journal (#127)
 
 - Sem esqueleto de carregamento na listagem. O artboard `EstadosPagina` mostra um esqueleto para a lista de posts, mas `/journal` é dinâmica por causa da busca e dos filtros na URL; com `loading.tsx` o Next manda a lista escondida (`<div hidden>`) atrás do esqueleto e só a mostra depois do script, o que quebra o uso sem JavaScript. Como em Projetos, a lista vem pronta no HTML. Um teste barra `loading.tsx` em `src/app/[locale]/journal` e em `journal/[slug]`.
-- `JOURNAL_SLUGS` é calculada pelo `next.config.mjs` (`journal.config.mjs`) quando o servidor sobe, e o proxy usa essa lista para saber quais posts existem. Post novo, ou rascunho publicado, exige reiniciar o `next dev`; no deploy o build recalcula sozinho.
+- `JOURNAL_SLUGS` é calculada pelo `next.config.ts` (`journal.config.ts`) quando o servidor sobe, e o proxy usa essa lista para saber quais posts existem. Post novo, ou rascunho publicado, exige reiniciar o `next dev`; no deploy o build recalcula sozinho.
 
 ## Página atual, busca e cena no celular (#181)
 

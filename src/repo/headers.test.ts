@@ -7,7 +7,7 @@ import {
   headers,
   staticAssetCache,
   staticAssetPaths,
-} from '../../headers.config.mjs'
+} from '../../headers.config.ts'
 
 type Header = {
   key: string
@@ -205,7 +205,7 @@ describe('um lugar só para os cabeçalhos', () => {
     rule.headers.map((header) => header.key.toLowerCase()),
   )
 
-  it('nenhum cabeçalho do headers.config.mjs se repete no vercel.json', () => {
+  it('nenhum cabeçalho do headers.config.ts se repete no vercel.json', () => {
     const configKeys = rules.flatMap((rule) =>
       rule.headers.map((header) => header.key.toLowerCase()),
     )
@@ -213,11 +213,11 @@ describe('um lugar só para os cabeçalhos', () => {
   })
 })
 
-describe('next.config.mjs', () => {
-  const config = readFileSync('next.config.mjs', 'utf8')
+describe('next.config.ts', () => {
+  const config = readFileSync('next.config.ts', 'utf8')
 
   it('o config final, já com o plugin do next-intl, serve as regras do módulo', async () => {
-    const { default: nextConfig } = await import('../../next.config.mjs')
+    const { default: nextConfig } = await import('../../next.config.ts')
     expect(await nextConfig.headers?.()).toEqual(rules)
   })
 

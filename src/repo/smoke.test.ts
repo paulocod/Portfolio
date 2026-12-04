@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { buildCsp, securityHeaders, staticAssetCache } from '../../headers.config.mjs'
+import { buildCsp, securityHeaders, staticAssetCache } from '../../headers.config.ts'
 import {
   formatReport,
   HEADER_PATHS,
@@ -282,7 +282,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     expect(names).toContain('GET /imgs/profile-pic-lg.jpeg tem o Cache-Control de /imgs')
   })
 
-  it('os valores esperados são os do headers.config.mjs', () => {
+  it('os valores esperados são os do headers.config.ts', () => {
     expect(Object.keys(secure)).toEqual([
       'x-content-type-options',
       'x-frame-options',
@@ -304,7 +304,7 @@ describe('smoke: cabeçalhos de segurança', () => {
     expect(await failures(routes)).toEqual(['cabeçalhos de segurança em /'])
   })
 
-  it('valor diferente do headers.config.mjs', async () => {
+  it('valor diferente do headers.config.ts', async () => {
     const routes = healthy()
     routes.set('/robots.txt', {
       status: 200,

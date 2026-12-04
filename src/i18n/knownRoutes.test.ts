@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { publishedJournalSlugs } from '../../journal.config.mjs'
+import { publishedJournalSlugs } from '../../journal.config.ts'
 import { getCaseSlugs } from '../content/projects'
 import { getPostSlugs } from '../journal/posts'
 import { navItems } from '../layout/nav'

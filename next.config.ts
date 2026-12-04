@@ -1,10 +1,11 @@
+import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
-import { headers } from './headers.config.mjs'
-import { publishedJournalSlugs } from './journal.config.mjs'
+import { headers } from './headers.config.ts'
+import { publishedJournalSlugs } from './journal.config.ts'
 
 const withNextIntl = createNextIntlPlugin()
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: true,

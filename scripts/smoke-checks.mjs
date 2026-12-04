@@ -1,4 +1,4 @@
-import { securityHeaders, staticAssetCache } from '../headers.config.mjs'
+import { securityHeaders, staticAssetCache } from '../headers.config.ts'
 
 const LOCALES = ['en', 'pt']
 const NAV_HREFS = ['', '/sobre', '/projetos', '/experiencia', '/journal', '/contato']
