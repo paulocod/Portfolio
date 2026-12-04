@@ -1,6 +1,6 @@
 # Testes que leem código-fonte
 
-Classificação dos testes que usam `readFileSync` (issue #248). Medido em 2026-12-03 no commit 02835ea: **101 arquivos de teste e 291 ocorrências** (a issue citava 99 e 282, no commit ba89e27). O Vitest roda em `node`, sem DOM.
+Classificação dos testes que usam `readFileSync` (issue #248). Medido em 2026-12-03 no commit 02835ea: **101 arquivos de teste e 291 ocorrências** (a issue citava 99 e 282, no commit ba89e27). O Vitest roda em `node`, sem DOM. Depois da medição, a #289 removeu o reveal de títulos (código sem uso) e os 3 testes dele desta lista, e o teste do `useInViewOnce` passou a ter arquivo próprio: hoje são 99 arquivos, e os totais da tabela já contam isso.
 
 ## Regra
 
@@ -17,14 +17,14 @@ Nenhum teste foi removido ou alterado nesta issue. Os 12 candidatos continuam ro
 
 Cada arquivo recebeu uma classe pelo uso mais fraco que ele faz do código lido. A classe sai de três sinais: o que o arquivo lê (extensão e caminho), os títulos dos testes e uma amostra das afirmações sobre o texto lido. Não li cada afirmação dos 101 arquivos: nos 12 candidatos e nos casos de fronteira li o trecho; nos demais a classe vem do alvo e dos títulos. Arquivos que misturam testes de renderização com leitura de código foram classificados só pela leitura de código.
 
-**Critério dos casos de fronteira.** É **C** quando o texto lido afirma que um efeito, ouvinte, limpeza ou troca de estado existe, de modo que o comportamento só é provado pela presença do texto (`addEventListener`, `return () => ...dispose()`, `onError={... setAppear(0)}`). É **A** quando o texto afirma só um import, `'use client'`, a falta de uma biblioteca, ou a chamada de uma função que já tem teste de unidade próprio (`scrollBehavior(reducedMotion)` em `ScrollToTop`, o `useInViewOnce` em `RevealTitle` e `SectionHead`, `themeBootScript` em `theme.test.ts`, a janela passada ao store em `hooks.test.tsx`). Foi essa regra que rebaixou `theme.test.ts` e `RevealTitle` e subiu `IsoScene` e `ContactPage`, depois da revisão independente.
+**Critério dos casos de fronteira.** É **C** quando o texto lido afirma que um efeito, ouvinte, limpeza ou troca de estado existe, de modo que o comportamento só é provado pela presença do texto (`addEventListener`, `return () => ...dispose()`, `onError={... setAppear(0)}`). É **A** quando o texto afirma só um import, `'use client'`, a falta de uma biblioteca, ou a chamada de uma função que já tem teste de unidade próprio (`scrollBehavior(reducedMotion)` em `ScrollToTop`, o `useInViewOnce` na `TrajectoryTrack`, `themeBootScript` em `theme.test.ts`, a janela passada ao store em `hooks.test.tsx`). Foi essa regra que rebaixou `theme.test.ts` e o teste do reveal de títulos (removido na #289) e subiu `IsoScene` e `ContactPage`, depois da revisão independente.
 
 **Recorte.** Entram só os arquivos que chamam `readFileSync` diretamente. Outros 12 testes leem código por helpers que o chamam (`cssBody` e `cssOrder` em `src/ui/cssRules.ts`, `readTokens` em `src/styles/parseTokens.ts`): `home/homeCss`, `journal/PostCard.wire`, `motion/capabilities`, `scene/sceneColors`, `seo/brand`, `styles/colorTokens`, `styles/isoTokens`, `styles/parseTokens`, `styles/scaleTokens`, `styles/typographyTokens`, `ui/Tag` e `ui/cssRules`. A revisão independente conferiu que nenhum é C; a maioria é regra de CSS ou de tokens, mas não os classifiquei um a um. A conta real de arquivos que leem fonte é, portanto, 113.
 
 | Classe | Arquivos |
 | --- | --- |
-| Conformidade de arquivo (fica) | 47 |
-| Regra de CSS (fica) | 42 |
+| Conformidade de arquivo (fica) | 46 |
+| Regra de CSS (fica) | 41 |
 | Comportamento de cliente lido como texto (candidato a E2E) | 12 |
 
 ## Candidatos a E2E
@@ -48,7 +48,7 @@ Ligados à issue do Playwright mínimo (#249). Cada linha diz o comportamento qu
 
 Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idioma (`switchLocale`) e abrir e fechar o `RoleDisclosure`. O fluxo de **tema persistente** não tem par aqui: `theme.test.ts` executa o script de abertura com fakes de `localStorage` e de `matchMedia` e só lê o `layout.tsx` para conferir que o script é embutido; falta a prova em navegador, não a prova da lógica. A **cópia do e-mail** tem a lógica executada em `src/contact/copyFeedback.test.ts` (com `navigator.clipboard.writeText` simulado, a falha, a seleção de reserva e a limpeza do timer); `ContactPage.test.tsx` é candidato só pelo cleanup do efeito. O **artigo com vídeo** tem `src/journal/videoSeek.test.ts` e `src/journal/PostPage.test.tsx`. Para esses três não há prova em navegador, e o E2E da #249 seria a primeira. O menu do celular (`MobileMenu.behavior`) é um candidato a mais, fora da lista da #249.
 
-## Os 101 arquivos
+## Os 99 arquivos
 
 | Arquivo | Alvo lido | Classe | Nota |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/motion/hooks.test.tsx` | `src/motion/hooks.ts` | conformidade de arquivo |  |
 | `src/motion/listSwap.css.test.ts` | `src/motion/list-swap.css`, `src/projects/ProjectsPage.tsx`, `src/journal/JournalPage.tsx` | regra de CSS |  |
 | `src/motion/magnetic.css.test.ts` | `src/motion/magnetic.css` | regra de CSS |  |
-| `src/motion/motion-off.css.test.ts` | `src/motion/motion-off.css`, `src/app/[locale]/layout.tsx`, `src/reveal/reveal.css` | regra de CSS |  |
+| `src/motion/motion-off.css.test.ts` | `src/motion/motion-off.css`, `src/app/[locale]/layout.tsx`, `src/home/home-trajectory.css`, `src/contact/copy-email.css`, `src/reveal/boot.ts` | regra de CSS |  |
 | `src/motion/scriptMotion.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/motion/sideIndex.css.test.ts` | `src/motion/side-index.css`, `src/case/CaseNav.tsx`, `src/journal/PostToc.tsx` | regra de CSS |  |
 | `src/notfound/NotFoundPage.test.tsx` | `src/notfound/NotFoundPage.tsx` | conformidade de arquivo |  |
@@ -125,9 +125,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/repo/smoke.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/vercel.test.ts` | `vercel.json` | conformidade de arquivo |  |
 | `src/repo/workflows.test.ts` | `ci.yml`, `dependency-review.yml`, `release.yml` | conformidade de arquivo |  |
-| `src/reveal/RevealTitle.test.tsx` | `src/reveal/RevealTitle.tsx`, `src/reveal/useInViewOnce.ts` | conformidade de arquivo |  |
-| `src/reveal/SectionHead.test.tsx` | `src/reveal/SectionHead.tsx` | conformidade de arquivo |  |
-| `src/reveal/reveal.css.test.ts` | `src/reveal/reveal.css` | regra de CSS |  |
+| `src/reveal/useInViewOnce.test.ts` | `src/reveal/useInViewOnce.ts` | conformidade de arquivo |  |
 | `src/scene/IsoCanvas.test.ts` | `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | a câmera sobe com a elevação do ponteiro sem inclinar além de 8 graus, o SVG volta quando o contexto WebGL se perde e a cena redesenha quando ele volta, e a entrada dura até 800 ms (a conta da câmera é candidata a teste de unidade, extraindo uma função pura) |
 | `src/scene/IsoFallback.test.tsx` | `src/scene/IsoFallback.tsx` | conformidade de arquivo |  |
 | `src/scene/IsoScene.test.tsx` | `src/scene/IsoScene.tsx`, `src/scene/IsoCanvas.tsx` | comportamento de cliente lido como texto | uma falha do canvas e a passagem para o plano `static` com a página aberta devolvem o SVG (o valor `appear` volta a zero) |

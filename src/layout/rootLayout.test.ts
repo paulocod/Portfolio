@@ -107,14 +107,6 @@ describe('estilos globais', () => {
     const magnetic = layout.indexOf("'../../motion/magnetic.css'")
     expect(magnetic).toBeGreaterThan(shell)
   })
-
-  it('o layout carrega os estilos do reveal depois dos tokens e do layout', () => {
-    const tokens = layout.indexOf("'../../styles/tokens.css'")
-    const shell = layout.indexOf("'../../layout/layout.css'")
-    const reveal = layout.indexOf("'../../reveal/reveal.css'")
-    expect(reveal).toBeGreaterThan(shell)
-    expect(shell).toBeGreaterThan(tokens)
-  })
 })
 
 describe('scripts do head', () => {
