@@ -133,22 +133,20 @@ describe('rotas de imagem', () => {
     for (const { slug } of params) expect(getPostSlugs()).toContain(slug)
   })
 
-  it.each(['rascunho', 'nao-existe'])(
-    'o post %s da fixture responde 404 e fica fora dos params',
-    async (slug) => {
-      vi.resetModules()
-      const { createJournal } = await import('../journal/posts')
-      vi.doMock('../journal/posts', () => createJournal('src/journal/fixtures/ok'))
-      const route = await import('../app/[locale]/journal/[slug]/opengraph-image')
-      expect(route.generateStaticParams().map((item) => item.slug)).not.toContain(slug)
-      expect(route.generateStaticParams().map((item) => item.slug)).toContain('primeiro')
-      await expect(
-        route.default({ params: Promise.resolve({ locale: 'pt', slug }) }),
-      ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
-      vi.doUnmock('../journal/posts')
-      vi.resetModules()
-    },
-  )
+  it('um slug que não existe responde 404 e fica fora dos params', async () => {
+    const slug = 'nao-existe'
+    vi.resetModules()
+    const { createJournal } = await import('../journal/posts')
+    vi.doMock('../journal/posts', () => createJournal('src/journal/fixtures/ok'))
+    const route = await import('../app/[locale]/journal/[slug]/opengraph-image')
+    expect(route.generateStaticParams().map((item) => item.slug)).not.toContain(slug)
+    expect(route.generateStaticParams().map((item) => item.slug)).toContain('primeiro')
+    await expect(
+      route.default({ params: Promise.resolve({ locale: 'pt', slug }) }),
+    ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
+    vi.doUnmock('../journal/posts')
+    vi.resetModules()
+  })
 })
 
 describe('espaçamento da imagem', () => {

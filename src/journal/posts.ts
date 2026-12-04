@@ -62,16 +62,10 @@ export const createJournal = (dir: string) => {
       for (const locale of routing.locales)
         if (!entries.some((entry) => entry.meta.slug === slug && entry.meta.locale === locale))
           throw new Error(`Journal: o post "${slug}" precisa de ${slug}.${locale}.mdx`)
-    const drafts = new Set(
-      entries.filter((entry) => entry.meta.draft).map((entry) => entry.meta.slug),
-    )
-    return entries.filter((entry) => !drafts.has(entry.meta.slug))
+    return entries
   }
 
-  const summary = ({ meta, minutes }: Entry): PostSummary => {
-    const { draft: _draft, ...rest } = meta
-    return { ...rest, readingMinutes: minutes }
-  }
+  const summary = ({ meta, minutes }: Entry): PostSummary => ({ ...meta, readingMinutes: minutes })
 
   const getPosts = (locale: Locale): PostSummary[] =>
     read()

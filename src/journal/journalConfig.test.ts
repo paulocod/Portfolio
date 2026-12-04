@@ -4,7 +4,7 @@ import { publishedJournalSlugs } from '../../journal.config.ts'
 import { getPostSlugs } from './posts'
 
 describe('slugs do Journal no build', () => {
-  it('a lista do build é a mesma do carregador, sem rascunho', () => {
+  it('a lista do build é a mesma do carregador', () => {
     expect([...publishedJournalSlugs()].sort()).toEqual([...getPostSlugs()].sort())
     expect(publishedJournalSlugs('src/journal/fixtures/ok').sort()).toEqual(['primeiro', 'video'])
   })

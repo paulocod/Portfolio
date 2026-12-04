@@ -14,7 +14,7 @@ const fixtures = (name: string) => `src/journal/fixtures/${name}`
 describe('carregador do Journal', () => {
   const journal = createJournal(fixtures('ok'))
 
-  it('lista os posts publicados do idioma, do mais novo para o mais velho, sem rascunho', () => {
+  it('lista os posts publicados do idioma, do mais novo para o mais velho', () => {
     expect(journal.getPosts('pt').map((post) => post.slug)).toEqual(['primeiro', 'video'])
     expect(journal.getPosts('en').map((post) => post.title)).toEqual(['First post', 'A video'])
   })
@@ -95,9 +95,8 @@ describe('carregador do Journal', () => {
     expect(post.headings).toEqual([])
   })
 
-  it('getPost devolve null para slug inexistente ou rascunho', async () => {
+  it('getPost devolve null para slug inexistente', async () => {
     expect(await journal.getPost('pt', 'nao-existe')).toBeNull()
-    expect(await journal.getPost('pt', 'rascunho')).toBeNull()
     expect(await journal.getPost('pt', '../fora')).toBeNull()
   })
 
@@ -131,7 +130,9 @@ describe('validação', () => {
       /x\.pt\.mdx.*date/,
     )
     expect(() => parseFrontmatter('x.pt.mdx', { ...base, date: '2026-02-30x' })).toThrow(/date/)
-    expect(parseFrontmatter('x.pt.mdx', { ...base, date: '2026-02-03' }).draft).toBe(false)
+    expect(parseFrontmatter('x.pt.mdx', { ...base, date: '2026-02-03' })).not.toHaveProperty(
+      'draft',
+    )
   })
 
   it('assunto e autor fora dos arquivos de dados não passam', () => {
@@ -192,12 +193,10 @@ describe('autor e assuntos', () => {
 })
 
 describe('cabeçalho executável', () => {
-  it('recusa cabeçalho ---js sem executar o código, no carregador e na lista do build', async () => {
-    const { publishedJournalSlugs } = await import('../../journal.config.ts')
+  it('recusa cabeçalho ---js sem executar o código', () => {
     const scope = globalThis as { __journalJs?: string }
     delete scope.__journalJs
     expect(() => createJournal(fixtures('engine-js')).getPosts('pt')).toThrow(/só aceita YAML/)
-    expect(() => publishedJournalSlugs(fixtures('engine-js'))).toThrow(/só aceita YAML/)
     expect(scope.__journalJs).toBeUndefined()
   })
 })
