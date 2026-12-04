@@ -37,6 +37,27 @@ describe('pinagem das actions', () => {
     ])
   })
 
+  it('aponta action de actions/* referenciada por branch', () => {
+    expect(thirdPartyActionsByTag(workflow('actions/checkout@main'))).toEqual([
+      'actions/checkout@main',
+    ])
+  })
+
+  it('aceita actions/* por tag de versão com um, dois ou três números', () => {
+    expect(
+      thirdPartyActionsByTag(
+        workflow('actions/checkout@v7', 'actions/cache@v6.1', 'actions/setup-node@v6.1.2'),
+      ),
+    ).toEqual([])
+  })
+
+  it('aponta imagem docker por tag e aceita por digest', () => {
+    const digest = `docker://alpine@sha256:${'b'.repeat(64)}`
+    expect(thirdPartyActionsByTag(workflow('docker://alpine:latest', digest))).toEqual([
+      'docker://alpine:latest',
+    ])
+  })
+
   it('não confunde um dono parecido com actions/*', () => {
     expect(thirdPartyActionsByTag(workflow('actions-fake/checkout@v7'))).toEqual([
       'actions-fake/checkout@v7',
@@ -51,7 +72,7 @@ describe('pinagem das actions', () => {
     ).toEqual([])
   })
 
-  it('olha também as actions reutilizáveis de jobs', () => {
+  it('olha também os workflows reutilizáveis chamados por job', () => {
     expect(
       thirdPartyActionsByTag('jobs:\n  a:\n    uses: dono/repo/.github/workflows/x.yml@v1\n'),
     ).toEqual(['dono/repo/.github/workflows/x.yml@v1'])
