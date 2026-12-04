@@ -18,13 +18,13 @@ Uma pasta só importa de pasta de camada com número **menor**. Pastas da mesma 
 
 ## Como é fiscalizada
 
-- `noRestrictedImports` no `biome.json`, um `override` por pasta, em `error`. Pega import relativo, alias `@/`, `import type` e `import()` dinâmico. O `npm run lint` e o CI a aplicam. O padrão olha o texto do import, então o relativo é ancorado na profundidade do arquivo (`../nome` para arquivos no primeiro nível da pasta, `../../nome` em `content/data/`): assim `../projects` dentro de `content/data/` é o irmão e passa, e `../../projects` é a camada e falha. Subpasta nova com código precisa de um override por profundidade; o teste avisa.
-- `src/repo/importLayers.test.ts` guarda a tabela: confere que as únicas arestas contra a hierarquia são as exceções abaixo, que toda pasta de `src/` está na tabela, que as quatro formas do padrão de cada override proíbem exatamente o que a tabela implica e que há um override por arquivo só para quem usa uma exceção. Mudar a tabela sem mudar a config (ou o contrário) falha o teste.
+- `dependency-cruiser.config.mjs` guarda a tabela de camadas e gera uma regra `forbidden` por pasta, em `error`. O `npm run camadas` roda o `depcruise` sobre `src/`, e o CI o executa depois do type-check. A ferramenta resolve o módulo de verdade, então pega import relativo, alias `@/`, `import type` e `import()` dinâmico, em qualquer profundidade de pasta. O parser é o `swc`, porque o `dependency-cruiser` não aceita o TypeScript 7.0 como compilador.
+- `src/repo/importLayers.test.ts` roda o `depcruise` sobre fixtures temporárias e confere que cada forma de import proibida é pega, que import de camada menor, da própria pasta e de arquivo de teste passa, que o `src/` real não tem violação e que toda pasta de `src/` está na tabela.
 
 ## Exceções temporárias
 
-Nenhuma no momento. Quando for preciso abrir uma, ela é um `override` por arquivo no `biome.json` que libera só a pasta da exceção (qualquer outro import proibido naquele arquivo continua barrado), mais uma linha em `EXCEPTIONS` em `src/repo/importLayers.test.ts` com a issue que a remove. O teste falha se uma exceção continuar listada sem ser usada, e também se sobrar um override de arquivo sem uso.
+Nenhuma no momento. Se precisar abrir uma, a regra da pasta em `dependency-cruiser.config.mjs` ganha o arquivo em `from.pathNot`, com a issue que a remove na descrição do PR, e o teste passa a cobrir o caso.
 
 ## Aresta nova
 
-Se um import legítimo contraria a tabela, o caminho é mover o código para a camada certa (por exemplo, o tipo ou a função compartilhada para uma pasta de camada menor), e não abrir exceção. Mudar a camada de uma pasta é decisão de arquitetura: altere a tabela aqui, em `src/repo/importLayers.test.ts` e o `override` da pasta no `biome.json`.
+Se um import legítimo contraria a tabela, o caminho é mover o código para a camada certa (por exemplo, o tipo ou a função compartilhada para uma pasta de camada menor), e não abrir exceção. Mudar a camada de uma pasta é decisão de arquitetura: altere a tabela aqui e em `dependency-cruiser.config.mjs`.
