@@ -80,9 +80,7 @@ const EXCEPTIONS = [
   'src/experience/experience.css | @keyframes experience-pulse | box-shadow',
 ]
 
-const VAR_EXCEPTIONS = [
-  'src/reveal/reveal.css | .reveal-title[data-state="shown"] .reveal-title__line | transition',
-]
+const VAR_EXCEPTIONS: string[] = []
 
 const splitTop = (value: string): string[] => {
   const parts: string[] = []

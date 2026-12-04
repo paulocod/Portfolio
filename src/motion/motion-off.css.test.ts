@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 
 const css = readFileSync('src/motion/motion-off.css', 'utf8')
 const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-const reveal = readFileSync('src/reveal/reveal.css', 'utf8')
 
 const bodyIn = (source: string, selector: string): string =>
   [...source.matchAll(/([^{}@]+)\{([^{}]*)\}/g)]
@@ -43,23 +42,17 @@ describe('regra global do botão de parar as animações', () => {
   })
 })
 
-describe('revelações de título com o botão ligado', () => {
-  it('a classe js e o atributo ficam no mesmo elemento, o html, e não em ancestral e descendente', () => {
-    expect(reveal).not.toContain(`${ATTR} .js `)
+describe('revelações com o botão ligado', () => {
+  it.each(['src/home/home-trajectory.css', 'src/contact/copy-email.css'])(
+    '%s: a classe js e o atributo ficam no mesmo elemento, o html, e não em ancestral e descendente',
+    (path) => {
+      expect(readFileSync(path, 'utf8')).not.toContain(`${ATTR} .js `)
+    },
+  )
+
+  it('o script de boot escreve a classe js no html', () => {
     expect(readFileSync('src/reveal/boot.ts', 'utf8')).toContain(
       "documentElement.classList.add('js')",
     )
-  })
-
-  it('o título pendente fica visível e sem deslocamento, como com a preferência do sistema', () => {
-    expect(bodyIn(reveal, `${ATTR}.js .reveal-title[data-state="pending"]`)).toContain(
-      'visibility: visible',
-    )
-    expect(bodyIn(reveal, `${ATTR} .reveal-title[data-state] .reveal-title__line`)).toContain(
-      'transform: none',
-    )
-    const head = bodyIn(reveal, `${ATTR}.js .section-head[data-state] .section-head__line`)
-    expect(head).toContain('transform: none')
-    expect(head).toContain('clip-path: none')
   })
 })

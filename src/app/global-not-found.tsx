@@ -1,7 +1,6 @@
 import '../styles/tokens.css'
 import '../layout/layout.css'
 import '../motion/magnetic.css'
-import '../reveal/reveal.css'
 import '../motion/motion-off.css'
 import '../theme/theme-fade.css'
 import '../styles/reset.css'
