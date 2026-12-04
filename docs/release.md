@@ -142,7 +142,7 @@ No repositório, conferido pela API em 2026-12-03:
 
 Os workflows referenciam as actions por tag (`actions/checkout@v7`, `actions/setup-node@v6`, `actions/cache@v6`, `actions/dependency-review-action@v5`). Todas são de `actions/*`, do próprio GitHub, e a documentação do GitHub aceita tag quando se confia no autor. O Dependabot atualiza as actions uma vez por mês, com espera de 7 dias para versão nova.
 
-Decisão: tag é aceita enquanto a action for de `actions/*`. Action de qualquer outro dono entra fixada por SHA completo de 40 caracteres (`dono/acao@<sha>`), porque tag e branch podem ser movidos pelo dono sem aviso. O `src/repo/actionPins.test.ts` lê os arquivos de `.github/workflows/` e reprova action de terceiro por tag, por branch ou com SHA abreviado. Actions locais (`./`) e imagens (`docker://`) ficam de fora.
+Decisão: tag de versão (`@v7`, `@v6.1`, `@v6.1.2`) é aceita enquanto a action for de `actions/*`. Action de qualquer outro dono, inclusive `github/*`, entra fixada por SHA completo de 40 caracteres (`dono/acao@<sha>`), porque tag e branch podem ser movidos pelo dono sem aviso. Imagem `docker://` só com digest (`@sha256:` e 64 caracteres). O `src/repo/actionPins.test.ts` lê os arquivos de `.github/workflows/` e reprova o resto: `actions/*` por branch, terceiro por tag ou branch, SHA abreviado e imagem por tag. Actions locais (`./`) ficam de fora. Ainda não é lido o `runs.steps` de action composta em `.github/actions/`, que hoje não existe: ao criar a primeira, estender o teste.
 
 ## Portão de produção na Vercel
 
