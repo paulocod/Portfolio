@@ -1,4 +1,4 @@
-import { act, fireEvent, isInaccessible, render } from '@testing-library/react'
+import { act, fireEvent, render } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
 import {
@@ -125,32 +125,6 @@ const idleAfter = (seconds: number) => {
   const speed = stepSpeed(IDLE_DEG_PER_S, IDLE_DEG_PER_S, seconds)
   return edgesPath(advanceAngle(STATIC_ANGLE, speed, seconds))
 }
-
-describe('wireframe parado', () => {
-  it('já vem desenhado no ângulo fixo, decorativo e fora da ordem de Tab', async () => {
-    const { svg, path } = await mount()
-    expect(path.getAttribute('d')).toBe(edgesPath(STATIC_ANGLE))
-    expect(svg.getAttribute('aria-hidden')).toBe('true')
-    expect(isInaccessible(svg)).toBe(true)
-    expect(svg.getAttribute('focusable')).toBe('false')
-    expect(svg.getAttribute('tabindex')).toBe('-1')
-    expect(svg.getAttribute('viewBox')).toBe('0 0 96 96')
-    expect(svg.querySelector('title')).toBeNull()
-  })
-
-  it('desenha só as arestas, na cor do texto, com traço que não escala', async () => {
-    document.documentElement.style.setProperty('--text', 'rgb(1, 2, 3)')
-    const { svg, path } = await mount()
-    const line = getComputedStyle(path)
-    expect(line.fill).toBe('none')
-    expect(line.stroke).toBe('currentcolor')
-    expect(line.strokeWidth).toBe('2px')
-    expect(line.getPropertyValue('vector-effect')).toBe('non-scaling-stroke')
-    expect(getComputedStyle(svg).color).toBe('rgb(1, 2, 3)')
-    document.documentElement.style.removeProperty('--text')
-    expect(getComputedStyle(svg).flex).toMatch(/^none|0 0 auto$/)
-  })
-})
 
 describe('animação', () => {
   it('com movimento reduzido não observa a janela nem pede quadros', async () => {

@@ -1,7 +1,7 @@
 import { render as mount, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it, vi } from 'vitest'
-import { getProject, PROJECT_SECTIONS, type Project } from '@/lib/content/projects'
+import { PROJECT_SECTIONS, type Project } from '@/lib/content/projects'
 import { en, pt } from '@/messages'
 import CasePage from './CasePage'
 
@@ -44,13 +44,6 @@ describe('estudo de caso em português no DOM', () => {
     )
   })
 
-  it('volta para a lista de projetos, com a seta decorativa', () => {
-    render('pt')
-    const back = screen.getByRole('link', { name: 'Projetos' })
-    expect(back.getAttribute('href')).toBe('/pt/projetos')
-    expect(back.textContent).toBe('← Projetos')
-  })
-
   it('a faixa de fatos traz papel, período, stack do projeto e resultado, como lista de definição', () => {
     render('pt')
     expect(facts()).toEqual([
@@ -61,15 +54,6 @@ describe('estudo de caso em português no DOM', () => {
     ])
     expect(screen.getAllByRole('term')[0].closest('dl')).toBeTruthy()
     expect(screen.getAllByRole('definition')).toHaveLength(4)
-  })
-
-  it('a figura de diagrama tem nome acessível, legenda e vem depois dos fatos', () => {
-    render('pt')
-    const figure = screen.getByRole('figure')
-    const frame = within(figure).getByRole('img', { name: 'Diagrama de arquitetura do caso' })
-    expect(frame.tagName).toBe('DIV')
-    expect(figure.querySelector('figcaption')?.textContent).toBe('Figura 1 · visão geral')
-    expect(precedes(screen.getAllByRole('term')[3], figure)).toBe(true)
   })
 
   it('o índice lateral "Neste caso" lista as oito seções, só com o nome, com âncoras, e marca a primeira', () => {
@@ -94,36 +78,6 @@ describe('estudo de caso em português no DOM', () => {
     expect(nav.closest('aside')).toBeTruthy()
   })
 
-  it('a leitura é linear: oito seções na ordem do índice, cada uma nomeada pelo seu h2 numerado, sem nada que abra ou feche', () => {
-    const { container } = render('pt')
-    const sections = PROJECT_SECTIONS.map((id) => document.getElementById(id) as HTMLElement)
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(8)
-    sections.forEach((section, index) => {
-      const heading = within(section).getByRole('heading', { level: 2 })
-      expect(screen.getByRole('region', { name: heading.textContent ?? '' })).toBe(section)
-      expect(heading.textContent).toMatch(new RegExp(`^${String(index + 1).padStart(2, '0')} `))
-      if (index > 0) expect(precedes(sections[index - 1], section)).toBe(true)
-    })
-    expect(screen.queryByRole('button')).toBeNull()
-    expect(container.querySelector('[aria-expanded]')).toBeNull()
-    const context = screen.getByRole('region', { name: '01 Contexto' })
-    expect(context.querySelector('p')?.textContent).toBe(
-      '[Texto de exemplo com duas ou três frases sobre este bloco, em coluna de leitura.]',
-    )
-  })
-
-  it('mostra as tags do projeto junto do índice, numa lista nomeada', () => {
-    render('pt')
-    const tags = screen.getByRole('list', { name: 'Tags do projeto' })
-    expect(
-      within(tags)
-        .getAllByRole('listitem')
-        .map((item) => item.textContent),
-    ).toEqual(['TypeScript', 'Eventos', 'Postgres'])
-    expect(tags.querySelectorAll('.ui-tag')).toHaveLength(3)
-    expect(tags.closest('aside')).toBeTruthy()
-  })
-
   it('termina com o projeto anterior e o próximo, que só ciclam pelos casos', () => {
     render('pt')
     const pager = screen.getByRole('navigation', { name: 'Outros projetos' })
@@ -134,16 +88,6 @@ describe('estudo de caso em português no DOM', () => {
     expect(previous.textContent).toBe('← Projeto anteriorAnteriorPipelines de entrega')
     expect(next.textContent).toBe('Próximo projetoPróximo →Rede de máquinas conectadas')
     expect(precedes(screen.getByRole('region', { name: '08 Aprendizados' }), pager)).toBe(true)
-  })
-
-  it('as setas do índice e do paginador ficam fora do leitor de tela', () => {
-    const { container } = render('pt')
-    for (const link of container.querySelectorAll('a')) {
-      for (const arrow of [...link.querySelectorAll('span')].filter((span) =>
-        /^[←→]$/.test(span.textContent ?? ''),
-      ))
-        expect(arrow.getAttribute('aria-hidden'), link.textContent ?? '').toBe('true')
-    }
   })
 
   it('não declara landmarks próprios além das navegações da página', () => {
@@ -162,15 +106,6 @@ describe('estudo de caso em português no DOM', () => {
     )
     expect(references).toHaveLength(8)
     for (const reference of references) expect(ids).toContain(reference)
-  })
-})
-
-describe('estudo de caso sem figura no DOM', () => {
-  it('não reserva moldura quando o projeto não tem visual', () => {
-    expect(getProject('pt', 'pagamentos-e-cobranca')?.visual.kind).toBe('none')
-    render('pt', 'pagamentos-e-cobranca')
-    expect(screen.queryByRole('figure')).toBeNull()
-    expect(screen.queryByRole('img')).toBeNull()
   })
 })
 

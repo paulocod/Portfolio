@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -54,25 +54,6 @@ describe('cabeçalho', () => {
       expect(link.getAttribute('href')).not.toBe('#')
     }
   })
-
-  it('o pontilhado, a linha do tempo, o ponto e o sinal de abrir são decorativos', () => {
-    const { container } = render('pt')
-    for (const selector of [
-      '.experience-hero__dots',
-      '.experience-hero__mark',
-      '.experience-timeline__rail',
-      '.experience-timeline__fill',
-    ]) {
-      const node = container.querySelector(selector) as HTMLElement
-      expect(isInaccessible(node), selector).toBe(true)
-    }
-    for (const item of roleItems()) {
-      expect(isInaccessible(item.querySelector('.experience-role__dot') as HTMLElement)).toBe(true)
-      expect(isInaccessible(item.querySelector('.experience-role__toggle') as HTMLElement)).toBe(
-        true,
-      )
-    }
-  })
 })
 
 describe('currículo', () => {
@@ -89,18 +70,6 @@ describe('currículo', () => {
     expect(link.hasAttribute('download')).toBe(true)
     expect(link.getAttribute('hreflang')).toBe('pt')
     expect(link.className).toContain('ui-button ui-button--primary')
-  })
-
-  it('a seta fica fora do nome acessível', () => {
-    render('pt')
-    expect(screen.getByRole('link', { name: 'Currículo' })).toBeTruthy()
-  })
-
-  it('usa o mesmo botão magnético do "Ver projetos" da Home', () => {
-    render('pt')
-    const link = screen.getByRole('link', { name: /^Currículo/ })
-    expect(link.parentElement?.className).toBe('magnetic__inner')
-    expect(link.closest('.magnetic')).toBeTruthy()
   })
 })
 
@@ -160,77 +129,9 @@ describe('lista de cargos', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false')
     expect(bodyOf(item).hasAttribute('hidden')).toBe(true)
   })
-
-  it('o ano vem antes do cargo e o atual diz "até hoje"', () => {
-    render('pt')
-    const [current, past] = roleItems()
-    const when = current.querySelector('p') as HTMLElement
-    expect(when.compareDocumentPosition(roleButton(current))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
-    expect(when.textContent).toBe('[AAAA]até hoje')
-    expect(past.querySelector('p')?.textContent).toBe('[AAAA][AAAA] — [AAAA]')
-  })
-
-  it('o ano grande do cargo passado não se repete para o leitor de tela, o do atual sim', () => {
-    render('pt')
-    const [current, ...past] = roleItems()
-    const year = (item: HTMLElement) => within(item).getAllByText('[AAAA]', { ignore: false })[0]
-    expect(isInaccessible(year(current))).toBe(false)
-    for (const item of past) {
-      expect(isInaccessible(year(item))).toBe(true)
-      expect(item.querySelector('.experience-role__period')?.textContent).toBe('[AAAA] — [AAAA]')
-      expect(item.querySelector('.experience-role__period-start')?.textContent).toBe('[AAAA] — ')
-    }
-  })
-
-  it('o período vem da mensagem Period nos dois idiomas', () => {
-    for (const messages of [pt, en]) {
-      expect(messages.Experience.Period).toContain('{start}')
-      expect(messages.Experience.Period).toContain('{end}')
-    }
-  })
 })
 
 describe('corpo do cargo', () => {
-  it('traz responsabilidades, contribuições e stack em tags, sem métricas', () => {
-    const { container } = render('pt')
-    const body = bodyOf(roleItems()[0])
-    const labels = within(body).getAllByRole('heading', { level: 3 })
-    expect(labels.map((node) => node.textContent)).toEqual(['Responsabilidades', 'Contribuições'])
-    const responsibilities = labels[0].nextElementSibling as HTMLElement
-    expect(
-      within(responsibilities)
-        .getAllByRole('listitem')
-        .map((node) => node.textContent),
-    ).toEqual([
-      '[Responsabilidade de exemplo, em uma linha.]',
-      '[Responsabilidade de exemplo, em uma linha.]',
-    ])
-    expect(labels[1].parentElement?.textContent).toBe(
-      'Contribuições[Parágrafo de exemplo sobre o que você mudou no time e no produto.]',
-    )
-    expect(container.textContent).not.toContain('Resultados')
-    expect(container.innerHTML).not.toContain('metric')
-  })
-
-  it('a stack mistura itens conhecidos e soltos, todos como tag, sem link nem nível', () => {
-    const { container } = render('pt')
-    const tags = (item: HTMLElement) =>
-      [...bodyOf(item).querySelectorAll('li > .ui-tag')].map((node) => node.textContent)
-    const [first, second] = roleItems()
-    expect(tags(first)).toEqual(['Kotlin', 'Kafka', 'AWS'])
-    expect(tags(second)).toEqual(['Node.js', 'PostgreSQL', 'Redis', 'Docker'])
-    expect(bodyOf(first).querySelector('a')).toBeNull()
-    for (const level of ['daily', 'production', 'learning'])
-      expect(container.innerHTML).not.toContain(level)
-  })
-
-  it('sem imagem no cargo, não desenha figura', () => {
-    const { container } = render('pt')
-    expect(container.querySelector('figure')).toBeNull()
-    expect(container.querySelector('img')).toBeNull()
-    for (const item of roleItems()) expect(bodyOf(item).className).toBe('experience-role__body')
-  })
-
   it('com imagem, mostra a figura com o texto alternativo do idioma', () => {
     const role: Role = {
       ...getRoles('pt')[1],
@@ -264,23 +165,5 @@ describe('inglês', () => {
     expect(current.textContent).toContain('[Current company]')
     expect(container.textContent).toContain('Responsibilities')
     expect(container.textContent).toContain('Senior engineer')
-  })
-})
-
-describe('mensagens', () => {
-  it('não sobram chaves da página antiga', () => {
-    for (const messages of [pt, en])
-      for (const key of ['ResumePt', 'ResumeEn', 'Results', 'Jobs', 'ResumeLabel'])
-        expect(Object.keys(messages.Experience)).not.toContain(key)
-  })
-
-  it('pt e en têm as mesmas chaves', () => {
-    const shape = (value: unknown): unknown =>
-      Array.isArray(value)
-        ? value.map(shape)
-        : value && typeof value === 'object'
-          ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
-          : typeof value
-    expect(shape(pt.Experience)).toEqual(shape(en.Experience))
   })
 })

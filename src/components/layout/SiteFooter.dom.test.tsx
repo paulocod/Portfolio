@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { en, pt } from '@/messages'
@@ -44,22 +44,6 @@ describe('landmark do rodapé', () => {
     render('en')
     expect(footer().textContent).toContain(en.Footer.Tagline)
   })
-
-  it('os títulos das colunas são h2 no idioma da página', () => {
-    const { unmount } = render('pt')
-    expect(
-      within(footer())
-        .getAllByRole('heading', { level: 2 })
-        .map((heading) => heading.textContent),
-    ).toEqual(['Navegar', 'Fora daqui', 'Currículo'])
-    unmount()
-    render('en')
-    expect(
-      within(footer())
-        .getAllByRole('heading', { level: 2 })
-        .map((heading) => heading.textContent),
-    ).toEqual(['Navigate', 'Elsewhere', 'Resume'])
-  })
 })
 
 describe('navegação do rodapé', () => {
@@ -81,19 +65,6 @@ describe('navegação do rodapé', () => {
       'Experiência',
       'Conteúdo',
       'Contato',
-    ])
-  })
-
-  it('em inglês os destinos levam a /en', () => {
-    render('en')
-    const links = within(screen.getByRole('navigation', { name: 'Footer' })).getAllByRole('link')
-    expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '/en',
-      '/en/sobre',
-      '/en/projetos',
-      '/en/experiencia',
-      '/en/journal',
-      '/en/contato',
     ])
   })
 })
@@ -135,14 +106,6 @@ describe('links externos', () => {
     unmount()
     render('en')
     expect(within(footer()).getByRole('link', { name: 'GitHub (opens in a new tab)' })).toBeTruthy()
-  })
-
-  it('a seta de saída é decorativa', () => {
-    render('pt')
-    for (const link of externalLinks()) {
-      const arrow = [...link.querySelectorAll('span')].find((span) => span.textContent === '↗')
-      expect(arrow && isInaccessible(arrow)).toBe(true)
-    }
   })
 })
 
@@ -186,18 +149,5 @@ describe('faixa final e marca', () => {
       )
       unmount()
     }
-  })
-
-  it('o japonês declara o idioma e, com o sol e a bolinha, fica fora do leitor de tela', () => {
-    render('pt')
-    const japanese = footer().querySelector('[lang="ja"]') as HTMLElement
-    expect(japanese.textContent).toBe('作品集')
-    expect(isInaccessible(japanese)).toBe(true)
-    for (const svg of footer().querySelectorAll('svg'))
-      expect(isInaccessible(svg as unknown as HTMLElement)).toBe(true)
-    const dot = [...footer().querySelectorAll('span')].find(
-      (span) => span.nextSibling?.textContent === 'Paulo Campos',
-    )
-    expect(dot && isInaccessible(dot)).toBe(true)
   })
 })

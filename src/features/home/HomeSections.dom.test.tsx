@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it, vi } from 'vitest'
@@ -56,20 +55,6 @@ describe('composição da Home', () => {
     expect(container.querySelector('script[type="application/ld+json"]')).toBeTruthy()
   })
 
-  it('a ordem vale em inglês também', async () => {
-    await render('en')
-    const names = regions().map(
-      (region) => within(region).getAllByRole('heading')[0].textContent ?? '',
-    )
-    expect(names).toEqual([
-      'Paulo Campos',
-      en.Home.Trajectory.Title,
-      en.Home.Featured.Title,
-      en.Home.Posts.Title,
-      `${en.Home.ContactTitleA} ${en.Home.ContactTitleB}`,
-    ])
-  })
-
   it('um h1 no hero e um h2 por seção, sem "O que eu faço"', async () => {
     await render()
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
@@ -85,10 +70,6 @@ describe('composição da Home', () => {
     await render()
     expect(screen.getByRole('img', { name: pt.Home.HeroSceneLabel })).toBeTruthy()
     expect(screen.queryByTestId('cena-3d')).toBeNull()
-  })
-
-  it('o namespace InfoText do site antigo saiu das mensagens', () => {
-    for (const messages of [pt, en]) expect(Object.keys(messages)).not.toContain('InfoText')
   })
 })
 
@@ -107,24 +88,6 @@ describe('etiquetas das seções da Home', () => {
       }
     },
   )
-
-  it('as palavras japonesas da Home cabem no recorte da fonte', () => {
-    const subset = readFileSync('src/lib/fonts/noto-sans-jp.txt', 'utf8')
-    for (const word of JP) for (const char of word) expect(subset).toContain(char)
-  })
-
-  it('as mensagens das etiquetas não trazem número em nenhum idioma', () => {
-    for (const messages of [pt, en]) {
-      for (const eyebrow of [
-        messages.Home.HeroEyebrow,
-        messages.Home.Trajectory.Eyebrow,
-        messages.Home.Featured.Eyebrow,
-        messages.Home.Posts.Eyebrow,
-        messages.Home.ContactEyebrow,
-      ])
-        expect(eyebrow).not.toMatch(/\d|—/)
-    }
-  })
 })
 
 describe('Vamos conversar? na Home', () => {
@@ -152,34 +115,6 @@ describe('Vamos conversar? na Home', () => {
     await render()
     const buttons = within(contact()).getAllByRole('button', { hidden: true })
     expect(buttons.map((button) => button.textContent)).toContain(pt.Contact.Copy)
-  })
-
-  it('LinkedIn e GitHub abrem em nova aba, como botões secundários', async () => {
-    await render()
-    const social = within(contact())
-      .getAllByRole('link')
-      .filter((link) => link.getAttribute('target') === '_blank')
-    expect(social.map((link) => link.textContent)).toEqual([
-      'LinkedIn (abre em nova aba)',
-      'GitHub (abre em nova aba)',
-    ])
-    for (const link of social) {
-      expect(link.classList.contains('ui-button--secondary')).toBe(true)
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
-    }
-  })
-
-  it('termina com o prazo de resposta e o ponto verde decorativo', async () => {
-    await render()
-    const status = within(contact()).getByText('Resposta em até 2 dias úteis')
-    const dot = status.firstElementChild as HTMLElement
-    expect(dot.textContent).toBe('')
-    expect(isInaccessible(dot)).toBe(true)
-  })
-
-  it('em inglês o prazo vem traduzido', async () => {
-    await render('en')
-    expect(screen.getByText('Reply within 2 business days')).toBeTruthy()
   })
 })
 

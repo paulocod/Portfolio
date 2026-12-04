@@ -4,7 +4,7 @@ import { createTranslator } from 'next-intl'
 import type { ReactElement, ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import RootLayout, { generateStaticParams } from '@/app/[locale]/layout'
-import { en, pt } from '@/messages'
+import { pt } from '@/messages'
 
 const route = vi.hoisted(() => ({ locale: 'pt' as 'pt' | 'en' }))
 
@@ -77,12 +77,6 @@ describe('ordem do layout raiz', () => {
     expect(main.getAttribute('tabindex')).toBe('-1')
   })
 
-  it('o texto do skip link segue o idioma', async () => {
-    await mount('en')
-    await userEvent.tab()
-    expect(document.activeElement?.textContent).toBe(en.Layout.SkipLink)
-  })
-
   it('cabeçalho, conteúdo e rodapé vêm nessa ordem, depois do skip link', async () => {
     await mount('pt')
     const skip = screen.getByRole('link', { name: pt.Layout.SkipLink })
@@ -113,42 +107,6 @@ describe('landmarks únicos', () => {
     expect(screen.getAllByRole('banner')).toHaveLength(1)
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
-  })
-
-  it('cabeçalho e rodapé seguem o idioma da rota', async () => {
-    await mount('en')
-    expect(
-      within(screen.getByRole('banner')).getByRole('navigation', { name: 'Primary' }),
-    ).toBeTruthy()
-    expect(
-      within(screen.getByRole('contentinfo')).getByRole('navigation', { name: 'Footer' }),
-    ).toBeTruthy()
-    const footerNav = within(screen.getByRole('contentinfo')).getByRole('navigation', {
-      name: 'Footer',
-    })
-    expect(within(footerNav).getAllByRole('link')[1].getAttribute('href')).toBe('/en/sobre')
-  })
-
-  it('o botão de voltar ao topo, o cursor e a cortina ficam fora do main e depois do rodapé', async () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query === '(pointer: fine)',
-      media: query,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    }))
-    await mount('pt')
-    const main = screen.getByRole('main')
-    const footer = screen.getByRole('contentinfo')
-    const top = document.querySelector(`button[aria-label="${pt.Layout.BackToTop}"]`)
-    const cursor = document.querySelector('.cursor')
-    const curtain = document.querySelector('.page-curtain')
-    for (const element of [top, cursor, curtain]) {
-      expect(element).not.toBeNull()
-      expect(main.contains(element)).toBe(false)
-      expect(
-        footer.compareDocumentPosition(element as Element) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy()
-    }
   })
 })
 

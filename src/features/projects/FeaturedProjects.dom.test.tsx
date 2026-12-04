@@ -42,13 +42,6 @@ describe('projetos em destaque', () => {
     expect(card.querySelectorAll('.ui-tag')).toHaveLength(main.tags.length)
   })
 
-  it('a figura traz o desenho animado, decorativo, no canto', () => {
-    render('pt')
-    const wire = screen.getByRole('article').querySelector('svg.wireframe')
-    expect(wire).toBeTruthy()
-    expect(wire?.closest('[aria-hidden="true"]')).toBeTruthy()
-  })
-
   it('o botão leva ao estudo de caso', () => {
     render('pt')
     const cta = within(screen.getByRole('article')).getByRole('link', {

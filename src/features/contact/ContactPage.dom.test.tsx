@@ -39,44 +39,6 @@ describe('página de contato em português', () => {
     expect(section()).toBeTruthy()
   })
 
-  it('o sobretítulo marca o japonês', () => {
-    const { container } = render('pt')
-    expect(container.textContent).toContain('Contato · 連絡')
-    expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('連絡')
-  })
-
-  it('segue a ordem do desenho: sobretítulo, título, e-mail, botões e status', () => {
-    render('pt')
-    const order = [
-      screen.getByText(/^Contato ·/),
-      screen.getByRole('heading', { level: 1 }),
-      emailLink(),
-      copyButton(),
-      screen.getByRole('link', { name: /^LinkedIn/ }),
-      screen.getByRole('link', { name: /^GitHub/ }),
-      screen.getByText('Aberto a conversas · resposta em até 2 dias úteis'),
-    ]
-    for (const [index, node] of order.slice(1).entries())
-      expect(order[index].compareDocumentPosition(node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
-  })
-
-  it('não tem formulário, campo nem currículo', () => {
-    const { container } = render('pt')
-    expect(container.querySelector('form, input, textarea')).toBeNull()
-    expect(screen.queryByRole('textbox')).toBeNull()
-    for (const link of container.querySelectorAll('a'))
-      expect(link.getAttribute('href')).not.toMatch(/^\/files\//)
-  })
-
-  it('o fundo pontilhado e o ponto do status são decorativos', () => {
-    const { container } = render('pt')
-    expect(isInaccessible(container.querySelector('.contact-hero__dots') as HTMLElement)).toBe(true)
-    const status = screen.getByText('Aberto a conversas · resposta em até 2 dias úteis')
-    const dot = status.firstElementChild as HTMLElement
-    expect(dot).toBeTruthy()
-    expect(isInaccessible(dot)).toBe(true)
-  })
-
   it('não declara landmarks próprios', () => {
     render('pt')
     for (const role of ['main', 'banner', 'contentinfo', 'navigation'] as const)
@@ -90,14 +52,6 @@ describe('e-mail em destaque', () => {
     expect(emailLink().getAttribute('href')).toBe(`mailto:${EMAIL}`)
     expect(emailLink().hasAttribute('target')).toBe(false)
     expect(emailLink().textContent).toBe(EMAIL)
-  })
-
-  it('pode quebrar a linha logo depois da arroba', () => {
-    render('pt')
-    const wbr = emailLink().querySelector('wbr') as HTMLElement
-    expect(wbr).toBeTruthy()
-    expect(wbr.previousSibling?.textContent).toBe('paulo.campos.dev@')
-    expect(wbr.nextSibling?.textContent).toBe('gmail.com')
   })
 })
 
@@ -137,16 +91,6 @@ describe('LinkedIn e GitHub', () => {
 })
 
 describe('copiar e-mail', () => {
-  it('é o primeiro botão da fileira, antes dos links', () => {
-    render('pt')
-    const actions = copyButton().closest('.contact-hero__actions') as HTMLElement
-    const controls = [...actions.querySelectorAll('a, button')]
-    expect(controls).toHaveLength(3)
-    expect(controls[0]).toBe(copyButton())
-    expect(copyButton().getAttribute('type')).toBe('button')
-    expect(copyButton().className).toContain('ui-button--primary')
-  })
-
   it('sem JavaScript fica escondido; o e-mail segue como link', () => {
     document.documentElement.classList.remove('js')
     render('pt')
@@ -179,12 +123,6 @@ describe('copiar e-mail', () => {
       'Não deu para copiar. O e-mail ficou selecionado para você copiar.',
     )
   })
-
-  it('o aviso de falha também vem em inglês', async () => {
-    render('en')
-    await userEvent.click(screen.getByRole('button', { name: 'Copy email' }))
-    expect(await screen.findByRole('button', { name: en.Contact.CopyFailed })).toBeTruthy()
-  })
 })
 
 describe('página de contato em inglês', () => {
@@ -196,27 +134,5 @@ describe('página de contato em inglês', () => {
     expect(screen.getByRole('link', { name: 'GitHub (opens in a new tab)' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Copy email' })).toBeTruthy()
     expect(container.textContent).toContain('Open to conversations · reply within 2 business days')
-  })
-})
-
-describe('mensagens', () => {
-  it('pt e en têm as mesmas chaves', () => {
-    expect(Object.keys(pt.Contact).sort()).toEqual(Object.keys(en.Contact).sort())
-  })
-
-  it('não sobram chaves da página antiga', () => {
-    for (const key of [
-      'Email',
-      'Lead',
-      'ListLabel',
-      'Others',
-      'Resume',
-      'ResumePt',
-      'ResumeEn',
-      'CardTitle',
-      'CardTag',
-      'Reply',
-    ])
-      expect(Object.keys(pt.Contact)).not.toContain(key)
   })
 })

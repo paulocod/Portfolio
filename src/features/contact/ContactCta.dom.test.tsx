@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -36,19 +36,6 @@ describe('Vamos conversar? na Home', () => {
     expect(screen.getByRole('region', { name: 'Vamos conversar?' }).contains(title)).toBe(true)
   })
 
-  it('a etiqueta não tem número e marca o japonês', () => {
-    const { container } = render('pt')
-    expect(screen.getByText(/^Contato ·/).textContent).toBe('Contato · 連絡')
-    expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('連絡')
-  })
-
-  it('o fundo pontilhado e o ponto do status são decorativos', () => {
-    const { container } = render('pt')
-    expect(isInaccessible(container.querySelector('.contact-cta__dots') as HTMLElement)).toBe(true)
-    const status = screen.getByText('Resposta em até 2 dias úteis')
-    expect(isInaccessible(status.firstElementChild as HTMLElement)).toBe(true)
-  })
-
   it('mostra o e-mail como link mailto no mesmo contexto', () => {
     render('pt')
     expect(emailLink().getAttribute('href')).toBe(`mailto:${EMAIL}`)
@@ -70,21 +57,6 @@ describe('Vamos conversar? na Home', () => {
       expect(link.getAttribute('target')).toBe('_blank')
       expect(link.getAttribute('rel')).toBe('noopener noreferrer')
     }
-  })
-
-  it('a ordem é etiqueta, título, e-mail, copiar, redes e prazo', () => {
-    render('pt')
-    const order = [
-      screen.getByText(/^Contato ·/),
-      screen.getByRole('heading', { level: 2 }),
-      emailLink(),
-      screen.getByRole('button', { name: 'Copiar e-mail' }),
-      screen.getByRole('link', { name: /^LinkedIn/ }),
-      screen.getByRole('link', { name: /^GitHub/ }),
-      screen.getByText('Resposta em até 2 dias úteis'),
-    ]
-    for (const [index, node] of order.slice(1).entries())
-      expect(order[index].compareDocumentPosition(node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })
 

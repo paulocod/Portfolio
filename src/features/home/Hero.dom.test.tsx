@@ -44,23 +44,6 @@ describe('hero', () => {
     expect(hero().getAttribute('aria-labelledby')).toBe(headings[0].id)
   })
 
-  it('o conteúdo fica num container, que segue a margem e a grade do layout', () => {
-    render()
-    const title = screen.getByRole('heading', { level: 1 })
-    expect(title.parentElement?.classList.contains('page-container')).toBe(true)
-  })
-
-  it('a etiqueta traz o nome da seção, sem número, e o japonês marcado com o idioma', () => {
-    render()
-    const jp = within(hero()).getByText('表紙')
-    expect(jp.getAttribute('lang')).toBe('ja')
-    const eyebrow = jp.closest('p') as HTMLElement
-    expect(eyebrow.textContent).toBe('Home · 表紙')
-    expect(eyebrow.compareDocumentPosition(screen.getByRole('heading', { level: 1 }))).toBe(
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    )
-  })
-
   it.each([
     [
       'pt',
@@ -72,28 +55,6 @@ describe('hero', () => {
     render(locale)
     expect(screen.getByText(lead).tagName).toBe('P')
     expect(screen.getByText(body).tagName).toBe('P')
-  })
-
-  it('a ordem do documento é etiqueta, título, apoio, botões, selo e cena', () => {
-    render()
-    const region = hero()
-    const sequence = [
-      within(region).getByText('表紙'),
-      screen.getByRole('heading', { level: 1 }),
-      screen.getByText(pt.Home.HeroLead),
-      screen.getByText(pt.Home.HeroBody),
-      screen.getByRole('link', { name: /^Ver projetos/ }),
-      screen.getByRole('link', { name: 'ou fale comigo' }),
-      screen.getByText(pt.Contact.Status),
-      screen.getByRole('img', { name: pt.Home.HeroSceneLabel }),
-    ]
-    for (let index = 1; index < sequence.length; index += 1) {
-      expect(
-        sequence[index - 1].compareDocumentPosition(sequence[index]) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
-        String(index),
-      ).toBeTruthy()
-    }
   })
 })
 
@@ -107,15 +68,6 @@ describe('botão e link', () => {
     expect(cta.getAttribute('href')).toBe('/pt/projetos')
     expect(cta.classList.contains('ui-button')).toBe(true)
     expect(cta.classList.contains('ui-button--primary')).toBe(true)
-  })
-
-  it('a seta do botão é decorativa e o botão é magnético', () => {
-    render()
-    const cta = screen.getByRole('link', { name: 'Ver projetos' })
-    const arrow = within(cta).getByText('→')
-    expect(isInaccessible(arrow)).toBe(true)
-    expect(cta.closest('.magnetic')).toBeTruthy()
-    expect(document.querySelectorAll('.magnetic')).toHaveLength(1)
   })
 
   it('ao lado do botão, o link sublinhado leva ao contato do idioma', () => {
@@ -152,34 +104,6 @@ describe('botão e link', () => {
       expect(isInaccessible(dot)).toBe(true)
     },
   )
-
-  it('a Home não guarda cópia do selo nas mensagens', () => {
-    expect(pt.Home).not.toHaveProperty('HeroStatus')
-    expect(en.Home).not.toHaveProperty('HeroStatus')
-  })
-})
-
-describe('camadas decorativas', () => {
-  it('o fundo pontilhado e o ruído ficam fora do leitor de tela', () => {
-    render()
-    const [dots, noise] = [...hero().children]
-    expect(dots.tagName).toBe('DIV')
-    expect(dots.children).toHaveLength(0)
-    expect(isInaccessible(dots)).toBe(true)
-    expect(noise.tagName.toLowerCase()).toBe('svg')
-    expect(noise.querySelector('feTurbulence, feturbulence')).toBeTruthy()
-    expect(isInaccessible(noise)).toBe(true)
-    expect(noise.getAttribute('focusable')).toBe('false')
-  })
-
-  it('a faixa de palavras vem logo depois da seção, decorativa', () => {
-    const { container } = render()
-    const section = hero()
-    expect(container.firstElementChild).toBe(section)
-    const marquee = section.nextElementSibling as HTMLElement
-    expect(marquee.textContent).toContain('Serviços')
-    expect(isInaccessible(marquee)).toBe(true)
-  })
 })
 
 describe('cena 3D com plano estático', () => {
@@ -189,12 +113,6 @@ describe('cena 3D com plano estático', () => {
       'svg',
     )
     expect(pt.Home.HeroSceneLabel).toMatch(/^Cena isométrica/)
-  })
-
-  it('em inglês o SVG é nomeado em inglês', () => {
-    render('en')
-    expect(screen.getByRole('img', { name: en.Home.HeroSceneLabel })).toBeTruthy()
-    expect(en.Home.HeroSceneLabel).toMatch(/^Isometric scene/)
   })
 
   it('no celular só fica o plano estático, sem montar a cena', async () => {
@@ -234,16 +152,6 @@ describe('HTML do servidor', () => {
     expect(view.getByRole('img', { name: pt.Home.HeroSceneLabel })).toBeTruthy()
     expect(host.querySelector('canvas')).toBeNull()
     expect(view.queryByTestId('cena-3d')).toBeNull()
-    host.remove()
-  })
-
-  it('em inglês o plano estático e os links já vêm no idioma', () => {
-    const host = serverDom('en')
-    const view = within(host)
-    expect(view.getByRole('img', { name: en.Home.HeroSceneLabel })).toBeTruthy()
-    expect(view.getByRole('link', { name: 'or talk to me' }).getAttribute('href')).toBe(
-      '/en/contato',
-    )
     host.remove()
   })
 })

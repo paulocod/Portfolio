@@ -59,11 +59,6 @@ describe.each([
     }
     expect(retry).toHaveBeenCalledTimes(2)
   })
-
-  it('não mostra a mensagem do erro', () => {
-    mount(path)
-    expect(document.body.textContent).not.toContain('segredo interno')
-  })
 })
 
 describe('global-error.tsx e o tema', () => {

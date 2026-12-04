@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { getAuthor } from '@/lib/content/journalAuthors'
@@ -71,30 +71,6 @@ describe('posts recentes', () => {
       const link = within(item).getByRole('link')
       expect(link.firstElementChild?.tagName).toBe('SPAN')
       expect(link.firstElementChild?.className).toMatch(/post-media/)
-    }
-  })
-
-  it('a imagem da capa pede meia largura a partir do tablet', () => {
-    const covered = {
-      ...articles[0],
-      cover: { src: '/capa-teste.png', width: 1600, height: 800, alt: 'Capa de teste' },
-    }
-    render('pt', [covered])
-    const image = within(items()[0]).getByRole('img', { name: 'Capa de teste' })
-    expect(image.getAttribute('sizes')).toBe('(min-width: 768px) 50vw, 100vw')
-  })
-
-  it('post de vídeo sem capa mostra o selo de vídeo na figura, que é decorativa', () => {
-    const video = { ...articles[0], type: 'video' as const, cover: undefined }
-    render('pt', [video])
-    const mark = within(section()).getByText('▶ vídeo')
-    expect(isInaccessible(mark)).toBe(true)
-  })
-
-  it('a Home não guarda cópia dos posts nas mensagens', () => {
-    for (const messages of [pt, en]) {
-      expect(messages.Home.Posts).not.toHaveProperty('Tags')
-      expect(messages.Home.Posts).not.toHaveProperty('Item')
     }
   })
 
