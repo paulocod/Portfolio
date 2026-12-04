@@ -17,16 +17,7 @@ const PATHS = [
 
 type Known = { rule: string; target: string }
 
-const KNOWN: Record<string, Known> = {
-  '/projetos/plataforma-de-servicos': {
-    rule: 'landmark-complementary-is-top-level',
-    target: 'aside',
-  },
-  '/journal/observabilidade-na-pratica': {
-    rule: 'landmark-complementary-is-top-level',
-    target: 'aside',
-  },
-}
+const KNOWN: Record<string, Known> = {}
 
 for (const theme of THEMES) {
   test.describe(`axe no tema ${theme}`, () => {

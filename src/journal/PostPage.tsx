@@ -42,7 +42,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
     post.links.length > 0 && <PostLinks links={post.links} titleId={titleId} />
 
   return (
-    <article className="post-page" aria-labelledby="post-title">
+    <div className="post-page">
       <JsonLd data={postJsonLd(locale, post)} />
       <div className="page-container post-page__inner">
         <header className="post-page__head">
@@ -76,7 +76,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           <p className="post-page__summary">{post.summary}</p>
         </header>
         <div className="post-page__layout">
-          <div className="post-page__main">
+          <article className="post-page__main" aria-labelledby="post-title">
             {video && (
               <PostVideo
                 id={video.id}
@@ -111,7 +111,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
               </ButtonLink>
             </div>
             <PostNeighbors neighbors={neighbors} />
-          </div>
+          </article>
           <aside className="post-page__side">
             {post.headings.length > 0 && <PostToc items={post.headings} title={t('Post.Toc')} />}
             {chapters}
@@ -120,7 +120,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           </aside>
         </div>
       </div>
-    </article>
+    </div>
   )
 }
 
