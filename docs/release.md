@@ -46,21 +46,22 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 ### O que o CI confere em cada PR e push
 
 - `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`. O Biome não verifica Markdown (`!!**/*.md` em `biome.json`, decisão do Paulo em 2026-12-03, #244): o portão de produção não deve travar por alinhamento de tabela em documentação, e a revisão cobre os `.md`. O `src/repo/biomeMarkdown.test.ts` trava isso e confirma que código mal formatado continua falhando.
-- `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. Com o servidor local, o smoke também lê `.next/prerender-manifest.json` e falha se uma página do sitemap deixar de ser pré-renderizada (home, sobre, experiência, contato, artigos e projetos); as listas `/journal` e `/projetos` ficam de fora enquanto leem `searchParams` (#257). As 404 (`/fr`, rota desconhecida) precisam vir com a página do site e `x-robots-tag: noindex`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
+- `Build Test`: `npm ci --omit=dev` e `npm run build` (com o cache de `.next/cache`).
+- `E2E`: `npm ci`, build, `npm run e2e`. O smoke é o `e2e/smoke.spec.ts` e roda aqui com o servidor local; ele também lê `.next/prerender-manifest.json` e falha se uma página do sitemap deixar de ser pré-renderizada (home, sobre, experiência, contato, artigos e projetos); as listas `/journal` e `/projetos` ficam de fora enquanto leem `searchParams` (#257). As 404 (`/fr`, rota desconhecida) precisam vir com a página do site e `x-robots-tag: noindex`.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
 - O Node vem do `engines` do `package.json` (24.x), que o CI lê em cada `setup-node`. Que a Vercel use o `engines` em vez da versão do painel: a conferir no painel (não verificado).
 
 ### O que o smoke confere
 
-`npm run smoke` (`scripts/smoke.mjs`) pede as rotas a `SMOKE_BASE` (padrão `http://localhost:3000`) sem seguir redirecionamento e com limite de 15 s por pedido ("tempo esgotado em <rota>"):
+`npm run smoke` (`e2e/smoke.spec.ts`, Playwright) pede as rotas sem seguir redirecionamento e com limite de 15 s por pedido. Com `SMOKE_BASE` definida, usa essa base e não sobe servidor; sem ela, sobe o `next start` na porta 3100:
 
 - `/` redireciona para `/en`.
 - `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest` e `/pt/journal/feed.xml` respondem 200 com o tipo certo.
 - O sitemap lista as páginas da navegação nos dois idiomas, e cada URL do sitemap responde 200 na base informada.
 - `/pt/nao-existe`, `/manifest.json` e `/icons/aws.svg` respondem 404.
 
-A saída lista cada checagem com `ok` ou `FALHA` e o motivo, e o código de saída é 1 se alguma falhar.
+A saída é a lista do Playwright, com o motivo de cada falha, e o código de saída é 1 se alguma falhar.
 
 ## Variáveis de ambiente
 
@@ -69,7 +70,7 @@ A saída lista cada checagem com `ok` ou `FALHA` e o motivo, e o código de saí
 | `NEXT_PUBLIC_SITE_URL` | opcional, projeto ou máquina | Sobrescreve a URL do site (canonical, sitemap, Open Graph, RSS). Se definida, vence sempre.                                                                  |
 | `VERCEL_ENV`           | Vercel (variável do sistema) | `production`, `preview` ou `development`. Em `production` a URL do site é sempre `PRODUCTION_URL` (`https://paulocampos.dev.br`, em `src/utils/siteUrl.ts`). |
 | `VERCEL_URL`           | Vercel (variável do sistema) | Host do deploy. Em preview e development a URL vira `https://<valor>` (`http://` se o valor começa com `localhost`).                                         |
-| `SMOKE_BASE`           | quem roda o smoke            | Base do `npm run smoke`. Padrão `http://localhost:3000`.                                                                                                     |
+| `SMOKE_BASE`           | quem roda o smoke            | Base do `npm run smoke`. Sem ela, sobe o servidor local.                                                                                                   |
 
 Sem nenhuma delas, fora da Vercel, a URL do site é `http://localhost:3000`. A barra final de qualquer valor é removida. `VERCEL_PROJECT_PRODUCTION_URL` não é lida de propósito: ela pode ser um `*.vercel.app`, e o build congelaria canonical, sitemap, Open Graph e RSS nesse endereço.
 

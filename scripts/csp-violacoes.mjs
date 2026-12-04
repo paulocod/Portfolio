@@ -14,7 +14,6 @@ import {
   VIDEO_ROUTE,
   WIDTHS,
 } from './csp-violacoes-checks.mjs'
-import { sitemapPaths } from './smoke-checks.mjs'
 
 const base = process.env.CSP_BASE || 'http://localhost:3000'
 const SETTLE_MS = 800
@@ -93,6 +92,9 @@ if (!sitemap.ok) {
   process.stderr.write(`sitemap respondeu ${sitemap.status} em ${base}\n`)
   process.exit(1)
 }
+const sitemapPaths = (xml) =>
+  [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((match) => new URL(match[1]).pathname)
+
 const routes = cspRoutes(sitemapPaths(await sitemap.text()))
 
 process.stdout.write(

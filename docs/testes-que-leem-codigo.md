@@ -121,7 +121,6 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/repo/imageSizes.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
 | `src/repo/importLayers.test.ts` | `dependency-cruiser.config.mjs`, lista `src/` (fixtures criadas no teste) | conformidade de arquivo |  |
 | `src/repo/semTailwind.test.ts` | `package.json`, `biome.json`, `src/app/[locale]/globals.css` | conformidade de arquivo |  |
-| `src/repo/smoke.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/vercel.test.ts` | `vercel.json` | conformidade de arquivo |  |
 | `src/repo/workflows.test.ts` | `ci.yml`, `dependency-review.yml`, `release.yml` | conformidade de arquivo |  |
 | `src/reveal/useInViewOnce.test.ts` | `src/reveal/useInViewOnce.ts` | conformidade de arquivo |  |

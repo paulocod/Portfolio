@@ -70,17 +70,6 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://paulocampos.dev.br
 
-      - name: Smoke test
-        timeout-minutes: 5
-        env:
-          SMOKE_BASE: http://localhost:3000
-        run: |
-          ./node_modules/.bin/next start --port 3000 &
-          SERVER_PID=$!
-          trap 'status=$?; kill "$SERVER_PID"; if wait "$SERVER_PID"; then :; fi; exit "$status"' EXIT
-          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-connrefused --retry-max-time 60 "$SMOKE_BASE/robots.txt"
-          npm run smoke
-
   security:
     name: Security Analysis
     runs-on: ubuntu-latest
