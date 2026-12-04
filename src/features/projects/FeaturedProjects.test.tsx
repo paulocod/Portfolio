@@ -122,7 +122,7 @@ describe('fonte dos dados', () => {
 })
 
 describe('estilo dos projetos', () => {
-  const PATH = 'src/features/home/home-featured.css'
+  const PATH = 'src/features/projects/featured-projects.css'
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
   const DESKTOP = '@media (min-width: 1024px)'

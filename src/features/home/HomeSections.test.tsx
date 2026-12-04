@@ -6,7 +6,7 @@ import Home from '../../app/[locale]/page'
 import { visibleText } from '../../components/layout/testHtml'
 import { cssBody } from '../../components/ui/cssRules'
 import { en, pt } from '../../messages'
-import ContactCta from './ContactCta'
+import ContactCta from '../contact/ContactCta'
 
 const setRequestLocale = vi.hoisted(() => vi.fn())
 
@@ -141,7 +141,7 @@ describe('Vamos conversar?', () => {
 })
 
 describe('estilo do "Vamos conversar?"', () => {
-  const PATH = 'src/features/home/home-contact.css'
+  const PATH = 'src/features/contact/contact-cta.css'
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
 

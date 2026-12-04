@@ -77,7 +77,7 @@ describe('landmarks únicos', () => {
   })
 
   it('a página inicial não declara landmarks próprios', () => {
-    const home = readFileSync('src/features/home/HomeSections.tsx', 'utf8')
+    const home = readFileSync('src/app/[locale]/page.tsx', 'utf8')
     for (const tag of ['main', 'header', 'footer', 'nav']) expect(home).not.toContain(`<${tag}`)
   })
 })

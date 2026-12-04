@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { visibleText } from '../../components/layout/testHtml'
 import { cssBody } from '../../components/ui/cssRules'
 import { en, pt } from '../../messages'
-import { getPosts } from '../journal/posts'
+import { getPosts } from './posts'
 import RecentPosts from './RecentPosts'
 
 const articles = getPosts('pt')
@@ -92,7 +92,7 @@ describe('posts recentes', () => {
 })
 
 describe('estilo dos posts', () => {
-  const PATH = 'src/features/home/home-posts.css'
+  const PATH = 'src/features/journal/recent-posts.css'
   const body = cssBody(PATH)
   const css = readFileSync(PATH, 'utf8')
 
@@ -106,7 +106,7 @@ describe('estilo dos posts', () => {
   })
 
   it('a imagem pede meia largura a partir do mesmo ponto em que a grade passa a duas colunas', () => {
-    const source = readFileSync('src/features/home/RecentPosts.tsx', 'utf8')
+    const source = readFileSync('src/features/journal/RecentPosts.tsx', 'utf8')
     expect(source).toContain('sizes="(min-width: 768px) 50vw, 100vw"')
   })
 

@@ -9,7 +9,7 @@ describe('página inicial', () => {
   it('abre com o hero novo, antes das seções', () => {
     expect(page).toContain("from '@/features/home/Hero'")
     expect(page.indexOf('<Hero />')).toBeGreaterThan(-1)
-    expect(page.indexOf('<Hero />')).toBeLessThan(page.indexOf('<HomeSections />'))
+    expect(page.indexOf('<Hero />')).toBeLessThan(page.indexOf('<Trajectory />'))
   })
 
   it('o hero é renderizado no servidor: a página não é de cliente', () => {
@@ -47,6 +47,7 @@ describe('página inicial', () => {
   })
 
   it('as seções novas vêm depois do hero, no servidor', () => {
-    expect(page).toContain("from '@/features/home/HomeSections'")
+    for (const name of ['Trajectory', 'FeaturedProjects', 'RecentPosts', 'ContactCta'])
+      expect(page).toContain(`<${name} />`)
   })
 })

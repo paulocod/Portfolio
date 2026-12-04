@@ -5,7 +5,7 @@ const DESKTOP = '@media (min-width: 1024px)'
 
 describe('regras que seguem do CSS antigo da Home', () => {
   const hero = cssBody('src/features/home/hero.css')
-  const section = cssBody('src/features/home/home-section.css')
+  const section = cssBody('src/components/section-head/section-head.css')
 
   it('hero: título com -0,055em, entrelinha 0,84 e contorno de 3 px no desktop', () => {
     expect(hero('.hero__title')).toContain('letter-spacing: -0.055em')
@@ -28,7 +28,7 @@ describe('regras que seguem do CSS antigo da Home', () => {
 
 describe('alvo de toque do e-mail no convite final', () => {
   it('no toque o link do e-mail tem 44 px de altura', () => {
-    const contact = cssBody('src/features/home/home-contact.css')
+    const contact = cssBody('src/features/contact/contact-cta.css')
     expect(contact('.contact-cta__email', '@media (pointer: coarse)')).toContain('min-height: 44px')
   })
 })

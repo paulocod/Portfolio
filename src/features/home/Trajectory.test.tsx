@@ -193,7 +193,7 @@ describe('estilo da trajetória', () => {
 })
 
 describe('cabeçalho de seção da Home', () => {
-  const body = cssBody('src/features/home/home-section.css')
+  const body = cssBody('src/components/section-head/section-head.css')
 
   it('título em display, maiúsculas, e no desktop o título à esquerda e a etiqueta à direita', () => {
     const title = body('.home-head__title')

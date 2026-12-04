@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
+import ContactCta from '@/features/contact/ContactCta'
 import Hero from '@/features/home/Hero'
-import HomeSections from '@/features/home/HomeSections'
+import Trajectory from '@/features/home/Trajectory'
+import RecentPosts from '@/features/journal/RecentPosts'
+import FeaturedProjects from '@/features/projects/FeaturedProjects'
 import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import PersonJsonLd from '@/lib/seo/PersonJsonLd'
@@ -18,7 +21,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <PersonJsonLd />
       <Hero />
-      <HomeSections />
+      <Trajectory />
+      <FeaturedProjects />
+      <RecentPosts />
+      <ContactCta />
     </>
   )
 }

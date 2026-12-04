@@ -1,8 +1,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../../components/layout/nav'
+import SectionHead from '../../components/section-head/SectionHead'
 import { getRoles, type Role } from '../../lib/content/roles'
 import { isLocale, routing } from '../../lib/i18n/routing'
-import SectionHead from './SectionHead'
 import TrajectoryTrack from './TrajectoryTrack'
 import './home-trajectory.css'
 

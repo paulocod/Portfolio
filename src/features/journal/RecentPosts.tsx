@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '../../components/layout/nav'
+import SectionHead from '../../components/section-head/SectionHead'
 import { buttonClassName } from '../../components/ui/Button'
 import { isLocale, routing } from '../../lib/i18n/routing'
-import PostAuthor from '../journal/PostAuthor'
-import PostMedia from '../journal/PostMedia'
-import PostMeta from '../journal/PostMeta'
-import { getPosts, type PostSummary } from '../journal/posts'
-import SectionHead from './SectionHead'
-import './home-posts.css'
+import PostAuthor from './PostAuthor'
+import PostMedia from './PostMedia'
+import PostMeta from './PostMeta'
+import { getPosts, type PostSummary } from './posts'
+import './recent-posts.css'
 
 const RECENT = 2
 
