@@ -1,14 +1,23 @@
 import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import Home from '../app/[locale]/page'
 import { visibleText } from '../layout/testHtml'
 import { en, pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
 import ContactCta from './ContactCta'
 
-const render = (locale: 'en' | 'pt', node = <Home />) =>
+const setRequestLocale = vi.hoisted(() => vi.fn())
+
+vi.mock('next-intl/server', () => ({ setRequestLocale }))
+
+const homes = {
+  en: await Home({ params: Promise.resolve({ locale: 'en' }) }),
+  pt: await Home({ params: Promise.resolve({ locale: 'pt' }) }),
+}
+
+const render = (locale: 'en' | 'pt', node = homes[locale]) =>
   renderToString(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
       {node}
@@ -17,6 +26,12 @@ const render = (locale: 'en' | 'pt', node = <Home />) =>
 
 describe('ordem da Home', () => {
   const html = render('pt')
+
+  it.each(['pt', 'en'] as const)('fixa o idioma %s recebido nos params', async (locale) => {
+    setRequestLocale.mockClear()
+    await Home({ params: Promise.resolve({ locale }) })
+    expect(setRequestLocale).toHaveBeenCalledExactlyOnceWith(locale)
+  })
 
   it('hero, faixa de palavras, trajetória, projetos, posts e "Vamos conversar?", nessa ordem', () => {
     const order = [

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
+import { subjectLabel } from '../content/journalSubjects'
 import { isLocale, routing } from '../i18n/routing'
 import { localizedHref } from '../layout/nav'
 import ButtonLink from '../ui/ButtonLink'
@@ -15,7 +16,6 @@ import PostShare from './PostShare'
 import PostToc from './PostToc'
 import PostVideo from './PostVideo'
 import type { Neighbors, Post } from './posts'
-import { subjectLabel } from './subjects'
 import { toSeconds } from './videoSeek'
 import './journal.css'
 import JsonLd, { postJsonLd } from '../seo/jsonLd'
@@ -42,7 +42,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
     post.links.length > 0 && <PostLinks links={post.links} titleId={titleId} />
 
   return (
-    <article className="post-page" aria-labelledby="post-title">
+    <div className="post-page">
       <JsonLd data={postJsonLd(locale, post)} />
       <div className="page-container post-page__inner">
         <header className="post-page__head">
@@ -76,7 +76,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           <p className="post-page__summary">{post.summary}</p>
         </header>
         <div className="post-page__layout">
-          <div className="post-page__main">
+          <article className="post-page__main" aria-labelledby="post-title">
             {video && (
               <PostVideo
                 id={video.id}
@@ -111,7 +111,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
               </ButtonLink>
             </div>
             <PostNeighbors neighbors={neighbors} />
-          </div>
+          </article>
           <aside className="post-page__side">
             {post.headings.length > 0 && <PostToc items={post.headings} title={t('Post.Toc')} />}
             {chapters}
@@ -120,7 +120,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           </aside>
         </div>
       </div>
-    </article>
+    </div>
   )
 }
 

@@ -1,10 +1,10 @@
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { getAuthor } from './authors'
+import { getAuthor } from '../content/journalAuthors'
+import { SUBJECTS, subjectLabel } from '../content/journalSubjects'
 import { createJournal, readingMinutes } from './posts'
 import { parseFrontmatter } from './schema'
-import { SUBJECTS, subjectLabel } from './subjects'
 
 const NumberedFigure = ({ number, caption }: { number: string; caption: string }) =>
   createElement('figure', null, `${number}:${caption}`)

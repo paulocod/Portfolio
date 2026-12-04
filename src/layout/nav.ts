@@ -2,7 +2,7 @@ import { localeFromPathname } from '../i18n/switchLocale'
 
 export type NavKey = 'home' | 'about' | 'projects' | 'experience' | 'journal' | 'contact'
 
-export interface NavItem {
+export type NavItem = {
   key: NavKey
   href: string
   number: string

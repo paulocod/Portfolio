@@ -157,7 +157,7 @@ A página segue os artboards `SobreFinal` e `SobreM`, com a seção "Filosofia d
 
 ## Projetos em grade e lista (#158)
 
-A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `ProjetosListaM` e lê os projetos de `src/content` (`getProjects`). A lista antiga em `src/projects/projects.ts` e o namespace `Projects.Items` continuam para a Home e o título da página do caso.
+A página segue os artboards `ProjetosFinalGrade`, `ProjetosFinalLista` e `ProjetosListaM` e lê os projetos de `src/content` (`getProjects`).
 
 - Filtros: Todos, Backend, IoT e Infra, como no desenho. Sai o chip "Open source"; `?tema=open-source` cai em Todos. O projeto open source aparece em Todos, com borda tracejada e link externo.
 - Destaque da grade: o primeiro estudo de caso marcado com `featured` no filtro atual; sem nenhum marcado, o primeiro caso do filtro. Os demais viram cartões em 2 colunas.
@@ -218,6 +218,14 @@ O Paulo subiu o site local e pediu os ajustes abaixo. Onde o pedido diverge do a
 - Artigo e vídeo: o tempo de leitura fica na linha do autor, à direita dele, sem "·"; se não couber, quebra para a linha de baixo, à esquerda. Substitui o empilhamento da #184.
 - Conteúdo: o RSS fica com fundo `--accent` e texto `--on-accent` no hover e no foco por teclado. "Newsletter · em breve" não muda.
 - Navbar: item "Início" (PT) / "Home" (EN) antes de "Sobre", com `aria-current` e a linha laranja na Home. A logo continua levando à Home, mas sem `aria-current`, para a barra não repetir a marca de página atual do "Início". O menu mobile passa a dizer "Início" em português no item 01; a numeração 01 a 06 continua.
+
+## Telas de erro (#241)
+
+`src/app/[locale]/error.tsx` pega erro de página dentro do layout: cabeçalho, rodapé e provider seguem de pé, e o texto vem de `useTranslations('Error')`. Erro no próprio layout (cabeçalho, cursor, cortina) só o `src/app/global-error.tsx` pega, porque ele substitui o layout. Nesta versão do Next o botão de tentar de novo chama `retry`, não `reset`.
+
+O `global-error` não tem provider nem lê o cabeçalho `x-site-locale`. Mostra os dois idiomas, cada bloco com o `lang` certo. O `html` começa em `en` (idioma padrão do roteamento) e passa ao prefixo `/pt` ou `/en` da URL depois de montar; o idioma do navegador não entra. Os textos continuam em `src/messages/{pt,en}/Error.json`, importados direto, então não há exceção à regra de textos.
+
+Visual: estrutura da 404 sem o numeral e sem Rubik Glitch, só com tokens. O design (`EstadosPagina`) não tem artboard de erro; se vier um, ele manda. Sem captura de erro de JS por enquanto, como em `docs/observabilidade.md`. A tela é `src/layout/ErrorScreen.tsx`, que não exibe `error.message` nem `digest`.
 
 ## Favicon e manifest (#132)
 

@@ -1,4 +1,4 @@
-interface MediaSource {
+type MediaSource = {
   subscribe: (notify: () => void) => () => void
   snapshot: () => boolean
 }

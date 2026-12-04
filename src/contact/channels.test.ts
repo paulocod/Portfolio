@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { contactLinks } from '../data/contactLinks'
+import { contactLinks } from '../content/contactLinks'
 import { footerLinks } from '../layout/footerLinks'
 import { channels, displayFor, otherNetworks, withData } from './channels'
 

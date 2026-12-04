@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 export type TokenMap = Record<string, string>
 
-export interface TokenBlock {
+export type TokenBlock = {
   selector: string
   tokens: TokenMap
 }
@@ -19,7 +19,7 @@ export const parseBlocks = (css: string): TokenBlock[] => {
   return blocks
 }
 
-export interface Tokens {
+export type Tokens = {
   base: TokenMap
   dark: TokenMap
   light: TokenMap

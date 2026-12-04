@@ -3,7 +3,9 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { pt } from '../messages'
 import { cssBody } from '../ui/cssRules'
-import { PostCard, PostFeature, PostRow } from './PostItems'
+import PostCard from './PostCard'
+import PostFeature from './PostFeature'
+import PostRow from './PostRow'
 import { getPosts } from './posts'
 
 const base = getPosts('pt')[0]

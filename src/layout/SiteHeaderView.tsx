@@ -4,7 +4,7 @@ import type { Locale } from '../i18n/routing'
 import { MobileMenu } from './MobileMenu'
 import { PrimaryNav } from './PrimaryNav'
 
-interface SiteHeaderViewProps {
+type SiteHeaderViewProps = {
   locale: Locale
   pathname: string
 }

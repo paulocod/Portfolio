@@ -16,7 +16,7 @@ Como uma mudança sai da `dev` e chega à produção, o que conferir na virada d
 
 O workflow `Release` dá a cada push na `main` que ele processa uma tag `vAAAA.MM.DD` (CalVer) com a data UTC do commit que disparou, por exemplo `v2026.12.02`. Um segundo lançamento no mesmo dia vira `v2026.12.02.2`, depois `.3`. Semver não diz nada num site: não há API nem consumidor para avisar de quebra, e a data responde o que importa, quando aquilo foi ao ar.
 
-O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Com `cancel-in-progress: false`, o GitHub mantém só um run pendente por grupo: com vários pushes seguidos na `main`, o do meio pode ser descartado e ficar sem tag e sem release. As notas do release seguinte cobrem os PRs dele, e o deploy na Vercel não é afetado. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/ci/releaseTag.test.ts`.
+O workflow `.github/workflows/release.yml` roda em push na `main` e por disparo manual (`workflow_dispatch`, para refazer). É o único workflow com `contents: write`, usa só o `GITHUB_TOKEN` e não cancela um lançamento em andamento. Com `cancel-in-progress: false`, o GitHub mantém só um run pendente por grupo: com vários pushes seguidos na `main`, o do meio pode ser descartado e ficar sem tag e sem release. As notas do release seguinte cobrem os PRs dele, e o deploy na Vercel não é afetado. Ele é idempotente: se o commit já tem uma tag `v*`, reaproveita a tag; se o release dela já existe, não faz nada. O cálculo da tag fica em `scripts/release-tag-checks.mjs`, testado em `src/repo/releaseTag.test.ts`.
 
 ### Notas geradas dos PRs
 
@@ -45,8 +45,8 @@ O primeiro release automático parte dessa tag. Se o merge sair no mesmo dia da 
 
 ### O que o CI confere em cada PR e push
 
-- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`.
-- `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
+- `Lint & Format Check`: `npm run lint` (Biome), `npm run type-check` e `npm test`. O Biome não verifica Markdown (`!!**/*.md` em `biome.json`, decisão do Paulo em 2026-12-03, #244): o portão de produção não deve travar por alinhamento de tabela em documentação, e a revisão cobre os `.md`. O `src/repo/biomeMarkdown.test.ts` trava isso e confirma que código mal formatado continua falhando.
+- `Build Test`: `npm ci --omit=dev`, `npm run build` (com o cache de `.next/cache`), depois sobe `next start` na porta 3000, espera responder (até 60 s) e roda `npm run smoke`. Com o servidor local, o smoke também lê `.next/prerender-manifest.json` e falha se uma página do sitemap deixar de ser pré-renderizada (home, sobre, experiência, contato, artigos e projetos); as listas `/journal` e `/projetos` ficam de fora enquanto leem `searchParams` (#257). As 404 (`/fr`, rota desconhecida) precisam vir com a página do site e `x-robots-tag: noindex`. O servidor é encerrado pelo PID ao fim do passo, passe ou falhe o smoke.
 - `Security Analysis`: `npm audit --audit-level=moderate`.
 - `Dependency Review` (workflow próprio): barra dependência nova com vulnerabilidade a partir de moderada.
 - O Node vem do `.nvmrc` (24), o mesmo do `engines` do `package.json`. Que a Vercel use o `engines` em vez da versão do painel: a conferir no painel (não verificado).
@@ -113,29 +113,48 @@ O revert vai por PR para a `main`, com título convencional (`revert: ...`). Dep
 
 ## Limitações
 
-- Os testes do `release.yml` (`src/ci/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
+- Os testes do `release.yml` (`src/repo/workflows.test.ts`) leem o texto do workflow: conferem gatilho, permissões, flags e a ordem dos comandos, mas não executam o shell contra o GitHub. Só o cálculo da tag (`scripts/release-tag-checks.mjs`) é testado de verdade. A primeira execução real do workflow será observada na aba Actions.
 - O que este documento diz sobre o painel da Vercel e as configurações do GitHub vem de checklist, não de leitura do painel, salvo onde há data de checagem.
 
-## Proteção de branch recomendada
+## Proteção de branch
 
-Lista para aplicar só com o ok do Paulo; nada aqui foi aplicado.
+Aplicada em 2026-12-03 na `main` e na `dev` e conferida pela API do GitHub (REST e GraphQL):
 
-Para `dev` e `main`:
+- PR antes do merge, sem revisão obrigatória (o repositório tem um só mantenedor).
+- Checks obrigatórios: `Lint & Format Check` (lint-and-format), `Build Test` (build-test) e `Security Analysis` (security), com branch atualizada antes do merge (`strict`).
+- Commits assinados exigidos.
+- Force push bloqueado para todos, inclusive para o dono: a lista de quem podia burlar o bloqueio foi esvaziada. Exclusão da branch bloqueada.
+- Histórico linear só na `dev`. Na `main` não, porque o PR `dev` → `main` entra por merge commit.
+- `enforce_admins` desligado: o dono ainda consegue contornar um check que quebre. É o escape deliberado.
 
-- [ ] Exigir PR antes do merge, sem revisão obrigatória (o repositório tem um só mantenedor).
-- [ ] Checks obrigatórios: `Lint & Format Check` (lint-and-format), `Build Test` (build-test), `Security Analysis` (security), `Dependency Review` e CodeQL (o nome do check depende de como o CodeQL está ligado; conferir no último PR).
-- [ ] Exigir branch atualizada antes do merge.
-- [ ] Commit assinado: estava ligado na checagem pela API do GitHub em 2026-12-02; conferir e manter.
-- [ ] Bloquear force push e exclusão da branch.
+Fora dos checks obrigatórios, de propósito: `Dependency Review`, que só roda em PR e deixaria um push esperando um check que não existe, e o CodeQL, cujo nome do check depende de como ele está ligado. Os dois seguem rodando e aparecendo no PR.
 
-Só na `main`:
+O merge commit na `main` é convenção, não regra imposta: o GitHub só restringe o método de merge por repositório, e proibir o squash na `dev` desfaria o fluxo atual (PRs por squash na `dev`, `dev` → `main` por merge commit). Quem abrir o PR `dev` → `main` precisa escolher "Create a merge commit".
 
-- [ ] Não exigir histórico linear, porque o PR `dev` → `main` entra por merge commit.
+Se um check obrigatório falhar por causa do registro npm e não do código, reexecutar o job falho resolve. O passo de assinaturas já tenta 3 vezes.
 
-No repositório:
+No repositório, conferido pela API em 2026-12-03:
 
-- [ ] Permitir merge commit (além do squash), com a mensagem padrão do merge commit sendo o título do PR, para o histórico da `main` seguir Conventional Commits.
-- [ ] Se houver regra protegendo tags `v*`, permitir que o GitHub Actions crie a tag; senão o workflow `Release` falha no `git push` da tag.
+- Merge commit, squash e rebase estão permitidos, e o título padrão do merge commit e do squash é o título do PR, para o histórico seguir Conventional Commits.
+- O ruleset `Protected Tags` (todas as tags, sem exceção de quem burla) bloqueia apagar, mover, atualizar e exige assinatura, mas não bloqueia criar. O workflow `Release` continua criando a tag: os últimos cinco releases passaram com essa regra ativa.
+
+## Pinagem das actions
+
+Os workflows referenciam as actions por tag (`actions/checkout@v7`, `actions/setup-node@v6`, `actions/cache@v6`, `actions/dependency-review-action@v5`). Todas são de `actions/*`, do próprio GitHub, e a documentação do GitHub aceita tag quando se confia no autor. O Dependabot atualiza as actions uma vez por mês, com espera de 7 dias para versão nova.
+
+Decisão: tag de versão (`@v7`, `@v6.1`, `@v6.1.2`) é aceita enquanto a action for de `actions/*`. Action de qualquer outro dono, inclusive `github/*`, entra fixada por SHA completo de 40 caracteres (`dono/acao@<sha>`), porque tag e branch podem ser movidos pelo dono sem aviso. Imagem `docker://` só com digest (`@sha256:` e 64 caracteres). O `src/repo/actionPins.test.ts` lê os arquivos de `.github/workflows/` e reprova o resto: `actions/*` por branch, terceiro por tag ou branch, SHA abreviado e imagem por tag. Actions locais (`./`) ficam de fora. Ainda não é lido o `runs.steps` de action composta em `.github/actions/`, que hoje não existe: ao criar a primeira, estender o teste.
+
+## Portão de produção na Vercel
+
+Os Deployment Checks do projeto `portfolio-dev` estão **desativados**, de propósito (estado informado pelo Paulo em 2026-12-03; o MCP da Vercel não lê essa configuração). O motivo da issue #245: o commit `ba89e27` foi promovido ao domínio com o job `Lint & Format Check` vermelho, mas ele entrou por push direto na `main`, antes da proteção de branch.
+
+O que cobre hoje o mesmo risco é a proteção de branch (seção acima): a `main` não aceita PR com `Lint & Format Check`, `Build Test` ou `Security Analysis` vermelhos, e não aceita force push. O que sobra descoberto é o push direto de um admin, porque `enforce_admins` está desligado.
+
+Por que não ligar o recurso: o painel (Deployment Checks, "Connect GitHub Actions") não listou os jobs do Actions ao buscar pelo SHA `488b792`, apesar de os check runs existirem no commit com os nomes certos. A Vercel só aceita checks que o workflow avisa a ela com `vercel/repository-dispatch/actions/status@v1`, que a própria tela descreve para workflows disparados por `repository_dispatch`. O `ci.yml` roda em `push` e `pull_request`; ligar o portão exigiria um workflow novo que roda lint e build de novo a cada deployment. Não foi montado nem testado.
+
+Reabrir a decisão se houver um novo push direto na `main` com CI vermelho.
+
+Se um dia os Deployment Checks forem ligados, o deployment ainda é criado e só a promoção do domínio de produção fica retida; a saída de emergência descrita na documentação da Vercel é o **Force Promote** do painel, que promove o deployment mesmo com check falhando. Não foi testado aqui. Hoje, sem checks, o **Promote** e o Instant Rollback da seção Rollback bastam.
 
 ## O que conferir no painel da Vercel
 

@@ -7,7 +7,7 @@ import {
   SYSTEM_MOTION_QUERY,
 } from './motion'
 
-interface BootEnv {
+type BootEnv = {
   system?: boolean
   stored?: string | null
   matchMediaThrows?: boolean

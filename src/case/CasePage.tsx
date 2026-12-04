@@ -63,7 +63,7 @@ const CasePage = ({ slug }: { slug: string }) => {
   ] as const
 
   return (
-    <article className="case">
+    <div className="case">
       <div className="page-container case__layout">
         <aside className="case__aside">
           <Link className="case__back" href={localizedHref(locale, '/projetos')} prefetch={false}>
@@ -78,7 +78,7 @@ const CasePage = ({ slug }: { slug: string }) => {
             ))}
           </ul>
         </aside>
-        <div className="case__main">
+        <article className="case__main">
           <div className="case__intro">
             <h1 className="case__title">{project.title}</h1>
             <p className="case__summary">{project.summary}</p>
@@ -138,9 +138,9 @@ const CasePage = ({ slug }: { slug: string }) => {
               <span className="case-pager__name">{next.title}</span>
             </Link>
           </nav>
-        </div>
+        </article>
       </div>
-    </article>
+    </div>
   )
 }
 
