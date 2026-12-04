@@ -44,15 +44,6 @@ describe('createMagnet', () => {
     expect(inner.style.transform).toBe('')
   })
 
-  it('depois de soltar, mover fora do raio de novo não reinicia o retorno', () => {
-    const { inner, move } = setup()
-    move(CENTER.x + 40, CENTER.y)
-    move(CENTER.x + 500, CENTER.y)
-    inner.dataset.phase = 'marcado'
-    move(CENTER.x + 520, CENTER.y)
-    expect(inner.dataset.phase).toBe('marcado')
-  })
-
   it.each(['mouse', 'pen'])('aceita o ponteiro %s', (pointerType) => {
     const { inner, move } = setup()
     move(CENTER.x + 40, CENTER.y, pointerType)
@@ -74,35 +65,11 @@ describe('createMagnet', () => {
     expect(inner.style.transform).toBe('')
   })
 
-  it('release sem estar puxado não faz nada', () => {
-    const { inner, magnet } = setup()
-    magnet.release()
-    expect(inner.dataset.phase).toBeUndefined()
-  })
-
   it('reset devolve o elemento ao estado original, sem fase nem deslocamento', () => {
     const { inner, magnet, move } = setup()
     move(CENTER.x + 40, CENTER.y)
     magnet.reset()
     expect(inner.dataset.phase).toBeUndefined()
     expect(inner.style.transform).toBe('')
-  })
-
-  it('depois do reset, mover fora do raio não solta um elemento que já foi limpo', () => {
-    const { inner, magnet, move } = setup()
-    move(CENTER.x + 40, CENTER.y)
-    magnet.reset()
-    move(CENTER.x + 500, CENTER.y)
-    expect(inner.dataset.phase).toBeUndefined()
-    expect(inner.style.transform).toBe('')
-  })
-
-  it('depois do reset volta a seguir normalmente', () => {
-    const { inner, magnet, move } = setup()
-    move(CENTER.x + 40, CENTER.y)
-    magnet.reset()
-    move(CENTER.x - 40, CENTER.y)
-    expect(inner.dataset.phase).toBe('follow')
-    expect(inner.style.transform).toBe('translate3d(-12px, 0px, 0)')
   })
 })

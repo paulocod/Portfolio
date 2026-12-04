@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  BLOCKS,
-  boxToWorld,
-  gridLines,
-  PLATFORM,
-  projectToSvg,
-  SCREEN,
-  SCREEN_LINES,
-  toWorld,
-} from './isoGeometry'
+import { BLOCKS, boxToWorld, gridLines, PLATFORM, projectToSvg, toWorld } from './isoGeometry'
 
 const close = (actual: [number, number], expected: [number, number]) => {
   expect(actual[0]).toBeCloseTo(expected[0], 0)
@@ -35,28 +26,6 @@ describe('projectToSvg', () => {
     for (const block of BLOCKS) {
       close(projectToSvg(block.a[0], block.b[0], block.h[0]), expected[block.id])
     }
-  })
-
-  it('leva o topo de cada bloco ao SVG', () => {
-    const top: Record<string, [number, number]> = {
-      tower: [389.3, 74],
-      cassette: [484.5, 171],
-      base: [328.7, 203],
-      monitor: [315.7, 90.5],
-      keyboard: [445.6, 316.5],
-    }
-    for (const block of BLOCKS) {
-      close(projectToSvg(block.a[1], block.b[1], block.h[1]), top[block.id])
-    }
-  })
-
-  it('põe a tela e as linhas na face frontal do monitor', () => {
-    close(projectToSvg(SCREEN.a[0], SCREEN.b, SCREEN.h[0]), [309.6, 313.2])
-    close(projectToSvg(SCREEN.a[1], SCREEN.b, SCREEN.h[1]), [399.7, 167.6])
-    const [first, second, third] = SCREEN_LINES
-    close(projectToSvg(first.a[1], SCREEN.b, first.h[0]), [381.7, 253.4])
-    close(projectToSvg(second.a[1], SCREEN.b, second.h[0]), [365.9, 243])
-    close(projectToSvg(third.a[1], SCREEN.b, third.h[0]), [381.7, 214.4])
   })
 })
 

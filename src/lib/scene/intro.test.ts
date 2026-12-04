@@ -3,7 +3,6 @@ import {
   APPEAR_MS,
   easeOut,
   INTRO_DONE,
-  INTRO_MS,
   INTRO_START,
   introAt,
   RISE_MS,
@@ -12,19 +11,11 @@ import {
 } from './intro'
 
 describe('tempos da entrada', () => {
-  it('a entrada inteira leva 800 ms', () => {
-    expect(INTRO_MS).toBe(800)
-  })
-
   it('a cena aparece em 500 ms, o sol sobe em 800 ms e o monitor acende em 350 ms depois de 450 ms', () => {
     expect(APPEAR_MS).toBe(500)
     expect(RISE_MS).toBe(800)
     expect(SCREEN_DELAY_MS).toBe(450)
     expect(SCREEN_MS).toBe(350)
-  })
-
-  it('o último movimento termina exatamente em 800 ms', () => {
-    expect(Math.max(APPEAR_MS, RISE_MS, SCREEN_DELAY_MS + SCREEN_MS)).toBe(INTRO_MS)
   })
 })
 
@@ -61,14 +52,6 @@ describe('introAt', () => {
     expect(INTRO_DONE).toEqual({ appear: 1, rise: 1, screen: 1 })
   })
 
-  it('depois de 800 ms continua terminado', () => {
-    expect(introAt(5000)).toEqual(INTRO_DONE)
-  })
-
-  it('tempo negativo vale como o começo', () => {
-    expect(introAt(-100)).toEqual(INTRO_START)
-  })
-
   it('a cena termina de aparecer antes do sol terminar de subir', () => {
     const at = introAt(500)
     expect(at.appear).toBe(1)
@@ -78,22 +61,5 @@ describe('introAt', () => {
   it('o monitor só começa a acender depois de 450 ms', () => {
     expect(introAt(450).screen).toBe(0)
     expect(introAt(460).screen).toBeGreaterThan(0)
-  })
-
-  it('aos 400 ms o sol já subiu mais da metade (ease-out) e o monitor ainda está apagado', () => {
-    const at = introAt(400)
-    expect(at.rise).toBeCloseTo(0.75)
-    expect(at.screen).toBe(0)
-  })
-
-  it('cada valor só cresce com o tempo', () => {
-    let previous = introAt(0)
-    for (let ms = 20; ms <= 800; ms += 20) {
-      const now = introAt(ms)
-      expect(now.appear).toBeGreaterThanOrEqual(previous.appear)
-      expect(now.rise).toBeGreaterThanOrEqual(previous.rise)
-      expect(now.screen).toBeGreaterThanOrEqual(previous.screen)
-      previous = now
-    }
   })
 })

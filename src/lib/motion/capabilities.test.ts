@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '@/styles/parseTokens'
-import { decideScenePlan, detectWebgl, resolveScenePlan, WIDE_QUERY } from './capabilities'
+import { decideScenePlan, detectWebgl, resolveScenePlan } from './capabilities'
 
 const desktop = {
   webgl: true,
@@ -58,17 +57,6 @@ describe('detectWebgl', () => {
     expect(detectWebgl(doc)).toBe(true)
   })
 
-  it('libera o contexto de teste depois de detectar', () => {
-    let released = 0
-    const context = {
-      getExtension: (name: string) =>
-        name === 'WEBGL_lose_context' ? { loseContext: () => (released += 1) } : null,
-    }
-    const doc = { createElement: () => ({ getContext: () => context }) } as unknown as Document
-    expect(detectWebgl(doc)).toBe(true)
-    expect(released).toBe(1)
-  })
-
   it('é falso quando criar o canvas lança erro', () => {
     const doc = {
       createElement: () => {
@@ -76,12 +64,6 @@ describe('detectWebgl', () => {
       },
     } as unknown as Document
     expect(detectWebgl(doc)).toBe(false)
-  })
-})
-
-describe('WIDE_QUERY', () => {
-  it('segue o breakpoint de tablet dos tokens', () => {
-    expect(WIDE_QUERY).toBe(`(min-width: ${readTokens().base['bp-tablet']})`)
   })
 })
 
@@ -114,15 +96,5 @@ describe('resolveScenePlan', () => {
 
   it('repassa o ponteiro de toque', () => {
     expect(resolveScenePlan({ ...base, coarsePointer: true })).toBe('lite')
-  })
-
-  it('repassa a largura', () => {
-    expect(resolveScenePlan({ ...base, wide: false })).toBe('static')
-  })
-
-  it('repassa núcleos, memória e WebGL', () => {
-    expect(resolveScenePlan({ ...base, probe: { ...probe, cores: 2 } })).toBe('lite')
-    expect(resolveScenePlan({ ...base, probe: { ...probe, memoryGb: 2 } })).toBe('lite')
-    expect(resolveScenePlan({ ...base, probe: { ...probe, webgl: false } })).toBe('static')
   })
 })

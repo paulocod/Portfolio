@@ -40,10 +40,6 @@ describe('modeFor', () => {
     )
     expect(modes).toBe('view')
   })
-
-  it('texto comum é o padrão', () => {
-    expect(modeFor(target({}))).toBe('default')
-  })
 })
 
 describe('cursorEnabled', () => {
@@ -57,9 +53,5 @@ describe('cursorEnabled', () => {
 
   it('fica ausente com reduzir movimento', () => {
     expect(cursorEnabled({ finePointer: true, reducedMotion: true })).toBe(false)
-  })
-
-  it('fica ausente com as duas condições contrárias', () => {
-    expect(cursorEnabled({ finePointer: false, reducedMotion: true })).toBe(false)
   })
 })

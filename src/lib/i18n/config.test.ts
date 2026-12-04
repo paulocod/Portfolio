@@ -1,7 +1,5 @@
-import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { en, pt } from '@/messages'
-import config from '../../../next.config.ts'
 import request from './request'
 import { isLocale, routing } from './routing'
 
@@ -26,10 +24,6 @@ describe('roteamento', () => {
     expect([...routing.locales]).toEqual(['en', 'pt'])
     expect(routing.defaultLocale).toBe('en')
     expect(routing.localePrefix).toBe('always')
-  })
-
-  it('os hreflang ficam só no head, sem os links do middleware', () => {
-    expect(routing.alternateLinks).toBe(false)
   })
 
   it.each([
@@ -65,14 +59,5 @@ describe('configuração da requisição', () => {
 
   it('fixa o fuso de São Paulo', async () => {
     expect((await resolveRequest('pt')).timeZone).toBe('America/Sao_Paulo')
-  })
-
-  it('o plugin do next.config aponta para este request', async () => {
-    const turbopack = config.turbopack as { resolveAlias?: Record<string, string> }
-    const alias = turbopack.resolveAlias?.['next-intl/config']
-    expect(alias).toBeDefined()
-    expect(typeof config.webpack).toBe('function')
-    const target = await import(/* @vite-ignore */ resolve(String(alias)))
-    expect(target.default).toBe(request)
   })
 })

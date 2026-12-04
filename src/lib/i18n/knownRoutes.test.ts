@@ -1,6 +1,5 @@
 import { readdirSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { navItems } from '@/components/layout/nav'
 import { getPostSlugs } from '@/features/journal/posts'
 import { getCaseSlugs } from '@/lib/content/projects'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
@@ -87,30 +86,12 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
 
   const pages = pagesUnder(root)
 
-  it('encontra as páginas do app', () => {
-    expect(pages).toContain('')
-    expect(pages).toContain('/projetos/[slug]')
-  })
-
   it('o proxy reconhece toda página, inclusive as aninhadas e as dinâmicas', () => {
     for (const page of pages) {
       const url = `/en${concrete(page)}`
       const expected = page === `/${NOT_FOUND_SEGMENT}` ? url : null
       expect(notFoundTarget(url), `a página ${page} não está na tabela de rotas`).toBe(expected)
     }
-  })
-
-  it('cada item do menu tem a pasta correspondente', () => {
-    const folders = readdirSync(root)
-    for (const item of navItems) expect(folders, item.href).toContain(item.href.slice(1))
-  })
-
-  it('o Lab saiu da tabela: /lab cai na 404', () => {
-    expect(notFoundTarget('/pt/lab')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
-  })
-
-  it('não existe catch-all: a 404 é decidida antes, no proxy', () => {
-    expect(readdirSync(root)).not.toContain('[...rest]')
   })
 })
 

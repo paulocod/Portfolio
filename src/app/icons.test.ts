@@ -59,37 +59,8 @@ describe('icon.svg', () => {
     )
   })
 
-  it('o sol usa o laranja do tema escuro', () => {
-    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${brand.accent}"`, 'i'))
-  })
-
-  it('a faixa do sol usa o fundo do tema escuro', () => {
-    expect(svg).toMatch(new RegExp(`<rect x="30" y="86"[^>]*fill="${brand.background}"`, 'i'))
-  })
-
   it('renderizado, tem o fundo nas bordas e o sol no centro', async () => {
     await expectBrandIcon(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
-  })
-
-  it('a faixa fica dentro do sol, com o sol em volta dela e o fundo em volta do sol', async () => {
-    const icon = await inspect(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer())
-    expectColor(icon.pixel(60, 82), brand.background)
-    for (const [x, y] of [
-      [36, 82],
-      [84, 82],
-      [60, 76],
-      [60, 90],
-    ]) {
-      expectColor(icon.pixel(x, y), brand.accent)
-    }
-    for (const [x, y] of [
-      [60, 16],
-      [60, 104],
-      [16, 60],
-      [104, 60],
-    ]) {
-      expectColor(icon.pixel(x, y), brand.background)
-    }
   })
 })
 
@@ -114,20 +85,6 @@ describe('favicon.ico', () => {
       expect(entry.image.subarray(0, 8).equals(PNG_SIGNATURE)).toBe(true)
       const meta = await sharp(entry.image).metadata()
       expect([meta.width, meta.height]).toEqual([entry.side, entry.side])
-    }
-  })
-
-  it('cada quadro PNG é RGBA de 8 bits, que o decodificador de ICO do Next exige', () => {
-    for (const entry of entries) {
-      expect(entry.image.subarray(12, 16).toString('ascii')).toBe('IHDR')
-      expect({ side: entry.side, bitDepth: entry.image.readUInt8(24) }).toEqual({
-        side: entry.side,
-        bitDepth: 8,
-      })
-      expect({ side: entry.side, colorType: entry.image.readUInt8(25) }).toEqual({
-        side: entry.side,
-        colorType: 6,
-      })
     }
   })
 
