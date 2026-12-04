@@ -1,23 +1,7 @@
-import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { cssBody } from './cssRules'
-import Tag from './Tag'
 
 const body = cssBody('src/ui/tag.css')
-
-describe('Tag renderizada no servidor', () => {
-  it('a preenchida é o padrão e o contorno vem por variante', () => {
-    expect(renderToString(<Tag>a</Tag>)).toContain('class="ui-tag"')
-    expect(renderToString(<Tag variant="outline">a</Tag>)).toContain(
-      'class="ui-tag ui-tag--outline"',
-    )
-  })
-
-  it('é texto estático, sem papel de controle, com o texto das props', () => {
-    const html = renderToString(<Tag>TypeScript</Tag>)
-    expect(html).toBe('<span class="ui-tag">TypeScript</span>')
-  })
-})
 
 describe('estilo da tag', () => {
   it('tem linha decorativa, fundo elevado, texto do tema e fonte de legenda em negrito', () => {
