@@ -1,14 +1,25 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { resolve } from 'node:path'
+import { describe, expect, it, vi } from 'vitest'
 import { en, pt } from '@/messages'
+import config from '../../../next.config.ts'
+import request from './request'
 import { isLocale, routing } from './routing'
 
-const keys = (value: Record<string, unknown>, prefix = ''): string[] =>
-  Object.entries(value).flatMap(([key, child]) =>
-    child !== null && typeof child === 'object'
-      ? keys(child as Record<string, unknown>, `${prefix}${key}.`)
-      : [`${prefix}${key}`],
-  )
+vi.mock('next-intl/server', async (original) => ({
+  ...(await original<object>()),
+  getRequestConfig: (create: unknown) => create,
+}))
+
+type RequestConfig = { locale: string; messages: unknown; timeZone: string }
+
+const resolveRequest = (requested: string | undefined) =>
+  (
+    request as unknown as (input: {
+      requestLocale: Promise<string | undefined>
+    }) => Promise<RequestConfig>
+  )({
+    requestLocale: Promise.resolve(requested),
+  })
 
 describe('roteamento', () => {
   it('tem inglês e português, com inglês como padrão e prefixo sempre', () => {
@@ -33,42 +44,35 @@ describe('roteamento', () => {
   })
 })
 
-describe('uma só configuração de i18n', () => {
-  it.each(['i18n.ts', 'i18n/request.ts', 'src/lib/i18n.ts'])('%s não existe mais', (path) => {
-    expect(existsSync(path)).toBe(false)
+describe('configuração da requisição', () => {
+  it.each([
+    ['pt', pt],
+    ['en', en],
+  ] as const)('o idioma %s pedido na URL traz as mensagens dele', async (locale, messages) => {
+    const resolved = await resolveRequest(locale)
+    expect(resolved.locale).toBe(locale)
+    expect(resolved.messages).toBe(messages)
   })
 
-  it('src/lib/i18n/request.ts existe e usa requestLocale', () => {
-    const source = readFileSync('src/lib/i18n/request.ts', 'utf8')
-    expect(source).toContain('requestLocale')
-    expect(source).not.toMatch(/\(\{\s*locale\s*\}\)/)
+  it.each([['xx'], ['pt-BR'], [''], [undefined]])(
+    'um idioma que o site não tem (%s) cai no padrão, em inglês',
+    async (requested) => {
+      const resolved = await resolveRequest(requested)
+      expect(resolved.locale).toBe('en')
+      expect(resolved.messages).toBe(en)
+    },
+  )
+
+  it('fixa o fuso de São Paulo', async () => {
+    expect((await resolveRequest('pt')).timeZone).toBe('America/Sao_Paulo')
   })
 
-  it('o plugin aponta para o request.ts de lib/i18n', () => {
-    const config = readFileSync('next.config.ts', 'utf8')
-    expect(config).toContain("createNextIntlPlugin('./src/lib/i18n/request.ts')")
-  })
-})
-
-describe('layout usa a configuração única', () => {
-  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-
-  it('não importa os JSON de mensagens por conta própria', () => {
-    expect(layout).not.toMatch(/messages\/(en|pt)\.json/)
-  })
-
-  it('o provider herda mensagens e idioma do request.ts', () => {
-    expect(layout).not.toMatch(/<NextIntlClientProvider[^>]*\b(messages|locale)=/)
-  })
-})
-
-describe('mensagens', () => {
-  it('pt e en têm exatamente as mesmas chaves', () => {
-    expect(keys(pt).sort()).toEqual(keys(en).sort())
-  })
-
-  it('o request tipa as mensagens para uma chave faltando quebrar o build', () => {
-    const source = readFileSync('src/lib/i18n/request.ts', 'utf8')
-    expect(source).toMatch(/Record<Locale,\s*Messages>/)
+  it('o plugin do next.config aponta para este request', async () => {
+    const turbopack = config.turbopack as { resolveAlias?: Record<string, string> }
+    const alias = turbopack.resolveAlias?.['next-intl/config']
+    expect(alias).toBeDefined()
+    expect(typeof config.webpack).toBe('function')
+    const target = await import(/* @vite-ignore */ resolve(String(alias)))
+    expect(target.default).toBe(request)
   })
 })

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { buildAlternates } from './alternates'
@@ -64,10 +63,16 @@ describe('localizedMetadata', () => {
 })
 
 describe('home', () => {
-  const page = readFileSync('src/app/[locale]/page.tsx', 'utf8')
-
-  it('usa localizedMetadata com os params da rota, sem idioma fixo', () => {
-    expect(page).toContain("localizedMetadata(params, '', { key: 'home' })")
-    expect(page).not.toContain('buildAlternates(')
-  })
+  it.each(['en', 'pt'] as const)(
+    'os metadados da Home em %s vêm do idioma da rota, com canonical, alternates e título',
+    async (locale) => {
+      const { generateMetadata } = await import('@/app/[locale]/page')
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale }) })
+      expect(metadata).toEqual(
+        await localizedMetadata(Promise.resolve({ locale }), '', { key: 'home' }),
+      )
+      expect(metadata.alternates?.canonical).toBe(`${siteUrl.replace(/\/+$/, '')}/${locale}`)
+      expect(metadata.alternates?.languages).toEqual(buildAlternates(siteUrl, locale).languages)
+    },
+  )
 })

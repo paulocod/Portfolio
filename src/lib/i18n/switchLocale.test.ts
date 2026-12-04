@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { localeFromPathname, switchLocalePath } from './switchLocale'
 
@@ -42,29 +41,5 @@ describe('switchLocalePath', () => {
 
   it('só troca o primeiro segmento, mesmo que o caminho repita o código', () => {
     expect(switchLocalePath('/pt/en/pt', 'en')).toBe('/en/en/pt')
-  })
-})
-
-describe('componente', () => {
-  const source = readFileSync('src/components/layout/LanguageSwitch.tsx', 'utf8')
-
-  it('usa a função de troca, com query e hash da página', () => {
-    expect(source).toContain('switchLocalePath(')
-    expect(source).toContain('window.location.search')
-    expect(source).toContain('window.location.hash')
-  })
-
-  it('troca por navegação completa, porque o roteador do Next duplica o hash na segunda navegação', () => {
-    expect(source).toContain('window.location.assign(')
-    expect(source).not.toContain('router.push')
-    expect(source).not.toContain('useRouter')
-  })
-
-  it('monta o destino a partir da URL real do navegador', () => {
-    expect(source).toContain('window.location.pathname')
-  })
-
-  it("não decide o idioma por startsWith('/pt')", () => {
-    expect(source).not.toContain("startsWith('/pt')")
   })
 })

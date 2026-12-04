@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getCaseSlugs } from '@/lib/content/projects'
+import { getCaseSlugs, getProject } from '@/lib/content/projects'
 import { en, pt } from '@/messages'
 import { localizedMetadata } from './localizedMetadata'
 import { pageTitle, TITLE_KEYS } from './titles'
@@ -83,5 +83,61 @@ describe('localizedMetadata com título', () => {
       slug: 'rede-de-maquinas',
     })
     expect(metadata.title).toBe('Rede de máquinas conectadas · Projetos · Paulo Campos')
+  })
+
+  it('o caso em inglês leva o nome do projeto em inglês', () => {
+    const translated = getCaseSlugs().filter(
+      (slug) => getProject('en', slug)?.title !== getProject('pt', slug)?.title,
+    )
+    expect(translated.length).toBeGreaterThan(0)
+    for (const slug of translated)
+      expect(pageTitle('en', { key: 'case', slug })).toBe(
+        `${getProject('en', slug)?.title} · Projects · Paulo Campos`,
+      )
+  })
+})
+
+describe('descrição por página', () => {
+  const params = (locale: string) => Promise.resolve({ locale })
+
+  it.each(['pt', 'en'] as const)(
+    'em %s, cada página usa a descrição da sua chave',
+    async (locale) => {
+      const messages = locale === 'pt' ? pt : en
+      for (const key of [
+        'home',
+        'about',
+        'projects',
+        'experience',
+        'journal',
+        'contact',
+      ] as const) {
+        const metadata = await localizedMetadata(params(locale), '', { key })
+        expect(metadata.description).toBe(messages.Seo.Descriptions[key])
+      }
+    },
+  )
+
+  it.each(['pt', 'en'] as const)('em %s, o post usa a descrição do Journal', async (locale) => {
+    const metadata = await localizedMetadata(params(locale), '', { key: 'post', title: 'Filas' })
+    expect(metadata.description).toBe((locale === 'pt' ? pt : en).Seo.Descriptions.journal)
+  })
+
+  it('o caso usa o resumo do projeto e, sem projeto, a descrição de projetos', async () => {
+    const slug = getCaseSlugs()[0]
+    const known = await localizedMetadata(params('en'), '', { key: 'case', slug })
+    expect(known.description).toBe(getProject('en', slug)?.summary)
+    const unknown = await localizedMetadata(params('en'), '', { key: 'case', slug: 'nao-existe' })
+    expect(unknown.description).toBe(en.Seo.Descriptions.projects)
+  })
+
+  it('a descrição passada pela página vence a da chave', async () => {
+    const metadata = await localizedMetadata(
+      params('pt'),
+      '',
+      { key: 'home' },
+      { description: 'X' },
+    )
+    expect(metadata.description).toBe('X')
   })
 })

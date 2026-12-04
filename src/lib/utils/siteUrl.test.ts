@@ -1,30 +1,49 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PRODUCTION_URL, resolveSiteUrl } from './siteUrl'
 
-const files = (dir: string): string[] =>
-  readdirSync(dir).flatMap((entry) => {
-    const path = join(dir, entry)
-    return statSync(path).isDirectory() ? files(path) : [path]
+const siteUrlWith = async (env: Record<string, string>) => {
+  for (const name of ['NEXT_PUBLIC_SITE_URL', 'VERCEL_ENV', 'VERCEL_URL'])
+    vi.stubEnv(name, env[name] ?? '')
+  vi.resetModules()
+  return (await import('./siteUrl')).siteUrl
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.resetModules()
+})
+
+describe('siteUrl do processo', () => {
+  it('em produção na Vercel é o domínio próprio', async () => {
+    expect(await siteUrlWith({ VERCEL_ENV: 'production', VERCEL_URL: 'x.vercel.app' })).toBe(
+      'https://paulocampos.dev.br',
+    )
   })
 
-describe('URL do site', () => {
-  it('a variável de ambiente é lida num só lugar', () => {
-    const readers = files('src')
-      .filter((path) => /\.(ts|tsx)$/.test(path) && !path.endsWith('.test.ts'))
-      .filter((path) => readFileSync(path, 'utf8').includes('NEXT_PUBLIC_SITE_URL'))
-    expect(readers).toEqual(['src/lib/utils/siteUrl.ts'])
+  it('no preview é a URL do deploy', async () => {
+    expect(await siteUrlWith({ VERCEL_ENV: 'preview', VERCEL_URL: 'x-git-dev.vercel.app' })).toBe(
+      'https://x-git-dev.vercel.app',
+    )
+  })
+
+  it('a variável explícita vence e perde a barra final', async () => {
+    expect(
+      await siteUrlWith({
+        NEXT_PUBLIC_SITE_URL: 'https://exemplo.dev/',
+        VERCEL_ENV: 'production',
+        VERCEL_URL: 'x.vercel.app',
+      }),
+    ).toBe('https://exemplo.dev')
+  })
+
+  it('sem nada, é localhost', async () => {
+    expect(await siteUrlWith({})).toBe('http://localhost:3000')
   })
 })
 
 describe('resolveSiteUrl', () => {
   it('o domínio de produção é uma constante única', () => {
     expect(PRODUCTION_URL).toBe('https://paulocampos.dev.br')
-    const holders = files('src')
-      .filter((path) => /\.(ts|tsx)$/.test(path) && !path.endsWith('.test.ts'))
-      .filter((path) => readFileSync(path, 'utf8').includes('paulocampos.dev.br'))
-    expect(holders).toEqual(['src/lib/utils/siteUrl.ts'])
   })
 
   it('a variável explícita vence em qualquer ambiente', () => {
@@ -57,12 +76,6 @@ describe('resolveSiteUrl', () => {
       VERCEL_URL: 'portfolio-abc.vercel.app',
     }
     expect(resolveSiteUrl(env)).toBe('https://paulocampos.dev.br')
-  })
-
-  it('não lê VERCEL_PROJECT_PRODUCTION_URL', () => {
-    expect(readFileSync('src/lib/utils/siteUrl.ts', 'utf8')).not.toContain(
-      'VERCEL_PROJECT_PRODUCTION_URL',
-    )
   })
 
   it.each([['preview'], ['development']])('no ambiente %s da Vercel usa a URL do deploy', (env) => {

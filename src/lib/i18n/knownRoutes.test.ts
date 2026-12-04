@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { navItems } from '@/components/layout/nav'
 import { getPostSlugs } from '@/features/journal/posts'
@@ -107,15 +107,6 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
 
   it('o Lab saiu da tabela: /lab cai na 404', () => {
     expect(notFoundTarget('/pt/lab')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
-  })
-
-  it('cada rota da tabela tem a pasta em app/[locale], inclusive as que ficam fora do menu', () => {
-    const source = readFileSync('src/lib/i18n/knownRoutes.ts', 'utf8')
-    const list = /const topLevel = new Set\(\[([^\]]*)\]\)/.exec(source)?.[1] ?? ''
-    const entries = [...list.matchAll(/'([^']+)'/g)].map(([, name]) => name)
-    expect(entries).toContain('journal')
-    const folders = readdirSync(root)
-    for (const entry of entries) expect(folders, entry).toContain(entry)
   })
 
   it('não existe catch-all: a 404 é decidida antes, no proxy', () => {

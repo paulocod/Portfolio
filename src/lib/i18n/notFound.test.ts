@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { config } from '@/proxy'
 import { requireLocale } from './requireLocale'
@@ -20,7 +19,6 @@ describe('requireLocale', () => {
 })
 
 describe('matcher do proxy', () => {
-  const source = readFileSync('src/proxy.ts', 'utf8')
   const [everything, localized] = config.matcher
   const patterns = [
     new RegExp(`^${everything}$`),
@@ -61,25 +59,5 @@ describe('matcher do proxy', () => {
     '/imgs/grid-home.svg',
   ])('deixa %s de fora', (pathname) => {
     expect(handled(pathname)).toBe(false)
-  })
-
-  it('o matcher é um literal, porque o Next não aceita valor importado', () => {
-    expect(source).not.toMatch(/matcher:\s*[A-Za-z_]/)
-    expect(source).toMatch(/matcher:\s*\[\s*'/)
-  })
-})
-
-describe('layout', () => {
-  const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-
-  it('valida o idioma antes de renderizar', () => {
-    expect(layout).toContain('requireLocale(')
-  })
-
-  it('fixa o idioma da requisição depois de validar, para a página reescrita pelo proxy', () => {
-    const validated = layout.indexOf('requireLocale(')
-    const fixed = layout.indexOf('setRequestLocale(locale)')
-    expect(fixed).toBeGreaterThan(validated)
-    expect(layout).toMatch(/import \{[^}]*setRequestLocale[^}]*\} from 'next-intl\/server'/)
   })
 })

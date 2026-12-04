@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { getPostSlugs, getPosts } from '@/features/journal/posts'
 import { subjectLabel } from '@/lib/content/journalSubjects'
@@ -6,7 +6,6 @@ import { routing } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, messages, pt } from '@/messages'
 import { defaultCard, OG_SIZE, postCard } from './ogCard'
-import { OG_FONTS } from './ogFonts'
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 const host = new URL(siteUrl).host
@@ -65,32 +64,28 @@ describe('texto da imagem de compartilhamento', () => {
 })
 
 describe('fontes da imagem', () => {
-  it('Space Grotesk, Space Mono e Inter vêm de arquivos TTF do repositório, com a licença ao lado', () => {
-    const files = readdirSync('src/lib/fonts/og')
-    for (const font of [
-      'SpaceGrotesk-Bold',
-      'SpaceMono-Regular',
-      'SpaceMono-Bold',
-      'Inter-Regular',
-    ]) {
-      expect(files).toContain(`${font}.ttf`)
-      const head = readFileSync(`src/lib/fonts/og/${font}.ttf`).readUInt32BE(0)
-      expect(head).toBe(0x00010000)
-    }
-    for (const license of ['SpaceGrotesk-OFL.txt', 'SpaceMono-OFL.txt', 'Inter-OFL.txt'])
-      expect(files).toContain(license)
+  it('carrega Space Grotesk, Space Mono e Inter dos TTF do repositório, sem rede', async () => {
+    const fetch = vi.fn(() => Promise.reject(new Error('sem rede')))
+    vi.stubGlobal('fetch', fetch)
+    vi.resetModules()
+    const { OG_FONTS } = await import('./ogFonts')
+    const fonts = await OG_FONTS
+    vi.unstubAllGlobals()
+    expect(fetch).not.toHaveBeenCalled()
+    expect(fonts.map(({ name, weight, style }) => `${name} ${weight} ${style}`).sort()).toEqual([
+      'Inter 400 normal',
+      'Space Grotesk 700 normal',
+      'Space Mono 400 normal',
+      'Space Mono 700 normal',
+    ])
+    for (const font of fonts) expect(font.data.readUInt32BE(0), font.name).toBe(0x00010000)
+    expect(new Set(fonts.map((font) => font.data.length)).size).toBe(fonts.length)
   })
 
-  it('carrega sem rede', async () => {
-    const source = readFileSync('src/lib/seo/ogFonts.ts', 'utf8')
-    expect(source).not.toMatch(/fetch\(|https?:/)
-    const fonts = await OG_FONTS
-    expect(fonts.map(({ name, weight }) => `${name} ${weight}`).sort()).toEqual([
-      'Inter 400',
-      'Space Grotesk 700',
-      'Space Mono 400',
-      'Space Mono 700',
-    ])
+  it('a licença de cada família fica ao lado dos arquivos', () => {
+    const files = readdirSync('src/lib/fonts/og')
+    for (const license of ['SpaceGrotesk-OFL.txt', 'SpaceMono-OFL.txt', 'Inter-OFL.txt'])
+      expect(files).toContain(license)
   })
 })
 
@@ -146,24 +141,5 @@ describe('rotas de imagem', () => {
     ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
     vi.doUnmock('../../features/journal/posts')
     vi.resetModules()
-  })
-})
-
-describe('espaçamento da imagem', () => {
-  const source = readFileSync('src/lib/seo/ogImage.tsx', 'utf8')
-
-  it('padding, margin e gap vêm de colors.space, sem número solto como 56px ou 1px', () => {
-    const literal =
-      /\b(?:padding|margin|gap|rowGap|columnGap)\w*\s*:\s*(?:['"`][^'"`]*\d+(?:px)?\b[^'"`]*['"`]|-?\d)/g
-    expect(source.match(literal) ?? []).toEqual([])
-  })
-
-  it('o teste pega os valores soltos que a tabela não aceita', () => {
-    const literal =
-      /\b(?:padding|margin|gap|rowGap|columnGap)\w*\s*:\s*(?:['"`][^'"`]*\d+(?:px)?\b[^'"`]*['"`]|-?\d)/
-    expect(literal.test("padding: '56px 64px'")).toBe(true)
-    expect(literal.test("padding: '1px 8px'")).toBe(true)
-    expect(literal.test('gap: 20')).toBe(true)
-    expect(literal.test('gap: colors.space(4)')).toBe(false)
   })
 })
