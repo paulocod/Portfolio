@@ -267,6 +267,8 @@ describe('vista em grade', () => {
     expect(open?.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     expect(open?.text).toContain('[AAAA] · Open source')
     expect(open?.text).toContain('(abre em nova aba)')
+    expect(gridOf(html)).toContain('<span class="visually-hidden">(abre em nova aba)</span></a>')
+    expect(gridOf(html)).not.toMatch(/ id="project-[a-z-]+-(?:text|newtab)"/)
   })
 
   it('cada título é um h2, sem pular nível', () => {
@@ -345,6 +347,7 @@ describe('vista em lista', () => {
     expect(open?.attributes).not.toMatch(/aria-(?:labelledby|describedby|label)=/)
     expect(open?.text).toContain('Open source')
     expect(open?.text).toContain('(abre em nova aba)')
+    expect(list).toContain('<span class="visually-hidden">(abre em nova aba)</span></a>')
   })
 })
 
