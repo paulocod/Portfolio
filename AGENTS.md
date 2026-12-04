@@ -28,7 +28,3 @@ Portfólio do Paulo Campos, em pt e en, com Next.js, TypeScript e CSS com tokens
 - Rubik Glitch só na 404. O blog fica em `/journal`.
 - Todo texto vai em `src/messages`, nos dois idiomas.
 - PR contra `dev`, título em Conventional Commits. A `main` só recebe a `dev` por merge commit.
-
-## Mais
-
-Convenções de nome de arquivo, `type`, barrel e idioma dos nomes e das URLs em `docs/convencoes-de-codigo.md`; camadas de import entre pastas em `docs/camadas-de-import.md`; decisões e mapa de tokens em `docs/redesign-decisoes.md`; componentes em `docs/componentes-base.md`; movimento em `docs/movimento.md`; lançamento em `docs/release.md`.

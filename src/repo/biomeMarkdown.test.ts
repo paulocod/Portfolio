@@ -11,11 +11,7 @@ const check = (path: string, content: string) =>
   })
 
 describe('o Biome não verifica Markdown', () => {
-  it('um .md de docs mal formatado não derruba o lint', () => {
-    expect(check('docs/release.md', BAD_TABLE).status).toBe(0)
-  })
-
-  it('o README também fica de fora', () => {
+  it('um .md mal formatado não derruba o lint', () => {
     expect(check('README.md', BAD_TABLE).status).toBe(0)
   })
 

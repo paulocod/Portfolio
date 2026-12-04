@@ -27,7 +27,7 @@ const target = (names) => `^src/(${names.join('|')})(/|\\.tsx?$)`
 
 const folderRules = [...layerOf.keys()].map((folder) => ({
   name: `camada-${folder}`,
-  comment: `${folder} não importa de camada igual ou maior (docs/camadas-de-import.md)`,
+  comment: `${folder} não importa de camada igual ou maior`,
   severity: 'error',
   from: { path: `^src/${folder}/`, pathNot: TESTS },
   to: { path: target(forbiddenFor(folder)) },

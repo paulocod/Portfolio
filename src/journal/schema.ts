@@ -39,7 +39,7 @@ const ogText = (file: string, data: Data, field: string): string => {
     return fail(
       file,
       field,
-      `tem caracteres fora do alfabeto latino das fontes da imagem de compartilhamento (${outside.join('')}); veja docs/seo-preview.md`,
+      `tem caracteres fora do alfabeto latino das fontes da imagem de compartilhamento (${outside.join('')})`,
     )
   return value
 }
