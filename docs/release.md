@@ -138,6 +138,12 @@ No repositório, conferido pela API em 2026-12-03:
 - Merge commit, squash e rebase estão permitidos, e o título padrão do merge commit e do squash é o título do PR, para o histórico seguir Conventional Commits.
 - O ruleset `Protected Tags` (todas as tags, sem exceção de quem burla) bloqueia apagar, mover, atualizar e exige assinatura, mas não bloqueia criar. O workflow `Release` continua criando a tag: os últimos cinco releases passaram com essa regra ativa.
 
+## Pinagem das actions
+
+Os workflows referenciam as actions por tag (`actions/checkout@v7`, `actions/setup-node@v6`, `actions/cache@v6`, `actions/dependency-review-action@v5`). Todas são de `actions/*`, do próprio GitHub, e a documentação do GitHub aceita tag quando se confia no autor. O Dependabot atualiza as actions uma vez por mês, com espera de 7 dias para versão nova.
+
+Decisão: tag é aceita enquanto a action for de `actions/*`. Action de qualquer outro dono entra fixada por SHA completo de 40 caracteres (`dono/acao@<sha>`), porque tag e branch podem ser movidos pelo dono sem aviso. O `src/repo/actionPins.test.ts` lê os arquivos de `.github/workflows/` e reprova action de terceiro por tag, por branch ou com SHA abreviado. Actions locais (`./`) e imagens (`docker://`) ficam de fora.
+
 ## Portão de produção na Vercel
 
 Os Deployment Checks do projeto `portfolio-dev` estão **desativados**, de propósito (estado informado pelo Paulo em 2026-12-03; o MCP da Vercel não lê essa configuração). O motivo da issue #245: o commit `ba89e27` foi promovido ao domínio com o job `Lint & Format Check` vermelho, mas ele entrou por push direto na `main`, antes da proteção de branch.
