@@ -24,6 +24,7 @@ Cinco fluxos em `e2e/`, só no Chromium, contra o build de produção (`next sta
 
 - Para rodar local: `npx playwright install chromium` (uma vez), `npm run build` e `npm run e2e`. O servidor de teste usa a porta 3100, para não colidir com o `npm run dev`; um `next start` já rodando nela é reaproveitado, então ele precisa ser do build atual.
 - No CI é o job `E2E` do `ci.yml`: `npm ci` completo (o Playwright é dependência de desenvolvimento), Chromium com cache, build e `npm run e2e`, com limite de 10 minutos. **Não é check obrigatório** da proteção de branch: depende do download do Chromium e de rede externa, e um flake não deve travar merge. Se falhar, aparece vermelho no PR. Decidir se vira obrigatório depois de algumas semanas estável.
+- O `e2e/a11y.spec.ts` roda o axe nas rotas principais; regras, exceção e limites em `docs/acessibilidade-axe.md`.
 - Sem `retries`, de propósito, para enxergar flake. Animações reduzidas no contexto de teste. Sem regressão visual e sem cobertura como portão.
 - Armadilhas já encontradas: o Chromium de teste usa esquema de cor claro (o site segue o sistema; o spec do tema fixa `colorScheme: 'dark'`); clicar antes da hidratação não aciona o JavaScript (`e2e/hydration.ts` espera o React marcar o elemento); o nome acessível do botão de copiar muda depois do clique, então o localizador aceita os dois nomes; o controlador da cópia nasce num efeito, depois da hidratação, então o clique é repetido até o aviso aparecer (`toPass` com limite de 10 s).
 
