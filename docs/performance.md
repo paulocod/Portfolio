@@ -175,7 +175,7 @@ Sem linha de base da `dev` medida na mesma hora: esta tabela não prova "sem pio
 
 ## Cache da CDN em produção (#231)
 
-Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v2026.12.04` (commit 4a8eb7e, deploy `dpl_Dhk9LbWcZmRrfbbz4SeLpTEWKUtV`), com `curl -I` duas vezes por rota. A linha de base de 2026-11-30, acima, foi medida com as páginas dinâmicas; esta seção é o que a Vercel entrega depois das páginas estáticas (#260).
+Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v2026.12.04` (commit 4a8eb7e), com `curl -I` duas vezes por rota. Só registra o que a Vercel entrega nos cabeçalhos. **Não é comparável com a linha de base de 2026-11-30**, que foi medida em `next start` local, sem CDN (ver "Limites do método") e antes das páginas estáticas (#260).
 
 | Rota | `x-vercel-cache` (1ª e 2ª) | `cache-control` |
 | --- | --- | --- |
@@ -184,9 +184,9 @@ Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v20
 | `/pt/journal/observabilidade-na-pratica`, `/pt/journal/feed.xml` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
 | `/pt/projetos`, `/pt/journal` | `MISS`, `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` |
 
-- As páginas estáticas saem do CDN. As duas listas são dinâmicas, porque o filtro vem na query (`?tipo=`, `?vista=`); a decisão sobre onde mora o filtro está na #257.
-- O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`. Ele não impede o cache das estáticas, então `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas dinâmicas.
-- Fica na #135: refazer FCP e LCP em produção (`npm run medir:vitals`) e comparar com a linha de base de 2026-11-30. A medição de FCP e LCP não foi refeita nesta seção.
+- **Medido:** as páginas estáticas saem do CDN. `/pt/projetos` e `/pt/journal` saem `MISS` com `no-store`. O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`, então ele não impede o cache das estáticas e `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas.
+- **Lido no código, não medido:** as duas listas fazem `await searchParams` (`src/app/[locale]/projetos/page.tsx`, `src/app/[locale]/journal/page.tsx`), e isso as torna dinâmicas. `/pt/projetos` lê `?tema=` e `?vista=`; `/pt/journal` lê `?tipo=`, `?assunto=`, `?q=` e `?vista=`. Onde mora o filtro é a decisão da #257. Não foi medido o cache com query string.
+- **Não refeito aqui:** FCP e LCP. Ficam na #135. Rodar `medir:vitals` contra produção (`--base https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
 
 ## Speed Insights
 
