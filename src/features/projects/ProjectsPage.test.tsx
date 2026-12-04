@@ -1,10 +1,10 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { getProjects } from '../../lib/content/projects'
-import type { ProjectsQuery } from '../../lib/projectsQuery/projectsQuery'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { getProjects } from '@/lib/content/projects'
+import type { ProjectsQuery } from '@/lib/projectsQuery/projectsQuery'
+import { en, pt } from '@/messages'
 import ProjectsPage from './ProjectsPage'
 
 const render = (locale: 'en' | 'pt', query: ProjectsQuery = { view: 'grade', theme: null }) =>

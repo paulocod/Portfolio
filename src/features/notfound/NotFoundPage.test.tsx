@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { en, pt } from '@/messages'
 import NotFoundPage from './NotFoundPage'
 
 const render = (locale: 'en' | 'pt') =>

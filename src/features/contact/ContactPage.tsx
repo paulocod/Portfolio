@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
-import CopyEmail from '../../components/copy-email/CopyEmail'
-import { buttonClassName } from '../../components/ui/Button'
-import { channels, displayFor, withData } from '../../lib/content/channels'
+import CopyEmail from '@/components/copy-email/CopyEmail'
+import { buttonClassName } from '@/components/ui/Button'
+import { channels, displayFor, withData } from '@/lib/content/channels'
 import './contact.css'
 
 const breakAfterAt = (address: string) => {

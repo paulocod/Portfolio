@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl'
 import type { MouseEvent } from 'react'
-import type { Locale } from '../../lib/i18n/routing'
-import { switchLocalePath } from '../../lib/i18n/switchLocale'
+import type { Locale } from '@/lib/i18n/routing'
+import { switchLocalePath } from '@/lib/i18n/switchLocale'
 
 const ORDER: Locale[] = ['pt', 'en']
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from '../../components/ui/cssRules'
+import { cssBody } from '@/components/ui/cssRules'
 
 const PATH = 'src/features/home/home-trajectory.css'
 const ONLY_TABLET = '@media (768px <= width < 1024px)'

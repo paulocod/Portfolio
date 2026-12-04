@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import IconButton from '../../components/ui/IconButton'
-import { ThemeIcon } from '../../components/ui/icons'
+import IconButton from '@/components/ui/IconButton'
+import { ThemeIcon } from '@/components/ui/icons'
 import { useTheme } from './useTheme'
 import './theme-toggle.css'
 

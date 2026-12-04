@@ -1,4 +1,4 @@
-import Button from '../ui/Button'
+import Button from '@/components/ui/Button'
 import './error-screen.css'
 
 export type ErrorCopy = {

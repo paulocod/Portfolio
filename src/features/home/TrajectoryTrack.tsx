@@ -1,9 +1,9 @@
 'use client'
 
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from '../../lib/motion/hooks'
-import { revealPhase } from '../../lib/reveal/phase'
-import { useInViewOnce } from '../../lib/reveal/useInViewOnce'
+import { useReducedMotion } from '@/lib/motion/hooks'
+import { revealPhase } from '@/lib/reveal/phase'
+import { useInViewOnce } from '@/lib/reveal/useInViewOnce'
 
 const TrajectoryTrack = ({ stops, children }: { stops: number; children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null)

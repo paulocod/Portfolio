@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useReducedMotion } from '../motion/hooks'
+import { useReducedMotion } from '@/lib/motion/hooks'
 import { createArrivalGate } from './arrival'
 import { createClickHandler, createCurtain } from './controller'
 

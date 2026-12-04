@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useLocale } from 'next-intl'
-import { isLocale, routing } from '../../lib/i18n/routing'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import { SiteHeaderView } from './SiteHeaderView'
 
 const SiteHeader = () => {

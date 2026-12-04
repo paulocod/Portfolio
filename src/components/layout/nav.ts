@@ -1,4 +1,4 @@
-import { localeFromPathname } from '../../lib/i18n/switchLocale'
+import { localeFromPathname } from '@/lib/i18n/switchLocale'
 
 export type NavKey = 'home' | 'about' | 'projects' | 'experience' | 'journal' | 'contact'
 

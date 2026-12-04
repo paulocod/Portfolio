@@ -1,6 +1,6 @@
 import { createTranslator } from 'next-intl'
-import { messages as catalogs } from '../../messages'
-import { getProject } from '../content/projects'
+import { getProject } from '@/lib/content/projects'
+import { messages as catalogs } from '@/messages'
 import type { Locale } from './routing'
 
 export const TITLE_KEYS = [

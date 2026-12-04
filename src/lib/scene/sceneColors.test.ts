@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '../../styles/parseTokens'
+import { readTokens } from '@/styles/parseTokens'
 import { readSceneColors } from './sceneColors'
 
 const { base } = readTokens()

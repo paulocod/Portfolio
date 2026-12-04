@@ -7,10 +7,10 @@ import {
   type Range,
   SCREEN,
   SCREEN_LINES,
-} from '../scene/isoGeometry'
-import type { FaceTones, SceneColors } from '../scene/sceneColors'
-import { DEFAULT_SUN, SUN_RADIUS, sunScreen } from '../scene/sun'
-import { SVG_HEIGHT, SVG_WIDTH } from '../scene/view'
+} from '@/lib/scene/isoGeometry'
+import type { FaceTones, SceneColors } from '@/lib/scene/sceneColors'
+import { DEFAULT_SUN, SUN_RADIUS, sunScreen } from '@/lib/scene/sun'
+import { SVG_HEIGHT, SVG_WIDTH } from '@/lib/scene/view'
 
 type Point3 = readonly [number, number, number]
 

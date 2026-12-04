@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import Home from '../../app/[locale]/page'
-import { visibleText } from '../../components/layout/testHtml'
-import { cssBody } from '../../components/ui/cssRules'
-import { en, pt } from '../../messages'
-import ContactCta from '../contact/ContactCta'
+import Home from '@/app/[locale]/page'
+import { visibleText } from '@/components/layout/testHtml'
+import { cssBody } from '@/components/ui/cssRules'
+import ContactCta from '@/features/contact/ContactCta'
+import { en, pt } from '@/messages'
 
 const setRequestLocale = vi.hoisted(() => vi.fn())
 

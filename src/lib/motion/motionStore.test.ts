@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { brokenStorage, createFakeDocument, createFakeStorage } from '../theme/fakes'
+import { brokenStorage, createFakeDocument, createFakeStorage } from '@/lib/theme/fakes'
 import { MOTION_KEY } from './motion'
 import { createMotionStore } from './motionStore'
 

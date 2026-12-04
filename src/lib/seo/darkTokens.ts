@@ -1,4 +1,4 @@
-import { readTokens } from '../../styles/parseTokens'
+import { readTokens } from '@/styles/parseTokens'
 
 export type DarkTokens = {
   tokens: Record<string, string>

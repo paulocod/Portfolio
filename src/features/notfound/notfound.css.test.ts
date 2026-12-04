@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '../../styles/parseTokens'
+import { readTokens } from '@/styles/parseTokens'
 
 const css = readFileSync('src/features/notfound/notfound.css', 'utf8')
 

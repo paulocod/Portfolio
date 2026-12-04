@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
+import { en, pt } from '@/messages'
 
 const page = readFileSync('src/app/[locale]/page.tsx', 'utf8')
 const literals = readFileSync('src/styles/noLiterals.test.ts', 'utf8')

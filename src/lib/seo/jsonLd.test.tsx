@@ -1,11 +1,11 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import PostPage from '../../features/journal/PostPage'
-import { getNeighbors, getPost, getPosts } from '../../features/journal/posts'
-import { en, pt } from '../../messages'
-import { contactLinks } from '../content/contactLinks'
-import { siteUrl } from '../utils/siteUrl'
+import PostPage from '@/features/journal/PostPage'
+import { getNeighbors, getPost, getPosts } from '@/features/journal/posts'
+import { contactLinks } from '@/lib/content/contactLinks'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { en, pt } from '@/messages'
 import JsonLd, { personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
 
@@ -49,7 +49,7 @@ describe('Person na Home', () => {
   })
 
   it.each(['pt', 'en'] as const)('a Home em %s renderiza o Person do idioma', async (locale) => {
-    const { default: Home } = await import('../../app/[locale]/page')
+    const { default: Home } = await import('@/app/[locale]/page')
     const home = await Home({ params: Promise.resolve({ locale }) })
     const html = renderToString(
       <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>

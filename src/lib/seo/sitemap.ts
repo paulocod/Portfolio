@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
-import type { PostSummary } from '../content/journalPost'
-import { buildAlternates } from '../i18n/alternates'
-import { routing } from '../i18n/routing'
+import type { PostSummary } from '@/lib/content/journalPost'
+import { buildAlternates } from '@/lib/i18n/alternates'
+import { routing } from '@/lib/i18n/routing'
 import { notAfterToday } from './notAfterToday'
 
 const PAGES = ['', '/sobre', '/projetos', '/experiencia', '/contato', '/journal']

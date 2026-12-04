@@ -1,4 +1,4 @@
-import type { Locale } from '../../lib/i18n/routing'
+import type { Locale } from '@/lib/i18n/routing'
 
 const TAGS: Record<Locale, string> = { pt: 'pt-BR', en: 'en-GB' }
 

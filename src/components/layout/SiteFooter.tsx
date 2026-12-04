@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import type { Locale } from '../../lib/i18n/routing'
-import { getResumePath } from '../../lib/utils/helpers'
+import type { Locale } from '@/lib/i18n/routing'
+import { getResumePath } from '@/lib/utils/helpers'
 import { footerLinks } from './footerLinks'
 import { localizedHref, navItems } from './nav'
 

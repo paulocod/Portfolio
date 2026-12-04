@@ -65,7 +65,7 @@ describe('fade curto ao trocar vista, filtrar e buscar em Projetos e Journal', (
   })
 
   it('as duas páginas carregam a folha', () => {
-    expect(projects).toContain("import '../../lib/motion/list-swap.css'")
-    expect(journal).toContain("import '../../lib/motion/list-swap.css'")
+    expect(projects).toContain("import '@/lib/motion/list-swap.css'")
+    expect(journal).toContain("import '@/lib/motion/list-swap.css'")
   })
 })

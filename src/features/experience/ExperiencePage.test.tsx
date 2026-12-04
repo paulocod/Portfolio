@@ -2,9 +2,9 @@ import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { getRoles, type Role } from '../../lib/content/roles'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { getRoles, type Role } from '@/lib/content/roles'
+import { en, pt } from '@/messages'
 import ExperiencePage, { RoleItem } from './ExperiencePage'
 
 const wrap = (locale: 'en' | 'pt', node: ReactNode) =>

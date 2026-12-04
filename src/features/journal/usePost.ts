@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
+import { localizedHref } from '@/components/layout/nav'
 import type { PostSummary } from './posts'
 
 const usePost = (post: PostSummary) => {

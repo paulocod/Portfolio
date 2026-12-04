@@ -25,7 +25,7 @@ describe('quem usa os endereços', () => {
 
   it('o rodapé lê do módulo e não puxa os ícones', () => {
     const footer = readFileSync('src/components/layout/footerLinks.ts', 'utf8')
-    expect(footer).toContain("from '../../lib/content/contactLinks'")
+    expect(footer).toContain("from '@/lib/content/contactLinks'")
     expect(footer).not.toContain('contactButtons')
     expect(footer).not.toContain('phosphor')
   })

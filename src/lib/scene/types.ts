@@ -1,5 +1,5 @@
-import type { ScenePlan } from '../motion/capabilities'
-import type { QualityLevel } from '../motion/governor'
+import type { ScenePlan } from '@/lib/motion/capabilities'
+import type { QualityLevel } from '@/lib/motion/governor'
 
 export type SceneStats = {
   plan: ScenePlan

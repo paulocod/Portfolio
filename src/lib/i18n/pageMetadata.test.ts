@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getPost, getPostSlugs } from '../../features/journal/posts'
-import { en, pt } from '../../messages'
-import { getProject } from '../content/projects'
-import { siteUrl } from '../utils/siteUrl'
+import { getPost, getPostSlugs } from '@/features/journal/posts'
+import { getProject } from '@/lib/content/projects'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { en, pt } from '@/messages'
 import { pageDescription } from './descriptions'
 import { localizedMetadata } from './localizedMetadata'
 
@@ -131,7 +131,7 @@ describe('localizedMetadata completa', () => {
 })
 
 describe('metadata do post', () => {
-  const page = () => import('../../app/[locale]/journal/[slug]/page')
+  const page = () => import('@/app/[locale]/journal/[slug]/page')
 
   it.each(['pt', 'en'] as const)('em %s, é um artigo com data e resumo do post', async (locale) => {
     const slug = getPostSlugs()[0]
@@ -154,7 +154,7 @@ describe('metadata do post', () => {
 
 describe('layout', () => {
   it('não traz descrição nem imagem fixas e usa a URL do site como base', async () => {
-    const { metadata } = await import('../../app/[locale]/layout')
+    const { metadata } = await import('@/app/[locale]/layout')
     expect(metadata.openGraph).toBeUndefined()
     expect(metadata.twitter).toBeUndefined()
     expect(metadata.description).toBeUndefined()

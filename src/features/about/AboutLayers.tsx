@@ -1,8 +1,8 @@
 'use client'
 
 import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react'
-import { useMedia, useReducedMotion } from '../../lib/motion/hooks'
-import { isStageVisible } from '../../lib/scene/orbit'
+import { useMedia, useReducedMotion } from '@/lib/motion/hooks'
+import { isStageVisible } from '@/lib/scene/orbit'
 import { layerShiftY, normalizePointer, scrollProgress } from './layers'
 
 const factor = (value: number): CSSProperties => ({ '--plane-factor': value }) as CSSProperties

@@ -2,8 +2,8 @@
 
 import { Play } from '@phosphor-icons/react'
 import { useTranslations } from 'next-intl'
-import IconButton from '../../components/ui/IconButton'
-import { PauseIcon } from '../../components/ui/icons'
+import IconButton from '@/components/ui/IconButton'
+import { PauseIcon } from '@/components/ui/icons'
 import { useMotion } from './hooks'
 import './motion-toggle.css'
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { config } from '../../proxy'
+import { config } from '@/proxy'
 import { requireLocale } from './requireLocale'
 
 describe('requireLocale', () => {

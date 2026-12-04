@@ -1,8 +1,8 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { visibleText } from '../components/layout/testHtml'
-import { en, pt } from '../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { en, pt } from '@/messages'
 import LocaleError from './[locale]/error'
 
 const render = (locale: 'en' | 'pt') =>

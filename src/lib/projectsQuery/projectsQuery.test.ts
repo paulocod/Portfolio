@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getProjects } from '../content/projects'
+import { getProjects } from '@/lib/content/projects'
 import { filterProjects, PROJECT_THEMES, parseProjectsQuery, pickFeatured } from './projectsQuery'
 
 const projects = getProjects('pt')

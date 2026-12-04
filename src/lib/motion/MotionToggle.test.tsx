@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
+import { en, pt } from '@/messages'
 import MotionToggle from './MotionToggle'
 
 const render = (locale: 'en' | 'pt') =>
@@ -44,7 +44,7 @@ describe('comportamento', () => {
 
   it('o ícone é de pausa com as animações rodando e de play quando estão paradas', () => {
     expect(source).toContain("import { Play } from '@phosphor-icons/react'")
-    expect(source).toContain("import { PauseIcon } from '../../components/ui/icons'")
+    expect(source).toContain("import { PauseIcon } from '@/components/ui/icons'")
     expect(source).toMatch(/state\.reduced \? \(?\s*<Play/)
     expect(source).toMatch(/:\s*\(?\s*<PauseIcon/)
   })

@@ -1,8 +1,8 @@
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { getAuthor } from '../../lib/content/journalAuthors'
-import { SUBJECTS, subjectLabel } from '../../lib/content/journalSubjects'
+import { getAuthor } from '@/lib/content/journalAuthors'
+import { SUBJECTS, subjectLabel } from '@/lib/content/journalSubjects'
 import { createJournal, readingMinutes } from './posts'
 import { parseFrontmatter } from './schema'
 

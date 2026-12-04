@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
-import { getCaseSlugs } from '../content/projects'
+import { getCaseSlugs } from '@/lib/content/projects'
+import { en, pt } from '@/messages'
 import { localizedMetadata } from './localizedMetadata'
 import { pageTitle, TITLE_KEYS } from './titles'
 

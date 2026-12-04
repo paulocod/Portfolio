@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import GlobalError from './global-error'
 
-vi.mock('../components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
+vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 
 describe('global-error.tsx', () => {
   const source = readFileSync('src/app/global-error.tsx', 'utf8')

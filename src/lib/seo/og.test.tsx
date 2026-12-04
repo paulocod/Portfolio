@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { getPostSlugs, getPosts } from '../../features/journal/posts'
-import { en, messages, pt } from '../../messages'
-import { subjectLabel } from '../content/journalSubjects'
-import { routing } from '../i18n/routing'
-import { siteUrl } from '../utils/siteUrl'
+import { getPostSlugs, getPosts } from '@/features/journal/posts'
+import { subjectLabel } from '@/lib/content/journalSubjects'
+import { routing } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { en, messages, pt } from '@/messages'
 import { defaultCard, OG_SIZE, postCard } from './ogCard'
 import { OG_FONTS } from './ogFonts'
 
@@ -96,7 +96,7 @@ describe('fontes da imagem', () => {
 
 describe('rotas de imagem', () => {
   it.each(routing.locales)('a imagem padrão em %s é um PNG de 1200 por 630', async (locale) => {
-    const route = await import('../../app/[locale]/opengraph-image')
+    const route = await import('@/app/[locale]/opengraph-image')
     expect(route.size).toEqual({ width: 1200, height: 630 })
     expect(route.contentType).toBe('image/png')
     const response = await route.default({ params: Promise.resolve({ locale }) })
@@ -104,8 +104,8 @@ describe('rotas de imagem', () => {
   })
 
   it('o alt das imagens vem de Seo.Og, no idioma padrão, porque o alt do arquivo é um só', async () => {
-    const home = await import('../../app/[locale]/opengraph-image')
-    const post = await import('../../app/[locale]/journal/[slug]/opengraph-image')
+    const home = await import('@/app/[locale]/opengraph-image')
+    const post = await import('@/app/[locale]/journal/[slug]/opengraph-image')
     expect(home.alt).toBe(messages[routing.defaultLocale].Seo.Og.Alt)
     expect(post.alt).toBe(messages[routing.defaultLocale].Seo.Og.PostAlt)
     expect(pt.Seo.Og.Alt).not.toBe(en.Seo.Og.Alt)
@@ -113,12 +113,12 @@ describe('rotas de imagem', () => {
   })
 
   it('a imagem padrão é gerada no build para cada idioma', async () => {
-    const route = await import('../../app/[locale]/opengraph-image')
+    const route = await import('@/app/[locale]/opengraph-image')
     expect(route.generateStaticParams()).toEqual(routing.locales.map((locale) => ({ locale })))
   })
 
   it('a imagem do post é um PNG de 1200 por 630', async () => {
-    const route = await import('../../app/[locale]/journal/[slug]/opengraph-image')
+    const route = await import('@/app/[locale]/journal/[slug]/opengraph-image')
     const response = await route.default({
       params: Promise.resolve({ locale: 'pt', slug: getPostSlugs()[0] }),
     })
@@ -126,7 +126,7 @@ describe('rotas de imagem', () => {
   })
 
   it('só os posts publicados ganham imagem, nos dois idiomas', async () => {
-    const route = await import('../../app/[locale]/journal/[slug]/opengraph-image')
+    const route = await import('@/app/[locale]/journal/[slug]/opengraph-image')
     expect(route.dynamicParams).toBe(false)
     const params = route.generateStaticParams()
     expect(params).toHaveLength(getPostSlugs().length * routing.locales.length)
@@ -136,11 +136,9 @@ describe('rotas de imagem', () => {
   it('um slug que não existe responde 404 e fica fora dos params', async () => {
     const slug = 'nao-existe'
     vi.resetModules()
-    const { createJournal } = await import('../../features/journal/posts')
-    vi.doMock('../../features/journal/posts', () =>
-      createJournal('src/features/journal/fixtures/ok'),
-    )
-    const route = await import('../../app/[locale]/journal/[slug]/opengraph-image')
+    const { createJournal } = await import('@/features/journal/posts')
+    vi.doMock('@/features/journal/posts', () => createJournal('src/features/journal/fixtures/ok'))
+    const route = await import('@/app/[locale]/journal/[slug]/opengraph-image')
     expect(route.generateStaticParams().map((item) => item.slug)).not.toContain(slug)
     expect(route.generateStaticParams().map((item) => item.slug)).toContain('primeiro')
     await expect(

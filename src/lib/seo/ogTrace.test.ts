@@ -15,7 +15,7 @@ describe('arquivos lidos pelas rotas de imagem no build da Vercel', () => {
   })
 
   it('a imagem padrão só existe para os idiomas gerados no build', async () => {
-    const route = await import('../../app/[locale]/opengraph-image')
+    const route = await import('@/app/[locale]/opengraph-image')
     expect(route.dynamicParams).toBe(false)
   })
 })

@@ -1,6 +1,6 @@
-import type { Locale } from '../../utils/locale'
-import { contactLinks } from '../contactLinks'
-import type { ProjectContent, ProjectHighlight, ProjectSection } from '../projects'
+import { contactLinks } from '@/lib/content/contactLinks'
+import type { ProjectContent, ProjectHighlight, ProjectSection } from '@/lib/content/projects'
+import type { Locale } from '@/lib/utils/locale'
 
 const SAMPLE_SECTION: Readonly<Record<Locale, string>> = {
   pt: '[Texto de exemplo com duas ou três frases sobre este bloco, em coluna de leitura.]',

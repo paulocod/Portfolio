@@ -2,8 +2,8 @@
 
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PlanOverride } from '../motion/capabilities'
-import { useScenePlan } from '../motion/hooks'
+import type { PlanOverride } from '@/lib/motion/capabilities'
+import { useScenePlan } from '@/lib/motion/hooks'
 import IsoFallback from './IsoFallback'
 import SceneBoundary from './SceneBoundary'
 import './scene.css'

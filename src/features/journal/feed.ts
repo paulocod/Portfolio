@@ -1,5 +1,5 @@
-import type { Locale } from '../../lib/i18n/routing'
-import { messages } from '../../messages'
+import type { Locale } from '@/lib/i18n/routing'
+import { messages } from '@/messages'
 import type { PostSummary } from './posts'
 
 const LANGUAGE: Record<Locale, string> = { pt: 'pt-BR', en: 'en' }

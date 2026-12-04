@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
-import { useMedia, useReducedMotion } from '../../lib/motion/hooks'
+import { useMedia, useReducedMotion } from '@/lib/motion/hooks'
 import { cursorEnabled, modeFor } from './cursorMode'
 
 const POINTERS = ['mouse', 'pen']

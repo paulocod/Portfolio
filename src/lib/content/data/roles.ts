@@ -1,4 +1,4 @@
-import type { RoleContent, RoleText } from '../roles'
+import type { RoleContent, RoleText } from '@/lib/content/roles'
 
 const SAMPLE_ROLE = {
   pt: {

@@ -1,17 +1,17 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { getProjects } from '../../lib/content/projects'
-import { STACK } from '../../lib/content/stack'
-import { getStackUsage } from '../../lib/content/usage'
+import { visibleText } from '@/components/layout/testHtml'
+import CasePage from '@/features/case/CasePage'
+import { getProjects } from '@/lib/content/projects'
+import { STACK } from '@/lib/content/stack'
+import { getStackUsage } from '@/lib/content/usage'
 import {
   filterProjects,
   PROJECT_THEMES,
   type ProjectsFilter,
-} from '../../lib/projectsQuery/projectsQuery'
-import { pt } from '../../messages'
-import CasePage from '../case/CasePage'
+} from '@/lib/projectsQuery/projectsQuery'
+import { pt } from '@/messages'
 import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { contrastRatio } from '../../styles/contrast'
-import { readTokens } from '../../styles/parseTokens'
+import { contrastRatio } from '@/styles/contrast'
+import { readTokens } from '@/styles/parseTokens'
 
 const css = readFileSync('src/components/layout/layout.css', 'utf8')
 

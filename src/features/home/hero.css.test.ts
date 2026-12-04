@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from '../../components/ui/cssRules'
+import { cssBody } from '@/components/ui/cssRules'
 
 const PATH = 'src/features/home/hero.css'
 const css = readFileSync(PATH, 'utf8')

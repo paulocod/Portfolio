@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchCrawlers, trainingCrawlers } from '../lib/seo/aiCrawlers'
+import { searchCrawlers, trainingCrawlers } from '@/lib/seo/aiCrawlers'
 import robots from './robots'
 
 type Rule = {

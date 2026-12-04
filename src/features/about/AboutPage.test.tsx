@@ -1,9 +1,9 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { getStackByCategory, STACK, STACK_LEVELS } from '../../lib/content/stack'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { getStackByCategory, STACK, STACK_LEVELS } from '@/lib/content/stack'
+import { en, pt } from '@/messages'
 import AboutPage from './AboutPage'
 import { stackHref } from './stackHref'
 

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Tag from '../../components/ui/Tag'
+import Tag from '@/components/ui/Tag'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'

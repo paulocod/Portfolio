@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { en, pt } from '@/messages'
 import ContactPage from './ContactPage'
 
 const render = (locale: 'en' | 'pt') =>
@@ -148,7 +148,7 @@ describe('componentes', () => {
   })
 
   it('o botão usa o Button da base e limpa o timer ao desmontar', () => {
-    expect(client).toContain("from '../ui/Button'")
+    expect(client).toContain("from '@/components/ui/Button'")
     expect(client).toMatch(/return \(\) => \{?\s*controller\.dispose\(\)/)
   })
 

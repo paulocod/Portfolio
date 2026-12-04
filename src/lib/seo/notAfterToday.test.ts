@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createJournal } from '../../features/journal/posts'
+import { createJournal } from '@/features/journal/posts'
 import { postJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
 import { buildSitemap } from './sitemap'

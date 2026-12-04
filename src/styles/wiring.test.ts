@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SUBSET_FONT } from '../lib/fonts/notoSansJp'
+import { SUBSET_FONT } from '@/lib/fonts/notoSansJp'
 import { readTokens } from './parseTokens'
 
 const LAYOUT = 'src/app/[locale]/layout.tsx'

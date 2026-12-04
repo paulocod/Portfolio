@@ -1,4 +1,4 @@
-import { isCaseSlug } from '../content/projects'
+import { isCaseSlug } from '@/lib/content/projects'
 import { isLocale, routing } from './routing'
 
 export const NOT_FOUND_SEGMENT = 'nao-encontrada'

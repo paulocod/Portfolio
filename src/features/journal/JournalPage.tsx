@@ -1,11 +1,11 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
-import ButtonLink from '../../components/ui/ButtonLink'
-import FilterChip from '../../components/ui/FilterChip'
-import SearchField from '../../components/ui/SearchField'
-import ViewToggle from '../../components/ui/ViewToggle'
-import { SUBJECTS } from '../../lib/content/journalSubjects'
-import { isLocale, routing } from '../../lib/i18n/routing'
+import { localizedHref } from '@/components/layout/nav'
+import ButtonLink from '@/components/ui/ButtonLink'
+import FilterChip from '@/components/ui/FilterChip'
+import SearchField from '@/components/ui/SearchField'
+import ViewToggle from '@/components/ui/ViewToggle'
+import { SUBJECTS } from '@/lib/content/journalSubjects'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import {
   filterPosts,
   JOURNAL_TYPES,
@@ -18,7 +18,7 @@ import PostFeature from './PostFeature'
 import PostRow from './PostRow'
 import type { PostSummary } from './posts'
 import './journal.css'
-import '../../lib/motion/list-swap.css'
+import '@/lib/motion/list-swap.css'
 
 const FILTERS_ID = 'journal-filtros'
 

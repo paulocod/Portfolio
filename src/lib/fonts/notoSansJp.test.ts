@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
+import { en, pt } from '@/messages'
 import {
   escapedJapaneseIn,
   escapedJapaneseOfSite,

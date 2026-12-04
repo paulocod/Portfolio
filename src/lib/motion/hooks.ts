@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { getSafeStorage } from '../theme/safeStorage'
+import { getSafeStorage } from '@/lib/theme/safeStorage'
 import {
   type DeviceProbe,
   hasWebgl,

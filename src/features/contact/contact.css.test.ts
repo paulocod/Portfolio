@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
+import { en, pt } from '@/messages'
 
 const css = readFileSync('src/features/contact/contact.css', 'utf8')
 const copyCss = readFileSync('src/components/copy-email/copy-email.css', 'utf8')

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { messages } from '../../messages'
-import { siteUrl } from '../utils/siteUrl'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { messages } from '@/messages'
 import { buildAlternates, localizedUrl } from './alternates'
 import { pageDescription } from './descriptions'
 import { JOURNAL_FEED } from './knownRoutes'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cssBody } from '../../components/ui/cssRules'
+import { cssBody } from '@/components/ui/cssRules'
 
 const DESKTOP = '@media (min-width: 1024px)'
 

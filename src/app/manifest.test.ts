@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { readBrandColors } from '../lib/seo/brand'
+import { readBrandColors } from '@/lib/seo/brand'
 import manifest, { dynamic } from './manifest'
 
 describe('manifest', () => {

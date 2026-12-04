@@ -1,10 +1,10 @@
-import { messages } from '../../messages'
-import { contactLinks } from '../content/contactLinks'
-import { getAuthor } from '../content/journalAuthors'
-import type { PostSummary } from '../content/journalPost'
-import { HREFLANG, localizedUrl } from '../i18n/alternates'
-import type { Locale } from '../i18n/routing'
-import { siteUrl } from '../utils/siteUrl'
+import { contactLinks } from '@/lib/content/contactLinks'
+import { getAuthor } from '@/lib/content/journalAuthors'
+import type { PostSummary } from '@/lib/content/journalPost'
+import { HREFLANG, localizedUrl } from '@/lib/i18n/alternates'
+import type { Locale } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { messages } from '@/messages'
 import { notAfterToday } from './notAfterToday'
 
 type JsonLdData = Record<string, unknown>

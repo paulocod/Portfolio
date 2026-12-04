@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { routing } from '../i18n/routing'
+import { routing } from '@/lib/i18n/routing'
 import { PROJECT_CONTENT } from './projects'
 import { ROLE_CONTENT } from './roles'
 import { STACK } from './stack'

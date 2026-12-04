@@ -6,7 +6,7 @@ const VIDEO = 'entrega-pelo-menos-uma-vez'
 
 describe('rota do post', () => {
   it('gera os slugs publicados nos dois idiomas e não atende outros', async () => {
-    const page = await import('../../app/[locale]/journal/[slug]/page')
+    const page = await import('@/app/[locale]/journal/[slug]/page')
     expect(page.dynamicParams).toBe(false)
     const slugs = getPostSlugs()
     const params = page.generateStaticParams()
@@ -21,7 +21,7 @@ describe('rota do post', () => {
   })
 
   it('o título da aba vem de Titles, pela chave post', async () => {
-    const page = await import('../../app/[locale]/journal/[slug]/page')
+    const page = await import('@/app/[locale]/journal/[slug]/page')
     const post = await getPost('en', ARTICLE)
     const metadata = await page.generateMetadata({
       params: Promise.resolve({ locale: 'en', slug: ARTICLE }),
@@ -31,7 +31,7 @@ describe('rota do post', () => {
   })
 
   it('a página entrega ao post os vizinhos do carregador', async () => {
-    const page = await import('../../app/[locale]/journal/[slug]/page')
+    const page = await import('@/app/[locale]/journal/[slug]/page')
     const element = await page.default({
       params: Promise.resolve({ locale: 'pt', slug: VIDEO }),
     })

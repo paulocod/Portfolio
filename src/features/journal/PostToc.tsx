@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { activeSection } from '../../lib/spy/spy'
+import { activeSection } from '@/lib/spy/spy'
 import type { Heading } from './outline'
-import '../../lib/motion/side-index.css'
+import '@/lib/motion/side-index.css'
 
 type Props = { items: readonly Heading[]; title: string }
 

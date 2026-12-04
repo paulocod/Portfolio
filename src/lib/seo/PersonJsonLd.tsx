@@ -1,5 +1,5 @@
 import { useLocale } from 'next-intl'
-import { isLocale, routing } from '../i18n/routing'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import JsonLd, { personJsonLd } from './jsonLd'
 
 const PersonJsonLd = () => {

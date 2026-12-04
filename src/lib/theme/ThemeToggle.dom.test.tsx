@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
-import { en, pt } from '../../messages'
+import { en, pt } from '@/messages'
 import ThemeToggle from './ThemeToggle'
 import { THEME_KEY } from './theme'
 

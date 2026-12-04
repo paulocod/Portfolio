@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import type { CitedLink } from '../../lib/content/journalPost'
+import type { CitedLink } from '@/lib/content/journalPost'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 

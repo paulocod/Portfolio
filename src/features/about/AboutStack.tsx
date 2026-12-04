@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { getStackByCategory, STACK_LEVELS } from '../../lib/content/stack'
-import type { Locale } from '../../lib/i18n/routing'
+import { getStackByCategory, STACK_LEVELS } from '@/lib/content/stack'
+import type { Locale } from '@/lib/i18n/routing'
 import { stackHref } from './stackHref'
 
 const AboutStack = () => {

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
-import { contactLinks } from '../../lib/content/contactLinks'
-import type { Project } from '../../lib/content/projects'
+import { localizedHref } from '@/components/layout/nav'
+import { contactLinks } from '@/lib/content/contactLinks'
+import type { Project } from '@/lib/content/projects'
 
 type Props = {
   project: Project

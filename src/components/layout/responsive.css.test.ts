@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { cssBody, rulesOf } from '../ui/cssRules'
+import { cssBody, rulesOf } from '@/components/ui/cssRules'
 
 const TABLET = '@media (min-width: 768px)'
 const LAPTOP = '@media (min-width: 1024px)'

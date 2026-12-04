@@ -1,7 +1,7 @@
-import { localizedHref } from '../../components/layout/nav'
-import type { PostType } from '../../lib/content/journalPost'
-import { isSubject, subjectLabel } from '../../lib/content/journalSubjects'
-import type { Locale } from '../../lib/i18n/routing'
+import { localizedHref } from '@/components/layout/nav'
+import type { PostType } from '@/lib/content/journalPost'
+import { isSubject, subjectLabel } from '@/lib/content/journalSubjects'
+import type { Locale } from '@/lib/i18n/routing'
 import type { PostSummary } from './posts'
 
 export const JOURNAL_TYPES = ['artigo', 'video'] as const

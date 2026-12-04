@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { cssBody } from '../../components/ui/cssRules'
+import { cssBody } from '@/components/ui/cssRules'
 import { RoleDisclosureView } from './RoleDisclosure'
 
 const render = (enhanced: boolean, expanded: boolean, toggled = false) =>

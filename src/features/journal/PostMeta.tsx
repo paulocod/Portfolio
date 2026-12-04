@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { subjectLabel } from '../../lib/content/journalSubjects'
-import { isLocale, routing } from '../../lib/i18n/routing'
+import { subjectLabel } from '@/lib/content/journalSubjects'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import { formatPostDate } from './format'
 import type { PostSummary } from './posts'
 import './post-parts.css'

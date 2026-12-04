@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import type { Locale } from '../../lib/i18n/routing'
-import MotionToggle from '../../lib/motion/MotionToggle'
-import ThemeToggle from '../../lib/theme/ThemeToggle'
+import type { Locale } from '@/lib/i18n/routing'
+import MotionToggle from '@/lib/motion/MotionToggle'
+import ThemeToggle from '@/lib/theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 

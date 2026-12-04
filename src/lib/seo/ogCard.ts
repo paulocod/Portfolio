@@ -1,9 +1,9 @@
 import { createTranslator } from 'next-intl'
-import { messages } from '../../messages'
-import type { PostSummary } from '../content/journalPost'
-import { subjectLabel } from '../content/journalSubjects'
-import type { Locale } from '../i18n/routing'
-import { siteUrl } from '../utils/siteUrl'
+import type { PostSummary } from '@/lib/content/journalPost'
+import { subjectLabel } from '@/lib/content/journalSubjects'
+import type { Locale } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
+import { messages } from '@/messages'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 

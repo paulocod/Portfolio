@@ -1,5 +1,5 @@
 import { getRequestConfig } from 'next-intl/server'
-import { en, type Messages, pt } from '../../messages'
+import { en, type Messages, pt } from '@/messages'
 import { isLocale, type Locale, routing } from './routing'
 
 const messages: Record<Locale, Messages> = { en, pt }

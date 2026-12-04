@@ -1,4 +1,4 @@
-import { isAuthor } from '../../lib/content/journalAuthors'
+import { isAuthor } from '@/lib/content/journalAuthors'
 import {
   type CitedLink,
   type Cover,
@@ -6,9 +6,9 @@ import {
   POST_TYPES,
   type PostType,
   type Video,
-} from '../../lib/content/journalPost'
-import { isSubject } from '../../lib/content/journalSubjects'
-import { outsideOgCharset } from '../../lib/seo/ogCharset'
+} from '@/lib/content/journalPost'
+import { isSubject } from '@/lib/content/journalSubjects'
+import { outsideOgCharset } from '@/lib/seo/ogCharset'
 
 type Data = Record<string, unknown>
 

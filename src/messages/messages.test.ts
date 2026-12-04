@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { routing } from '../lib/i18n/routing'
+import { routing } from '@/lib/i18n/routing'
 import { messages } from '.'
 
 const DIR = 'src/messages'
@@ -68,7 +68,7 @@ describe('carregamento das mensagens', () => {
     '%s lê o objeto juntado, sem importar um JSON de idioma',
     (path) => {
       const source = readFileSync(path, 'utf8')
-      expect(source).toMatch(/from '\.\.\/\.\.\/messages'/)
+      expect(source).toMatch(/from '@\/messages'/)
       expect(source).not.toMatch(/messages\/[^']*\.json/)
     },
   )

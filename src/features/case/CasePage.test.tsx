@@ -1,9 +1,9 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
-import { getProject, PROJECT_SECTIONS } from '../../lib/content/projects'
-import { en, pt } from '../../messages'
+import { visibleText } from '@/components/layout/testHtml'
+import { getProject, PROJECT_SECTIONS } from '@/lib/content/projects'
+import { en, pt } from '@/messages'
 import CasePage from './CasePage'
 
 const render = (locale: 'en' | 'pt', slug = 'plataforma-de-servicos') =>

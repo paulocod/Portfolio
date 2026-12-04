@@ -1,5 +1,5 @@
-import type { ScenePlan } from '../motion/capabilities'
-import type { QualityLevel } from '../motion/governor'
+import type { ScenePlan } from '@/lib/motion/capabilities'
+import type { QualityLevel } from '@/lib/motion/governor'
 import { UNITS_PER_WORLD } from './isoGeometry'
 
 export const SVG_WIDTH = 640

@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
-import ButtonLink from '../../components/ui/ButtonLink'
-import MagneticButton from '../../lib/motion/MagneticButton'
-import IsoScene from '../../lib/scene/IsoScene'
+import { localizedHref } from '@/components/layout/nav'
+import ButtonLink from '@/components/ui/ButtonLink'
+import MagneticButton from '@/lib/motion/MagneticButton'
+import IsoScene from '@/lib/scene/IsoScene'
 import './hero.css'
 import HomeMarquee from './HomeMarquee'
 

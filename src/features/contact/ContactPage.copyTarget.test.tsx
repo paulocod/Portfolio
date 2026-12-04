@@ -1,10 +1,10 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { pt } from '../../messages'
+import { pt } from '@/messages'
 import ContactPage from './ContactPage'
 
-vi.mock('../../components/copy-email/CopyEmail', () => ({
+vi.mock('@/components/copy-email/CopyEmail', () => ({
   default: ({ targetId, email }: { targetId: string; email: string }) => (
     <span data-copy-target={targetId} data-copy-email={email} />
   ),

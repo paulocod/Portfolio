@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useReducedMotion } from '../../lib/motion/hooks'
+import { useReducedMotion } from '@/lib/motion/hooks'
 import './wireframe.css'
 import {
   advanceAngle,

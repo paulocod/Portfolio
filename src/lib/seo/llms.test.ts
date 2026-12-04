@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { en, messages, pt } from '../../messages'
-import { routing } from '../i18n/routing'
+import { routing } from '@/lib/i18n/routing'
+import { en, messages, pt } from '@/messages'
 import { buildLlmsTxt } from './llms'
 
 const base = 'https://example.test'

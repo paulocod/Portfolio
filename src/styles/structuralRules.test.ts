@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { rulesOf } from '../components/ui/cssRules'
+import { rulesOf } from '@/components/ui/cssRules'
 
 const LINES: [string, string, string, string][] = [
   ['src/components/layout/layout.css', '.site-header', 'border-bottom', '--divider'],

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { siteUrl } from '../utils/siteUrl'
+import { siteUrl } from '@/lib/utils/siteUrl'
 import { buildAlternates } from './alternates'
 import { localizedMetadata } from './localizedMetadata'
 

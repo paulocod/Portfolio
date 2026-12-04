@@ -1,8 +1,8 @@
 'use client'
 
-import '../styles/tokens.css'
-import '../components/layout/layout.css'
-import '../styles/reset.css'
+import '@/styles/tokens.css'
+import '@/components/layout/layout.css'
+import '@/styles/reset.css'
 import './[locale]/globals.css'
 import { useEffect, useState } from 'react'
 import ErrorScreen from '@/components/layout/ErrorScreen'

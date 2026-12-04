@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { useReducedMotion } from '../../lib/motion/hooks'
+import { useReducedMotion } from '@/lib/motion/hooks'
 import { scrollBehavior, shouldShow } from './scrollTop'
 
 const ScrollToTop = () => {

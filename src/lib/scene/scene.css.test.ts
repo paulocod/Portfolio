@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '../../styles/parseTokens'
+import { readTokens } from '@/styles/parseTokens'
 import IsoFallback from './IsoFallback'
 import { BLOCKS } from './isoGeometry'
 

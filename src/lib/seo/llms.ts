@@ -1,5 +1,5 @@
-import { messages } from '../../messages'
-import { routing } from '../i18n/routing'
+import { routing } from '@/lib/i18n/routing'
+import { messages } from '@/messages'
 
 const PAGES = [
   ['', 'home'],

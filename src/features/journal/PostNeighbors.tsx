@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
+import { localizedHref } from '@/components/layout/nav'
 import type { Neighbors } from './posts'
 
 const PostNeighbors = ({ neighbors }: { neighbors: Neighbors }) => {

@@ -2,15 +2,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
-import Tag from '../../components/ui/Tag'
+import { localizedHref } from '@/components/layout/nav'
+import Tag from '@/components/ui/Tag'
 import {
   getAdjacentProjects,
   getProject,
   PROJECT_SECTIONS,
   type ProjectVisual,
-} from '../../lib/content/projects'
-import { isLocale, routing } from '../../lib/i18n/routing'
+} from '@/lib/content/projects'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import CaseNav from './CaseNav'
 import './case.css'
 

@@ -1,9 +1,9 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import AboutStack from '../../features/about/AboutStack'
-import { STACK } from '../../lib/content/stack'
-import { en } from '../../messages'
+import AboutStack from '@/features/about/AboutStack'
+import { STACK } from '@/lib/content/stack'
+import { en } from '@/messages'
 import { PrimaryNav } from './PrimaryNav'
 import SiteFooter from './SiteFooter'
 

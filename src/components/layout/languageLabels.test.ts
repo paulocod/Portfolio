@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import en from '../../messages/en/Layout.json'
-import pt from '../../messages/pt/Layout.json'
+import en from '@/messages/en/Layout.json'
+import pt from '@/messages/pt/Layout.json'
 
 const messages = { pt, en }
 

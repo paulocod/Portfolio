@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { visibleText } from '../../components/layout/testHtml'
+import { visibleText } from '@/components/layout/testHtml'
 import AboutNav from './AboutNav'
 
 const items = [

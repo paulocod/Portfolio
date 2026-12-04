@@ -1,8 +1,12 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import { publishedJournalSlugs } from './journal.config.ts'
 
 const shared = {
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
 }
 
 const common = {

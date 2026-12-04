@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '../../components/layout/nav'
-import { siteUrl } from '../../lib/utils/siteUrl'
+import { localizedHref } from '@/components/layout/nav'
+import { siteUrl } from '@/lib/utils/siteUrl'
 import CopyLink from './CopyLink'
 
 const PostShare = ({ slug }: { slug: string }) => {

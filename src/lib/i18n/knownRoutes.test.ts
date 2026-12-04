@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
+import { navItems } from '@/components/layout/nav'
+import { getPostSlugs } from '@/features/journal/posts'
+import { getCaseSlugs } from '@/lib/content/projects'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
-import { navItems } from '../../components/layout/nav'
-import { getPostSlugs } from '../../features/journal/posts'
-import { getCaseSlugs } from '../content/projects'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
 const slug = getCaseSlugs()[0]

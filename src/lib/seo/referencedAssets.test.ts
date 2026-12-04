@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import manifest from '../../app/manifest'
-import { localizedMetadata } from '../i18n/localizedMetadata'
-import { routing } from '../i18n/routing'
-import { siteUrl } from '../utils/siteUrl'
+import manifest from '@/app/manifest'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { routing } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
 import { personJsonLd } from './jsonLd'
 
 const OLD_SITE_FILES = ['/manifest.json', '/imgs/grid-home.svg', '/imgs/grid-footer.svg']

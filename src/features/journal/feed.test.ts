@@ -36,7 +36,7 @@ describe('RSS do Journal', () => {
   })
 
   it('o GET da rota responde RSS do idioma, com um item por post, e é estático por idioma', async () => {
-    const route = await import('../../app/[locale]/journal/feed.xml/route')
+    const route = await import('@/app/[locale]/journal/feed.xml/route')
     expect(route.dynamic).toBe('force-static')
     expect(route.generateStaticParams()).toHaveLength(2)
     expect(route.generateStaticParams()).toEqual(

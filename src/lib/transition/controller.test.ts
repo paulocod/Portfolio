@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isReduced } from '../motion/motion'
+import { isReduced } from '@/lib/motion/motion'
 import { createClickHandler, createCurtain, type OverlayLike } from './controller'
 import { curtainPlan } from './curtain'
 

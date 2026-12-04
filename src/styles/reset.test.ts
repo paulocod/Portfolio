@@ -25,11 +25,11 @@ describe('reset próprio no lugar do preflight do Tailwind', () => {
 
   it('o layout carrega o reset logo antes do globals.css, depois das outras folhas globais', () => {
     expect(cssImports.at(-1)).toBe('./globals.css')
-    expect(cssImports.at(-2)).toBe('../../styles/reset.css')
+    expect(cssImports.at(-2)).toBe('@/styles/reset.css')
   })
 
   it('o reset vem antes de qualquer componente do layout, que trazem as folhas do site', () => {
-    const resetAt = layout.indexOf("'../../styles/reset.css'")
+    const resetAt = layout.indexOf("'@/styles/reset.css'")
     const firstComponent = layout.search(/^import \w+ from '@\//m)
     expect(resetAt).toBeGreaterThan(-1)
     expect(resetAt).toBeLessThan(firstComponent)
