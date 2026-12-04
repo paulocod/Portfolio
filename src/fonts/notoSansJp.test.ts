@@ -1,4 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { en, pt } from '../messages'
 import {
@@ -6,6 +8,7 @@ import {
   escapedJapaneseOfSite,
   japaneseCharsIn,
   japaneseCharsOfSite,
+  SITE_ROOTS,
   SUBSET_CHARS,
   SUBSET_FONT,
 } from './notoSansJp'
@@ -17,7 +20,7 @@ const missingFrom = (chars: string, subset: string) =>
 
 describe('subset da Noto Sans JP', () => {
   it('acha os rótulos em japonês do código', () => {
-    const site = japaneseCharsOfSite()
+    const site = japaneseCharsOfSite(SITE_ROOTS)
     for (const label of ['表紙', '作品', '作品集', '私', '連絡', '経歴', '記事']) {
       expect(missingFrom(label, site), label).toEqual([])
     }
@@ -33,11 +36,41 @@ describe('subset da Noto Sans JP', () => {
   })
 
   it('nenhum rótulo em japonês fica escondido em escape ou entidade, fora da varredura do subset', () => {
-    expect(escapedJapaneseOfSite()).toEqual([])
+    expect(escapedJapaneseOfSite(SITE_ROOTS)).toEqual([])
+  })
+
+  it('varre src e content', () => {
+    expect(SITE_ROOTS).toEqual(['src', 'content'])
+  })
+
+  it('um MDX com caractere japonês fora do subset é visto pela varredura e reprova a cobertura', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fonte-jp-'))
+    try {
+      mkdirSync(join(dir, 'journal'))
+      writeFileSync(join(dir, 'journal', 'novo.pt.mdx'), '# Título\n\nO gato é 猫.\n')
+
+      const found = japaneseCharsOfSite([dir])
+
+      expect(found).toBe('猫')
+      expect(missingFrom(found, '表紙作品')).toEqual(['猫'])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('um escape japonês dentro de content também é apontado', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fonte-jp-'))
+    try {
+      writeFileSync(join(dir, 'novo.pt.mdx'), 'O gato é &#x732B;.\n')
+
+      expect(escapedJapaneseOfSite([dir])).toEqual([`${join(dir, 'novo.pt.mdx')}: &#x732B;`])
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 
   it('todo caractere japonês do código está no subset', () => {
-    expect(missingFrom(japaneseCharsOfSite(), subsetChars())).toEqual([])
+    expect(missingFrom(japaneseCharsOfSite(SITE_ROOTS), subsetChars())).toEqual([])
   })
 
   it('todo caractere japonês das mensagens pt e en está no subset', () => {
@@ -46,7 +79,7 @@ describe('subset da Noto Sans JP', () => {
   })
 
   it('o subset tem só os caracteres que o código usa', () => {
-    expect(subsetChars()).toBe(japaneseCharsOfSite())
+    expect(subsetChars()).toBe(japaneseCharsOfSite(SITE_ROOTS))
   })
 
   it('o woff2 versionado cobre exatamente a lista de caracteres', () => {

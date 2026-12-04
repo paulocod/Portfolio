@@ -4,7 +4,12 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { japaneseCharsOfSite, SUBSET_CHARS, SUBSET_FONT } from '../src/fonts/notoSansJp.ts'
+import {
+  japaneseCharsOfSite,
+  SITE_ROOTS,
+  SUBSET_CHARS,
+  SUBSET_FONT,
+} from '../src/fonts/notoSansJp.ts'
 
 const { values } = parseArgs({ options: { fonte: { type: 'string' } } })
 if (!values.fonte) {
@@ -14,7 +19,7 @@ if (!values.fonte) {
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const source = resolve(values.fonte)
-const chars = japaneseCharsOfSite(join(root, 'src'))
+const chars = japaneseCharsOfSite(SITE_ROOTS.map((dir) => join(root, dir)))
 const output = join(root, SUBSET_FONT)
 
 const run = { stdio: 'inherit', env: { ...process.env, SOURCE_DATE_EPOCH: '0' } }

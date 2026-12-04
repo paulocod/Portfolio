@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 export const SUBSET_CHARS = 'src/fonts/noto-sans-jp.txt'
 export const SUBSET_FONT = 'src/fonts/NotoSansJP-subset.woff2'
+export const SITE_ROOTS = ['src', 'content']
 
 const JAPANESE =
   /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\u{3000}-\u{303f}\u{30fb}-\u{30fc}\u{ff01}-\u{ff9f}]/gu
@@ -20,8 +21,10 @@ const sourceFiles = (dir: string): string[] =>
     return SOURCE.test(entry.name) && !TEST.test(entry.name) ? [path] : []
   })
 
-export const japaneseCharsOfSite = (root = 'src'): string =>
-  [...new Set(sourceFiles(root).flatMap((path) => japaneseCharsIn(readFileSync(path, 'utf8'))))]
+const filesOf = (roots: string[]): string[] => roots.flatMap(sourceFiles)
+
+export const japaneseCharsOfSite = (roots: string[] = SITE_ROOTS): string =>
+  [...new Set(filesOf(roots).flatMap((path) => japaneseCharsIn(readFileSync(path, 'utf8'))))]
     .sort()
     .join('')
 
@@ -33,7 +36,7 @@ export const escapedJapaneseIn = (text: string): string[] =>
     })
     .map(([found]) => found)
 
-export const escapedJapaneseOfSite = (root = 'src'): string[] =>
-  sourceFiles(root).flatMap((path) =>
+export const escapedJapaneseOfSite = (roots: string[] = SITE_ROOTS): string[] =>
+  filesOf(roots).flatMap((path) =>
     escapedJapaneseIn(readFileSync(path, 'utf8')).map((found) => `${path}: ${found}`),
   )
