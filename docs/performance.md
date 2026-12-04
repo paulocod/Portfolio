@@ -188,6 +188,17 @@ Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v20
 - **Lido no código, não medido:** as duas listas fazem `await searchParams` (`src/app/[locale]/projetos/page.tsx`, `src/app/[locale]/journal/page.tsx`), e isso as torna dinâmicas. `/pt/projetos` lê `?tema=` e `?vista=`; `/pt/journal` lê `?tipo=`, `?assunto=`, `?q=` e `?vista=`. Onde mora o filtro é a decisão da #257. Não foi medido o cache com query string.
 - **Não refeito aqui:** FCP e LCP. Ficam na #135. Rodar `medir:vitals` contra produção (`--base https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
 
+## Onde mora o filtro de `/journal` e `/projetos` (#257)
+
+Decisão do Paulo, 2026-12-04: **o filtro fica no servidor.** `/journal` e `/projetos` continuam dinâmicas (`ƒ`) por escolha, não por esquecimento.
+
+- Os `<form method="get">` de `JournalPage.tsx` e `ProjectsPage.tsx` mandam o filtro na query, e as páginas leem `searchParams`. O filtro funciona sem JavaScript, e a entrada é validada em `parseJournalQuery` e `parseProjectsQuery`.
+- Em produção as duas rotas saem `MISS` com `private, no-cache, no-store` (seção anterior). O TTFB medido em 2026-12-04, 5 medidas por rota, de uma máquina só: estáticas e dinâmicas ficam na mesma faixa (cerca de 0,1 a 0,4 s), e a diferença some no ruído. A primeira medida de cada rota é a fria. É indicativo, não é dado de campo.
+- Motivos: funcionar sem JavaScript, listas pequenas (6 artigos e 5 projetos por idioma) e nenhum ganho medido. O portão do M10 não pede otimização que a medição não peça.
+- Opção do filtro no cliente (`useSearchParams` dentro de `Suspense`): descartada por agora. Sem JavaScript a lista completa apareceria sem filtrar, e exigiria medir CLS e INP antes e depois.
+- Opção de `s-maxage` nas duas rotas: **testada só em parte.** Num build local de produção, o Next não sobrescreve o `Cache-Control` definido em `headers()` para essas rotas (`public, s-maxage=3600, stale-while-revalidate=86400` saiu nas quatro variantes testadas). **Não foi medido** o `x-vercel-cache` na CDN da Vercel, que só um deploy de preview prova. Risco anotado: a CDN guarda uma cópia por URL, e `?q=` é texto livre, então cada busca nova gera entrada nova.
+- Gatilho para reabrir: o Speed Insights de campo mostrar TTFB ou LCP dessas duas rotas acima das estáticas, ou tráfego que torne a função por visita um custo. A #135 acompanha o dado de campo.
+
 ## Speed Insights
 
 - O componente `<SpeedInsights />` e o pacote `@vercel/speed-insights` já estão no layout raiz (`src/app/[locale]/layout.tsx`). Fora da Vercel o script `/_vercel/speed-insights/script.js` devolve 404, e isso é esperado.
