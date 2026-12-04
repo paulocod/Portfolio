@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const css = readFileSync('src/motion/motion-off.css', 'utf8')
@@ -42,8 +42,17 @@ describe('regra global do botão de parar as animações', () => {
   })
 })
 
+const cssFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? cssFiles(`${dir}/${entry.name}`)
+      : entry.name.endsWith('.css')
+        ? [`${dir}/${entry.name}`]
+        : [],
+  )
+
 describe('revelações com o botão ligado', () => {
-  it.each(['src/home/home-trajectory.css', 'src/contact/copy-email.css'])(
+  it.each(cssFiles('src'))(
     '%s: a classe js e o atributo ficam no mesmo elemento, o html, e não em ancestral e descendente',
     (path) => {
       expect(readFileSync(path, 'utf8')).not.toContain(`${ATTR} .js `)
