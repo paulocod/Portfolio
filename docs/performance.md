@@ -173,6 +173,33 @@ O script corta o eixo de peso (`fonttools varLib.instancer`, `wght=400:700`) e g
 
 Sem linha de base da `dev` medida na mesma hora: esta tabela não prova "sem piora". O INP no mobile de 136 a 552 ms, contra 48 a 112 ms em 2026-11-30, indica máquina carregada durante a medição; FCP e LCP também saíram acima dos de 2026-11-30 em parte das páginas. Para validar: medir a `dev` e esta branch em seguida, na mesma máquina ociosa. O CLS ficou "bom" em todas as páginas. O da 404 no desktop (0,0103, contra 0,0044 em 2026-11-30) vem quase todo de um deslocamento de 0,0100 no `p.notfound__numeral` aos cerca de 440 ms, a troca da Rubik Glitch, e não dos rótulos em japonês.
 
+## Cache da CDN em produção (#231)
+
+Medido em 2026-12-04 em `https://paulocampos.dev.br`, depois do lançamento `v2026.12.04` (commit 4a8eb7e), com `curl -I` duas vezes por rota. Só registra o que a Vercel entrega nos cabeçalhos. **Não é comparável com a linha de base de 2026-11-30**, que foi medida em `next start` local, sem CDN (ver "Limites do método") e antes das páginas estáticas (#260).
+
+| Rota | `x-vercel-cache` (1ª e 2ª) | `cache-control` |
+| --- | --- | --- |
+| `/en`, `/pt`, `/pt/sobre`, `/pt/experiencia`, `/pt/contato` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos/plataforma-de-servicos` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/journal/observabilidade-na-pratica`, `/pt/journal/feed.xml` | `HIT`, `HIT` | `public, max-age=0, must-revalidate` |
+| `/pt/projetos`, `/pt/journal` | `MISS`, `MISS` | `private, no-cache, no-store, max-age=0, must-revalidate` |
+
+- **Medido:** as páginas estáticas saem do CDN. `/pt/projetos` e `/pt/journal` saem `MISS` com `no-store`. O `set-cookie: NEXT_LOCALE` aparece em todas as respostas, inclusive nas `HIT`, então ele não impede o cache das estáticas e `localeCookie: false` não é necessário para elas. Não foi testado se o cookie pesa nas duas listas.
+- **Lido no código, não medido:** as duas listas fazem `await searchParams` (`src/app/[locale]/projetos/page.tsx`, `src/app/[locale]/journal/page.tsx`), e isso as torna dinâmicas. `/pt/projetos` lê `?tema=` e `?vista=`; `/pt/journal` lê `?tipo=`, `?assunto=`, `?q=` e `?vista=`. Onde mora o filtro é a decisão da #257. Não foi medido o cache com query string.
+- **Não refeito aqui:** FCP e LCP. Ficam na #135. Rodar `medir:vitals` contra produção (`--base https://paulocampos.dev.br`) cria uma linha de base nova, com CDN e rede, que não se compara com a de 2026-11-30. Para isolar só o efeito das páginas estáticas, repetir a medição no build local.
+
+## Onde mora o filtro de `/journal` e `/projetos` (#257)
+
+Decisão do Paulo, 2026-12-04: **o filtro fica no servidor.** `/journal` e `/projetos` continuam dinâmicas (`ƒ`) por escolha, não por esquecimento.
+
+- Os `<form method="get">` de `JournalPage.tsx` e `ProjectsPage.tsx` mandam o filtro na query, e as páginas leem `searchParams`. O filtro funciona sem JavaScript, e a entrada é validada em `parseJournalQuery` e `parseProjectsQuery`.
+- Em produção as duas rotas saem `MISS` com `private, no-cache, no-store` (seção anterior).
+- TTFB medido em 2026-12-04 em `https://paulocampos.dev.br`, com `curl -s -o /dev/null -w '%{time_starttransfer}'`, 5 medidas por rota, de uma máquina só (em segundos): `/pt/sobre` (estática) 0,93 · 0,29 · 0,17 · 0,08 · 0,29; `/pt/journal` 1,21 · 0,40 · 0,19 · 0,27 · 0,29; `/pt/projetos` 0,30 · 0,29 · 0,30 · 0,26 · 0,26. A primeira medida de cada rota é a fria. A diferença entre estática e dinâmica some no ruído. É indicativo, não é dado de campo, e não foi guardado em `docs/perf/`.
+- Motivos: funcionar sem JavaScript, listas pequenas (6 artigos e 6 projetos, sendo 5 casos e 1 open source, por idioma) e nenhum ganho medido. O M10 (#135) não pede otimização que a medição não peça.
+- Opção do filtro no cliente (`useSearchParams` dentro de `Suspense`): descartada por agora. Sem JavaScript a lista completa apareceria sem filtrar, e exigiria medir CLS e INP antes e depois.
+- Opção de `s-maxage` nas duas rotas: **testada só em parte.** Num build local de produção, o Next não sobrescreve o `Cache-Control` definido em `headers()` para essas rotas (`public, s-maxage=3600, stale-while-revalidate=86400` saiu nas quatro variantes testadas, todas em `pt`: `/pt/journal`, `/pt/journal?tipo=artigo`, `/pt/projetos` e `/pt/projetos?vista=lista`). **Não foi medido** o `x-vercel-cache` na CDN da Vercel, que só um deploy de preview prova. Risco anotado, **inferido e não medido**: se a CDN guarda uma cópia por URL, como se espera, `?q=` é texto livre e cada busca nova geraria entrada nova.
+- Gatilho para reabrir: o Speed Insights de campo mostrar TTFB ou LCP dessas duas rotas acima das estáticas, ou tráfego que torne a função por visita um custo. A #135 acompanha o dado de campo.
+
 ## Speed Insights
 
 - O componente `<SpeedInsights />` e o pacote `@vercel/speed-insights` já estão no layout raiz (`src/app/[locale]/layout.tsx`). Fora da Vercel o script `/_vercel/speed-insights/script.js` devolve 404, e isso é esperado.

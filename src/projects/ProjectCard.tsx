@@ -13,21 +13,14 @@ const ProjectCard = ({ project }: Props) => {
   const t = useTranslations('Projects')
   const layout = useTranslations('Layout')
   const locale = useLocale()
-  const titleId = `project-${project.slug}-title`
-  const textId = `project-${project.slug}-text`
-  const newTabId = `project-${project.slug}-newtab`
   const isOpen = project.kind === 'open'
   const body = (
     <>
       <span className="project-card__label">
         {project.year} · {t(`Kinds.${project.kind}`)}
       </span>
-      <h2 id={titleId} className="project-card__title">
-        {project.title}
-      </h2>
-      <p id={textId} className="project-card__text">
-        {project.summary}
-      </p>
+      <h2 className="project-card__title">{project.title}</h2>
+      <p className="project-card__text">{project.summary}</p>
       <span className="project-card__tags">
         {project.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
@@ -45,13 +38,9 @@ const ProjectCard = ({ project }: Props) => {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="view"
-          aria-labelledby={`${titleId} ${newTabId}`}
-          aria-describedby={textId}
         >
           {body}
-          <span id={newTabId} className="visually-hidden">
-            {layout('NewTab')}
-          </span>
+          <span className="visually-hidden">{layout('NewTab')}</span>
         </a>
       ) : (
         <Link
@@ -59,8 +48,6 @@ const ProjectCard = ({ project }: Props) => {
           href={localizedHref(locale, `/projetos/${project.slug}`)}
           prefetch={false}
           data-cursor="view"
-          aria-labelledby={titleId}
-          aria-describedby={textId}
         >
           {body}
         </Link>
