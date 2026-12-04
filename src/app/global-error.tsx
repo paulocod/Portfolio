@@ -1,6 +1,7 @@
 'use client'
 
 import '../styles/tokens.css'
+import '../layout/layout.css'
 import '../styles/reset.css'
 import './[locale]/globals.css'
 import { useEffect, useState } from 'react'
@@ -8,12 +9,19 @@ import ErrorScreen from '@/layout/ErrorScreen'
 import { fontVariableClasses } from '@/layout/fonts'
 import en from '@/messages/en/Error.json'
 import pt from '@/messages/pt/Error.json'
-import { motionBootScript } from '@/motion/motion'
-import { themeBootScript } from '@/theme/theme'
+import { prefersLightOf, resolveTheme, THEME_KEY, type Theme } from '@/theme/theme'
 
 type Props = {
   error: unknown
   retry: () => void
+}
+
+const storedTheme = (): string | null => {
+  try {
+    return window.localStorage.getItem(THEME_KEY)
+  } catch {
+    return null
+  }
 }
 
 const localeOfPath = (pathname: string): 'en' | 'pt' =>
@@ -21,9 +29,11 @@ const localeOfPath = (pathname: string): 'en' | 'pt' =>
 
 export default function GlobalError({ retry }: Props) {
   const [locale, setLocale] = useState<'en' | 'pt'>('en')
+  const [theme, setTheme] = useState<Theme>('dark')
 
   useEffect(() => {
     setLocale(localeOfPath(window.location.pathname))
+    setTheme(resolveTheme(storedTheme(), prefersLightOf(window)()))
   }, [])
 
   const screens = locale === 'pt' ? ([pt, en] as const) : ([en, pt] as const)
@@ -34,14 +44,11 @@ export default function GlobalError({ retry }: Props) {
       className={fontVariableClasses}
       lang={locale}
       dir="ltr"
-      data-theme="dark"
+      data-theme={theme}
       suppressHydrationWarning
     >
       <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema
-          dangerouslySetInnerHTML={{ __html: `${themeBootScript};${motionBootScript}` }}
-        />
+        <title>{`${screens[0].Heading} / ${screens[1].Heading}`}</title>
       </head>
       <body>
         <main id="main-content" tabIndex={-1}>
