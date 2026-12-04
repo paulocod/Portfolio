@@ -119,7 +119,7 @@ Dos cinco fluxos que a #249 lista, **dois** têm candidato acima: troca de idiom
 | `src/repo/dependabot.test.ts` | `.github/dependabot.yml` | conformidade de arquivo |  |
 | `src/repo/headers.test.ts` | `vercel.json`, `next.config.mjs` | conformidade de arquivo |  |
 | `src/repo/imageSizes.test.ts` | varre `src/` (caminhos montados no teste) | conformidade de arquivo |  |
-| `src/repo/importLayers.test.ts` | `src/ui/Foo.tsx`, `src/home/Foo.tsx`, `src/content/data/a.ts` | conformidade de arquivo |  |
+| `src/repo/importLayers.test.ts` | `dependency-cruiser.config.mjs`, lista `src/` (fixtures criadas no teste) | conformidade de arquivo |  |
 | `src/repo/semTailwind.test.ts` | `package.json`, `biome.json`, `src/app/[locale]/globals.css` | conformidade de arquivo |  |
 | `src/repo/smoke.test.ts` | `package.json` | conformidade de arquivo |  |
 | `src/repo/vercel.test.ts` | `vercel.json` | conformidade de arquivo |  |

@@ -35,6 +35,9 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+      - name: Import layers
+        run: npm run camadas
+
       - name: Tests
         run: npm test
 
