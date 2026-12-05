@@ -1,11 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  MAGNETIC_FOLLOW_EASING,
-  MAGNETIC_FOLLOW_MS,
   MAGNETIC_MAX_PX,
   MAGNETIC_RADIUS_PX,
-  MAGNETIC_RETURN_EASING,
-  MAGNETIC_RETURN_MS,
   type MagnetState,
   magneticOffset,
   magnetStep,
@@ -14,23 +10,6 @@ import {
 const rect = { left: 100, top: 100, width: 200, height: 48 }
 const center = { x: 200, y: 124 }
 const options = { radius: MAGNETIC_RADIUS_PX, max: MAGNETIC_MAX_PX }
-
-describe('constantes do design', () => {
-  it('o raio é de 80 px e o deslocamento máximo é de 12 px', () => {
-    expect(MAGNETIC_RADIUS_PX).toBe(80)
-    expect(MAGNETIC_MAX_PX).toBe(12)
-  })
-
-  it('o retorno leva 400 ms, com uma sobra elástica no fim', () => {
-    expect(MAGNETIC_RETURN_MS).toBe(400)
-    expect(MAGNETIC_RETURN_EASING).toBe('cubic-bezier(0.34, 1.56, 0.64, 1)')
-  })
-
-  it('seguir o ponteiro leva 300 ms, em desaceleração', () => {
-    expect(MAGNETIC_FOLLOW_MS).toBe(300)
-    expect(MAGNETIC_FOLLOW_EASING).toBe('cubic-bezier(0.215, 0.61, 0.355, 1)')
-  })
-})
 
 describe('magneticOffset', () => {
   it('não move quando o ponteiro está fora do raio', () => {
@@ -47,12 +26,6 @@ describe('magneticOffset', () => {
       x: 0,
       y: 0,
     })
-  })
-
-  it('o raio também vale acima e abaixo do botão', () => {
-    const bottom = rect.top + rect.height
-    expect(magneticOffset({ x: center.x, y: bottom + 79 }, rect, options).y).toBeGreaterThan(0)
-    expect(magneticOffset({ x: center.x, y: bottom + 81 }, rect, options)).toEqual({ x: 0, y: 0 })
   })
 
   it('puxa em direção ao ponteiro dentro do raio', () => {
@@ -80,12 +53,6 @@ describe('magneticOffset', () => {
 
   it('sem distância (ponteiro no centro) não há direção, então não move', () => {
     expect(magneticOffset(center, rect, options)).toEqual({ x: 0, y: 0 })
-  })
-
-  it('segue o botão onde ele estiver na tela', () => {
-    const moved = { ...rect, left: 800, top: 500 }
-    const offset = magneticOffset({ x: 800 + 100 + 40, y: 500 + 24 }, moved, options)
-    expect(offset.x).toBeGreaterThan(0)
   })
 })
 

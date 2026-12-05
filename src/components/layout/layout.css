@@ -413,6 +413,7 @@ body {
   .site-nav__link,
   .site-cta,
   .site-footer__link {
+    min-width: 44px;
     min-height: 44px;
   }
 

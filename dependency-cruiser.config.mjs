@@ -20,6 +20,12 @@ export default {
       from: { path: '^src/(?!app/)', pathNot: TESTS },
       to: { path: '^src/app/' },
     },
+    {
+      name: 'so-o-iso-canvas-importa-three',
+      severity: 'error',
+      from: { pathNot: '^src/lib/scene/IsoCanvas\\.tsx$' },
+      to: { path: 'node_modules/(three|@react-three)/' },
+    },
   ],
   options: {
     doNotFollow: { path: 'node_modules' },

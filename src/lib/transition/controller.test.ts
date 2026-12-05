@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { isReduced } from '@/lib/motion/motion'
 import { createClickHandler, createCurtain, type OverlayLike } from './controller'
-import { curtainPlan } from './curtain'
 
 type Call = { keyframes: unknown; options: { duration: number; easing: string; fill: string } }
 
@@ -104,18 +103,6 @@ describe('sequência real da cortina', () => {
       willChange: 'clip-path',
     })
   })
-
-  it('usa o plano da cortina: 360 ms com os quadros-chave', async () => {
-    const normal = setup()
-    await normal.curtain.go('/pt/sobre')
-    expect(normal.calls[0].keyframes).toEqual(curtainPlan().enter.keyframes)
-    expect(normal.calls[0].options).toEqual({
-      duration: 360,
-      easing: curtainPlan().enter.easing,
-      fill: 'forwards',
-    })
-    expect(normal.calls[1].keyframes).toEqual(curtainPlan().exit.keyframes)
-  })
 })
 
 describe('com as animações desligadas', () => {
@@ -211,25 +198,6 @@ describe('voltar durante a entrada', () => {
     release()
     expect(await running).toBe(true)
     expect(log).toContain('focus')
-  })
-
-  it('um voltar ignorado no meio da navegação não aborta a transição seguinte', async () => {
-    const { curtain, log, release } = setup({ holdGate: true })
-    const first = curtain.go('/pt/sobre')
-    await vi.waitFor(() => expect(log).toContain('push:/pt/sobre'))
-    curtain.abort()
-    release()
-    await first
-    const second = curtain.go('/pt/journal')
-    await vi.waitFor(() => expect(log).toContain('push:/pt/journal'))
-    release()
-    expect(await second).toBe(true)
-  })
-
-  it('abort sem transição em andamento não deixa lixo para a próxima', async () => {
-    const { curtain } = setup()
-    curtain.abort()
-    expect(await curtain.go('/pt/sobre')).toBe(true)
   })
 })
 

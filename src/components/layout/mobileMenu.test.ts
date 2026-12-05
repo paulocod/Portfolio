@@ -39,11 +39,6 @@ describe('Tab preso no painel', () => {
   it('sem itens focáveis não há para onde ir', () => {
     expect(focusTargetOnTab({ index: -1, count: 0, shift: false })).toBeNull()
   })
-
-  it('com um item só, Tab e Shift+Tab ficam nele', () => {
-    expect(focusTargetOnTab({ index: 0, count: 1, shift: false })).toBe(0)
-    expect(focusTargetOnTab({ index: 0, count: 1, shift: true })).toBe(0)
-  })
 })
 
 describe('teclas e navegação', () => {

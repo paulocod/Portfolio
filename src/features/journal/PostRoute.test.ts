@@ -38,4 +38,31 @@ describe('rota do post', () => {
     expect(element.props.neighbors).toEqual(getNeighbors('pt', VIDEO))
     expect(element.props.post.slug).toBe(VIDEO)
   })
+
+  it.each(['pt', 'en'] as const)(
+    'em %s, os metadados trazem o caminho do post e os alternates',
+    async (locale) => {
+      const page = await import('@/app/[locale]/journal/[slug]/page')
+      const metadata = await page.generateMetadata({
+        params: Promise.resolve({ locale, slug: ARTICLE }),
+      })
+      expect(metadata.alternates?.canonical).toMatch(new RegExp(`/${locale}/journal/${ARTICLE}$`))
+      expect(metadata.alternates?.languages).toMatchObject({
+        'pt-BR': expect.stringMatching(new RegExp(`/pt/journal/${ARTICLE}$`)),
+        en: expect.stringMatching(new RegExp(`/en/journal/${ARTICLE}$`)),
+      })
+    },
+  )
+
+  it.each([
+    ['pt', 'nao-existe'],
+    ['fr', ARTICLE],
+  ])('em %s, %s dá 404 nos metadados e na página', async (locale, slug) => {
+    const page = await import('@/app/[locale]/journal/[slug]/page')
+    const params = () => Promise.resolve({ locale, slug })
+    await expect(page.generateMetadata({ params: params() })).rejects.toThrow(
+      'NEXT_HTTP_ERROR_FALLBACK;404',
+    )
+    await expect(page.default({ params: params() })).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404')
+  })
 })

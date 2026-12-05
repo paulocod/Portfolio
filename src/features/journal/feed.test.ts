@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { siteUrl } from '@/lib/utils/siteUrl'
 import { buildFeed } from './feed'
 import { getPosts } from './posts'
 
@@ -51,6 +52,7 @@ describe('RSS do Journal', () => {
       const body = await response.text()
       expect(body.match(/<item>/g)).toHaveLength(getPosts(locale).length)
       expect(body).toContain(`/${locale}/journal/${getPosts(locale)[0].slug}</link>`)
+      expect(body).toBe(buildFeed(locale, getPosts(locale), siteUrl))
     }
     const missing = await route.GET(new Request('http://x'), {
       params: Promise.resolve({ locale: 'xx' }),

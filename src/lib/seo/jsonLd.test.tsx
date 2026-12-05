@@ -38,7 +38,13 @@ describe('Person na Home', () => {
       name: 'Paulo Campos',
       url: `${base}/${locale}`,
       image: `${base}/imgs/profile-pic-lg.jpeg`,
-      sameAs: expect.arrayContaining([contactLinks.linkedin, contactLinks.github]),
+      sameAs: [
+        contactLinks.github,
+        contactLinks.linkedin,
+        contactLinks.medium,
+        contactLinks.devto,
+        contactLinks.tabnews,
+      ],
     })
   })
 
