@@ -1,5 +1,5 @@
 import { expect, test } from 'playwright/test'
-import { contactLinks } from '../src/content/contactLinks'
+import { contactLinks } from '../src/lib/content/contactLinks'
 import { hydrated } from './hydration'
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })

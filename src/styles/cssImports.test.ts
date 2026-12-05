@@ -36,6 +36,6 @@ describe('todo CSS é carregado por algum código', () => {
   })
 
   it('o CSS da cena é carregado pelo palco, que é quem usa as classes iso-stage', () => {
-    expect(importers('src/scene/scene.css')).toEqual(['src/scene/IsoScene.tsx'])
+    expect(importers('src/lib/scene/scene.css')).toEqual(['src/lib/scene/IsoScene.tsx'])
   })
 })

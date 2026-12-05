@@ -23,7 +23,7 @@ Portfólio do Paulo Campos, em pt e en, com Next.js, TypeScript e CSS com tokens
 - Sem comentários no código.
 - Cor, espaço e fonte vêm dos tokens em `src/styles/tokens.css`. Valores soltos não passam.
 - `--border` é de controle (campo, botão); `--divider` é decorativa (cartão, divisória). A sombra é dura e neutra (`--shadow`).
-- Componentes de `src/ui` e as classes deles; alvo de toque de 44px no mínimo.
+- Componentes de `src/components/ui` e as classes deles; alvo de toque de 44px no mínimo.
 - Respeitar `prefers-reduced-motion`. 3D sempre com plano estático e o texto renderizado no servidor.
 - Rubik Glitch só na 404. O blog fica em `/journal`.
 - Todo texto vai em `src/messages`, nos dois idiomas.

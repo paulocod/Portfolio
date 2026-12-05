@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
-import { getCaseSlugs } from './content/projects'
+import { getCaseSlugs } from './lib/content/projects'
 import proxy from './proxy'
 
 const call = async (path: string) => proxy(new NextRequest(`http://localhost${path}`))

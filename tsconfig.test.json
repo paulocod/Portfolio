@@ -4,8 +4,9 @@
     "next-env.d.ts",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "src/repo/**/*.ts",
-    "vitest.config.ts"
+    "tests/repo/**/*.ts",
+    "vitest.config.ts",
+    "vitest.dom.setup.ts"
   ],
   "exclude": ["node_modules"]
 }

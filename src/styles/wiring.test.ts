@@ -1,15 +1,15 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SUBSET_FONT } from '../fonts/notoSansJp'
+import { SUBSET_FONT } from '@/lib/fonts/notoSansJp'
 import { readTokens } from './parseTokens'
 
 const LAYOUT = 'src/app/[locale]/layout.tsx'
 const layout = readFileSync(LAYOUT, 'utf8')
-const fonts = readFileSync('src/layout/fonts.ts', 'utf8')
-const glitch = readFileSync('src/notfound/rubik.ts', 'utf8')
-const notfoundCss = readFileSync('src/notfound/notfound.css', 'utf8')
-const layoutCss = readFileSync('src/layout/layout.css', 'utf8')
+const fonts = readFileSync('src/components/layout/fonts.ts', 'utf8')
+const glitch = readFileSync('src/features/notfound/rubik.ts', 'utf8')
+const notfoundCss = readFileSync('src/features/notfound/notfound.css', 'utf8')
+const layoutCss = readFileSync('src/components/layout/layout.css', 'utf8')
 const { base } = readTokens()
 
 const files = (dir: string): string[] =>
@@ -56,7 +56,7 @@ describe('layout carrega os tokens', () => {
     expect(fonts).toContain("import localFont from 'next/font/local'")
     expect(fonts).not.toContain('Noto_Sans_JP')
     const src = /src: '([^']+)'/.exec(notoBlock())?.[1] ?? ''
-    expect(join('src/layout', src)).toBe(SUBSET_FONT)
+    expect(join('src/components/layout', src)).toBe(SUBSET_FONT)
     expect(existsSync(SUBSET_FONT)).toBe(true)
   })
 
@@ -72,7 +72,7 @@ describe('layout carrega os tokens', () => {
   it('só os trechos em japonês usam o --font-jp', () => {
     expect(layoutCss).toMatch(/:root :lang\(ja\)\s*\{\s*font-family:\s*var\(--font-jp\);\s*\}/)
     const users = cssFiles.filter((path) => readFileSync(path, 'utf8').includes('var(--font-jp)'))
-    expect(users.map((path) => relative('.', path))).toEqual(['src/layout/layout.css'])
+    expect(users.map((path) => relative('.', path))).toEqual(['src/components/layout/layout.css'])
   })
 
   it('a Rubik Glitch é declarada só na rota da 404, com a variável que o --font-glitch lê', () => {

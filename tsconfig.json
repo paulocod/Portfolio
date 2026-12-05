@@ -40,8 +40,9 @@
     "**/*.test.ts",
     "**/*.test.tsx",
     "vitest.config.ts",
+    "vitest.dom.setup.ts",
     "e2e",
     "playwright.config.ts",
-    "src/repo"
+    "tests/repo"
   ]
 }

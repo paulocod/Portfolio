@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
 import { securityHeaders, staticAssetCache } from '../headers.config'
-import { routing } from '../src/i18n/routing'
-import { homeItem, localizedHref, navItems } from '../src/layout/nav'
+import { homeItem, localizedHref, navItems } from '../src/components/layout/nav'
+import { routing } from '../src/lib/i18n/routing'
 
 const REQUEST = { maxRedirects: 0, timeout: 15_000 }
 

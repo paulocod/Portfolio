@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = 'src'
 const TOKENS = 'src/styles/tokens.css'
-const LEGACY = ['src/layout/layout.css']
+const LEGACY = ['src/components/layout/layout.css']
 
 const SOURCE = /\.(ts|tsx|css)$/
 const TEST = /\.test\.(ts|tsx)$/

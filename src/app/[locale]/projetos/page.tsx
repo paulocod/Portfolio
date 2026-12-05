@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import ProjectsPage from '@/projects/ProjectsPage'
-import { parseProjectsQuery } from '@/projects/projectsQuery'
+import ProjectsPage from '@/features/projects/ProjectsPage'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { parseProjectsQuery } from '@/lib/projectsQuery/projectsQuery'
 
 export const generateMetadata = ({
   params,

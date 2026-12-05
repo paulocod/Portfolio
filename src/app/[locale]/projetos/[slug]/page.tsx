@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import CasePage from '@/case/CasePage'
-import { getCaseSlugs, isCaseSlug } from '@/content/projects'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { routing } from '@/i18n/routing'
+import CasePage from '@/features/case/CasePage'
+import { getCaseSlugs, isCaseSlug } from '@/lib/content/projects'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { routing } from '@/lib/i18n/routing'
 
 type Params = Promise<{ locale: string; slug: string }>
 
