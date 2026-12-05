@@ -1,8 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'playwright/test'
 import { securityHeaders, staticAssetCache } from '../headers.config'
 import { homeItem, localizedHref, navItems } from '../src/components/layout/nav'
 import { routing } from '../src/lib/i18n/routing'
+import notFoundEn from '../src/messages/en/NotFound.json' with { type: 'json' }
+import notFoundPt from '../src/messages/pt/NotFound.json' with { type: 'json' }
+
+const notFound = { en: notFoundEn, pt: notFoundPt }
 
 const REQUEST = { maxRedirects: 0, timeout: 15_000 }
 
@@ -40,11 +43,10 @@ const NOT_FOUND_PAGES = [
   { locale: 'pt', path: '/pt/nao-existe' },
   { locale: 'pt', path: '/pt/projetos/nao-existe' },
   { locale: 'pt', path: '/pt/journal/nao-existe' },
-]
+] as const
 
 const DYNAMIC_INDEXES = ['/journal', '/projetos']
 const IMAGE_CACHE_PATH = '/imgs/profile-pic-lg.jpeg'
-const PRERENDER_MANIFEST = '.next/prerender-manifest.json'
 
 const contentType = (headers: Record<string, string>) =>
   (headers['content-type'] ?? '').split(';')[0]?.trim()
@@ -81,14 +83,12 @@ for (const path of MISSING) {
 }
 
 for (const { locale, path } of NOT_FOUND_PAGES) {
-  test(`GET ${path} mostra a 404 do site em ${locale}`, async ({ request }) => {
-    const response = await request.get(path, REQUEST)
-    const html = await response.text()
-    expect(response.status()).toBe(404)
-    expect(html).not.toContain('next-error-h1')
-    expect(html).toContain('notfound')
-    expect(html).toMatch(new RegExp(`<html[^>]*\\slang="${locale}"`))
-    expect(response.headers()['x-robots-tag'] ?? '').toContain('noindex')
+  test(`GET ${path} mostra a 404 do site em ${locale}`, async ({ page }) => {
+    const response = await page.goto(path)
+    expect(response?.status()).toBe(404)
+    expect(response?.headers()['x-robots-tag'] ?? '').toContain('noindex')
+    await expect(page.locator('html')).toHaveAttribute('lang', locale)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(notFound[locale].Heading)
   })
 }
 
@@ -109,18 +109,13 @@ test(`GET ${IMAGE_CACHE_PATH} tem o Cache-Control de /imgs`, async ({ request })
   expect(response.headers()['cache-control']).toBe(staticAssetCache)
 })
 
-test('as páginas do sitemap foram pré-renderizadas no build', async ({ request, baseURL }) => {
-  test.skip(
-    new URL(baseURL ?? '').hostname !== 'localhost' || !existsSync(PRERENDER_MANIFEST),
-    'só no build local',
-  )
-  const built = new Set(
-    Object.keys(JSON.parse(readFileSync(PRERENDER_MANIFEST, 'utf8')).routes as object),
-  )
+test('as páginas do sitemap vêm pré-renderizadas do build', async ({ request, baseURL }) => {
+  test.skip(new URL(baseURL ?? '').hostname !== 'localhost', 'só no build local')
   const sitemap = sitemapPaths(await (await request.get('/sitemap.xml', REQUEST)).text())
-  const missing = sitemap
-    .map((path) => path.replace(/\/$/, ''))
-    .filter((path) => !DYNAMIC_INDEXES.some((index) => path.endsWith(index)))
-    .filter((path) => !built.has(path))
-  expect(missing).toEqual([])
+  const rendered = sitemap.filter((path) => !DYNAMIC_INDEXES.some((index) => path.endsWith(index)))
+  expect(rendered.length).toBeGreaterThan(0)
+  for (const path of rendered) {
+    const response = await request.get(path, REQUEST)
+    expect.soft(response.headers()['x-nextjs-cache'], path).toBe('HIT')
+  }
 })
