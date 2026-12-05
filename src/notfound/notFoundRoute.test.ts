@@ -32,7 +32,7 @@ describe('404 global', () => {
   })
 
   it('a flag experimental está ligada', () => {
-    expect(readFileSync('next.config.mjs', 'utf8')).toContain('globalNotFound: true')
+    expect(readFileSync('next.config.ts', 'utf8')).toContain('globalNotFound: true')
   })
 
   it('a fonte experimental é carregada só aqui, sem preload', () => {

@@ -24,10 +24,9 @@ export type Frontmatter = {
   cover?: Cover
   video?: Video
   links: CitedLink[]
-  draft: boolean
 }
 
-export type PostSummary = Omit<Frontmatter, 'draft'> & {
+export type PostSummary = Frontmatter & {
   slug: string
   locale: Locale
   readingMinutes: number

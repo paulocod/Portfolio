@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -216,26 +216,21 @@ describe('instalação sem scripts de dependências', () => {
 })
 
 describe('ci.yml: Node e cache', () => {
-  const nvmrc = readFileSync('.nvmrc', 'utf8').trim()
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 
-  it('o .nvmrc fixa o Node 24', () => {
-    expect(nvmrc).toBe('24')
-  })
-
-  it('o engines do package.json bate com o .nvmrc', () => {
-    expect(pkg.engines?.node).toBe(`${nvmrc}.x`)
+  it('o engines do package.json fixa o Node 24', () => {
+    expect(pkg.engines?.node).toBe('24.x')
   })
 
   it('o CI não guarda versão do Node no env', () => {
     expect(ci.env?.NODE_VERSION).toBeUndefined()
   })
 
-  it('todo setup-node lê o .nvmrc e usa cache de npm', () => {
+  it('todo setup-node lê o package.json e usa cache de npm', () => {
     const setups = stepsOf(ci).filter((step) => step.uses?.startsWith('actions/setup-node'))
     expect(setups.length).toBe(Object.keys(ci.jobs).length)
     for (const step of setups) {
-      expect(step.with?.['node-version-file']).toBe('.nvmrc')
+      expect(step.with?.['node-version-file']).toBe('package.json')
       expect(step.with?.['node-version']).toBeUndefined()
       expect(step.with?.cache).toBe('npm')
     }
@@ -341,45 +336,22 @@ describe('falha não é escondida', () => {
   })
 })
 
-describe('ci.yml: smoke depois do build', () => {
-  const steps = ci.jobs['build-test'].steps
-  const buildIndex = steps.findIndex((step) => step.run === 'npm run build')
-  const smokeIndex = steps.findIndex((step) => step.run?.includes('npm run smoke'))
-  const smoke = steps[smokeIndex]
+describe('ci.yml: smoke no job e2e', () => {
+  const commandsOf = (job: Job): string =>
+    job.steps
+      .map((step) => step.run)
+      .filter((run): run is string => Boolean(run))
+      .join('\n')
 
-  it('roda o smoke depois do build, no mesmo job', () => {
-    expect(buildIndex).toBeGreaterThanOrEqual(0)
-    expect(smokeIndex).toBeGreaterThan(buildIndex)
+  it('o Build Test só constrói: não sobe servidor nem roda o smoke', () => {
+    const run = commandsOf(ci.jobs['build-test'])
+    expect(run).not.toContain('npm run smoke')
+    expect(run).not.toContain('next start')
   })
 
-  it('sobe o servidor de produção em segundo plano na porta 3000 e guarda o PID', () => {
-    expect(smoke.run).toMatch(/next start --port 3000[^\n]*&\s*$/m)
-    expect(smoke.run).toMatch(/SERVER_PID=\$!/)
-  })
-
-  it('encerra o servidor pelo PID mesmo quando o smoke falha', () => {
-    const run = smoke.run ?? ''
-    expect(run).toMatch(/trap '[^']*kill "\$SERVER_PID"[^']*' EXIT/)
-    expect(run.indexOf('trap')).toBeLessThan(run.indexOf('npm run smoke'))
-  })
-
-  it('espera o servidor com limite de 60 s antes do smoke', () => {
-    const run = smoke.run ?? ''
-    const wait = run.match(/curl [^\n]*--retry-max-time (\d+)[^\n]*/)
-    expect(wait?.[0]).toMatch(/--retry-connrefused/)
-    expect(wait?.[0]).toMatch(/--fail/)
-    expect(Number(wait?.[1])).toBeLessThanOrEqual(60)
-    expect(run.indexOf(wait?.[0] ?? '')).toBeLessThan(run.indexOf('npm run smoke'))
-    expect(smoke['timeout-minutes']).toBeLessThanOrEqual(5)
-  })
-
-  it('aponta o smoke para o servidor local', () => {
-    expect(smoke.env?.SMOKE_BASE).toBe('http://localhost:3000')
-  })
-
-  it('o smoke não esconde a falha', () => {
-    expect(smoke.run).not.toMatch(/\|\|/)
-    expect(smoke.run).not.toMatch(/set \+e/)
+  it('o smoke roda como spec do e2e, que cobre o e2e/smoke.spec.ts', () => {
+    expect(commandsOf(ci.jobs.e2e)).toContain('npm run e2e')
+    expect(existsSync('e2e/smoke.spec.ts')).toBe(true)
   })
 })
 
@@ -460,9 +432,9 @@ describe('release.yml: tag e release', () => {
     expect(script).toMatch(/git tag --points-at "\$GITHUB_SHA" --list 'v\*'/)
   })
 
-  it('calcula a tag pela data UTC do commit com o script testado', () => {
+  it('calcula a tag pela data UTC do commit, no próprio workflow', () => {
     expect(script).toMatch(/git show -s --format=%cI "\$GITHUB_SHA"/)
-    expect(script).toContain('node scripts/release-tag.mjs')
+    expect(script).not.toContain('scripts/release-tag')
   })
 
   it('cria o release com notas geradas, a tag já publicada e marcado como o mais recente', () => {

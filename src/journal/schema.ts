@@ -39,7 +39,7 @@ const ogText = (file: string, data: Data, field: string): string => {
     return fail(
       file,
       field,
-      `tem caracteres fora do alfabeto latino das fontes da imagem de compartilhamento (${outside.join('')}); veja docs/seo-preview.md`,
+      `tem caracteres fora do alfabeto latino das fontes da imagem de compartilhamento (${outside.join('')})`,
     )
   return value
 }
@@ -128,8 +128,6 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
     return fail(file, 'subject', 'não está em content/journal/subjects.json')
   if (!isAuthor(data.author))
     return fail(file, 'author', 'não está em content/journal/authors.json')
-  if (data.draft !== undefined && typeof data.draft !== 'boolean')
-    return fail(file, 'draft', 'precisa ser true ou false')
   if (type === 'article' && data.video !== undefined)
     return fail(file, 'video', 'só vale no tipo video')
   if (type === 'video' && data.links !== undefined)
@@ -145,6 +143,5 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
     cover: cover(file, data.cover),
     video: parsedVideo,
     links: parsedVideo ? parsedVideo.links : citedLinks(file, data.links, 'links'),
-    draft: data.draft === true,
   }
 }

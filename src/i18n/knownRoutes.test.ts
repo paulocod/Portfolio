@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { publishedJournalSlugs } from '../../journal.config.mjs'
+import { publishedJournalSlugs } from '../../journal.config.ts'
 import { getCaseSlugs } from '../content/projects'
 import { getPostSlugs } from '../journal/posts'
 import { navItems } from '../layout/nav'
@@ -123,11 +123,13 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
   })
 })
 
-describe('imagem de compartilhamento de rascunho', () => {
-  it('o rascunho da fixture dá 404 e o publicado passa', () => {
+describe('imagem de compartilhamento do Journal', () => {
+  it('o slug que não existe dá 404 e o publicado passa', () => {
     vi.stubEnv('JOURNAL_SLUGS', publishedJournalSlugs('src/journal/fixtures/ok').join(','))
-    expect(notFoundTarget('/pt/journal/rascunho/opengraph-image')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
-    expect(notFoundTarget('/pt/journal/rascunho')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    expect(notFoundTarget('/pt/journal/nao-existe/opengraph-image')).toBe(
+      `/pt/${NOT_FOUND_SEGMENT}`,
+    )
+    expect(notFoundTarget('/pt/journal/nao-existe')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
     expect(notFoundTarget('/en/journal/primeiro/opengraph-image')).toBeNull()
     vi.unstubAllEnvs()
   })

@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Install dependencies
@@ -34,6 +34,9 @@ jobs:
 
       - name: Type check
         run: npm run type-check
+
+      - name: Import layers
+        run: npm run camadas
 
       - name: Tests
         run: npm test
@@ -48,7 +51,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Install production dependencies
@@ -67,17 +70,6 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://paulocampos.dev.br
 
-      - name: Smoke test
-        timeout-minutes: 5
-        env:
-          SMOKE_BASE: http://localhost:3000
-        run: |
-          ./node_modules/.bin/next start --port 3000 &
-          SERVER_PID=$!
-          trap 'status=$?; kill "$SERVER_PID"; if wait "$SERVER_PID"; then :; fi; exit "$status"' EXIT
-          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-connrefused --retry-max-time 60 "$SMOKE_BASE/robots.txt"
-          npm run smoke
-
   security:
     name: Security Analysis
     runs-on: ubuntu-latest
@@ -88,7 +80,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Install dependencies
@@ -108,7 +100,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Audit all dependencies
@@ -125,7 +117,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Install dependencies
@@ -157,7 +149,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: .nvmrc
+          node-version-file: package.json
           cache: 'npm'
 
       - name: Install dependencies

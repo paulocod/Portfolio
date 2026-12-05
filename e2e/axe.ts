@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import type { Page } from 'playwright/test'
 
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
@@ -8,6 +9,8 @@ export type AxeViolation = {
   help: string
   nodes: { target: unknown[] }[]
 }
+
+const require = createRequire(import.meta.url)
 
 const source = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 

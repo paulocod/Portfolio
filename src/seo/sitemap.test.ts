@@ -24,10 +24,6 @@ describe('buildSitemap', () => {
     expect(urls).toContain(`${SITE}/pt/journal/video`)
   })
 
-  it('rascunho não entra', () => {
-    expect(urls.some((url) => url.includes('rascunho'))).toBe(false)
-  })
-
   it('cada entrada traz os alternates pt-BR, en e x-default', () => {
     const entry = entries.find((item) => item.url === `${SITE}/pt/sobre`)
     expect(entry?.alternates?.languages).toEqual({

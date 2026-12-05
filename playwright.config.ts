@@ -1,6 +1,7 @@
 import { defineConfig, devices } from 'playwright/test'
 
 const PORT = 3100
+const remote = process.env.E2E_BASE
 
 export default defineConfig({
   testDir: 'e2e',
@@ -9,15 +10,17 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: remote ?? `http://localhost:${PORT}`,
     reducedMotion: 'reduce',
     trace: 'off',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: `npx next start --port ${PORT}`,
-    url: `http://localhost:${PORT}/robots.txt`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: remote
+    ? undefined
+    : {
+        command: `npx next start --port ${PORT}`,
+        url: `http://localhost:${PORT}/robots.txt`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 })

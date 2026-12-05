@@ -10,17 +10,17 @@ type Props = {
 type State = { failed: boolean }
 
 class SceneBoundary extends Component<Props, State> {
-  state: State = { failed: false }
+  override state: State = { failed: false }
 
   static getDerivedStateFromError(): State {
     return { failed: true }
   }
 
-  componentDidCatch(error: Error) {
+  override componentDidCatch(error: Error) {
     this.props.onError(error)
   }
 
-  render() {
+  override render() {
     return this.state.failed ? null : this.props.children
   }
 }
