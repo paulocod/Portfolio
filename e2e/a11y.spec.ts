@@ -1,6 +1,7 @@
 import { expect, test } from 'playwright/test'
 import { violationsOf } from './axe'
 import { hydrated } from './hydration'
+import { themeToggle } from './ui'
 
 const LOCALES = ['pt', 'en']
 const EN_PATHS = ['', '/projetos', '/journal']
@@ -16,10 +17,6 @@ const PATHS = [
   '/journal/observabilidade-na-pratica',
 ]
 
-type Known = { rule: string; target: string }
-
-const KNOWN: Record<string, Known> = {}
-
 for (const theme of THEMES) {
   test.describe(`axe no tema ${theme}`, () => {
     test.use({ colorScheme: theme, viewport: { width: 1280, height: 800 } })
@@ -27,32 +24,21 @@ for (const theme of THEMES) {
     for (const locale of LOCALES) {
       for (const path of locale === 'en' ? EN_PATHS : PATHS) {
         const route = `/${locale}${path}`
-        const known = KNOWN[path]
 
-        test(`${route} não tem violação além das conhecidas`, async ({ page }) => {
+        test(`${route} não tem violação`, async ({ page }) => {
           await page.goto(route)
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-          await hydrated(page.locator('[data-toggle="theme"]:visible').first())
+          await hydrated(themeToggle(page))
 
           const violations = await violationsOf(page)
 
-          const isKnown = (rule: string, target: unknown[]) =>
-            known !== undefined && rule === known.rule && target.join(' ') === known.target
-
           expect(
-            violations
-              .map(({ id, help, nodes }) => ({
-                id,
-                help,
-                alvos: nodes.map((node) => node.target).filter((target) => !isKnown(id, target)),
-              }))
-              .filter(({ alvos }) => alvos.length > 0),
+            violations.map(({ id, help, nodes }) => ({
+              id,
+              help,
+              alvos: nodes.map((node) => node.target),
+            })),
           ).toEqual([])
-
-          const found = violations
-            .flatMap(({ id, nodes }) => nodes.map((node) => ({ id, target: node.target })))
-            .filter(({ id, target }) => isKnown(id, target))
-          expect(found).toHaveLength(known ? 1 : 0)
         })
       }
     }

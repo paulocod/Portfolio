@@ -6,7 +6,11 @@ test('o cargo abre e fecha pelo teclado com o foco no botão, e clicar no corpo 
 }) => {
   await page.goto('/pt/experiencia')
 
-  const button = page.locator('button.experience-role__summary').first()
+  const button = page
+    .getByRole('main')
+    .getByRole('heading', { level: 2 })
+    .getByRole('button')
+    .first()
   await hydrated(button)
   const body = page.locator(`#${await button.getAttribute('aria-controls')}`)
   const start = await button.getAttribute('aria-expanded')

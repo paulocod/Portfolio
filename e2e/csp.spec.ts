@@ -1,4 +1,7 @@
 import { expect, type Page, test } from 'playwright/test'
+import journal from '../src/messages/pt/Journal.json' with { type: 'json' }
+import layout from '../src/messages/pt/Layout.json' with { type: 'json' }
+import { menuDialog, openMenuButton, themeToggle } from './ui'
 
 type Violation = {
   violatedDirective: string
@@ -19,7 +22,6 @@ const VIDEO_ROUTE = '/pt/journal/entrega-pelo-menos-uma-vez'
 const SEARCH_ROUTE = '/pt/journal'
 const SEARCH_TERM = 'idempotencia'
 const THEME_ROUTE = '/pt'
-const SETTLE_MS = 500
 
 test.use({ reducedMotion: 'no-preference' })
 
@@ -67,8 +69,7 @@ test('nenhuma rota do site viola a CSP, e todas a trazem no cabeçalho', async (
   const sitemap = sitemapPaths(await (await request.get('/sitemap.xml')).text())
   const routes = [...new Set([...sitemap, ...NOT_FOUND_ROUTES, ...QUERY_ROUTES, VIDEO_ROUTE])]
   for (const route of routes) {
-    const response = await page.goto(route, { waitUntil: 'load' })
-    await page.waitForTimeout(SETTLE_MS)
+    const response = await page.goto(route, { waitUntil: 'networkidle' })
     expect.soft(response?.headers()['content-security-policy'], `${route}: sem CSP`).toBeTruthy()
     if (NOT_FOUND_ROUTES.includes(route)) {
       expect.soft(response?.status(), `${route}: status`).toBe(404)
@@ -79,15 +80,15 @@ test('nenhuma rota do site viola a CSP, e todas a trazem no cabeçalho', async (
 
 test('tocar o vídeo do artigo não viola a CSP', async ({ page }) => {
   await page.goto(VIDEO_ROUTE)
-  await page.locator('.post-video__play').first().click()
-  await page.locator('iframe.post-video__frame').first().waitFor({ state: 'attached' })
-  await page.waitForTimeout(SETTLE_MS * 2)
+  await page.getByRole('link', { name: /^Assistir ao vídeo:/ }).click()
+  await page.locator('iframe').first().waitFor({ state: 'attached' })
+  await page.waitForLoadState('networkidle')
   expect(describeViolations(await violations(page))).toEqual([])
 })
 
 test('trocar o tema duas vezes não viola a CSP', async ({ page }) => {
   await page.goto(THEME_ROUTE)
-  const button = page.locator('[data-toggle="theme"]:visible').first()
+  const button = themeToggle(page)
   for (const _round of [1, 2]) {
     const before = await page.evaluate(() => document.documentElement.dataset.theme)
     await button.click()
@@ -95,18 +96,17 @@ test('trocar o tema duas vezes não viola a CSP', async ({ page }) => {
       (previous) => document.documentElement.dataset.theme !== previous,
       before,
     )
-    await page.waitForTimeout(SETTLE_MS)
   }
+  await page.waitForLoadState('networkidle')
   expect(describeViolations(await violations(page))).toEqual([])
 })
 
 test('buscar no journal não viola a CSP', async ({ page }) => {
   await page.goto(SEARCH_ROUTE)
-  const input = page.locator('.journal__filters input[name="q"]').first()
+  const input = page.getByRole('searchbox', { name: journal.SearchLabel })
   await input.fill(SEARCH_TERM)
   await Promise.all([page.waitForURL(/q=/), input.press('Enter')])
-  await page.waitForLoadState('load')
-  await page.waitForTimeout(SETTLE_MS)
+  await page.waitForLoadState('networkidle')
   expect(describeViolations(await violations(page))).toEqual([])
 })
 
@@ -115,10 +115,10 @@ test.describe('no celular', () => {
 
   test('abrir e fechar o menu não viola a CSP', async ({ page }) => {
     await page.goto(THEME_ROUTE)
-    await page.locator('[aria-controls="menu-principal"]').click()
-    await page.locator('#menu-principal').waitFor({ state: 'visible' })
-    await page.locator('#menu-principal .mobile-menu__close').click()
-    await page.locator('#menu-principal').waitFor({ state: 'hidden' })
+    await openMenuButton(page).click()
+    await menuDialog(page).waitFor({ state: 'visible' })
+    await menuDialog(page).getByRole('button', { name: layout.MenuClose }).click()
+    await menuDialog(page).waitFor({ state: 'hidden' })
     expect(describeViolations(await violations(page))).toEqual([])
   })
 })

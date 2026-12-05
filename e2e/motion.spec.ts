@@ -1,5 +1,6 @@
 import { expect, type Page, test } from 'playwright/test'
 import { hydrated } from './hydration'
+import { settled, themeToggle } from './ui'
 
 const ROUTES = ['/pt', '/pt/sobre', '/pt/experiencia', '/pt/projetos', '/pt/contato', '/pt/journal']
 
@@ -20,8 +21,8 @@ test.describe('com o sistema pedindo menos movimento', () => {
   for (const route of ROUTES) {
     test(`${route} não tem animação rodando`, async ({ page }) => {
       await page.goto(route)
-      await hydrated(page.locator('[data-toggle="theme"]:visible').first())
-      await page.waitForTimeout(600)
+      await hydrated(themeToggle(page))
+      await settled(page)
       expect(await running(page)).toEqual([])
     })
   }
@@ -34,11 +35,9 @@ test.describe('com o botão de pausa do site', () => {
     await page.goto('/pt')
     const pause = page.getByRole('button', { name: /animações/i }).first()
     await hydrated(pause)
-    await page.waitForTimeout(600)
-    expect((await running(page)).length).toBeGreaterThan(0)
+    await expect.poll(async () => (await running(page)).length).toBeGreaterThan(0)
     await pause.click()
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced')
-    await page.waitForTimeout(600)
-    expect(await running(page)).toEqual([])
+    await expect.poll(() => running(page)).toEqual([])
   })
 })
