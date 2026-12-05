@@ -89,41 +89,12 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
 
-  full-audit:
-    name: Full Audit (informational)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: package.json
-          cache: 'npm'
-
-      - name: Audit all dependencies
+      - name: Audit all dependencies (informational)
+        continue-on-error: true
         run: npm audit --audit-level=moderate
 
-  signatures:
-    name: Registry Signatures (informational)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: package.json
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Verify registry signatures
+      - name: Verify registry signatures (informational)
+        continue-on-error: true
         timeout-minutes: 5
         run: |
           for attempt in 1 2 3; do
@@ -171,3 +142,11 @@ jobs:
 
       - name: Run E2E tests
         run: npm run e2e
+
+      - name: Upload E2E results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-results
+          path: test-results/
+          retention-days: 7
