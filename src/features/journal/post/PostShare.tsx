@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import { SHARE_ITEM } from '@/features/journal/post/styles'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import CopyLink from './CopyLink'
 
@@ -25,6 +26,7 @@ const PostShare = ({ slug }: { slug: string }) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t('Post.LinkedInLabel')}
+          {...umamiEvent('post-share', { rede: 'linkedin' })}
         >
           {t('Post.LinkedIn')}
         </a>
@@ -33,6 +35,7 @@ const PostShare = ({ slug }: { slug: string }) => {
           href={localizedHref(locale, '/journal/feed.xml')}
           type="application/rss+xml"
           aria-label={t('RssLabel')}
+          {...umamiEvent('rss-subscribe', { onde: 'post' })}
         >
           {t('Rss')}
         </a>

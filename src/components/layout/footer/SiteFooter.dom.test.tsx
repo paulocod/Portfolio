@@ -5,6 +5,8 @@ import { en, pt } from '@/messages'
 import { footerLinks } from './footerLinks'
 import SiteFooter from './SiteFooter'
 
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 const render = (locale: 'en' | 'pt') =>
   mount(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
@@ -150,4 +152,37 @@ describe('faixa final e marca', () => {
       unmount()
     }
   })
+})
+
+describe('eventos do Umami no rodapé', () => {
+  it.each([
+    ['LinkedIn', 'linkedin'],
+    ['GitHub', 'github'],
+  ])('o link %s conta como contact-link da rede %s', (name, rede) => {
+    render('pt')
+    const link = screen.getByRole('link', { name: new RegExp(name) })
+    expect(link.getAttribute('data-umami-event')).toBe('contact-link')
+    expect(link.getAttribute('data-umami-event-rede')).toBe(rede)
+  })
+
+  it('o e-mail conta como contact-link da rede email', () => {
+    render('pt')
+    const link = within(screen.getByRole('contentinfo'))
+      .getAllByRole('link')
+      .find((item) => item.getAttribute('href')?.startsWith('mailto:'))
+    expect(link?.getAttribute('data-umami-event')).toBe('contact-link')
+    expect(link?.getAttribute('data-umami-event-rede')).toBe('email')
+  })
+
+  it.each(['pt', 'en'] as const)(
+    'o currículo em %s conta como resume-download do idioma',
+    (locale) => {
+      render(locale)
+      const link = screen.getByRole('link', {
+        name: new RegExp(`^${escapeRegExp((locale === 'pt' ? pt : en).Footer.ResumeFile)}`),
+      })
+      expect(link.getAttribute('data-umami-event')).toBe('resume-download')
+      expect(link.getAttribute('data-umami-event-idioma')).toBe(locale)
+    },
+  )
 })

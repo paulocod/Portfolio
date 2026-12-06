@@ -166,3 +166,14 @@ describe('inglês', () => {
     expect(container.textContent).toContain('Senior engineer')
   })
 })
+
+describe('evento do Umami no currículo', () => {
+  it.each(['pt', 'en'] as const)('o botão de baixar em %s conta como resume-download', (locale) => {
+    render(locale)
+    const link = screen.getByRole('link', {
+      name: new RegExp((locale === 'pt' ? pt : en).Experience.Resume),
+    })
+    expect(link.getAttribute('data-umami-event')).toBe('resume-download')
+    expect(link.getAttribute('data-umami-event-idioma')).toBe(locale)
+  })
+})

@@ -4,12 +4,14 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import UmamiScript from '@/components/layout/analytics/UmamiScript'
 import Cursor from '@/components/layout/effects/Cursor'
 import PageCurtain from '@/components/layout/effects/PageCurtain'
 import ScrollToTop from '@/components/layout/effects/ScrollToTop'
 import SiteFooter from '@/components/layout/footer/SiteFooter'
 import SiteHeader from '@/components/layout/header/SiteHeader'
 import { skipLink } from '@/components/ui/styles'
+import { resolveUmami } from '@/lib/analytics/umami'
 import { fontVariableClasses } from '@/lib/fonts/siteFonts'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
@@ -37,6 +39,14 @@ export default async function RootLayout({
   const locale = requireLocale((await params).locale)
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'Layout' })
+  const umami = resolveUmami(
+    {
+      src: process.env.NEXT_PUBLIC_UMAMI_SRC,
+      id: process.env.NEXT_PUBLIC_UMAMI_ID,
+      host: process.env.NEXT_PUBLIC_UMAMI_HOST,
+    },
+    siteUrl,
+  )
 
   return (
     <html
@@ -67,6 +77,7 @@ export default async function RootLayout({
             <SiteFooter locale={locale} />
             <Analytics />
             <SpeedInsights />
+            <UmamiScript config={umami} />
             <ScrollToTop />
             <Cursor />
             <PageCurtain />

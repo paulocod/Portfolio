@@ -73,6 +73,15 @@ describe('cabeçalho no DOM', () => {
   })
 })
 
+describe('evento do Umami no cabeçalho', () => {
+  it('o RSS conta como rss-subscribe, vindo da lista', () => {
+    render('pt')
+    const link = screen.getByRole('link', { name: pt.Journal.Rss })
+    expect(link.getAttribute('data-umami-event')).toBe('rss-subscribe')
+    expect(link.getAttribute('data-umami-event-onde')).toBe('lista')
+  })
+})
+
 describe('filtros sem JavaScript no DOM', () => {
   it('um formulário GET para a própria rota, com busca e vista', () => {
     render('pt')

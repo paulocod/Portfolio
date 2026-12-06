@@ -5,6 +5,7 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import MagneticButton from '@/components/ui/MagneticButton'
 import PageHero from '@/components/ui/PageHero'
 import Tag from '@/components/ui/Tag'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { getResumePath } from '@/lib/content/resume'
 import { getRoles, type Role } from '@/lib/content/roles'
 import { isLocale } from '@/lib/i18n/routing'
@@ -153,6 +154,7 @@ const ExperiencePage = () => {
             hrefLang={locale}
             href={`/files/${getResumePath(locale)}`}
             download
+            {...umamiEvent('resume-download', { idioma: locale })}
           >
             {t('Resume')} <span aria-hidden="true">↓</span>
           </a>

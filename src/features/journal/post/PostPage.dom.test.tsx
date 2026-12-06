@@ -120,6 +120,12 @@ describe('corpo e lateral do artigo no DOM', () => {
     ).toBe('/pt/journal/feed.xml')
   })
 
+  it('o botão de assistir ao vídeo conta como post-video-play', async () => {
+    const { post } = await open('pt', VIDEO)
+    const play = screen.getByRole('link', { name: `Assistir ao vídeo: ${post.title}` })
+    expect(play.getAttribute('data-umami-event')).toBe('post-video-play')
+  })
+
   it.each([ARTICLE, VIDEO])('o fim do post %s não traz chamada para o contato', async (slug) => {
     await open('pt', slug)
     const article = screen.getByRole('article')
