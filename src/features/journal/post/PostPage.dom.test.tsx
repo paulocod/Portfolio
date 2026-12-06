@@ -120,11 +120,16 @@ describe('corpo e lateral do artigo no DOM', () => {
     ).toBe('/pt/journal/feed.xml')
   })
 
-  it('"Falar comigo" leva ao contato e anterior e próximo vêm dos vizinhos', async () => {
+  it.each([ARTICLE, VIDEO])('o fim do post %s não traz chamada para o contato', async (slug) => {
+    await open('pt', slug)
+    const article = screen.getByRole('article')
+    for (const link of within(article).queryAllByRole('link', { hidden: true }))
+      expect(link.getAttribute('href')).not.toBe('/pt/contato')
+    expect(within(article).queryByText(/Gostou\?/)).toBeNull()
+  })
+
+  it('anterior e próximo vêm dos vizinhos', async () => {
     await open('pt', ARTICLE)
-    expect(screen.getByText('Gostou? Vamos conversar')).toBeTruthy()
-    const talk = screen.getByRole('link', { name: /Falar comigo/ })
-    expect(talk.getAttribute('href')).toBe('/pt/contato')
     const { newer, older } = getNeighbors('pt', ARTICLE)
     if (older) {
       const link = screen.getByRole('link', { name: new RegExp(older.title) })
@@ -267,7 +272,6 @@ describe('ordem de leitura no DOM', () => {
       body,
       within(main).getByRole('region', { name: 'Links citados', hidden: true }),
       within(main).getByRole('button', { name: 'Copiar link', hidden: true }),
-      within(main).getByText('Gostou? Vamos conversar'),
       within(main).getAllByRole('link', { name: /Anterior|Próximo/ })[0],
     ]
     for (let index = 1; index < order.length; index++)

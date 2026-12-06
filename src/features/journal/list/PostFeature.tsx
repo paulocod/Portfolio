@@ -21,6 +21,7 @@ const PostFeature = ({ post }: Props) => {
         href={href}
         prefetch={false}
         data-wireframe-card
+        data-cursor="view"
       >
         <PostMedia
           post={post}

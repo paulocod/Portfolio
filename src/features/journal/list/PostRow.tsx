@@ -24,6 +24,7 @@ const PostRow = ({ post, level = 'h2' }: Props) => {
         )}
         href={href}
         prefetch={false}
+        data-cursor="view"
       >
         <PostMedia
           post={post}

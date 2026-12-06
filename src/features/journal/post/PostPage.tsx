@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import ButtonLink from '@/components/ui/ButtonLink'
 import { focusRing } from '@/components/ui/styles'
 import Tag from '@/components/ui/Tag'
 import { formatPostDate } from '@/features/journal/lib/format'
@@ -119,14 +118,6 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
             <div className={INLINE}>
               {links('post-links-title-inline')}
               <PostShare slug={post.slug} />
-            </div>
-            <div className="flex max-w-[var(--measure-reading)] flex-col gap-3 laptop:flex-row laptop:items-center laptop:justify-between laptop:border-t-bw laptop:border-solid laptop:border-divider laptop:pt-4">
-              <p className="m-0 hidden font-mono text-label tracking-label text-text-2 uppercase laptop:block">
-                {t('Post.Talk')}
-              </p>
-              <ButtonLink className="w-full laptop:w-auto" href={localizedHref(locale, '/contato')}>
-                {t('Post.Contact')} <span aria-hidden="true">→</span>
-              </ButtonLink>
             </div>
             <PostNeighbors neighbors={neighbors} />
           </article>

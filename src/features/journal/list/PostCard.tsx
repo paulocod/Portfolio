@@ -15,7 +15,13 @@ const PostCard = ({ post }: Props) => {
   const { t, href } = usePostLink(post)
   return (
     <li className="flex">
-      <Link className={cn(CARD_LINK, 'flex-1')} href={href} prefetch={false} data-wireframe-card>
+      <Link
+        className={cn(CARD_LINK, 'flex-1')}
+        href={href}
+        prefetch={false}
+        data-wireframe-card
+        data-cursor="view"
+      >
         <PostMedia
           post={post}
           className="aspect-[16/8] border-b-bw border-solid border-divider"
