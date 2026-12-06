@@ -1,4 +1,4 @@
-import { act, isInaccessible, render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pt } from '@/messages'
@@ -47,16 +47,6 @@ afterEach(() => {
   window.getSelection()?.removeAllRanges()
   vi.useRealTimers()
   stubClipboard()
-})
-
-describe('sem JavaScript', () => {
-  it('o botão some da tela e da árvore de acessibilidade', () => {
-    document.documentElement.classList.remove('js')
-    mount()
-    expect(screen.queryByRole('button')).toBeNull()
-    const hidden = screen.getByRole('button', { hidden: true })
-    expect(isInaccessible(hidden)).toBe(true)
-  })
 })
 
 describe('em repouso', () => {

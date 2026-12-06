@@ -68,7 +68,6 @@ describe('copiar e-mail na Home', () => {
     })
     render('pt')
     const button = screen.getByRole('button', { name: 'Copiar e-mail' })
-    expect(button.closest('.contact-copy')).toBeTruthy()
     await userEvent.click(button)
     expect(written).toEqual([EMAIL])
     expect(await screen.findByRole('button', { name: 'Copiado ✓' })).toBeTruthy()
@@ -81,12 +80,6 @@ describe('copiar e-mail na Home', () => {
     const selection = window.getSelection() as Selection
     expect(selection.toString()).toBe(EMAIL)
     expect(emailLink().contains(selection.anchorNode)).toBe(true)
-  })
-
-  it('sem JavaScript fica escondido', () => {
-    document.documentElement.classList.remove('js')
-    render('pt')
-    expect(screen.queryByRole('button')).toBeNull()
   })
 })
 

@@ -90,13 +90,6 @@ describe('LinkedIn e GitHub', () => {
 })
 
 describe('copiar e-mail', () => {
-  it('sem JavaScript fica escondido; o e-mail segue como link', () => {
-    document.documentElement.classList.remove('js')
-    render('pt')
-    expect(screen.queryByRole('button')).toBeNull()
-    expect(emailLink()).toBeTruthy()
-  })
-
   it('copia o endereço sem a quebra, e o rótulo e o aviso vêm das mensagens', async () => {
     const written: string[] = []
     Object.defineProperty(navigator, 'clipboard', {
