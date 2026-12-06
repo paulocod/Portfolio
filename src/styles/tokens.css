@@ -67,6 +67,7 @@
   --text-caption--font-weight: 400;
   --text-caption--letter-spacing: 0.04em;
   --font-weight-bold: 700;
+  --ease-out: ease-out;
 }
 
 @theme inline {

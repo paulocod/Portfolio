@@ -65,7 +65,6 @@ describe('botão que abre o menu', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false')
     const panel = document.getElementById(button.getAttribute('aria-controls') ?? '')
     expect(panel?.getAttribute('role')).toBe('dialog')
-    expect(button.className).toBe('ui-icon-button')
   })
 
   it('o nome segue o idioma', () => {

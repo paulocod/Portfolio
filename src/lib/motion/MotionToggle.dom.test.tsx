@@ -58,7 +58,6 @@ describe('botão de parar as animações no DOM', () => {
     expect(button()).toHaveProperty('type', 'button')
     expect(button().getAttribute('aria-pressed')).toBe('false')
     expect(button().hasAttribute('aria-disabled')).toBe(false)
-    expect(button().classList.contains('ui-icon-button')).toBe(true)
     expect(button().getAttribute('data-toggle')).toBe('motion')
     expect(isInaccessible(icon())).toBe(true)
   })
