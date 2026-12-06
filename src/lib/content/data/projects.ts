@@ -7,7 +7,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'backend',
     year: '[AAAA]',
     featured: true,
-    repository: contactLinks.github,
+    repository: 'https://github.com/architecture-decision-record/architecture-decision-record',
     url: 'https://example.com',
     stack: ['typescript', 'nodejs', 'nestjs', 'postgresql', 'kafka', 'aws'],
     image: {
@@ -95,7 +95,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'infra',
     year: '[AAAA]',
     featured: false,
-    repository: contactLinks.github,
+    repository: 'https://github.com/architecture-decision-record/architecture-decision-record',
     url: 'https://example.com',
     stack: ['terraform', 'aws', 'bash', 'github-actions', 'cloudwatch'],
     image: {
