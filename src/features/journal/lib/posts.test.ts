@@ -177,6 +177,68 @@ describe('validação', () => {
   })
 })
 
+describe('campos opcionais do cabeçalho', () => {
+  const base = {
+    type: 'article',
+    subject: 'infra',
+    author: 'paulo',
+    title: 'T',
+    summary: 'R',
+    date: '2026-02-03',
+  }
+
+  it('sem os campos, updatedAt e canonical ficam ausentes e tags vira lista vazia', () => {
+    const parsed = parseFrontmatter('x.pt.mdx', base)
+    expect(parsed).not.toHaveProperty('updatedAt')
+    expect(parsed).not.toHaveProperty('canonical')
+    expect(parsed.tags).toEqual([])
+  })
+
+  it('lê updatedAt, tags e canonical', () => {
+    const parsed = parseFrontmatter('x.pt.mdx', {
+      ...base,
+      updatedAt: '2026-03-01',
+      tags: ['mensageria', 'sqs-fifo'],
+      canonical: 'https://exemplo.com/post',
+    })
+    expect(parsed).toMatchObject({
+      updatedAt: '2026-03-01',
+      tags: ['mensageria', 'sqs-fifo'],
+      canonical: 'https://exemplo.com/post',
+    })
+  })
+
+  it('updatedAt precisa ser data ISO e não pode ser anterior à data do post', () => {
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, updatedAt: 'ontem' })).toThrow(
+      /x\.pt\.mdx.*updatedAt.*ISO/,
+    )
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, updatedAt: '2026-01-01' })).toThrow(
+      /updatedAt.*anterior/,
+    )
+    expect(parseFrontmatter('x.pt.mdx', { ...base, updatedAt: '2026-02-03' }).updatedAt).toBe(
+      '2026-02-03',
+    )
+  })
+
+  it('tags precisam ser uma lista de slugs sem repetição', () => {
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: 'a' })).toThrow(/tags.*lista/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: ['Com Espaço'] })).toThrow(
+      /x\.pt\.mdx.*tags\[0\]/,
+    )
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: [1] })).toThrow(/tags\[0\]/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: ['fila', 'fila'] })).toThrow(
+      /tags\[1\].*repetida/,
+    )
+  })
+
+  it('canonical precisa ser uma URL https válida', () => {
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, canonical: 'http://exemplo.com' }),
+    ).toThrow(/x\.pt\.mdx.*canonical.*https/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, canonical: 12 })).toThrow(/canonical/)
+  })
+})
+
 describe('autor e assuntos', () => {
   it('o autor tem nome e foto', () => {
     expect(getAuthor('paulo')).toMatchObject({ name: 'Paulo Campos' })
