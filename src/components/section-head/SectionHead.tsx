@@ -1,15 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { focusRing } from '@/components/ui/styles'
-import { cn } from '@/lib/utils/cn'
+import { arrowLink, arrowLinkText } from '@/components/ui/styles'
 
 export const sectionClassName =
   'border-b-bw border-solid border-divider bg-bg py-5 text-text laptop:py-7'
-
-const link = cn(
-  'group inline-flex min-h-[44px] items-center font-mono text-sm font-bold tracking-button text-text no-underline uppercase',
-  focusRing,
-)
 
 type SectionHeadProps = {
   id: string
@@ -32,8 +26,8 @@ const SectionHead = ({ id, title, eyebrow, jp, href, linkLabel }: SectionHeadPro
       <p className="m-0 font-mono text-label tracking-label text-text-2 uppercase">
         {eyebrow} · <span lang="ja">{jp}</span>
       </p>
-      <Link className={link} href={href} prefetch={false}>
-        <span className="border-b-bw border-solid border-accent pb-1 group-hover:border-text">
+      <Link className={arrowLink} href={href} prefetch={false}>
+        <span className={arrowLinkText}>
           {linkLabel} <span aria-hidden="true">→</span>
         </span>
       </Link>

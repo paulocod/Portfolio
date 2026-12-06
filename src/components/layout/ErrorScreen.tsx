@@ -1,5 +1,6 @@
 import Button from '@/components/ui/Button'
-import './error-screen.css'
+import { arrowLink, arrowLinkText } from '@/components/ui/styles'
+import { cn } from '@/lib/utils/cn'
 
 export type ErrorCopy = {
   Eyebrow: string
@@ -32,21 +33,34 @@ const ErrorScreen = ({
 
   return (
     <section
-      className={compact ? 'error-screen error-screen--compact' : 'error-screen'}
+      className={cn(
+        'relative min-h-[560px] overflow-hidden bg-bg text-text laptop:min-h-[640px]',
+        compact && 'min-h-[auto] laptop:min-h-[auto]',
+      )}
       aria-labelledby={`${id}-title`}
       lang={lang}
     >
-      <div className="error-screen__dots" aria-hidden="true" />
-      <div className="page-container error-screen__inner">
-        <p className="error-screen__eyebrow">{copy.Eyebrow}</p>
-        <Heading id={`${id}-title`} className="error-screen__title">
+      <div
+        className="absolute inset-0 bg-[radial-gradient(circle,var(--divider)_1px,transparent_1.5px)] bg-size-[24px_24px] opacity-60"
+        aria-hidden="true"
+      />
+      <div className="page-container relative z-1 flex flex-col gap-4 py-6 laptop:py-8">
+        <p className="m-0 font-mono text-label leading-[1.5] tracking-label text-text-2 uppercase">
+          {copy.Eyebrow}
+        </p>
+        <Heading
+          id={`${id}-title`}
+          className="m-0 font-display text-h2 leading-none font-bold tracking-h2 laptop:max-w-[640px]"
+        >
           {copy.Heading}
         </Heading>
-        <p className="error-screen__lead">{copy.Description}</p>
-        <div className="error-screen__actions">
+        <p className="m-0 max-w-[520px] font-body text-body-l leading-[1.7] text-text-2">
+          {copy.Description}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-4 pt-1">
           <Button onClick={onRetry}>{copy.Retry}</Button>
-          <a className="error-screen__home" href={homeHref}>
-            <span className="error-screen__home-text">{copy.Home}</span>
+          <a className={arrowLink} href={homeHref}>
+            <span className={arrowLinkText}>{copy.Home}</span>
           </a>
         </div>
       </div>
