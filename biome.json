@@ -101,7 +101,7 @@
       }
     },
     {
-      "includes": ["src/lib/motion/motion-off.css", "src/lib/theme/theme-fade.css"],
+      "includes": ["src/styles/globals.css"],
       "linter": {
         "rules": {
           "complexity": {

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
-import '@/styles/tailwind.css'
-import '@/lib/motion/motion-off.css'
-import '@/lib/theme/theme-fade.css'
+import '@/styles/globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'

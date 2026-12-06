@@ -1,6 +1,4 @@
-import '@/styles/tailwind.css'
-import '@/lib/motion/motion-off.css'
-import '@/lib/theme/theme-fade.css'
+import '@/styles/globals.css'
 import { headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'

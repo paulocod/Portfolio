@@ -1,6 +1,6 @@
 'use client'
 
-import '@/styles/tailwind.css'
+import '@/styles/globals.css'
 import { captureException } from '@sentry/nextjs'
 import { useEffect, useState } from 'react'
 import ErrorScreen from '@/components/layout/ErrorScreen'
