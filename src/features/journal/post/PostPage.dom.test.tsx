@@ -286,3 +286,25 @@ describe('ordem de leitura no DOM', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 })
+
+describe('marcação para a busca no texto', () => {
+  it.each([
+    ['artigo', ARTICLE],
+    ['vídeo', VIDEO],
+  ])(
+    'no %s, só o texto do post entra no índice, uma vez, com o título como metadado',
+    async (_, slug) => {
+      const { container, post } = await open('pt', slug)
+      const bodies = container.querySelectorAll('[data-pagefind-body]')
+      expect(bodies).toHaveLength(1)
+      const [body] = bodies
+      const headings = screen.getAllByRole('heading', { level: 2 }).filter((h) => body.contains(h))
+      expect(headings.length).toBeGreaterThan(0)
+      expect(within(body as HTMLElement).queryByRole('navigation')).toBeNull()
+      expect(within(body as HTMLElement).queryByRole('link', { name: /LinkedIn/ })).toBeNull()
+      const title = container.querySelector('[data-pagefind-meta="title"]')
+      expect(title?.textContent).toBe(post.title)
+      expect(title?.tagName).toBe('H1')
+    },
+  )
+})

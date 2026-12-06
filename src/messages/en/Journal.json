@@ -58,5 +58,9 @@
     "Player": "Video: {title}",
     "VideoBadge": "YouTube video",
     "Figure": "Figure {number}"
+  },
+  "BodySearch": {
+    "Title": "In the text of the posts",
+    "Count": "{count, plural, =0 {no results} one {# result} other {# results}} in the text of the posts"
   }
 }

@@ -78,6 +78,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           </div>
           <h1
             id="post-title"
+            data-pagefind-meta="title"
             className="m-0 font-display text-h1 leading-h2 font-bold tracking-h1 normal-case"
           >
             {post.title}
@@ -112,7 +113,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
                 {t('Post.VideoText')}
               </p>
             )}
-            <div className={BODY}>
+            <div className={BODY} data-pagefind-body>
               <Body components={components} />
             </div>
             <div className={INLINE}>
