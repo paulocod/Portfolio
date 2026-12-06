@@ -13,9 +13,11 @@ const REQUIRED = ['src', 'alt', 'caption', 'width', 'height'] as const
 const absolute = (src: string, siteUrl: string) =>
   src.startsWith('/') ? `${siteUrl.replace(/\/+$/, '')}${src}` : src
 
-const escapeAlt = (text: string) => text.replace(/[[\]]/g, '\\$&')
+const escapeBackslash = (text: string) => text.replace(/\\/g, '\\\\')
 
-const escapeCaption = (text: string) => text.replace(/\*/g, '\\*')
+const escapeAlt = (text: string) => escapeBackslash(text).replace(/[[\]]/g, '\\$&')
+
+const escapeCaption = (text: string) => escapeBackslash(text).replace(/\*/g, '\\*')
 
 const figureToMarkdown = (attributes: string, siteUrl: string) => {
   const values = new Map<string, string>()

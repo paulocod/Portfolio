@@ -28,6 +28,13 @@ describe('bodyToMarkdown', () => {
     expect(bodyToMarkdown(body, SITE)).toBe('![a \\[b\\]](https://exemplo.dev/a.png)\n*c \\*d\\**')
   })
 
+  it('escapa a barra invertida antes dos outros caracteres, para ela não desfazer o escape', () => {
+    const body = '<Figure src="/a.png" width={1} height={1} alt="a \\] b\\" caption="c \\* d\\" />'
+    expect(bodyToMarkdown(body, SITE)).toBe(
+      '![a \\\\\\] b\\\\](https://exemplo.dev/a.png)\n*c \\\\\\* d\\\\*',
+    )
+  })
+
   it('deixa o texto, o código e o HTML de bloco sem mexer', () => {
     const body = '## Título\n\n```ts\nconst a = <Figure>\n```\n\nTexto com `<Figure />` inline.'
     expect(bodyToMarkdown(body, SITE)).toBe(body)
