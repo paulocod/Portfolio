@@ -130,7 +130,7 @@ describe('métricas do GitHub', () => {
 
 describe('moldura de imagem', () => {
   it('o destaque principal mostra a moldura quando não há imagem', () => {
-    render('pt')
+    render('pt', [{ ...main, image: undefined }])
     const card = screen.getByRole('article')
     expect(within(card).getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
   })

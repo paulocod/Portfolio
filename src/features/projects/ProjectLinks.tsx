@@ -22,7 +22,10 @@ const ProjectLinks = ({ project, describedBy, className }: Props) => {
         href ? (
           <a
             key={label}
-            className={buttonClassName(variant, 'sm')}
+            className={cn(
+              buttonClassName(variant, 'sm'),
+              variant === 'primary' && 'border-bw border-solid border-transparent',
+            )}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
