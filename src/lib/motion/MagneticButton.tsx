@@ -50,8 +50,11 @@ const MagneticButton = ({ children }: { children: ReactNode }) => {
   }, [enabled, x, y, springX, springY])
 
   return (
-    <span ref={outerRef} className="magnetic">
-      <m.span className="magnetic__inner" style={{ x: springX, y: springY }}>
+    <span ref={outerRef} className="magnetic inline-block">
+      <m.span
+        className="magnetic__inner inline-block will-change-transform"
+        style={{ x: springX, y: springY }}
+      >
         {children}
       </m.span>
     </span>

@@ -1,6 +1,5 @@
 import '@/styles/tailwind.css'
 import '@/components/layout/layout.css'
-import '@/lib/motion/magnetic.css'
 import '@/lib/motion/motion-off.css'
 import '@/lib/theme/theme-fade.css'
 import { headers } from 'next/headers'
