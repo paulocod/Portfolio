@@ -5,7 +5,7 @@ import {
   motionBootScript,
   resolveChoice,
   SYSTEM_MOTION_QUERY,
-} from './motion'
+} from './motionState'
 
 type BootEnv = {
   system?: boolean

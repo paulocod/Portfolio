@@ -1,6 +1,6 @@
 import { act, fireEvent, isInaccessible, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
-import { MOTION_KEY } from '@/lib/motion/motion'
+import { MOTION_KEY } from '@/lib/motion/motionState'
 import { CURTAIN_MS } from '@/lib/transition/curtain'
 
 const navigation = vi.hoisted(() => ({

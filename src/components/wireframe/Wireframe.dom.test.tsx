@@ -1,6 +1,6 @@
 import { act, fireEvent, render } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
+import { SYSTEM_MOTION_QUERY } from '@/lib/motion/motionState'
 import {
   advanceAngle,
   edgesPath,

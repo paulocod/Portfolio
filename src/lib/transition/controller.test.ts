@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { isReduced } from '@/lib/motion/motion'
+import { isReduced } from '@/lib/motion/motionState'
 import { createClickHandler, createCurtain, type OverlayLike } from './controller'
 
 type Call = { keyframes: unknown; options: { duration: number; easing: string; fill: string } }

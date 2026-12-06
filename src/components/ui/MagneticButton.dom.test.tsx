@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
+import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motionState'
 
 const FINE = '(pointer: fine)'
 

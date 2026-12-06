@@ -9,7 +9,7 @@ import NotFoundPage from '@/features/notfound/NotFoundPage'
 import { rubikGlitch } from '@/features/notfound/rubik'
 import { fontVariableClasses } from '@/lib/fonts/siteFonts'
 import { isLocale, routing } from '@/lib/i18n/routing'
-import { motionBootScript } from '@/lib/motion/motion'
+import { motionBootScript } from '@/lib/motion/motionState'
 import { themeBootScript } from '@/lib/theme/theme'
 
 export default async function GlobalNotFound() {

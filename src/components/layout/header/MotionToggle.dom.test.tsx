@@ -1,7 +1,7 @@
 import { act, isInaccessible, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
+import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motionState'
 import { en, pt } from '@/messages'
 
 const stubSystem = (initial: boolean) => {

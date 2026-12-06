@@ -1,7 +1,7 @@
 import { act, fireEvent, isInaccessible, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_KEY } from '@/lib/motion/motion'
+import { MOTION_KEY } from '@/lib/motion/motionState'
 import { pt } from '@/messages'
 import AboutLayers from './AboutLayers'
 import AboutPage from './AboutPage'
