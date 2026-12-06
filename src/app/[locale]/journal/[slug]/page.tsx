@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getNeighbors, getPost, getPostSlugs } from '@/features/journal/lib/posts'
 import PostPage from '@/features/journal/PostPage'
-import { getNeighbors, getPost, getPostSlugs } from '@/features/journal/posts'
 import { getAuthor } from '@/lib/content/journalAuthors'
 import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
 import { requireLocale } from '@/lib/i18n/requireLocale'

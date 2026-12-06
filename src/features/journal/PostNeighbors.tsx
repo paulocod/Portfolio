@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import { focusRing } from '@/components/ui/styles'
+import type { Neighbors } from '@/features/journal/lib/posts'
 import { cn } from '@/lib/utils/cn'
-import type { Neighbors } from './posts'
 
 const LINK = `group/neighbor flex flex-col gap-2 border-bw border-solid border-divider bg-surface p-3 text-text no-underline ${focusRing}`
 

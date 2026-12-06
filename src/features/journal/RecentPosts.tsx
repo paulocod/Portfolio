@@ -4,11 +4,11 @@ import { localizedHref } from '@/components/layout/nav'
 import SectionHead, { sectionClassName } from '@/components/section-head/SectionHead'
 import { buttonClassName } from '@/components/ui/Button'
 import { focusRing } from '@/components/ui/styles'
+import { getPosts, type PostSummary } from '@/features/journal/lib/posts'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
-import { getPosts, type PostSummary } from './posts'
 
 const RECENT = 2
 

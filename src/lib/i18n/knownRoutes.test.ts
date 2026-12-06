@@ -1,6 +1,6 @@
 import { readdirSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { getPostSlugs } from '@/features/journal/posts'
+import { getPostSlugs } from '@/features/journal/lib/posts'
 import { getCaseSlugs } from '@/lib/content/projects'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'

@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
+import type { PostSummary } from '@/features/journal/lib/posts'
 import { cn } from '@/lib/utils/cn'
-import type { PostSummary } from './posts'
 
 type Props = {
   post: PostSummary

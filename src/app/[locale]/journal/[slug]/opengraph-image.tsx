@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { getPostSlugs, getPosts } from '@/features/journal/posts'
+import { getPostSlugs, getPosts } from '@/features/journal/lib/posts'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
 import { postCard } from '@/lib/seo/og/ogCard'

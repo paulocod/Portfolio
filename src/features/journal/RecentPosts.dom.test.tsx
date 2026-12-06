@@ -1,10 +1,10 @@
 import { render as mount, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
+import { getPosts } from '@/features/journal/lib/posts'
 import { getAuthor } from '@/lib/content/journalAuthors'
 import { subjectLabel } from '@/lib/content/journalSubjects'
 import { en, pt } from '@/messages'
-import { getPosts } from './posts'
 import RecentPosts from './RecentPosts'
 
 const articles = getPosts('pt')

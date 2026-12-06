@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
+import type { PostSummary } from '@/features/journal/lib/posts'
 import { cn } from '@/lib/utils/cn'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
-import type { PostSummary } from './posts'
 import { CARD_LINK, POST_TITLE, WIRE, WIRE_ICON } from './styles'
 import usePost from './usePost'
 

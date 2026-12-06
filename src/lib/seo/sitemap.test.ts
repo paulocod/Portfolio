@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import robots from '@/app/robots'
 import sitemap from '@/app/sitemap'
-import { createJournal } from '@/features/journal/posts'
+import { createJournal } from '@/features/journal/lib/posts'
 import { getCaseSlugs } from '@/lib/content/projects'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { notAfterToday } from './notAfterToday'

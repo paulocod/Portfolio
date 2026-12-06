@@ -1,8 +1,8 @@
 import { useLocale, useTranslations } from 'next-intl'
+import { formatPostDate } from '@/features/journal/lib/format'
+import type { PostSummary } from '@/features/journal/lib/posts'
 import { subjectLabel } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
-import { formatPostDate } from './format'
-import type { PostSummary } from './posts'
 
 type Props = {
   post: PostSummary

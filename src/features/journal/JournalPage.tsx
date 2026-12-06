@@ -5,20 +5,20 @@ import FilterChip from '@/components/ui/FilterChip'
 import SearchField from '@/components/ui/SearchField'
 import { dotGrid, focusRing } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
-import { SUBJECTS } from '@/lib/content/journalSubjects'
-import { isLocale, routing } from '@/lib/i18n/routing'
-import { cn } from '@/lib/utils/cn'
 import {
   filterPosts,
   JOURNAL_TYPES,
   type JournalQuery,
   journalHref,
   QUERY_MAX,
-} from './journalQuery'
+} from '@/features/journal/lib/journalQuery'
+import type { PostSummary } from '@/features/journal/lib/posts'
+import { SUBJECTS } from '@/lib/content/journalSubjects'
+import { isLocale, routing } from '@/lib/i18n/routing'
+import { cn } from '@/lib/utils/cn'
 import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
-import type { PostSummary } from './posts'
 import { LABEL, SWAP } from './styles'
 
 const CHANNEL =

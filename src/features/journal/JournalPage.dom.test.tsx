@@ -2,10 +2,10 @@ import { render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
+import { type JournalQuery, parseJournalQuery } from '@/features/journal/lib/journalQuery'
+import { getPosts } from '@/features/journal/lib/posts'
 import { en, pt } from '@/messages'
 import JournalPage from './JournalPage'
-import { type JournalQuery, parseJournalQuery } from './journalQuery'
-import { getPosts } from './posts'
 
 const none: JournalQuery = { view: 'grade', type: null, subject: null, q: '' }
 

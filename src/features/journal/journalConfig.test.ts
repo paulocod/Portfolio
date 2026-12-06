@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { getPostSlugs } from '@/features/journal/lib/posts'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
-import { getPostSlugs } from './posts'
 
 describe('slugs do Journal no build', () => {
   it('a lista do build é a mesma do carregador', () => {

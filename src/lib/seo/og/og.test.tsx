@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { getPostSlugs, getPosts } from '@/features/journal/posts'
+import { getPostSlugs, getPosts } from '@/features/journal/lib/posts'
 import { subjectLabel } from '@/lib/content/journalSubjects'
 import { routing } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/utils/siteUrl'
@@ -131,15 +131,17 @@ describe('rotas de imagem', () => {
   it('um slug que não existe responde 404 e fica fora dos params', async () => {
     const slug = 'nao-existe'
     vi.resetModules()
-    const { createJournal } = await import('@/features/journal/posts')
-    vi.doMock('@/features/journal/posts', () => createJournal('src/features/journal/fixtures/ok'))
+    const { createJournal } = await import('@/features/journal/lib/posts')
+    vi.doMock('@/features/journal/lib/posts', () =>
+      createJournal('src/features/journal/fixtures/ok'),
+    )
     const route = await import('@/app/[locale]/journal/[slug]/opengraph-image')
     expect(route.generateStaticParams().map((item) => item.slug)).not.toContain(slug)
     expect(route.generateStaticParams().map((item) => item.slug)).toContain('primeiro')
     await expect(
       route.default({ params: Promise.resolve({ locale: 'pt', slug }) }),
     ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
-    vi.doUnmock('@/features/journal/posts')
+    vi.doUnmock('@/features/journal/lib/posts')
     vi.resetModules()
   })
 })

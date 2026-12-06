@@ -2,11 +2,11 @@ import { render } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
+import { getPosts } from '@/features/journal/lib/posts'
 import { pt } from '@/messages'
 import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
-import { getPosts } from './posts'
 
 const base = getPosts('pt')[0]
 const cover = { src: '/images/capa.png', width: 1600, height: 800, alt: 'Capa' }
