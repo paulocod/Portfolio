@@ -2,17 +2,17 @@ import Link from 'next/link'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
 import type { PostSummary } from '@/features/journal/lib/posts'
+import PostAuthor from '@/features/journal/post/PostAuthor'
 import { cn } from '@/lib/utils/cn'
-import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import { CARD_LINK, POST_TITLE, WIRE, WIRE_ICON } from './styles'
-import usePost from './usePost'
+import usePostLink from './usePostLink'
 
 type Props = { post: PostSummary }
 
 const PostFeature = ({ post }: Props) => {
-  const { t, href } = usePost(post)
+  const { t, href } = usePostLink(post)
   const titleId = `feature-${post.slug}-title`
   return (
     <article aria-labelledby={titleId}>

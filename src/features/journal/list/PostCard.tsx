@@ -2,17 +2,17 @@ import Link from 'next/link'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
 import type { PostSummary } from '@/features/journal/lib/posts'
+import PostAuthor from '@/features/journal/post/PostAuthor'
 import { cn } from '@/lib/utils/cn'
-import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import { CARD_LINK, POST_TITLE, WIRE, WIRE_ICON } from './styles'
-import usePost from './usePost'
+import usePostLink from './usePostLink'
 
 type Props = { post: PostSummary }
 
 const PostCard = ({ post }: Props) => {
-  const { t, href } = usePost(post)
+  const { t, href } = usePostLink(post)
   return (
     <li className="flex">
       <Link className={cn(CARD_LINK, 'flex-1')} href={href} prefetch={false} data-wireframe-card>

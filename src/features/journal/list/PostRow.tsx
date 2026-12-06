@@ -2,17 +2,17 @@ import Link from 'next/link'
 import { focusRing } from '@/components/ui/styles'
 import Tag from '@/components/ui/Tag'
 import type { PostSummary } from '@/features/journal/lib/posts'
+import PostAuthor from '@/features/journal/post/PostAuthor'
 import { cn } from '@/lib/utils/cn'
-import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import { POST_TITLE } from './styles'
-import usePost from './usePost'
+import usePostLink from './usePostLink'
 
 type Props = { post: PostSummary; level?: 'h2' | 'h3' }
 
 const PostRow = ({ post, level = 'h2' }: Props) => {
-  const { t, href } = usePost(post)
+  const { t, href } = usePostLink(post)
   const Title = level
   return (
     <li>

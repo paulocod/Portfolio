@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseJournalQuery } from '@/features/journal/lib/journalQuery'
 import { getPosts } from '@/features/journal/lib/posts'
+import JournalPage from '@/features/journal/list/JournalPage'
 import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
-import JournalPage from './JournalPage'
 
 const load = () => import('@/app/[locale]/journal/page')
 
