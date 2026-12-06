@@ -4,7 +4,6 @@ import ButtonLink from '@/components/ui/ButtonLink'
 import Eyebrow from '@/components/ui/Eyebrow'
 import FilterChip from '@/components/ui/FilterChip'
 import PageHero from '@/components/ui/PageHero'
-import SearchField from '@/components/ui/SearchField'
 import { focusRing } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import {
@@ -12,7 +11,6 @@ import {
   JOURNAL_TYPES,
   type JournalQuery,
   journalHref,
-  QUERY_MAX,
 } from '@/features/journal/lib/journalQuery'
 import type { PostSummary } from '@/features/journal/lib/posts'
 import { umamiEvent } from '@/lib/analytics/umami'
@@ -20,6 +18,7 @@ import { SUBJECTS } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import { cn } from '@/lib/utils/cn'
+import BodySearch from './BodySearch'
 import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
@@ -105,16 +104,9 @@ const JournalPage = ({ query, posts }: Props) => {
             {query.type && <input type="hidden" name="tipo" value={query.type} />}
             {query.subject && <input type="hidden" name="assunto" value={query.subject} />}
             {isList && <input type="hidden" name="vista" value="lista" />}
-            <div className="flex items-center gap-4">
-              <div className="min-w-0 flex-1">
-                <SearchField
-                  label={t('SearchLabel')}
-                  hideLabel
-                  name="q"
-                  defaultValue={query.q}
-                  placeholder={t('SearchPlaceholder')}
-                  maxLength={QUERY_MAX}
-                />
+            <div className="flex items-start gap-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <BodySearch defaultValue={query.q} />
               </div>
               <button type="submit" className={cn(SUBMIT, focusRing)}>
                 {t('SearchSubmit')}
