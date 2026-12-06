@@ -26,3 +26,11 @@ export const displayFor = (href: string): string => {
   const path = url.pathname.replace(/\/+$/, '')
   return `${url.hostname.replace(/^www\./, '')}${path}`
 }
+
+export const splitChannels = (items: readonly Channel[]) => {
+  const rows = withData(items)
+  return {
+    email: rows.find((channel) => channel.key === 'email'),
+    links: rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel])),
+  }
+}

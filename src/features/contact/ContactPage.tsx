@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
-import CopyEmail from '@/components/copy-email/CopyEmail'
-import { buttonClassName } from '@/components/ui/Button'
 import { dotGrid, focusRing } from '@/components/ui/styles'
-import { channels, displayFor, withData } from '@/lib/content/channels'
+import { channels, displayFor, splitChannels } from '@/lib/content/channels'
+import ContactActions from './ContactActions'
 
 const emailLink =
   'max-w-full self-start border-b-3 border-solid border-accent pb-2 font-mono text-[1.375rem] wrap-anywhere text-text no-underline transition-[color] duration-160 ease-out motion-reduce:transition-none hover:text-accent-text laptop:self-center laptop:text-[2.25rem]'
@@ -21,10 +20,7 @@ const breakAfterAt = (address: string) => {
 
 const ContactPage = () => {
   const t = useTranslations('Contact')
-  const layout = useTranslations('Layout')
-  const rows = withData(channels)
-  const email = rows.find((channel) => channel.key === 'email')
-  const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
+  const { email, links } = splitChannels(channels)
 
   return (
     <section
@@ -47,33 +43,12 @@ const ContactPage = () => {
             <span id="contact-email">{breakAfterAt(displayFor(email.href))}</span>
           </a>
         ) : null}
-        <div className="flex flex-col gap-4 laptop:flex-row laptop:items-center laptop:gap-3">
-          {email ? (
-            <CopyEmail
-              className="laptop:w-auto"
-              email={displayFor(email.href)}
-              targetId="contact-email"
-              labels={{
-                copy: t('Copy'),
-                copied: t('Copied'),
-                failed: t('CopyFailed'),
-                copiedAnnounce: t('CopiedAnnounce'),
-                failedAnnounce: t('CopyFailedAnnounce'),
-              }}
-            />
-          ) : null}
-          {links.map((channel) => (
-            <a
-              key={channel.key}
-              className={buttonClassName('secondary')}
-              href={channel.href}
-              {...(channel.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              {t(channel.label)}
-              {channel.newTab ? <span className="visually-hidden"> {layout('NewTab')}</span> : null}
-            </a>
-          ))}
-        </div>
+        <ContactActions
+          email={email}
+          links={links}
+          emailId="contact-email"
+          className="flex flex-col gap-4 laptop:flex-row laptop:items-center laptop:gap-3"
+        />
         <p className="m-0 flex items-center gap-2 font-mono text-label leading-label tracking-label text-text-2 uppercase laptop:tracking-[normal] laptop:normal-case">
           <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
           {t('Status')}
