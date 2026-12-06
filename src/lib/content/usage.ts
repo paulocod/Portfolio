@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/utils/locale'
+import type { Locale } from '@/lib/i18n/locale'
 import { getProjects, type Project } from './projects'
 import { getRoles, type Role } from './roles'
 import type { StackId } from './stack'

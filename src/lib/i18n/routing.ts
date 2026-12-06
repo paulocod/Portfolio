@@ -1,5 +1,5 @@
 import { defineRouting } from 'next-intl/routing'
-import { LOCALES, type Locale } from '@/lib/utils/locale'
+import { LOCALES, type Locale } from '@/lib/i18n/locale'
 
 export type { Locale }
 
