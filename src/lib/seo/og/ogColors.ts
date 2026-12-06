@@ -1,5 +1,5 @@
 import { readSceneColors, type SceneColors } from '@/lib/scene/sceneColors'
-import { readDarkTokens } from './darkTokens'
+import { readDarkTokens } from '@/lib/seo/darkTokens'
 
 export type OgColors = {
   bg: string

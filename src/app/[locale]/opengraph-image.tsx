@@ -1,7 +1,7 @@
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
-import { defaultCard } from '@/lib/seo/ogCard'
-import { renderOgImage } from '@/lib/seo/ogImage'
+import { defaultCard } from '@/lib/seo/og/ogCard'
+import { renderOgImage } from '@/lib/seo/og/ogImage'
 import { messages } from '@/messages'
 
 export const alt = messages[routing.defaultLocale].Seo.Og.Alt

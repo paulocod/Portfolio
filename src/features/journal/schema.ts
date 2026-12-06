@@ -8,7 +8,7 @@ import {
   type Video,
 } from '@/lib/content/journalPost'
 import { isSubject } from '@/lib/content/journalSubjects'
-import { outsideOgCharset } from '@/lib/seo/ogCharset'
+import { outsideOgCharset } from '@/lib/seo/og/ogCharset'
 
 type Data = Record<string, unknown>
 

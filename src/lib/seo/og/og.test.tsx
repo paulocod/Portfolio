@@ -139,7 +139,7 @@ describe('rotas de imagem', () => {
     await expect(
       route.default({ params: Promise.resolve({ locale: 'pt', slug }) }),
     ).rejects.toMatchObject({ digest: expect.stringContaining('404') })
-    vi.doUnmock('../../features/journal/posts')
+    vi.doUnmock('@/features/journal/posts')
     vi.resetModules()
   })
 })
