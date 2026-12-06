@@ -6,6 +6,10 @@ export const JOURNAL_FEED = 'feed.xml'
 
 export const OG_IMAGE = 'opengraph-image'
 
+export const MARKDOWN_SUFFIX = '.md'
+
+export const MARKDOWN_SEGMENT = 'markdown'
+
 const journalSlugs = (): string[] => (process.env.JOURNAL_SLUGS ?? '').split(',').filter(Boolean)
 
 const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'journal', 'contato', 'ai-policy'])
@@ -20,7 +24,13 @@ const exists = (rest: string[]): boolean => {
   if (section === 'journal' && extra.length === 1 && extra[0] === OG_IMAGE)
     return journalSlugs().includes(child)
   if (extra.length > 0) return false
-  if (section === 'journal') return child === JOURNAL_FEED || journalSlugs().includes(child)
+  if (section === 'journal')
+    return (
+      child === JOURNAL_FEED ||
+      journalSlugs().includes(child) ||
+      (child.endsWith(MARKDOWN_SUFFIX) &&
+        journalSlugs().includes(child.slice(0, -MARKDOWN_SUFFIX.length)))
+    )
   return false
 }
 

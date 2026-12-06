@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
+import { getPostSlugs } from './features/journal/lib/posts'
 import { getProjects } from './lib/content/projects'
 import proxy from './proxy'
 
@@ -14,6 +15,34 @@ describe('proxy', () => {
       expect(response.headers.get('x-middleware-rewrite') ?? '').not.toContain('nao-encontrada')
     },
   )
+
+  describe('versão em markdown do post', () => {
+    const slug = getPostSlugs()[0]
+
+    it.each(['pt', 'en'])('reescreve /%s/journal/<slug>.md para a rota interna', async (locale) => {
+      const response = await call(`/${locale}/journal/${slug}.md`)
+      expect(response.headers.get('x-middleware-rewrite')).toBe(
+        `http://localhost/${locale}/journal/${slug}/markdown`,
+      )
+      expect(response.headers.get('x-robots-tag')).toBeNull()
+    })
+
+    it('slug inexistente não reescreve para a rota interna', async () => {
+      const response = await call('/pt/journal/nao-existe.md')
+      expect(response.headers.get('x-middleware-rewrite') ?? '').not.toContain('/markdown')
+    })
+
+    it.each(['pt', 'en'])(
+      'o caminho interno de /%s não é público: vai para a 404',
+      async (locale) => {
+        const response = await call(`/${locale}/journal/${slug}/markdown`)
+        expect(response.headers.get('x-middleware-rewrite')).toBe(
+          `http://localhost/${locale}/nao-encontrada`,
+        )
+        expect(response.headers.get('x-robots-tag')).toBe('noindex')
+      },
+    )
+  })
 
   it('a raiz continua indo para o idioma', async () => {
     const response = await call('/')
