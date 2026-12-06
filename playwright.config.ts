@@ -8,7 +8,6 @@ const remote = process.env.E2E_BASE
 
 export default defineConfig({
   testDir: 'e2e',
-  testIgnore: 'visual/**',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
