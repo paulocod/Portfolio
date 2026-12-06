@@ -1,6 +1,8 @@
 'use client'
 
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { focusRing } from '@/components/ui/styles'
+import { STRIPES } from './styles'
 import { embedUrl, prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Props = {
@@ -47,12 +49,15 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
   }
 
   return (
-    <div className="post-video" ref={frame}>
+    <div
+      className={`relative grid aspect-[16/9] place-items-center overflow-hidden border-bw border-solid border-border shadow-2 ${STRIPES}`}
+      ref={frame}
+    >
       {playback ? (
         <iframe
           key={playback.take}
           ref={player}
-          className="post-video__frame"
+          className="absolute inset-0 size-full border-0"
           src={embedUrl(id, playback.start)}
           title={frameTitle}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -62,11 +67,18 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
       ) : (
         <>
           {children}
-          <a className="post-video__play" href={watchUrl(id)} onClick={play}>
+          <a
+            className={`relative grid size-7 place-items-center rounded-full bg-accent text-h3 text-on-accent no-underline transition-transform duration-160 ease-out motion-off:transition-none motion-on:hover:scale-[1.06] laptop:size-8 laptop:text-h2 ${focusRing}`}
+            href={watchUrl(id)}
+            onClick={play}
+          >
             <span aria-hidden="true">▶</span>
-            <span className="post-video__label">{playLabel}</span>
+            <span className="visually-hidden">{playLabel}</span>
           </a>
-          <span className="post-video__badge" aria-hidden="true">
+          <span
+            className="absolute bottom-3 left-3 hidden bg-bg px-2 py-1 font-mono text-caption tracking-label text-text-2 uppercase laptop:block"
+            aria-hidden="true"
+          >
             {badge}
           </span>
         </>

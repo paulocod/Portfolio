@@ -37,7 +37,7 @@ describe('cabeçalho do post no DOM', () => {
     expect(back.textContent).toBe('← Conteúdo')
     const time = container.querySelector('time') as HTMLTimeElement
     expect(time.getAttribute('datetime')).toBe(post.date)
-    const meta = time.closest('.post-page__meta') as HTMLElement
+    const meta = time.closest('[data-post-meta]') as HTMLElement
     expect(meta.textContent).toMatch(/^Arquitetura.*artigo/)
     expect(meta.textContent).not.toMatch(/\b(PT|pt-BR|Português)\b/)
     expect(meta.textContent).toContain(`Paulo Campos ${post.readingMinutes} min`)
@@ -55,7 +55,7 @@ describe('cabeçalho do post no DOM', () => {
 
   it('o vídeo usa o mesmo cabeçalho, com a tag vídeo', async () => {
     const { container } = await open('pt', VIDEO)
-    const meta = container.querySelector('.post-page__meta') as HTMLElement
+    const meta = container.querySelector('[data-post-meta]') as HTMLElement
     expect(meta.textContent).toMatch(/^Infra.*vídeo/)
     expect(within(meta).getByText('Paulo Campos')).toBeTruthy()
   })
@@ -175,13 +175,12 @@ describe('figura no DOM', () => {
       />,
     )
     const figure = screen.getByRole('figure')
-    expect(figure.querySelector('.post-figure__frame')).toHaveProperty(
+    expect(within(figure).getByText('Diagrama do fluxo').parentElement).toHaveProperty(
       'style.aspectRatio',
       '1600 / 900',
     )
     expect(screen.getByRole('img', { name: 'Diagrama do fluxo' })).toBeTruthy()
     expect(figure.querySelector('figcaption')?.textContent).toBe('Figura 2 · O fluxo')
-    expect(figure.querySelector('.post-figure__fallback')?.textContent).toBe('Diagrama do fluxo')
   })
 })
 

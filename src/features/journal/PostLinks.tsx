@@ -1,5 +1,7 @@
 import { useTranslations } from 'next-intl'
+import { focusRing } from '@/components/ui/styles'
 import type { CitedLink } from '@/lib/content/journalPost'
+import { ACCENT_LABEL } from './styles'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
@@ -8,21 +10,21 @@ type Props = { links: readonly CitedLink[]; titleId: string }
 const PostLinks = ({ links, titleId }: Props) => {
   const t = useTranslations('Journal.Post')
   return (
-    <section className="post-links" aria-labelledby={titleId}>
-      <h2 id={titleId} className="post-links__label">
+    <section className="flex flex-col gap-2" aria-labelledby={titleId}>
+      <h2 id={titleId} className={ACCENT_LABEL}>
         {t('Links')}
       </h2>
-      <ul className="post-links__list">
+      <ul className="m-0 list-none border-b-bw border-solid border-divider p-0">
         {links.map((link) => (
           <li key={link.url}>
             <a
-              className="post-links__link"
+              className={`group/link flex min-h-[44px] items-baseline justify-between gap-3 border-t-bw border-solid border-divider py-2 text-body text-text no-underline ${focusRing}`}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="post-links__title">{link.label}</span>
-              <span className="post-links__host">
+              <span className="text-text group-hover/link:text-accent-text">{link.label}</span>
+              <span className="min-w-0 font-mono text-caption text-text-2">
                 {host(link.url)} <span aria-hidden="true">↗</span>
               </span>
             </a>

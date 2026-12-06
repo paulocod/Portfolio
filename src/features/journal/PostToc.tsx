@@ -1,11 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { focusRing } from '@/components/ui/styles'
 import { activeSection } from '@/lib/spy/spy'
 import type { Heading } from './outline'
-import '@/lib/motion/side-index.css'
+import { ACCENT_LABEL } from './styles'
 
 type Props = { items: readonly Heading[]; title: string }
+
+const LINK = `ml-[calc(-1*var(--bw))] block border-l-bw border-solid border-transparent py-2 pr-0 pl-3 text-sm leading-[1.35] text-text-2 no-underline hover:text-accent-text aria-[current=location]:border-accent aria-[current=location]:text-text motion-on:transition-[color,border-left-color] motion-on:duration-200 motion-on:ease-out ${focusRing}`
 
 const BOTTOM_TOLERANCE_PX = 2
 
@@ -44,15 +47,18 @@ const PostToc = ({ items, title }: Props) => {
   }, [items])
 
   return (
-    <nav className="post-toc" aria-label={title}>
-      <p className="post-toc__label" aria-hidden="true">
+    <nav
+      className="hidden laptop:flex laptop:flex-col laptop:border-l-bw laptop:border-solid laptop:border-divider"
+      aria-label={title}
+    >
+      <p className={`${ACCENT_LABEL} laptop:pb-2 laptop:pl-3`} aria-hidden="true">
         {title}
       </p>
-      <ol className="post-toc__list">
+      <ol className="m-0 list-none p-0">
         {items.map((item) => (
           <li key={item.id}>
             <a
-              className="post-toc__link"
+              className={LINK}
               href={`#${item.id}`}
               aria-current={active === item.id ? 'location' : undefined}
             >

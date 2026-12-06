@@ -1,8 +1,0 @@
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .post-toc__link,
-  html:not([data-motion="reduced"]) .about-nav__link {
-    transition:
-      color 200ms ease-out,
-      border-left-color 200ms ease-out;
-  }
-}

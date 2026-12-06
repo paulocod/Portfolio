@@ -1,6 +1,8 @@
 'use client'
 
 import { type MouseEvent, useState } from 'react'
+import { focusRing } from '@/components/ui/styles'
+import { ACCENT_LABEL } from './styles'
 import { SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Chapter = { time: string; title: string; seconds: number }
@@ -19,21 +21,21 @@ const PostChapters = ({ id, chapters, title }: Props) => {
   }
 
   return (
-    <nav className="post-chapters" aria-label={title}>
-      <p className="post-chapters__label" aria-hidden="true">
+    <nav className="flex flex-col gap-2" aria-label={title}>
+      <p className={ACCENT_LABEL} aria-hidden="true">
         {title}
       </p>
-      <ol className="post-chapters__list">
+      <ol className="m-0 list-none border-b-bw border-solid border-divider p-0">
         {chapters.map((chapter, index) => (
           <li key={chapter.time}>
             <a
-              className="post-chapters__link"
+              className={`grid min-h-[44px] grid-cols-[auto_minmax(0,1fr)] items-baseline gap-2 border-t-bw border-solid border-divider py-2 text-body text-text-2 no-underline hover:text-accent-text aria-[current]:text-text ${focusRing}`}
               href={watchUrl(id, chapter.seconds)}
               onClick={seek(index)}
               aria-current={current === index ? 'step' : undefined}
             >
-              <b className="post-chapters__time">{chapter.time}</b>{' '}
-              <span className="post-chapters__name">{chapter.title}</span>
+              <b className="font-mono whitespace-nowrap text-accent-text">{chapter.time}</b>{' '}
+              <span>{chapter.title}</span>
             </a>
           </li>
         ))}
