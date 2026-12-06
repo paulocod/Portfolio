@@ -1,4 +1,4 @@
-import { readDarkTokens } from './darkTokens'
+import { readDarkTokens } from '@/lib/theme/darkTokens'
 
 export type BrandColors = {
   background: string
