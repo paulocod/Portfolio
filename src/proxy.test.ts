@@ -1,12 +1,12 @@
 import { NextRequest } from 'next/server'
 import { describe, expect, it } from 'vitest'
-import { getCaseSlugs } from './lib/content/projects'
+import { getProjects } from './lib/content/projects'
 import proxy from './proxy'
 
 const call = async (path: string) => proxy(new NextRequest(`http://localhost${path}`))
 
 describe('proxy', () => {
-  it.each(['/pt/sobre', '/en/projetos', `/pt/projetos/${getCaseSlugs()[0]}`, '/en/journal'])(
+  it.each(['/pt/sobre', '/en/projetos', '/en/journal'])(
     'deixa %s seguir para a página',
     async (path) => {
       const response = await call(path)
@@ -41,6 +41,7 @@ describe('proxy', () => {
   it.each([
     ['/pt/xx', 'pt'],
     ['/en/projetos/inexistente', 'en'],
+    [`/pt/projetos/${getProjects('pt')[0].slug}`, 'pt'],
     ['/xx', 'en'],
   ])('manda o idioma de %s para a 404 global em x-site-locale', async (path, locale) => {
     const response = await call(path)

@@ -101,32 +101,8 @@ const toProject = (entry: ProjectContent, locale: Locale): Project => {
   }
 }
 
-export const getCaseSlugs = (): readonly string[] =>
-  PROJECT_CONTENT.filter((entry) => entry.kind === 'case').map((entry) => entry.slug)
-
-export const isCaseSlug = (value: string): boolean => getCaseSlugs().includes(value)
-
 export const getProjects = (locale: Locale): readonly Project[] =>
   PROJECT_CONTENT.map((entry) => toProject(entry, locale))
 
-export const getProject = (locale: Locale, slug: string): Project | undefined => {
-  const entry = PROJECT_CONTENT.find((item) => item.slug === slug)
-  return entry ? toProject(entry, locale) : undefined
-}
-
 export const getFeaturedProjects = (locale: Locale): readonly Project[] =>
   PROJECT_CONTENT.filter((entry) => entry.featured).map((entry) => toProject(entry, locale))
-
-export const getAdjacentProjects = (
-  locale: Locale,
-  slug: string,
-): { previous: Project; next: Project } | undefined => {
-  const cases = PROJECT_CONTENT.filter((entry) => entry.kind === 'case')
-  const index = cases.findIndex((entry) => entry.slug === slug)
-  if (index < 0) return undefined
-  const count = cases.length
-  return {
-    previous: toProject(cases[(index - 1 + count) % count], locale),
-    next: toProject(cases[(index + 1) % count], locale),
-  }
-}

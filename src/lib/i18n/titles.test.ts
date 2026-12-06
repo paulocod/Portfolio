@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { getCaseSlugs, getProject } from '@/lib/content/projects'
 import { en, pt } from '@/messages'
 import { localizedMetadata } from './localizedMetadata'
 import { pageTitle, TITLE_KEYS } from './titles'
@@ -11,14 +10,7 @@ describe('títulos por página', () => {
     'em %s, cada página tem um título próprio, com o nome no fim ou no começo',
     (locale) => {
       const titles = TITLE_KEYS.map((key) =>
-        pageTitle(
-          locale,
-          key === 'case'
-            ? { key, slug: getCaseSlugs()[0] }
-            : key === 'post'
-              ? { key, title: 'Filas' }
-              : { key },
-        ),
+        pageTitle(locale, key === 'post' ? { key, title: 'Filas' } : { key }),
       )
       expect(new Set(titles).size).toBe(titles.length)
       for (const title of titles) expect(title).toContain('Paulo Campos')
@@ -49,17 +41,6 @@ describe('títulos por página', () => {
     expect(pageTitle('en', { key: 'notFound' })).toBe('Page not found · Paulo Campos')
   })
 
-  it('o estudo de caso leva o nome do projeto e cada caso tem o seu', () => {
-    expect(pageTitle('pt', { key: 'case', slug: 'rede-de-maquinas' })).toBe(
-      'Rede de máquinas conectadas · Projetos · Paulo Campos',
-    )
-    expect(pageTitle('en', { key: 'case', slug: 'rede-de-maquinas' })).toMatch(
-      /^.+ · Projects · Paulo Campos$/,
-    )
-    const titles = getCaseSlugs().map((slug) => pageTitle('pt', { key: 'case', slug }))
-    expect(new Set(titles).size).toBe(getCaseSlugs().length)
-  })
-
   it('o mesmo conjunto de chaves nos dois idiomas', () => {
     expect(Object.keys(pt.Titles).sort()).toEqual(Object.keys(en.Titles).sort())
     expect(Object.keys(pt.Titles).sort()).toEqual([...TITLE_KEYS].sort())
@@ -75,25 +56,6 @@ describe('localizedMetadata com título', () => {
     expect(metadata.alternates?.canonical).toMatch(/\/pt\/sobre$/)
     const english = await localizedMetadata(params('en'), '/sobre', { key: 'about' })
     expect(english.title).toBe('About · Paulo Campos')
-  })
-
-  it('o caso usa o slug', async () => {
-    const metadata = await localizedMetadata(params('pt'), '/projetos/rede-de-maquinas', {
-      key: 'case',
-      slug: 'rede-de-maquinas',
-    })
-    expect(metadata.title).toBe('Rede de máquinas conectadas · Projetos · Paulo Campos')
-  })
-
-  it('o caso em inglês leva o nome do projeto em inglês', () => {
-    const translated = getCaseSlugs().filter(
-      (slug) => getProject('en', slug)?.title !== getProject('pt', slug)?.title,
-    )
-    expect(translated.length).toBeGreaterThan(0)
-    for (const slug of translated)
-      expect(pageTitle('en', { key: 'case', slug })).toBe(
-        `${getProject('en', slug)?.title} · Projects · Paulo Campos`,
-      )
   })
 })
 
@@ -121,14 +83,6 @@ describe('descrição por página', () => {
   it.each(['pt', 'en'] as const)('em %s, o post usa a descrição do Journal', async (locale) => {
     const metadata = await localizedMetadata(params(locale), '', { key: 'post', title: 'Filas' })
     expect(metadata.description).toBe((locale === 'pt' ? pt : en).Seo.Descriptions.journal)
-  })
-
-  it('o caso usa o resumo do projeto e, sem projeto, a descrição de projetos', async () => {
-    const slug = getCaseSlugs()[0]
-    const known = await localizedMetadata(params('en'), '', { key: 'case', slug })
-    expect(known.description).toBe(getProject('en', slug)?.summary)
-    const unknown = await localizedMetadata(params('en'), '', { key: 'case', slug: 'nao-existe' })
-    expect(unknown.description).toBe(en.Seo.Descriptions.projects)
   })
 
   it('a descrição passada pela página vence a da chave', async () => {

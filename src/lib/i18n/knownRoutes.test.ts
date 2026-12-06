@@ -1,11 +1,11 @@
 import { readdirSync, statSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { getPostSlugs } from '@/features/journal/lib/posts'
-import { getCaseSlugs } from '@/lib/content/projects'
+import { getProjects } from '@/lib/content/projects'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
 import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
-const slug = getCaseSlugs()[0]
+const slug = getProjects('pt')[0].slug
 
 const post = getPostSlugs()[0]
 
@@ -21,8 +21,6 @@ describe('rotas que existem', () => {
     '/en/journal',
     '/pt/contato',
     '/pt/contato/',
-    `/pt/projetos/${slug}`,
-    `/en/projetos/${slug}/`,
     '/pt/journal',
     `/pt/journal/${post}`,
     `/en/journal/${post}/`,
@@ -49,6 +47,8 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     ['/en/zz/yy', 'en'],
     ['/pt/sobre/extra', 'pt'],
     ['/pt/projetos/inexistente', 'pt'],
+    [`/pt/projetos/${slug}`, 'pt'],
+    [`/en/projetos/${slug}/`, 'en'],
     [`/en/projetos/${slug}/extra`, 'en'],
     ['/pt/projetos/a/b', 'pt'],
     ['/pt/journal/nao-existe', 'pt'],

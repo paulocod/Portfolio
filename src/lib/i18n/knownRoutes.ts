@@ -1,4 +1,3 @@
-import { isCaseSlug } from '@/lib/content/projects'
 import { isLocale, routing } from './routing'
 
 export const NOT_FOUND_SEGMENT = 'nao-encontrada'
@@ -21,7 +20,6 @@ const exists = (rest: string[]): boolean => {
   if (section === 'journal' && extra.length === 1 && extra[0] === OG_IMAGE)
     return journalSlugs().includes(child)
   if (extra.length > 0) return false
-  if (section === 'projetos') return isCaseSlug(child)
   if (section === 'journal') return child === JOURNAL_FEED || journalSlugs().includes(child)
   return false
 }

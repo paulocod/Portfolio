@@ -14,12 +14,10 @@ const entriesFor = (siteUrl: string, path: string, lastModified?: string): Metad
 
 export const buildSitemap = (
   siteUrl: string,
-  caseSlugs: readonly string[],
   posts: readonly PostSummary[],
   today: Date = new Date(),
 ): MetadataRoute.Sitemap => [
   ...PAGES.flatMap((path) => entriesFor(siteUrl, path)),
-  ...caseSlugs.flatMap((slug) => entriesFor(siteUrl, `/projetos/${slug}`)),
   ...posts.flatMap((post) =>
     entriesFor(siteUrl, `/journal/${post.slug}`, notAfterToday(post.date, today)),
   ),

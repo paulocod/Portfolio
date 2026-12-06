@@ -19,7 +19,7 @@ describe('data futura não sai no sitemap nem no JSON-LD', () => {
   const future = { ...posts[0], date: '2027-01-01' }
 
   it('o lastmod do sitemap fica em hoje e o post continua na lista', () => {
-    const entries = buildSitemap('https://exemplo.dev', [], [future], TODAY)
+    const entries = buildSitemap('https://exemplo.dev', [future], TODAY)
     const entry = entries.find((item) => item.url.endsWith(`/pt/journal/${future.slug}`))
     expect(entry?.lastModified).toBe('2026-11-04')
   })
