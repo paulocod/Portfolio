@@ -21,6 +21,7 @@
     "fonte:jp": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/subset-fonte-jp.mjs",
     "smoke": "playwright test e2e/smoke.spec.ts",
     "csp": "playwright test e2e/csp.spec.ts",
+    "lighthouse": "npx --yes @lhci/cli@0.16.1 autorun",
     "e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
