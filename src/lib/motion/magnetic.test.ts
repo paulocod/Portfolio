@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  MAGNETIC_MAX_PX,
-  MAGNETIC_RADIUS_PX,
-  type MagnetState,
-  magneticOffset,
-  magnetStep,
-} from './magnetic'
+import { MAGNETIC_MAX_PX, MAGNETIC_RADIUS_PX, magneticOffset } from './magnetic'
 
 const rect = { left: 100, top: 100, width: 200, height: 48 }
 const center = { x: 200, y: 124 }
@@ -53,33 +47,5 @@ describe('magneticOffset', () => {
 
   it('sem distância (ponteiro no centro) não há direção, então não move', () => {
     expect(magneticOffset(center, rect, options)).toEqual({ x: 0, y: 0 })
-  })
-})
-
-describe('magnetStep', () => {
-  const idle: MagnetState = { active: false }
-
-  it('fora do raio e parado não faz nada', () => {
-    expect(magnetStep(idle, { x: 0, y: 0 })).toEqual({ state: idle, command: null })
-  })
-
-  it('ao entrar no raio começa a seguir o ponteiro', () => {
-    const result = magnetStep(idle, { x: 5, y: -3 })
-    expect(result.state).toEqual({ active: true })
-    expect(result.command).toEqual({ phase: 'follow', x: 5, y: -3 })
-  })
-
-  it('dentro do raio continua seguindo', () => {
-    const result = magnetStep({ active: true }, { x: 7, y: 1 })
-    expect(result.state).toEqual({ active: true })
-    expect(result.command).toEqual({ phase: 'follow', x: 7, y: 1 })
-  })
-
-  it('ao sair do raio solta o botão uma vez, de volta ao zero', () => {
-    const released = magnetStep({ active: true }, { x: 0, y: 0 })
-    expect(released.state).toEqual({ active: false })
-    expect(released.command).toEqual({ phase: 'release', x: 0, y: 0 })
-    const again = magnetStep(released.state, { x: 0, y: 0 })
-    expect(again.command).toBeNull()
   })
 })

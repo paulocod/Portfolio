@@ -1,36 +1,59 @@
 'use client'
 
+import { useMotionValue, useSpring } from 'motion/react'
+import * as m from 'motion/react-m'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { useMedia, useReducedMotion } from './hooks'
-import { createMagnet } from './magnetController'
+import { MAGNETIC_MAX_PX, MAGNETIC_RADIUS_PX, magneticOffset } from './magnetic'
 import { pointerMotionEnabled } from './pointerMotion'
+
+const POINTERS = ['mouse', 'pen']
+
+const SPRING = { stiffness: 220, damping: 16, mass: 0.7 }
 
 const MagneticButton = ({ children }: { children: ReactNode }) => {
   const outerRef = useRef<HTMLSpanElement>(null)
-  const innerRef = useRef<HTMLSpanElement>(null)
   const finePointer = useMedia('(pointer: fine)')
   const reducedMotion = useReducedMotion()
   const enabled = pointerMotionEnabled({ finePointer, reducedMotion })
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const springX = useSpring(x, SPRING)
+  const springY = useSpring(y, SPRING)
 
   useEffect(() => {
     const outer = outerRef.current
-    const inner = innerRef.current
-    if (!enabled || !outer || !inner) return
-    const magnet = createMagnet({ target: outer, inner })
-    window.addEventListener('pointermove', magnet.onPointerMove, { passive: true })
-    document.documentElement.addEventListener('pointerleave', magnet.release)
-    return () => {
-      window.removeEventListener('pointermove', magnet.onPointerMove)
-      document.documentElement.removeEventListener('pointerleave', magnet.release)
-      magnet.reset()
+    if (!enabled || !outer) return
+    const release = () => {
+      x.set(0)
+      y.set(0)
     }
-  }, [enabled])
+    const onPointerMove = (event: PointerEvent) => {
+      if (!POINTERS.includes(event.pointerType)) return
+      const offset = magneticOffset(
+        { x: event.clientX, y: event.clientY },
+        outer.getBoundingClientRect(),
+        { radius: MAGNETIC_RADIUS_PX, max: MAGNETIC_MAX_PX },
+      )
+      x.set(offset.x)
+      y.set(offset.y)
+    }
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', release)
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      document.documentElement.removeEventListener('pointerleave', release)
+      release()
+      springX.jump(0)
+      springY.jump(0)
+    }
+  }, [enabled, x, y, springX, springY])
 
   return (
     <span ref={outerRef} className="magnetic">
-      <span ref={innerRef} className="magnetic__inner">
+      <m.span className="magnetic__inner" style={{ x: springX, y: springY }}>
         {children}
-      </span>
+      </m.span>
     </span>
   )
 }
