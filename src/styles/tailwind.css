@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 
 @import "./tokens.css";
+@import "./animations.css";
 @import "./reset.css" layer(base);
 @import "./globals.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
@@ -26,3 +27,5 @@
 }
 
 @custom-variant js (.js &);
+
+@custom-variant light (:root[data-theme="light"] &);

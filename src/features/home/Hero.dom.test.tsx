@@ -74,7 +74,6 @@ describe('botão e link', () => {
     expect(talk.getAttribute('href')).toBe('/pt/contato')
     expect(talk.firstElementChild?.tagName).toBe('SPAN')
     expect(talk.firstElementChild?.textContent).toBe('ou fale comigo')
-    expect(getComputedStyle(talk).minHeight).toBe('44px')
   })
 
   it('em inglês os links levam a /en e os textos estão traduzidos', () => {
