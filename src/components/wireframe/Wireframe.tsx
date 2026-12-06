@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/lib/motion/hooks'
-import './wireframe.css'
 import {
   advanceAngle,
   edgesPath,
@@ -77,13 +76,21 @@ const Wireframe = () => {
   return (
     <svg
       ref={svgRef}
-      className="wireframe"
+      className="wireframe flex-none text-text"
       viewBox="0 0 96 96"
       aria-hidden="true"
       focusable="false"
       tabIndex={-1}
     >
-      <path ref={pathRef} d={edgesPath(STATIC_ANGLE)} />
+      <path
+        ref={pathRef}
+        d={edgesPath(STATIC_ANGLE)}
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   )
 }
