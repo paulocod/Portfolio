@@ -1,9 +1,14 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { focusRing } from '@/components/ui/styles'
 import type { Locale } from '@/lib/i18n/routing'
 import { getResumePath } from '@/lib/utils/helpers'
 import { footerLinks } from './footerLinks'
 import { localizedHref, navItems } from './nav'
+
+const LINK = `inline-flex items-center gap-1 font-mono text-sm wrap-anywhere text-text no-underline hover:text-accent-text pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] ${focusRing}`
+
+const HEADING = 'm-0 font-mono text-caption font-normal tracking-label text-accent-text uppercase'
 
 type SiteFooterProps = {
   locale: Locale
@@ -17,7 +22,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
   const external = [
     {
       label: (
-        <span className="site-footer__address">
+        <span className="min-w-0 wrap-anywhere">
           {`${mailbox}@`}
           <wbr />
           {domain}
@@ -31,33 +36,34 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
   ]
 
   return (
-    <footer className="site-footer">
-      <div className="site-footer__rule" />
-      <div className="page-container site-footer__main">
-        <div className="site-footer__brand">
-          <div className="site-footer__name">
-            <span className="site-footer__dot" aria-hidden="true" />
+    <footer className="bg-bg font-body text-text">
+      <div className="h-[6px] border-t-bw border-b-bw border-solid border-border" />
+      <div className="page-container grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 pt-5 pb-4 laptop:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))] laptop:gap-x-5 laptop:pt-6 laptop:pb-5">
+        <div className="flex flex-col gap-3 max-laptop:col-span-full">
+          <div className="flex items-center gap-3 font-display text-[1.625rem] font-bold tracking-[-0.04em] uppercase">
+            <span
+              className="block size-[20px] shrink-0 rounded-full bg-accent"
+              aria-hidden="true"
+            />
             {t('Home')}
           </div>
-          <p className="site-footer__tagline">{f('Tagline')}</p>
-          <p className="site-footer__meta">{f('Sheet')}</p>
+          <p className="m-0 max-w-[300px] text-sm leading-[1.5] text-text-2">{f('Tagline')}</p>
+          <p className="m-0 font-mono text-caption font-normal tracking-label text-text-2 uppercase">
+            {f('Sheet')}
+          </p>
         </div>
 
-        <nav className="site-footer__column" aria-label={f('Label')}>
-          <h2 className="site-footer__heading">{f('Navigate')}</h2>
-          <ul className="site-footer__list">
+        <nav className="flex flex-col gap-2" aria-label={f('Label')}>
+          <h2 className={HEADING}>{f('Navigate')}</h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             <li>
-              <Link className="site-footer__link" href={`/${locale}`}>
+              <Link className={LINK} href={`/${locale}`}>
                 {f('Home')}
               </Link>
             </li>
             {navItems.map((item) => (
               <li key={item.key}>
-                <Link
-                  className="site-footer__link"
-                  href={localizedHref(locale, item.href)}
-                  prefetch={false}
-                >
+                <Link className={LINK} href={localizedHref(locale, item.href)} prefetch={false}>
                   {t(`Nav.${item.key}`)}
                 </Link>
               </li>
@@ -65,13 +71,13 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           </ul>
         </nav>
 
-        <div className="site-footer__column">
-          <h2 className="site-footer__heading">{f('Elsewhere')}</h2>
-          <ul className="site-footer__list">
+        <div className="flex flex-col gap-2">
+          <h2 className={HEADING}>{f('Elsewhere')}</h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {external.map((item) => (
               <li key={item.href}>
                 <a
-                  className="site-footer__link"
+                  className={LINK}
                   href={item.href}
                   {...(item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
@@ -81,11 +87,11 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
               </li>
             ))}
           </ul>
-          <h2 className="site-footer__heading">{f('Resume')}</h2>
-          <ul className="site-footer__list">
+          <h2 className={`${HEADING} pt-2`}>{f('Resume')}</h2>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
             <li>
               <a
-                className="site-footer__link"
+                className={LINK}
                 hrefLang={locale}
                 href={`/files/${getResumePath(locale)}`}
                 target="_blank"
@@ -98,18 +104,26 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           </ul>
         </div>
 
-        <div className="site-footer__mark">
-          <span className="site-footer__jp" lang="ja" aria-hidden="true">
+        <div className="flex items-start justify-end gap-4 max-laptop:col-span-full max-laptop:items-end max-laptop:justify-between">
+          <span
+            className="text-[2.25rem] leading-none font-bold tracking-[0.1em] [writing-mode:vertical-rl] max-laptop:text-[1.875rem]"
+            lang="ja"
+            aria-hidden="true"
+          >
             作品集
           </span>
-          <svg className="site-footer__sun" viewBox="0 0 120 120" aria-hidden="true">
-            <circle className="site-footer__sun-disc" cx="60" cy="60" r="56" />
-            <rect className="site-footer__sun-base" x="30" y="86" width="60" height="10" />
+          <svg
+            className="size-[120px] shrink-0 max-laptop:size-[96px]"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+          >
+            <circle className="fill-accent" cx="60" cy="60" r="56" />
+            <rect className="fill-bg" x="30" y="86" width="60" height="10" />
           </svg>
         </div>
       </div>
-      <div className="site-footer__bottom">
-        <div className="page-container site-footer__bottom-inner">
+      <div className="border-t-[1px] border-solid border-divider">
+        <div className="page-container flex min-h-[56px] items-center justify-between gap-x-4 gap-y-2 pe-[60px] font-mono text-caption tracking-button text-text-2 uppercase max-laptop:flex-col max-laptop:items-start max-laptop:justify-between max-laptop:py-3">
           <span>{f('Rights')}</span>
         </div>
       </div>
