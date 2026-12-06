@@ -1,4 +1,7 @@
+import nextEnv from '@next/env'
 import { defineConfig, devices } from 'playwright/test'
+
+nextEnv.loadEnvConfig(process.cwd())
 
 const PORT = 3100
 const remote = process.env.E2E_BASE
