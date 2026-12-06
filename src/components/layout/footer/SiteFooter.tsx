@@ -79,7 +79,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
                 <a
                   className={LINK}
                   href={item.href}
-                  {...(item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...(item.newTab ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}
                 >
                   {item.label} <span aria-hidden="true">↗</span>
                   {item.newTab ? <span className="visually-hidden"> {t('NewTab')}</span> : null}
