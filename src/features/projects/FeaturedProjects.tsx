@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import SectionHead from '@/components/section-head/SectionHead'
+import SectionHead, { sectionClassName } from '@/components/section-head/SectionHead'
 import { buttonClassName } from '@/components/ui/Button'
 import ButtonLink from '@/components/ui/ButtonLink'
 import Tag from '@/components/ui/Tag'
@@ -59,7 +59,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
   const href = (slug: string) => localizedHref(locale, `/projetos/${slug}`)
 
   return (
-    <section className="home-section featured" aria-labelledby="featured-title">
+    <section className={`${sectionClassName} featured`} aria-labelledby="featured-title">
       <div className="page-container">
         <SectionHead
           id="featured-title"

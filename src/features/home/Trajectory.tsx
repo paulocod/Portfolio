@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import SectionHead from '@/components/section-head/SectionHead'
+import SectionHead, { sectionClassName } from '@/components/section-head/SectionHead'
 import { getRoles, type Role } from '@/lib/content/roles'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import TrajectoryTrack from './TrajectoryTrack'
@@ -15,7 +15,7 @@ const Trajectory = ({ roles: given }: { roles?: readonly Role[] }) => {
   const roles = (given ?? getRoles(locale)).slice(0, STOPS)
 
   return (
-    <section className="home-section trajectory" aria-labelledby="trajectory-title">
+    <section className={`${sectionClassName} trajectory`} aria-labelledby="trajectory-title">
       <div className="page-container">
         <SectionHead
           id="trajectory-title"

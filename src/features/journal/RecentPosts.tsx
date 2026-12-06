@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import SectionHead from '@/components/section-head/SectionHead'
+import SectionHead, { sectionClassName } from '@/components/section-head/SectionHead'
 import { buttonClassName } from '@/components/ui/Button'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import PostAuthor from './PostAuthor'
@@ -19,7 +19,7 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
   const items = (posts ?? getPosts(locale)).slice(0, RECENT)
 
   return (
-    <section className="home-section posts" aria-labelledby="posts-title">
+    <section className={`${sectionClassName} posts`} aria-labelledby="posts-title">
       <div className="page-container">
         <SectionHead
           id="posts-title"
