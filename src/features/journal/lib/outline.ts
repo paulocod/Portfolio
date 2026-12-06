@@ -1,60 +1,51 @@
-export type Heading = { id: string; text: string }
+export type Heading = { id: string; text: string; depth: 2 | 3 }
 
-type Node = {
+type MdNode = {
   type: string
-  depth?: number
   name?: string | null
-  value?: string
-  children?: Node[]
   attributes?: { type: string; name?: string; value?: unknown }[]
-  data?: { hProperties?: Record<string, unknown> }
+  children?: MdNode[]
 }
 
-const textOf = (node: Node): string =>
-  node.type === 'text' || node.type === 'inlineCode'
-    ? (node.value ?? '')
-    : (node.children ?? []).map(textOf).join('')
-
-const walk = (node: Node, visit: (node: Node) => void) => {
-  visit(node)
-  for (const child of node.children ?? []) walk(child, visit)
+type HastNode = {
+  type: string
+  tagName?: string
+  value?: string
+  properties?: Record<string, unknown>
+  children?: HastNode[]
 }
 
-export const slugify = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'secao'
-
-const JSX_ELEMENTS = new Set(['mdxJsxFlowElement', 'mdxJsxTextElement'])
-
-const RESERVED_IDS = [
+const RESERVED_IDS = new Set([
   'main-content',
   'menu-principal',
   'post-title',
   'post-links-title',
   'post-links-title-inline',
-]
+])
 
-const freeId = (base: string, used: Set<string>): string => {
-  let id = base
-  for (let suffix = 2; used.has(id); suffix += 1) id = `${base}-${suffix}`
-  used.add(id)
-  return id
+const JSX_ELEMENTS = new Set(['mdxJsxFlowElement', 'mdxJsxTextElement'])
+
+const textOf = (node: HastNode): string =>
+  node.type === 'text' ? (node.value ?? '') : (node.children ?? []).map(textOf).join('')
+
+const walk = <T extends { children?: T[] }>(node: T, visit: (node: T) => void) => {
+  visit(node)
+  for (const child of node.children ?? []) walk(child, visit)
 }
 
-export const remarkOutline = (headings: Heading[]) => () => (tree: Node) => {
-  const used = new Set(RESERVED_IDS)
+export const rehypeOutline = (headings: Heading[]) => () => (tree: HastNode) => {
+  walk(tree, (node) => {
+    if (node.type !== 'element' || (node.tagName !== 'h2' && node.tagName !== 'h3')) return
+    const id = String(node.properties?.id ?? '')
+    if (RESERVED_IDS.has(id))
+      throw new Error(`Journal: o título "${textOf(node).trim()}" gera o id reservado "${id}"`)
+    headings.push({ id, text: textOf(node).trim(), depth: node.tagName === 'h2' ? 2 : 3 })
+  })
+}
+
+export const remarkFigureNumbers = () => () => (tree: MdNode) => {
   let figures = 0
   walk(tree, (node) => {
-    if (node.type === 'heading' && node.depth === 2) {
-      const text = textOf(node).trim()
-      const id = freeId(slugify(text), used)
-      node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } }
-      headings.push({ id, text })
-    }
     if (JSX_ELEMENTS.has(node.type) && node.name === 'Figure') {
       figures += 1
       node.attributes = [

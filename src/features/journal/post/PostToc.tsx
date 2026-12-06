@@ -10,6 +10,8 @@ type Props = { items: readonly Heading[]; title: string }
 
 const LINK = `ml-[calc(-1*var(--bw))] block border-l-bw border-solid border-transparent py-2 pr-0 pl-3 text-sm leading-[1.35] text-text-2 no-underline hover:text-accent-text aria-[current=location]:border-accent aria-[current=location]:text-text motion-on:transition-[color,border-left-color] motion-on:duration-200 motion-on:ease-out ${focusRing}`
 
+const NESTED = 'pl-6'
+
 const BOTTOM_TOLERANCE_PX = 2
 
 const PostToc = ({ items, title }: Props) => {
@@ -58,8 +60,9 @@ const PostToc = ({ items, title }: Props) => {
         {items.map((item) => (
           <li key={item.id}>
             <a
-              className={LINK}
+              className={item.depth === 3 ? `${LINK} ${NESTED}` : LINK}
               href={`#${item.id}`}
+              data-depth={item.depth}
               aria-current={active === item.id ? 'location' : undefined}
             >
               {item.text}

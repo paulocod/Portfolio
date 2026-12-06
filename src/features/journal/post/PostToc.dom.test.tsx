@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import PostToc from './PostToc'
 
 const items = [
-  { id: 'contexto', text: 'Contexto' },
-  { id: 'decisao', text: 'Decisão' },
+  { id: 'contexto', text: 'Contexto', depth: 2 as const },
+  { id: 'decisao', text: 'Decisão', depth: 2 as const },
 ]
 
 describe('índice lateral do artigo no DOM', () => {
@@ -26,5 +26,17 @@ describe('índice lateral do artigo no DOM', () => {
     )
     const toc = screen.getByRole('navigation', { name: 'Neste artigo' })
     expect(toc.querySelectorAll('[aria-current="location"]')).toHaveLength(1)
+  })
+
+  it('o h3 entra como subitem, marcado com o nível', () => {
+    render(
+      <PostToc
+        items={[...items, { id: 'detalhe', text: 'Detalhe', depth: 3 }]}
+        title="Neste artigo"
+      />,
+    )
+    const toc = screen.getByRole('navigation', { name: 'Neste artigo' })
+    const depths = [...toc.querySelectorAll('a')].map((link) => link.getAttribute('data-depth'))
+    expect(depths).toEqual(['2', '2', '3'])
   })
 })

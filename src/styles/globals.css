@@ -171,6 +171,14 @@
     font-size: 80%;
   }
 
+  pre[data-theme] span {
+    color: var(--shiki-dark);
+  }
+
+  :root[data-theme="light"] pre[data-theme] span {
+    color: var(--shiki-light);
+  }
+
   sub,
   sup {
     font-size: 75%;
