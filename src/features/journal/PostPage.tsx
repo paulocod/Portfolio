@@ -77,11 +77,11 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
           </div>
           <h1
             id="post-title"
-            className="m-0 font-display text-h1 leading-[1.05] font-bold tracking-h1 normal-case"
+            className="m-0 font-display text-h1 leading-h2 font-bold tracking-h1 normal-case"
           >
             {post.title}
           </h1>
-          <p className="m-0 max-w-[var(--measure-reading)] text-body-l leading-[1.55] text-text-2">
+          <p className="m-0 max-w-[var(--measure-reading)] text-body-l leading-body text-text-2">
             {post.summary}
           </p>
         </header>

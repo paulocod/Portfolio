@@ -40,14 +40,14 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
       <div className="h-[6px] border-t-bw border-b-bw border-solid border-border" />
       <div className="page-container grid grid-cols-[repeat(2,minmax(0,1fr))] gap-4 pt-5 pb-4 laptop:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))] laptop:gap-x-5 laptop:pt-6 laptop:pb-5">
         <div className="flex flex-col gap-3 max-laptop:col-span-full">
-          <div className="flex items-center gap-3 font-display text-[1.625rem] font-bold tracking-[-0.04em] uppercase">
+          <div className="flex items-center gap-3 font-display text-[1.625rem] font-bold tracking-display-l uppercase">
             <span
               className="block size-[20px] shrink-0 rounded-full bg-accent"
               aria-hidden="true"
             />
             {t('Home')}
           </div>
-          <p className="m-0 max-w-[300px] text-sm leading-[1.5] text-text-2">{f('Tagline')}</p>
+          <p className="m-0 max-w-[300px] text-sm leading-body-l text-text-2">{f('Tagline')}</p>
           <p className="m-0 font-mono text-caption font-normal tracking-label text-text-2 uppercase">
             {f('Sheet')}
           </p>

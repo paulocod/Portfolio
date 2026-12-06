@@ -48,7 +48,7 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
         </div>
       </div>
       <div className="page-container relative z-1 flex flex-col gap-4 py-6 laptop:py-8">
-        <p className="m-0 font-mono text-[0.75rem] leading-[1.5] tracking-label text-text-2 uppercase">
+        <p className="m-0 font-mono text-[0.75rem] leading-body-l tracking-label text-text-2 uppercase">
           {t('Eyebrow')}
           <span className="hidden laptop:inline">
             {t('EyebrowSeparator')}
@@ -56,14 +56,14 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
           </span>
         </p>
         <p
-          className="m-0 font-glitch text-[9.375rem] leading-[0.85] tracking-[-0.02em] text-text laptop:text-[min(22.5rem,25vw)]"
+          className="m-0 font-glitch text-[9.375rem] leading-[0.85] tracking-h2 text-text laptop:text-[min(22.5rem,25vw)]"
           aria-hidden="true"
         >
           {t('Numeral')}
         </p>
         <h1
           id="notfound-title"
-          className="m-0 font-display text-[2.25rem] leading-[0.95] font-bold tracking-[-0.04em] laptop:max-w-[min(640px,calc(100%-clamp(260px,29.17vw,420px)-var(--spacing-8)))] laptop:text-[2.75rem] laptop:leading-none"
+          className="m-0 font-display text-[2.25rem] leading-h1 font-bold tracking-display-l laptop:max-w-[min(640px,calc(100%-clamp(260px,29.17vw,420px)-var(--spacing-8)))] laptop:text-[2.75rem] laptop:leading-none"
         >
           {t('Heading')}
         </h1>

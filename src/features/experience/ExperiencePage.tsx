@@ -78,7 +78,7 @@ export const RoleItem = ({ role }: { role: Role }) => {
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2">
             <h3 className={LABEL}>{t('Responsibilities')}</h3>
-            <ul className="m-0 flex list-[circle] flex-col gap-2 pl-3 font-body text-body leading-[1.55] text-text-2">
+            <ul className="m-0 flex list-[circle] flex-col gap-2 pl-3 font-body text-body leading-body text-text-2">
               {keyed(role.responsibilities).map((item) => (
                 <li key={item.key}>{item.text}</li>
               ))}
@@ -146,7 +146,7 @@ const ExperiencePage = () => {
             </p>
             <h1
               id="experience-title"
-              className="m-0 font-display text-display-l leading-[0.9] font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:leading-[0.86]"
+              className="m-0 font-display text-display-l leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:leading-display-xl"
             >
               {t('Title')}
             </h1>

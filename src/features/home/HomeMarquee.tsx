@@ -22,7 +22,7 @@ const HomeMarquee = () => {
         {COPIES.map((copy) => (
           <span
             key={copy}
-            className="flex flex-none items-center gap-4 pr-4 font-display text-[1.875rem] leading-none font-bold tracking-[-0.04em] uppercase laptop:gap-5 laptop:pr-5 laptop:text-[2.75rem]"
+            className="flex flex-none items-center gap-4 pr-4 font-display text-[1.875rem] leading-none font-bold tracking-display-l uppercase laptop:gap-5 laptop:pr-5 laptop:text-[2.75rem]"
           >
             {words.map((word) => (
               <Fragment key={word.text}>

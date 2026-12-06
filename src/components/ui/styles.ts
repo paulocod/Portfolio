@@ -11,7 +11,7 @@ export const arrowLinkText = 'border-b-bw border-solid border-accent pb-1 group-
 export const dotGrid =
   'absolute inset-0 bg-[radial-gradient(circle,var(--divider)_1px,transparent_1.5px)] bg-size-[24px_24px] opacity-60'
 
-export const siteLogo = `inline-flex items-center gap-2 font-display text-[1.375rem] font-bold tracking-[-0.04em] whitespace-nowrap text-text uppercase no-underline pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] ${focusRing}`
+export const siteLogo = `inline-flex items-center gap-2 font-display text-[1.375rem] font-bold tracking-display-l whitespace-nowrap text-text uppercase no-underline pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] ${focusRing}`
 
 export const siteLogoMark = 'block size-[16px] rounded-full bg-accent'
 

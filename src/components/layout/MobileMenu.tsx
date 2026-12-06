@@ -37,7 +37,7 @@ const NUMBER =
   'w-[28px] shrink-0 font-mono text-sm font-bold text-accent-text group-aria-[current=page]/link:text-text-2'
 
 const LABEL =
-  'min-w-0 font-display text-[min(2.75rem,11.3vw)] leading-none font-bold tracking-[-0.04em] wrap-anywhere uppercase group-aria-[current=page]/link:underline group-aria-[current=page]/link:decoration-(length:--bw) group-aria-[current=page]/link:underline-offset-(--spacing-1)'
+  'min-w-0 font-display text-[min(2.75rem,11.3vw)] leading-none font-bold tracking-display-l wrap-anywhere uppercase group-aria-[current=page]/link:underline group-aria-[current=page]/link:decoration-(length:--bw) group-aria-[current=page]/link:underline-offset-(--spacing-1)'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 

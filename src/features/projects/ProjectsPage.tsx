@@ -56,7 +56,7 @@ const ProjectsPage = ({ query }: Props) => {
           </p>
           <h1
             id="projects-title"
-            className="m-0 font-display text-display-l leading-[0.86] font-bold tracking-[-0.04em] uppercase"
+            className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
           >
             {t('Title')}
           </h1>
@@ -153,7 +153,7 @@ const ProjectsPage = ({ query }: Props) => {
         >
           <h2
             id="projects-cta-title"
-            className="m-0 font-display text-h1 leading-[0.95] font-bold tracking-[-0.04em] uppercase tablet:max-w-[9em]"
+            className="m-0 font-display text-h1 leading-h1 font-bold tracking-display-l uppercase tablet:max-w-[9em]"
           >
             {t('CtaTitle')}
           </h2>

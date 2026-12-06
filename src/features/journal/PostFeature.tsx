@@ -36,7 +36,7 @@ const PostFeature = ({ post }: Props) => {
           <h2 id={titleId} className={cn(POST_TITLE, 'text-[2.75rem] leading-none')}>
             {post.title}
           </h2>
-          <span className="text-body leading-[1.55] text-text-2">{post.summary}</span>
+          <span className="text-body leading-body text-text-2">{post.summary}</span>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>
           <PostAuthor id={post.author} className="mt-auto self-end pt-1" />
         </span>

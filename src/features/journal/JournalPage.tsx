@@ -75,7 +75,7 @@ const JournalPage = ({ query, posts }: Props) => {
             </p>
             <h1
               id="journal-title"
-              className="m-0 font-display text-display-l leading-[0.86] font-bold tracking-[-0.04em] uppercase"
+              className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
             >
               {t('Title')}
             </h1>
@@ -197,11 +197,11 @@ const JournalPage = ({ query, posts }: Props) => {
               >
                 <h2
                   id="journal-empty-title"
-                  className="m-0 font-display text-[1.875rem] leading-[1.05] font-bold tracking-[-0.04em]"
+                  className="m-0 font-display text-[1.875rem] leading-h2 font-bold tracking-display-l"
                 >
                   {query.q ? t('Empty.Search', { query: query.q }) : t('Empty.Filters')}
                 </h2>
-                <p className="m-0 leading-[1.55] text-text-2">{t('Empty.Text')}</p>
+                <p className="m-0 leading-body text-text-2">{t('Empty.Text')}</p>
                 <ButtonLink
                   variant="secondary"
                   href={journalHref(locale, { view: query.view, type: null, subject: null, q: '' })}

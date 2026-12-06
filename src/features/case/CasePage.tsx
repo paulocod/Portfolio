@@ -101,10 +101,10 @@ const CasePage = ({ slug }: { slug: string }) => {
         </aside>
         <article className="flex min-w-0 flex-col gap-4 laptop:gap-5">
           <div className="flex flex-col gap-3">
-            <h1 className="m-0 font-display text-h1 leading-[0.9] font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:text-[clamp(2.75rem,calc(2.75rem+52*((100vw-390px)/1050)),6rem)]">
+            <h1 className="m-0 font-display text-h1 leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:text-[clamp(2.75rem,calc(2.75rem+52*((100vw-390px)/1050)),6rem)]">
               {project.title}
             </h1>
-            <p className="m-0 max-w-[760px] text-[1.375rem] leading-[1.5] text-text-2">
+            <p className="m-0 max-w-[760px] text-[1.375rem] leading-body-l text-text-2">
               {project.summary}
             </p>
           </div>
@@ -134,7 +134,7 @@ const CasePage = ({ slug }: { slug: string }) => {
               >
                 <h2
                   id={`${section}-title`}
-                  className="m-0 flex items-baseline gap-3 font-display text-[1.875rem] leading-none font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:text-[2.25rem]"
+                  className="m-0 flex items-baseline gap-3 font-display text-[1.875rem] leading-none font-bold tracking-display-l wrap-anywhere uppercase laptop:text-[2.25rem]"
                 >
                   <span className="shrink-0 font-mono text-[1rem] tracking-[0] whitespace-nowrap text-accent-text">
                     {number(index)}
@@ -163,7 +163,7 @@ const CasePage = ({ slug }: { slug: string }) => {
                 <span className="hidden laptop:inline">{t('Pager.Previous')}</span>
                 <span className="laptop:hidden">{t('Pager.PreviousShort')}</span>
               </span>
-              <span className="font-display text-[1.625rem] leading-[0.95] font-bold tracking-[-0.04em] break-words hyphens-auto laptop:visually-hidden">
+              <span className="font-display text-[1.625rem] leading-h1 font-bold tracking-display-l break-words hyphens-auto laptop:visually-hidden">
                 {previous.title}
               </span>
             </Link>
@@ -177,7 +177,7 @@ const CasePage = ({ slug }: { slug: string }) => {
                 <span className="laptop:hidden">{t('Pager.NextShort')}</span>{' '}
                 <span aria-hidden="true">→</span>
               </span>
-              <span className="font-display text-[1.625rem] leading-[0.95] font-bold tracking-[-0.04em] break-words hyphens-auto laptop:visually-hidden">
+              <span className="font-display text-[1.625rem] leading-h1 font-bold tracking-display-l break-words hyphens-auto laptop:visually-hidden">
                 {next.title}
               </span>
             </Link>

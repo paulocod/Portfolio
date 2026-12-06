@@ -50,14 +50,14 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
             </p>
             <h1
               id="about-title"
-              className="m-0 font-display text-[min(clamp(4.5rem,calc(4.5rem+60*((100vw-390px)/1050)),8.25rem),21.5vw)] leading-[0.86] font-bold tracking-[-0.04em] wrap-anywhere uppercase [&>span]:block"
+              className="m-0 font-display text-[min(clamp(4.5rem,calc(4.5rem+60*((100vw-390px)/1050)),8.25rem),21.5vw)] leading-display-xl font-bold tracking-display-l wrap-anywhere uppercase [&>span]:block"
             >
               <span>{t('TitleA')}</span>{' '}
               <span className="text-transparent [-webkit-text-stroke:2px_var(--text)] laptop:[-webkit-text-stroke:3px_var(--text)]">
                 {t('TitleB')}
               </span>
             </h1>
-            <p className="m-0 max-w-[720px] font-display text-[1.375rem] leading-[1.3] font-medium tracking-[-0.02em] laptop:text-[1.875rem] laptop:leading-[1.25]">
+            <p className="m-0 max-w-[720px] font-display text-[1.375rem] leading-[1.3] font-medium tracking-h2 laptop:text-[1.875rem] laptop:leading-[1.25]">
               {t('Lead')} <span className="text-text-2">{t('LeadMore')}</span>
             </p>
           </div>
@@ -87,7 +87,7 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                       {number(index)}
                     </span>
                     <h3 className={`${TITLE} leading-none laptop:text-[1.875rem]`}>{area.title}</h3>
-                    <p className="col-span-full m-0 font-body text-[1rem] leading-[1.5] text-text-2 laptop:col-auto laptop:text-[0.9375rem] laptop:leading-[1.45]">
+                    <p className="col-span-full m-0 font-body text-[1rem] leading-body-l text-text-2 laptop:col-auto laptop:text-[0.9375rem] laptop:leading-[1.45]">
                       {area.text}
                     </p>
                   </li>
@@ -110,13 +110,13 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                     className="flex flex-col gap-2 border-t-bw border-solid border-divider py-4 last:border-b-bw laptop:gap-3 laptop:border-t-0 laptop:border-r-bw laptop:p-4 laptop:first:pl-0 laptop:last:border-r-0 laptop:last:border-b-0 laptop:last:pr-0"
                   >
                     <span
-                      className="font-display text-[2.75rem] leading-[0.9] font-bold tracking-[-0.04em] text-transparent [-webkit-text-stroke:2px_var(--accent-text)] laptop:text-[4rem]"
+                      className="font-display text-[2.75rem] leading-display-l font-bold tracking-display-l text-transparent [-webkit-text-stroke:2px_var(--accent-text)] laptop:text-[4rem]"
                       aria-hidden="true"
                     >
                       {number(index)}
                     </span>
-                    <h3 className={`${TITLE} leading-[1.05]`}>{rule.title}</h3>
-                    <p className="m-0 font-body text-[1rem] leading-[1.5] text-text-2 laptop:text-sm laptop:leading-[1.55]">
+                    <h3 className={`${TITLE} leading-h2`}>{rule.title}</h3>
+                    <p className="m-0 font-body text-[1rem] leading-body-l text-text-2 laptop:text-sm laptop:leading-body">
                       {rule.text}
                     </p>
                   </li>
@@ -139,7 +139,7 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                     <span className={`${NUMBER} text-[0.75rem]`} aria-hidden="true">
                       {number(index)}
                     </span>
-                    <h3 className={`${TITLE} leading-[1.05]`}>{principle}</h3>
+                    <h3 className={`${TITLE} leading-h2`}>{principle}</h3>
                   </li>
                 ))}
               </ol>
@@ -155,7 +155,7 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
         <div className="page-container flex flex-col gap-4 py-6 laptop:flex-row laptop:items-center laptop:justify-between">
           <h2
             id="cta-title"
-            className="m-0 font-display text-[2.75rem] leading-[0.95] font-bold tracking-[-0.04em] uppercase laptop:text-[3.25rem] laptop:leading-[0.92]"
+            className="m-0 font-display text-[2.75rem] leading-h1 font-bold tracking-display-l uppercase laptop:text-[3.25rem] laptop:leading-[0.92]"
           >
             {t('Cta.Title')}
           </h2>

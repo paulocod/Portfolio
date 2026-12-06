@@ -47,10 +47,10 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
                   />
                   <div className="flex flex-1 flex-col items-start gap-2 p-3 laptop:p-4">
                     <PostMeta post={post} minutes />
-                    <h3 className="m-0 font-display text-h3 leading-[1.05] font-bold tracking-[-0.04em] laptop:text-[1.875rem]">
+                    <h3 className="m-0 font-display text-h3 leading-h2 font-bold tracking-display-l laptop:text-[1.875rem]">
                       {post.title}
                     </h3>
-                    <span className="text-[0.9375rem] leading-[1.55] text-text-2">
+                    <span className="text-[0.9375rem] leading-body text-text-2">
                       {post.summary}
                     </span>
                     <PostAuthor id={post.author} className="mt-auto pt-2" />

@@ -7,7 +7,7 @@ import { createBodyClickCloser, headerAboveViewport } from './bodyClick'
 const SUMMARY = `group/summary grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-3 laptop:min-h-[96px] laptop:grid-cols-[minmax(0,1fr)_240px_44px] laptop:items-center laptop:gap-x-4 laptop:py-0 [&::-webkit-details-marker]:hidden ${focusRing}`
 
 const COMPANY =
-  'col-start-1 m-0 font-display text-[2.25rem] leading-[0.95] font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:leading-none'
+  'col-start-1 m-0 font-display text-[2.25rem] leading-h1 font-bold tracking-display-l wrap-anywhere uppercase laptop:leading-none'
 
 const TITLE =
   'col-start-1 font-mono text-label tracking-label text-text-2 uppercase laptop:col-start-2'

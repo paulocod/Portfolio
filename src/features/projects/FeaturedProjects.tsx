@@ -100,7 +100,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
                 </p>
                 <h3
                   id={MAIN_TITLE}
-                  className="m-0 font-display text-h2 leading-[0.95] font-bold tracking-[-0.04em] uppercase laptop:text-[3.25rem]"
+                  className="m-0 font-display text-h2 leading-h1 font-bold tracking-display-l uppercase laptop:text-[3.25rem]"
                 >
                   {main.title}
                 </h3>
@@ -119,7 +119,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
                       <dt className="font-mono text-caption tracking-label text-text-2 uppercase">
                         {t(`Featured.${key}`)}
                       </dt>
-                      <dd className="m-0 text-[0.9375rem] leading-[1.5]">{value}</dd>
+                      <dd className="m-0 text-[0.9375rem] leading-body-l">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -143,7 +143,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
                     <span className="col-start-1 row-start-1 font-mono text-label tracking-label text-text-2 uppercase">
                       {item.year}
                     </span>
-                    <span className="col-start-1 row-start-2 font-display text-h3 leading-none font-bold tracking-[-0.04em] uppercase laptop:col-start-2 laptop:row-start-1 laptop:text-[2.25rem]">
+                    <span className="col-start-1 row-start-2 font-display text-h3 leading-none font-bold tracking-display-l uppercase laptop:col-start-2 laptop:row-start-1 laptop:text-[2.25rem]">
                       {item.title}
                     </span>
                     <span className="hidden text-right font-mono text-label tracking-label text-text-2 uppercase laptop:col-start-3 laptop:row-start-1 laptop:block">

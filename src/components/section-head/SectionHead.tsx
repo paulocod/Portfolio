@@ -18,7 +18,7 @@ const SectionHead = ({ id, title, eyebrow, jp, href, linkLabel }: SectionHeadPro
   <header className="flex flex-col gap-2 pb-3 laptop:flex-row laptop:items-end laptop:justify-between laptop:pb-4">
     <h2
       id={id}
-      className="m-0 font-display text-h1 leading-[0.92] font-bold tracking-[-0.04em] uppercase [&>span]:block"
+      className="m-0 font-display text-h1 leading-[0.92] font-bold tracking-display-l uppercase [&>span]:block"
     >
       {title}
     </h2>

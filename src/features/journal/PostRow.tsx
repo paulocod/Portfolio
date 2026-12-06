@@ -36,12 +36,12 @@ const PostRow = ({ post, level = 'h2' }: Props) => {
           <Title
             className={cn(
               POST_TITLE,
-              'text-[1.625rem] leading-[1.05] group-hover/row:text-accent-text tablet:text-[1.875rem]',
+              'text-[1.625rem] leading-h2 group-hover/row:text-accent-text tablet:text-[1.875rem]',
             )}
           >
             {post.title}
           </Title>
-          <span className="hidden text-body leading-[1.55] text-text-2 tablet:block">
+          <span className="hidden text-body leading-body text-text-2 tablet:block">
             {post.summary}
           </span>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>

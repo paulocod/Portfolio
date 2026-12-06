@@ -73,11 +73,11 @@ const ProjectFeature = ({ project }: Props) => {
         </p>
         <h2
           id={titleId}
-          className="m-0 font-display text-[1.75rem] leading-none font-bold tracking-[-0.04em] uppercase tablet:text-[2.25rem] laptop:text-[3.25rem] laptop:leading-[0.95]"
+          className="m-0 font-display text-[1.75rem] leading-none font-bold tracking-display-l uppercase tablet:text-[2.25rem] laptop:text-[3.25rem] laptop:leading-h1"
         >
           {project.title}
         </h2>
-        <p className="m-0 font-body text-body leading-[1.5] text-text-2 [&>span]:block">
+        <p className="m-0 font-body text-body leading-body-l text-text-2 [&>span]:block">
           <span>{highlight.context}</span> <span>{highlight.decision}</span>{' '}
           <span>{highlight.result}</span>
         </p>

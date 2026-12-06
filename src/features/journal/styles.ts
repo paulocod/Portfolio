@@ -9,7 +9,7 @@ export const WIRE =
 
 export const WIRE_ICON = 'size-[28px] group-hover/card:text-accent'
 
-export const POST_TITLE = 'm-0 font-display font-bold tracking-[-0.04em] normal-case'
+export const POST_TITLE = 'm-0 font-display font-bold tracking-display-l normal-case'
 
 export const SWAP = '[#journal-filtros:target~&]:motion-on:animate-list-swap-in'
 

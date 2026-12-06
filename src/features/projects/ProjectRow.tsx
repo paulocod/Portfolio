@@ -26,7 +26,7 @@ const ProjectRow = ({ project }: Props) => {
           {t(`Kinds.${project.kind}`)}
         </span>
       </span>
-      <h2 className="col-start-1 row-start-2 m-0 font-display text-h2 leading-none font-bold tracking-[-0.04em] uppercase laptop:col-start-2 laptop:row-start-1">
+      <h2 className="col-start-1 row-start-2 m-0 font-display text-h2 leading-none font-bold tracking-display-l uppercase laptop:col-start-2 laptop:row-start-1">
         {project.title}
       </h2>
       <span className="col-start-1 row-start-3 font-mono text-label tracking-label text-text-2 uppercase laptop:col-start-3 laptop:row-start-1">

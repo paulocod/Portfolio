@@ -29,7 +29,7 @@ const ContactCta = () => {
         </p>
         <h2
           id="contact-title"
-          className="m-0 font-display text-display-l leading-[0.9] font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:text-[7.5rem] laptop:leading-[0.86] [&>span]:block laptop:[&>span]:inline"
+          className="m-0 font-display text-display-l leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:text-[7.5rem] laptop:leading-display-xl [&>span]:block laptop:[&>span]:inline"
         >
           <span>{t('ContactTitleA')}</span> <span>{t('ContactTitleB')}</span>
         </h2>

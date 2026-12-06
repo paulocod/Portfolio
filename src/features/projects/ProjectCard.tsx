@@ -22,10 +22,10 @@ const ProjectCard = ({ project }: Props) => {
       <span className="m-0 font-mono text-label text-accent-text uppercase">
         {project.year} · {t(`Kinds.${project.kind}`)}
       </span>
-      <h2 className="m-0 font-display text-[1.75rem] leading-none font-bold tracking-[-0.04em] uppercase tablet:text-[2.25rem]">
+      <h2 className="m-0 font-display text-[1.75rem] leading-none font-bold tracking-display-l uppercase tablet:text-[2.25rem]">
         {project.title}
       </h2>
-      <p className="m-0 font-body text-body leading-[1.5] text-text-2">{project.summary}</p>
+      <p className="m-0 font-body text-body leading-body-l text-text-2">{project.summary}</p>
       <span className="flex flex-wrap gap-2">
         {project.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>

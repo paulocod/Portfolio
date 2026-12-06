@@ -27,7 +27,7 @@ const PostCard = ({ post }: Props) => {
         </PostMedia>
         <span className="flex flex-1 flex-col gap-2 px-4 py-3">
           <PostMeta post={post} />
-          <h2 className={cn(POST_TITLE, 'text-[1.625rem] leading-[1.05]')}>{post.title}</h2>
+          <h2 className={cn(POST_TITLE, 'text-[1.625rem] leading-h2')}>{post.title}</h2>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>
           <PostAuthor id={post.author} className="mt-auto self-end pt-1" />
         </span>

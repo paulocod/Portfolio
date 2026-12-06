@@ -58,13 +58,13 @@ const Trajectory = ({ roles: given }: { roles?: readonly Role[] }) => {
                 />
                 <span
                   className={cn(
-                    'font-mono text-label leading-(--dot) font-bold text-text-2 laptop:leading-[1.5]',
+                    'font-mono text-label leading-(--dot) font-bold text-text-2 laptop:leading-body-l',
                     role.current && 'text-accent-text',
                   )}
                 >
                   {role.start} — {role.current ? t('Trajectory.Now') : role.end}
                 </span>
-                <span className="font-display text-[1.875rem] leading-none font-bold tracking-[-0.04em] text-text uppercase">
+                <span className="font-display text-[1.875rem] leading-none font-bold tracking-display-l text-text uppercase">
                   {role.company}
                 </span>
                 <span className="font-mono text-label text-text-2">{role.shortTitle}</span>

@@ -38,7 +38,7 @@ const ContactPage = () => {
         </p>
         <h1
           id="contact-title"
-          className="m-0 font-display text-[min(8.75rem,15vw)] leading-[0.9] font-bold tracking-[-0.04em] uppercase laptop:leading-[0.86] [&_span]:block"
+          className="m-0 font-display text-[min(8.75rem,15vw)] leading-display-l font-bold tracking-display-l uppercase laptop:leading-display-xl [&_span]:block"
         >
           <span>{t('TitleA')}</span> <span>{t('TitleB')}</span>
         </h1>

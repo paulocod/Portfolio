@@ -42,7 +42,7 @@ const ErrorScreen = ({
     >
       <div className={dotGrid} aria-hidden="true" />
       <div className="page-container relative z-1 flex flex-col gap-4 py-6 laptop:py-8">
-        <p className="m-0 font-mono text-label leading-[1.5] tracking-label text-text-2 uppercase">
+        <p className="m-0 font-mono text-label leading-body-l tracking-label text-text-2 uppercase">
           {copy.Eyebrow}
         </p>
         <Heading
