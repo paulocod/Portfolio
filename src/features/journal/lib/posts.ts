@@ -41,8 +41,12 @@ type Entry = { meta: Frontmatter & { slug: string; locale: Locale }; body: strin
 const byNewest = (a: PostSummary, b: PostSummary) =>
   b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug)
 
-export const createJournal = (dir: string) => {
-  const read = (): Entry[] => {
+type JournalOptions = { cache?: boolean }
+
+export const createJournal = (dir: string, { cache = false }: JournalOptions = {}) => {
+  let cached: Entry[] | undefined
+
+  const readFiles = (): Entry[] => {
     const names = readdirSync(dir).filter((name) => name.endsWith('.mdx'))
     const entries = names.map((name): Entry => {
       const match = FILE.exec(name)
@@ -63,6 +67,12 @@ export const createJournal = (dir: string) => {
         if (!entries.some((entry) => entry.meta.slug === slug && entry.meta.locale === locale))
           throw new Error(`Journal: o post "${slug}" precisa de ${slug}.${locale}.mdx`)
     return entries
+  }
+
+  const read = (): Entry[] => {
+    if (!cache) return readFiles()
+    cached ??= readFiles()
+    return cached
   }
 
   const summary = ({ meta, minutes }: Entry): PostSummary => ({ ...meta, readingMinutes: minutes })
@@ -98,6 +108,8 @@ export const createJournal = (dir: string) => {
   return { getPosts, getPostSlugs, getPost, getNeighbors }
 }
 
-const journal = createJournal(join(process.cwd(), 'content', 'journal'))
+const journal = createJournal(join(process.cwd(), 'content', 'journal'), {
+  cache: process.env.NODE_ENV !== 'development',
+})
 
 export const { getPosts, getPostSlugs, getPost, getNeighbors } = journal

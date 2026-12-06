@@ -1,3 +1,6 @@
+import { cpSync, mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -236,6 +239,44 @@ describe('campos opcionais do cabeçalho', () => {
       parseFrontmatter('x.pt.mdx', { ...base, canonical: 'http://exemplo.com' }),
     ).toThrow(/x\.pt\.mdx.*canonical.*https/)
     expect(() => parseFrontmatter('x.pt.mdx', { ...base, canonical: 12 })).toThrow(/canonical/)
+  })
+})
+
+describe('cache da leitura da pasta', () => {
+  const copiaDeOk = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'journal-'))
+    cpSync(fixtures('ok'), dir, { recursive: true })
+    return dir
+  }
+
+  const adicionaPostNovo = (dir: string) => {
+    for (const locale of ['pt', 'en'])
+      cpSync(join(dir, `primeiro.${locale}.mdx`), join(dir, `novo.${locale}.mdx`))
+  }
+
+  it('com cache, não relê a pasta depois da primeira consulta', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir, { cache: true })
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    expect(journal.getPosts('pt')).toHaveLength(2)
+  })
+
+  it('sem cache, enxerga o post que chegou depois', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir, { cache: false })
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toEqual(['novo', 'primeiro', 'video'])
+  })
+
+  it('por padrão não guarda cache', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir)
+    journal.getPostSlugs()
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toContain('novo')
   })
 })
 
