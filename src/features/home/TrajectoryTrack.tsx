@@ -1,15 +1,17 @@
 'use client'
 
+import { useInView } from 'motion/react'
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '@/lib/motion/hooks'
 import { revealPhase } from '@/lib/reveal/phase'
-import { useInViewOnce } from '@/lib/reveal/useInViewOnce'
+
+const ROOT_MARGIN = '0px 0px -15% 0px'
 
 const TrajectoryTrack = ({ stops, children }: { stops: number; children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const [mounted, setMounted] = useState(false)
-  const seen = useInViewOnce(ref, mounted && !reducedMotion)
+  const seen = useInView(ref, { once: true, margin: ROOT_MARGIN })
 
   useEffect(() => {
     setMounted(true)

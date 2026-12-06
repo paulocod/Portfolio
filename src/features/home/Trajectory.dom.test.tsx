@@ -2,7 +2,7 @@ import { act, isInaccessible, render as mount, screen, within } from '@testing-l
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getRoles, type Role } from '@/lib/content/roles'
 import { en, pt } from '@/messages'
 import Trajectory from './Trajectory'
@@ -24,6 +24,25 @@ const track = () => section().querySelector('[data-state]') as HTMLElement
 
 const fields = (stop: HTMLElement) =>
   [...stop.children].filter((child) => !isInaccessible(child)).map((child) => child.textContent)
+
+beforeEach(() => {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(callback: IntersectionObserverCallback) {
+        watcher.callback = callback
+      }
+      observe() {}
+      unobserve(element: Element) {
+        watcher.unobserved.push(element)
+      }
+      disconnect() {}
+      takeRecords() {
+        return []
+      }
+    },
+  )
+})
 
 describe('trajetória na Home', () => {
   it('é uma seção nomeada pelo seu h2', () => {
@@ -68,6 +87,11 @@ describe('trajetória na Home', () => {
   })
 })
 
+const watcher: { callback: IntersectionObserverCallback; unobserved: Element[] } = {
+  callback: () => undefined,
+  unobserved: [],
+}
+
 describe('trilha', () => {
   it('nasce pendente no servidor e leva o número de paradas para o CSS', () => {
     const host = document.createElement('div')
@@ -83,44 +107,20 @@ describe('trilha', () => {
     expect(track().style.getPropertyValue('--stops')).toBe('4')
   })
 
-  it('ao entrar na tela é mostrada, e o observador se desliga', () => {
-    const observers: { callback: IntersectionObserverCallback; disconnect: () => void }[] = []
-    const disconnect = vi.fn()
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        callback: IntersectionObserverCallback
-        constructor(callback: IntersectionObserverCallback) {
-          this.callback = callback
-          observers.push({ callback, disconnect })
-        }
-        observe() {}
-        unobserve() {}
-        disconnect() {
-          disconnect()
-        }
-        takeRecords() {
-          return []
-        }
-      },
-    )
+  it('ao entrar na tela é mostrada, e o elemento deixa de ser observado', () => {
     render()
     expect(track().dataset.state).toBe('armed')
-    const [observer] = observers
+    const element = track()
+    const entry = (isIntersecting: boolean) =>
+      [{ isIntersecting, target: element }] as unknown as IntersectionObserverEntry[]
     act(() => {
-      observer.callback(
-        [{ isIntersecting: false } as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      )
+      watcher.callback(entry(false), {} as IntersectionObserver)
     })
     expect(track().dataset.state).toBe('armed')
     act(() => {
-      observer.callback(
-        [{ isIntersecting: true } as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      )
+      watcher.callback(entry(true), {} as IntersectionObserver)
     })
     expect(track().dataset.state).toBe('shown')
-    expect(disconnect).toHaveBeenCalled()
+    expect(watcher.unobserved).toContain(element)
   })
 })
