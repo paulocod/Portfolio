@@ -12,6 +12,10 @@ type Props = {
 
 const STEP = cn(buttonClassName('secondary'), 'justify-center')
 
+const PREVIOUS = cn(STEP, 'justify-self-start')
+
+const NEXT = cn(STEP, 'justify-self-end')
+
 const Pagination = ({ query, page, pages }: Props) => {
   const t = useTranslations('Journal.Pagination')
   const locale = useLocale()
@@ -20,11 +24,11 @@ const Pagination = ({ query, page, pages }: Props) => {
   return (
     <nav
       aria-label={t('Label')}
-      className="flex flex-wrap items-center justify-between gap-3 border-t-bw border-solid border-divider pt-4"
+      className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t-bw border-solid border-divider pt-4"
     >
       {page > 1 ? (
         <Link
-          className={STEP}
+          className={PREVIOUS}
           href={journalHref(locale, query, page - 1)}
           prefetch={false}
           rel="prev"
@@ -36,12 +40,12 @@ const Pagination = ({ query, page, pages }: Props) => {
       ) : (
         <span />
       )}
-      <p className="m-0 font-mono text-label font-bold tracking-label text-text-2 uppercase">
+      <p className="col-start-2 m-0 text-center font-mono text-label font-bold tracking-label text-text-2 uppercase">
         {t('Status', { page, pages })}
       </p>
       {page < pages ? (
         <Link
-          className={STEP}
+          className={NEXT}
           href={journalHref(locale, query, page + 1)}
           prefetch={false}
           rel="next"
