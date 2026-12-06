@@ -12,7 +12,14 @@ export const MARKDOWN_SEGMENT = 'markdown'
 
 export const JOURNAL_PAGE_SEGMENT = 'pagina'
 
-const journalSlugs = (): string[] => (process.env.JOURNAL_SLUGS ?? '').split(',').filter(Boolean)
+let parsedSlugs: { raw: string; slugs: ReadonlySet<string> } | undefined
+
+const journalSlugs = (): ReadonlySet<string> => {
+  const raw = process.env.JOURNAL_SLUGS ?? ''
+  if (parsedSlugs?.raw !== raw)
+    parsedSlugs = { raw, slugs: new Set(raw.split(',').filter(Boolean)) }
+  return parsedSlugs.slugs
+}
 
 const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'journal', 'contato', 'ai-policy'])
 
@@ -24,16 +31,16 @@ const exists = (rest: string[]): boolean => {
   if (!topLevel.has(section)) return false
   if (child === undefined) return true
   if (section === 'journal' && extra.length === 1 && extra[0] === OG_IMAGE)
-    return journalSlugs().includes(child)
+    return journalSlugs().has(child)
   if (section === 'journal' && child === JOURNAL_PAGE_SEGMENT)
     return extra.length === 1 && /^[1-9]\d*$/.test(extra[0])
   if (extra.length > 0) return false
   if (section === 'journal')
     return (
       child === JOURNAL_FEED ||
-      journalSlugs().includes(child) ||
+      journalSlugs().has(child) ||
       (child.endsWith(MARKDOWN_SUFFIX) &&
-        journalSlugs().includes(child.slice(0, -MARKDOWN_SUFFIX.length)))
+        journalSlugs().has(child.slice(0, -MARKDOWN_SUFFIX.length)))
     )
   return false
 }

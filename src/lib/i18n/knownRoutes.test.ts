@@ -120,6 +120,31 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
   })
 })
 
+describe('slugs publicados lidos da variável de ambiente', () => {
+  it('uma troca da lista entre duas chamadas vale já na segunda', () => {
+    vi.stubEnv('JOURNAL_SLUGS', 'primeiro,segundo')
+    expect(notFoundTarget('/pt/journal/primeiro')).toBeNull()
+    expect(notFoundTarget('/pt/journal/terceiro')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    vi.stubEnv('JOURNAL_SLUGS', 'terceiro')
+    expect(notFoundTarget('/pt/journal/terceiro')).toBeNull()
+    expect(notFoundTarget('/pt/journal/primeiro')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    vi.unstubAllEnvs()
+  })
+
+  it('sem a variável, nenhum slug existe', () => {
+    vi.stubEnv('JOURNAL_SLUGS', '')
+    expect(notFoundTarget('/pt/journal/qualquer')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    vi.unstubAllEnvs()
+  })
+
+  it('o slug procurado tem de ser igual, não só parte de outro', () => {
+    vi.stubEnv('JOURNAL_SLUGS', 'filas-em-dez-minutos')
+    expect(notFoundTarget('/pt/journal/filas')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    expect(notFoundTarget('/pt/journal/filas-em-dez-minutos')).toBeNull()
+    vi.unstubAllEnvs()
+  })
+})
+
 describe('imagem de compartilhamento do Journal', () => {
   it('o slug que não existe dá 404 e o publicado passa', () => {
     vi.stubEnv('JOURNAL_SLUGS', publishedJournalSlugs('src/features/journal/fixtures/ok').join(','))
