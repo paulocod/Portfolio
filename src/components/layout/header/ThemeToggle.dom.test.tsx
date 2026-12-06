@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
+import ThemeProvider from '@/lib/theme/ThemeProvider'
 import { THEME_KEY } from '@/lib/theme/theme'
 import { en, pt } from '@/messages'
 import ThemeToggle from './ThemeToggle'
@@ -9,7 +10,9 @@ import ThemeToggle from './ThemeToggle'
 const setup = (locale: 'en' | 'pt') =>
   render(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <ThemeToggle />
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
     </NextIntlClientProvider>,
   )
 

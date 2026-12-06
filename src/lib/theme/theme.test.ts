@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { nextTheme, prefersLightOf, resolveTheme, SYSTEM_LIGHT_QUERY } from './theme'
+import { prefersLightOf, resolveTheme, SYSTEM_LIGHT_QUERY } from './theme'
 
 describe('resolveTheme', () => {
   it('usa o valor salvo quando é válido', () => {
@@ -58,12 +58,5 @@ describe('prefersLightOf', () => {
       )(),
     ).toBe(false)
     expect(prefersLightOf({} as Window)()).toBe(false)
-  })
-})
-
-describe('nextTheme', () => {
-  it('alterna entre escuro e claro', () => {
-    expect(nextTheme('dark')).toBe('light')
-    expect(nextTheme('light')).toBe('dark')
   })
 })

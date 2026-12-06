@@ -122,7 +122,7 @@ describe('documento', () => {
     expect(html.props.className).toBe('fontes-teste')
   })
 
-  it('o head leva um script só, com tema, reveal e movimento nessa ordem', async () => {
+  it('o head leva um script só, com reveal e movimento nessa ordem', async () => {
     const html = await layout('pt')
     const [head] = html.props.children as ReactElement<{ children: ReactNode }>[]
     expect(head.type).toBe('head')
@@ -130,11 +130,10 @@ describe('documento', () => {
       dangerouslySetInnerHTML: { __html: string }
     }>
     expect(script.type).toBe('script')
-    const { themeBootScript } = await import('@/lib/theme/theme')
     const { revealBootScript } = await import('@/lib/reveal/jsClassScript')
     const { motionBootScript } = await import('@/lib/motion/motionState')
     expect(script.props.dangerouslySetInnerHTML.__html).toBe(
-      `${themeBootScript};${revealBootScript};${motionBootScript}`,
+      `${revealBootScript};${motionBootScript}`,
     )
   })
 
