@@ -193,10 +193,6 @@
   outline-color: var(--on-accent);
 }
 
-html[data-menu-open="true"] {
-  overflow: hidden;
-}
-
 @media (width < 1024px) {
   .site-header .site-nav {
     display: none;

@@ -1,3 +1,32 @@
+:root {
+  --page-margin: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-margin: 80px;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-wrap: break-word;
+}
+
 body::-webkit-scrollbar {
   width: 8px;
   background: transparent;
@@ -11,4 +40,12 @@ button:focus,
 a:focus {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+html[data-menu-open="true"] {
+  overflow: hidden;
 }
