@@ -39,6 +39,7 @@ const ProjectFeature = ({ project }: Props) => {
         CARD,
         'group/card grid grid-cols-[minmax(0,1fr)] p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))] tablet:gap-x-4',
       )}
+      data-wireframe-card
       aria-labelledby={titleId}
     >
       {visual.kind === 'none' ? (

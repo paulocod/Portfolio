@@ -22,7 +22,7 @@ const Wireframe = () => {
     const svg = svgRef.current
     const path = pathRef.current
     if (reducedMotion || !svg || !path) return
-    const card = svg.closest('.project-card, .post-card__link, .post-feature__link') ?? svg
+    const card = svg.closest('[data-wireframe-card]') ?? svg
     let angle = STATIC_ANGLE
     let speed = IDLE_DEG_PER_S
     let target = IDLE_DEG_PER_S

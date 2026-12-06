@@ -216,6 +216,7 @@ describe('vista em grade', () => {
     expect(wires).toHaveLength(1)
     expect(wires[0].closest('[aria-hidden="true"]')).toBeTruthy()
     expect(card.contains(wires[0])).toBe(true)
+    expect(wires[0].closest('[data-wireframe-card]')).toBe(card)
   })
 
   it('os outros projetos são cartões com link para o caso, sem nome próprio duplicado', () => {
