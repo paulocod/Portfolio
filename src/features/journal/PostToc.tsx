@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { focusRing } from '@/components/ui/styles'
-import { activeSection } from '@/lib/spy/spy'
+import { activeSection } from '@/lib/utils/scrollSpy'
 import type { Heading } from './outline'
 import { ACCENT_LABEL } from './styles'
 

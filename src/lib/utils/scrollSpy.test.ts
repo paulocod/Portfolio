@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeSection } from './spy'
+import { activeSection } from './scrollSpy'
 
 describe('activeSection', () => {
   it('com a âncora a 24 px do topo, a seção clicada é a ativa, mesmo com a próxima na linha de leitura', () => {
