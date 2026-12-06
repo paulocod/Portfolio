@@ -22,21 +22,20 @@ describe('SVG de fallback', () => {
     const svg = mount()
     expect(svg.tagName.toLowerCase()).toBe('svg')
     expect(svg.getAttribute('viewBox')).toBe(`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`)
-    expect(svg.classList.contains('iso-svg')).toBe(true)
   })
 
   it('desenha a plataforma e os blocos, cada um com três faces', () => {
     const svg = mount()
-    const boxes = svg.querySelectorAll('g.iso-box')
+    const boxes = svg.querySelectorAll('g[data-iso-box]')
     expect(boxes).toHaveLength(1 + BLOCKS.length)
-    expect(svg.querySelectorAll('g.iso-box--platform')).toHaveLength(1)
+    expect(svg.querySelectorAll('g[data-iso-box="platform"]')).toHaveLength(1)
     for (const box of boxes) expect(box.querySelectorAll('polygon')).toHaveLength(3)
   })
 
   it('a plataforma fica embaixo dos blocos e as faces seguem a geometria', () => {
     const svg = mount()
-    const [first] = svg.querySelectorAll('g.iso-box')
-    expect(first.classList.contains('iso-box--platform')).toBe(true)
+    const [first] = svg.querySelectorAll('g[data-iso-box]')
+    expect(first.getAttribute('data-iso-box')).toBe('platform')
     const { a, b, h } = PLATFORM
     const [left, right, top] = first.querySelectorAll('polygon')
     expect(left.getAttribute('points')).toBe(
@@ -67,13 +66,15 @@ describe('SVG de fallback', () => {
 
   it('o monitor traz a tela e as linhas dela', () => {
     const svg = mount()
-    expect(svg.querySelectorAll('polygon.iso-screen')).toHaveLength(1)
+    expect(svg.querySelectorAll('polygon[data-iso="screen"]')).toHaveLength(1)
     const monitor = BLOCKS.findIndex((block) => block.id === 'monitor')
-    const group = svg.querySelectorAll('g.iso-box')[1 + monitor].parentElement
-    expect(group?.querySelectorAll('polygon.iso-screen, polygon.iso-screen-line')).toHaveLength(
-      1 + SCREEN_LINES.length,
+    const group = svg.querySelectorAll('g[data-iso-box]')[1 + monitor].parentElement
+    expect(
+      group?.querySelectorAll('polygon[data-iso="screen"], polygon[data-iso="screen-line"]'),
+    ).toHaveLength(1 + SCREEN_LINES.length)
+    expect(svg.querySelectorAll('polygon[data-iso="screen-line"]')).toHaveLength(
+      SCREEN_LINES.length,
     )
-    expect(svg.querySelectorAll('polygon.iso-screen-line')).toHaveLength(SCREEN_LINES.length)
     expect(svg.querySelectorAll('polygon')).toHaveLength(
       (1 + BLOCKS.length) * 3 + 1 + SCREEN_LINES.length,
     )
@@ -82,12 +83,12 @@ describe('SVG de fallback', () => {
   it('desenha o sol na posição padrão e a grade da plataforma', () => {
     const svg = mount()
     const [x, y] = sunScreen(DEFAULT_SUN, 1)
-    const sun = svg.querySelectorAll('circle.iso-sun')
+    const sun = svg.querySelectorAll('circle[data-iso="sun"]')
     expect(sun).toHaveLength(1)
     expect(Number(sun[0].getAttribute('cx'))).toBeCloseTo(x)
     expect(Number(sun[0].getAttribute('cy'))).toBeCloseTo(y)
     expect(Number(sun[0].getAttribute('r'))).toBe(SUN_RADIUS)
-    const lines = svg.querySelectorAll('g.iso-grid line')
+    const lines = svg.querySelectorAll('g[data-iso="grid"] line')
     expect(lines).toHaveLength(gridLines().length)
     const [from, to] = gridLines()[0]
     expect([lines[0].getAttribute('x1'), lines[0].getAttribute('y1')]).toEqual(
@@ -98,17 +99,19 @@ describe('SVG de fallback', () => {
     )
   })
 
-  it('cada bloco pinta as três faces com as classes do seu tom', () => {
+  it('cada bloco pinta as três faces com a cor do seu tom', () => {
     const svg = mount()
-    const boxes = [...svg.querySelectorAll('g.iso-box')]
+    const boxes = [...svg.querySelectorAll('g[data-iso-box]')]
     const materials = ['platform', ...BLOCKS.map((block) => block.tone)]
     boxes.forEach((box, index) => {
-      const classes = [...box.querySelectorAll('polygon')].map((face) => face.getAttribute('class'))
       const tone = materials[index]
-      expect(classes).toEqual([
-        `iso-fill-${tone}-left`,
-        `iso-fill-${tone}-right`,
-        `iso-fill-${tone}-top`,
+      expect(box.getAttribute('data-material')).toBe(tone)
+      const faces = [...box.querySelectorAll('polygon')]
+      expect(faces.map((face) => face.getAttribute('data-face'))).toEqual(['left', 'right', 'top'])
+      expect(faces.map((face) => face.getAttribute('class'))).toEqual([
+        `fill-(--iso-${tone}-left)`,
+        `fill-(--iso-${tone}-right)`,
+        `fill-(--iso-${tone}-top)`,
       ])
     })
   })
