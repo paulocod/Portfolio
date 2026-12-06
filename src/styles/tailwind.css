@@ -9,6 +9,10 @@
   border-width: var(--bw);
 }
 
+@utility border-l-bw {
+  border-left-width: var(--bw);
+}
+
 @custom-variant motion-on {
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-motion="reduced"]) & {

@@ -1,7 +1,23 @@
 import { GridFour, Rows } from '@phosphor-icons/react/ssr'
-import './view-toggle.css'
+import { cn } from '@/lib/utils/cn'
+import { colorTransition, focusRing } from './styles'
 
 export type View = 'grid' | 'list'
+
+const group = cn(
+  'ui-view-toggle m-0 inline-flex min-w-0 rounded-0 border-bw border-solid border-border p-0 shadow-2',
+  'has-disabled:border-dotted has-disabled:shadow-none',
+)
+
+const toggle = cn(
+  'ui-view-toggle__button inline-flex size-[46px] cursor-pointer items-center justify-center rounded-0 border-0 border-solid border-border bg-bg p-0 text-text [&_svg]:size-[16px]',
+  'not-first:border-l-bw',
+  'enabled:not-aria-pressed:hover:bg-elevated enabled:not-aria-pressed:active:bg-surface enabled:aria-pressed:bg-text enabled:aria-pressed:text-bg',
+  'disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-2 disabled:aria-pressed:shadow-[inset_0_calc(var(--bw)*-2)_0_var(--text-2)]',
+  'focus-visible:relative focus-visible:z-1',
+  colorTransition,
+  focusRing,
+)
 
 type ViewToggleProps = {
   value: View
@@ -30,14 +46,14 @@ const ViewToggle = ({
   ] as const
 
   return (
-    <fieldset aria-label={label} className="ui-view-toggle">
+    <fieldset aria-label={label} className={group}>
       {options.map(({ view, text, Icon }) => (
         <button
           key={view}
           type={name ? 'submit' : 'button'}
           name={name}
           value={values?.[view] ?? view}
-          className="ui-view-toggle__button"
+          className={toggle}
           aria-pressed={value === view}
           aria-label={text}
           title={text}
