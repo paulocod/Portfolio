@@ -9,6 +9,7 @@ const ROUTES = [
   '/pt/projetos',
   '/pt/projetos?vista=lista',
   '/pt/contato',
+  '/pt/ai-policy',
   '/pt/journal',
   '/pt/journal/observabilidade-na-pratica',
 ]

@@ -4,7 +4,7 @@ import { buildAlternates } from '@/lib/i18n/alternates'
 import { routing } from '@/lib/i18n/routing'
 import { notAfterToday } from './notAfterToday'
 
-const PAGES = ['', '/sobre', '/projetos', '/experiencia', '/contato', '/journal']
+const PAGES = ['', '/sobre', '/projetos', '/experiencia', '/contato', '/journal', '/ai-policy']
 
 const entriesFor = (siteUrl: string, path: string, lastModified?: string): MetadataRoute.Sitemap =>
   routing.locales.map((locale) => {

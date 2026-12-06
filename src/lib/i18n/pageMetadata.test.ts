@@ -22,6 +22,7 @@ const PAGES = [
   ['experience', '/experiencia'],
   ['journal', '/journal'],
   ['contact', '/contato'],
+  ['aiPolicy', '/ai-policy'],
 ] as const
 
 describe('descrição por página e idioma', () => {

@@ -25,6 +25,7 @@ describe('títulos por página', () => {
     expect(pageTitle('pt', { key: 'journal' })).toBe('Conteúdo · Paulo Campos')
     expect(pageTitle('pt', { key: 'post', title: 'Filas' })).toBe('Filas · Conteúdo · Paulo Campos')
     expect(pageTitle('pt', { key: 'contact' })).toBe('Contato · Paulo Campos')
+    expect(pageTitle('pt', { key: 'aiPolicy' })).toBe('Política de IA · Paulo Campos')
     expect(pageTitle('pt', { key: 'notFound' })).toBe('Página não encontrada · Paulo Campos')
   })
 

@@ -54,7 +54,7 @@ describe('Vamos conversar? na Home', () => {
     ])
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank')
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.getAttribute('rel')).toBe('me noopener noreferrer')
     }
   })
 })

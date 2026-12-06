@@ -39,6 +39,7 @@ const RecentPosts = ({ posts }: { posts?: readonly PostSummary[] }) => {
                   className={postLink}
                   href={localizedHref(locale, `/journal/${post.slug}`)}
                   prefetch={false}
+                  data-cursor="view"
                 >
                   <PostMedia
                     post={post}

@@ -38,7 +38,7 @@ const ContactActions = ({ email, links, emailId, className, linkClassName }: Pro
           className={cn(buttonClassName('secondary'), linkClassName)}
           href={channel.href}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
         >
           {t(channel.label)}
           <span className="visually-hidden"> {layout('NewTab')}</span>

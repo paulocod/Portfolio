@@ -17,6 +17,7 @@ import {
 import type { PostSummary } from '@/features/journal/lib/posts'
 import { SUBJECTS } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
+import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import { cn } from '@/lib/utils/cn'
 import PostCard from './PostCard'
 import PostFeature from './PostFeature'
@@ -61,6 +62,7 @@ const JournalPage = ({ query, posts }: Props) => {
 
   return (
     <>
+      <BreadcrumbJsonLd page="journal" />
       <PageHero
         labelledBy="journal-title"
         dots="always"

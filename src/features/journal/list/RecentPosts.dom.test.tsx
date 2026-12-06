@@ -104,3 +104,15 @@ describe('posts recentes', () => {
     for (const href of hrefs) expect(href).toMatch(/^\/en\/journal/)
   })
 })
+
+describe('cursor VER nos posts', () => {
+  it('o link de cada post da home mostra o cursor VER', () => {
+    render('pt')
+    const links = within(section())
+      .getAllByRole('link', { hidden: true })
+      .filter((link) => /\/pt\/journal\/[^/]+$/.test(link.getAttribute('href') ?? ''))
+      .filter((link) => !(link.getAttribute('href') ?? '').endsWith('/journal'))
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) expect(link.getAttribute('data-cursor')).toBe('view')
+  })
+})

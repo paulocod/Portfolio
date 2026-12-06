@@ -6,7 +6,7 @@ import PostPage from '@/features/journal/post/PostPage'
 import { contactLinks } from '@/lib/content/contactLinks'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
-import JsonLd, { personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
+import JsonLd, { breadcrumbJsonLd, personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
 
 const setRequestLocale = vi.hoisted(() => vi.fn())
@@ -115,5 +115,69 @@ describe('dados estruturados do post', () => {
       </NextIntlClientProvider>,
     )
     expect(html).toContain(`"@type":"${type}"`)
+  })
+})
+
+describe('BreadcrumbList', () => {
+  it.each([
+    ['pt', pt, 'about', '/sobre'],
+    ['pt', pt, 'journal', '/journal'],
+    ['en', en, 'projects', '/projetos'],
+    ['en', en, 'contact', '/contato'],
+    ['pt', pt, 'experience', '/experiencia'],
+  ] as const)(
+    'em %s, %s leva Início e a página, na ordem, com a URL de cada uma',
+    (locale, catalog, page, path) => {
+      expect(breadcrumbJsonLd(locale, { page })).toEqual({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: catalog.Layout.Nav.home,
+            item: `${base}/${locale}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: catalog.Layout.Nav[page],
+            item: `${base}/${locale}${path}`,
+          },
+        ],
+      })
+    },
+  )
+
+  it.each([
+    ['pt', pt],
+    ['en', en],
+  ] as const)(
+    'em %s, a política de IA leva Início e o título da própria página',
+    (locale, catalog) => {
+      expect(breadcrumbJsonLd(locale, { page: 'aiPolicy' })).toMatchObject({
+        itemListElement: [
+          { position: 1, name: catalog.Layout.Nav.home, item: `${base}/${locale}` },
+          { position: 2, name: catalog.AiPolicy.Title, item: `${base}/${locale}/ai-policy` },
+        ],
+      })
+    },
+  )
+
+  it('o post leva Início, Conteúdo e o título do post, com a URL do post no fim', () => {
+    expect(
+      breadcrumbJsonLd('pt', { page: 'journal', post: { slug: 'meu-post', title: 'Meu post' } }),
+    ).toMatchObject({
+      itemListElement: [
+        { position: 1, name: pt.Layout.Nav.home, item: `${base}/pt` },
+        { position: 2, name: pt.Layout.Nav.journal, item: `${base}/pt/journal` },
+        { position: 3, name: 'Meu post', item: `${base}/pt/journal/meu-post` },
+      ],
+    })
+  })
+
+  it('o título do post com caracteres perigosos continua serializável sem fechar o script', () => {
+    const data = breadcrumbJsonLd('en', { page: 'journal', post: { slug: 'x', title: ATTACK } })
+    expect(serializeJsonLd(data)).not.toMatch(/<\/?script|<!--|[<>&\u2028\u2029]/i)
   })
 })

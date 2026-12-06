@@ -68,7 +68,7 @@ describe('LinkedIn e GitHub', () => {
     ])
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank')
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.getAttribute('rel')).toBe('me noopener noreferrer')
       expect(isInaccessible(within(link).getByText('(abre em nova aba)'))).toBe(false)
     }
   })
@@ -83,7 +83,7 @@ describe('LinkedIn e GitHub', () => {
       expect(href).not.toBe('#')
       if (href.startsWith('https://')) {
         expect(link.getAttribute('target')).toBe('_blank')
-        expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+        expect(link.getAttribute('rel')).toContain('noopener noreferrer')
       }
     }
   })

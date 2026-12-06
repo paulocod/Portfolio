@@ -9,6 +9,7 @@ export const TITLE_KEYS = [
   'experience',
   'journal',
   'contact',
+  'aiPolicy',
   'notFound',
   'post',
 ] as const

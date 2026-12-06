@@ -11,12 +11,19 @@ let frames: Map<number, FrameRequestCallback>
 let nextFrame: number
 const cancelled: number[] = []
 
+let clock = 0
+
 const flush = () =>
   act(() => {
     const pending = [...frames.values()]
     frames.clear()
-    for (const callback of pending) callback(0)
+    clock += 16
+    for (const callback of pending) callback(clock)
   })
+
+const settle = () => {
+  for (let guard = 0; frames.size > 0 && guard < 600; guard++) flush()
+}
 
 const pointer = (fine: boolean) =>
   vi.stubGlobal('matchMedia', (query: string) => ({
@@ -63,14 +70,19 @@ const mount = () => {
   return { ...view, hero, layers }
 }
 
-const shift = (layers: HTMLElement) => [
-  layers.style.getPropertyValue('--layer-x'),
-  layers.style.getPropertyValue('--layer-y'),
+const moves = (layers: HTMLElement) =>
+  [...layers.children].map((plane) => (plane as HTMLElement).style.transform)
+
+const at = (x: number, y: number) => [
+  `translate3d(${x * 0.1}px, ${y * 0.1}px, 0px)`,
+  `translate3d(${x * 0.25}px, ${y * 0.25}px, 0px)`,
+  `translate3d(${x * 0.4}px, ${y * 0.4}px, 0px)`,
 ]
 
 beforeEach(() => {
   frames = new Map()
   nextFrame = 0
+  clock = 0
   cancelled.length = 0
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
     nextFrame += 1
@@ -105,38 +117,62 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
     expect(layers.hasAttribute('tabindex')).toBe(false)
   })
 
-  it('ao montar, com movimento permitido, já grava os planos no centro', () => {
+  it('ao montar, com movimento permitido, já grava os planos no centro e os promove', () => {
     const { layers } = mount()
-    expect(shift(layers)).toEqual(['0', '0'])
+    expect(moves(layers)).toEqual(at(0, 0))
+    for (const plane of layers.children)
+      expect((plane as HTMLElement).style.willChange).toBe('transform')
   })
 
-  it('com ponteiro fino, o ponteiro desloca os planos no quadro seguinte, de -1 a 1', () => {
+  it('com ponteiro fino, o ponteiro desloca os planos para o alvo, de -1 a 1', () => {
     const { layers } = mount()
     fireEvent.pointerMove(window, { clientX: 1024, clientY: 192 })
     fireEvent.pointerMove(window, { clientX: 1024, clientY: 192 })
     expect(frames.size).toBe(1)
-    expect(shift(layers)).toEqual(['0', '0'])
+    expect(moves(layers)).toEqual(at(0, 0))
+    settle()
+    expect(moves(layers)).toEqual(at(100, -50))
+  })
+
+  it('o movimento é suave: no primeiro quadro o plano anda só parte do caminho, sem saltar para o alvo', () => {
+    const { layers } = mount()
+    fireEvent.pointerMove(window, { clientX: 1024, clientY: 384 })
     flush()
-    expect(shift(layers)).toEqual(['1', '-0.5'])
+    const [, , photo] = [...layers.children] as HTMLElement[]
+    const x = Number.parseFloat(photo.style.transform.replace('translate3d(', ''))
+    expect(x).toBeGreaterThan(0)
+    expect(x).toBeLessThan(40)
+    flush()
+    const next = Number.parseFloat(photo.style.transform.replace('translate3d(', ''))
+    expect(next).toBeGreaterThan(x)
+    expect(next).toBeLessThan(40)
+  })
+
+  it('quando os planos chegam ao alvo, o laço de quadros para', () => {
+    const { layers } = mount()
+    fireEvent.pointerMove(window, { clientX: 1024, clientY: 384 })
+    settle()
+    expect(frames.size).toBe(0)
+    expect(moves(layers)).toEqual(at(100, 0))
   })
 
   it('a rolagem soma ao vertical o quanto do cabeçalho já passou, sem ir além de 1', () => {
     const { layers } = mount()
     scrollTo(250)
     fireEvent.scroll(window)
-    flush()
-    expect(shift(layers)).toEqual(['0', '0.5'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 50))
     fireEvent.pointerMove(window, { clientX: 0, clientY: 768 })
-    flush()
-    expect(shift(layers)).toEqual(['-1', '1'])
+    settle()
+    expect(moves(layers)).toEqual(at(-100, 100))
   })
 
   it('ao redimensionar, recalcula', () => {
     const { layers } = mount()
     scrollTo(500)
     fireEvent(window, new Event('resize'))
-    flush()
-    expect(shift(layers)).toEqual(['0', '1'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 100))
   })
 
   it('com ponteiro grosso, o ponteiro não mexe nos planos, mas a rolagem sim', () => {
@@ -146,8 +182,8 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
     expect(frames.size).toBe(0)
     scrollTo(125)
     fireEvent.scroll(window)
-    flush()
-    expect(shift(layers)).toEqual(['0', '0.25'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 25))
   })
 
   it('com os planos fora da janela, não grava nada', () => {
@@ -155,28 +191,30 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
     box(layers, 900, 300)
     scrollTo(250)
     fireEvent.scroll(window)
-    flush()
-    expect(shift(layers)).toEqual(['0', '0'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 0))
     box(layers, -400, 300)
     fireEvent.scroll(window)
-    flush()
-    expect(shift(layers)).toEqual(['0', '0'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 0))
   })
 
-  it('com movimento reduzido, os planos ficam parados e as variáveis saem', () => {
+  it('com movimento reduzido, os planos ficam parados, sem promoção, e o transform sai', () => {
     const { layers } = mount()
     try {
       motion('reduced')
-      expect(shift(layers)).toEqual(['', ''])
+      expect(moves(layers)).toEqual(['', '', ''])
+      for (const plane of layers.children) expect((plane as HTMLElement).style.willChange).toBe('')
       fireEvent.pointerMove(window, { clientX: 1024, clientY: 768 })
       scrollTo(250)
       fireEvent.scroll(window)
       expect(frames.size).toBe(0)
-      expect(shift(layers)).toEqual(['', ''])
+      expect(moves(layers)).toEqual(['', '', ''])
     } finally {
       motion('full')
     }
-    expect(shift(layers)).toEqual(['0', '0.5'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 50))
   })
 
   it('ouve ponteiro e rolagem sem bloquear', () => {
@@ -187,13 +225,14 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
     listen.mockRestore()
   })
 
-  it('ao sair, cancela o quadro pendente, para de ouvir e apaga as variáveis', () => {
+  it('ao sair, cancela o quadro pendente, para de ouvir e apaga o transform e a promoção', () => {
     const { layers, unmount } = mount()
     fireEvent.scroll(window)
     const [pending] = frames.keys()
     unmount()
     expect(cancelled).toEqual([pending])
-    expect(shift(layers)).toEqual(['', ''])
+    expect(moves(layers)).toEqual(['', '', ''])
+    for (const plane of layers.children) expect((plane as HTMLElement).style.willChange).toBe('')
     fireEvent.scroll(window)
     fireEvent(window, new Event('resize'))
     fireEvent.pointerMove(window, { clientX: 10, clientY: 10 })
@@ -212,7 +251,7 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
     box(layers, 100, 300)
     scrollTo(100)
     fireEvent.scroll(window)
-    flush()
-    expect(shift(layers)).toEqual(['0', '0.25'])
+    settle()
+    expect(moves(layers)).toEqual(at(0, 25))
   })
 })

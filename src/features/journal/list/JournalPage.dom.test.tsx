@@ -261,3 +261,17 @@ describe('integridade da página no DOM', () => {
     expect(document.body.textContent).toMatch(/\d{2} [A-Z][a-z]{2} \d{4}/)
   })
 })
+
+describe('cursor VER nos posts', () => {
+  it.each([
+    ['grade', none],
+    ['lista', { ...none, view: 'lista' as const }],
+  ])('na vista %s, todo link de post mostra o cursor VER', (_, query) => {
+    render('pt', query)
+    for (const post of all) {
+      const links = linksTo('pt', post.slug)
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links) expect(link.getAttribute('data-cursor')).toBe('view')
+    }
+  })
+})

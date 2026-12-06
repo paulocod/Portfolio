@@ -4,7 +4,7 @@ import { hydrated } from './hydration'
 import { themeToggle } from './ui'
 
 const LOCALES = ['pt', 'en']
-const EN_PATHS = ['', '/projetos', '/journal']
+const EN_PATHS = ['', '/projetos', '/journal', '/ai-policy']
 const THEMES = ['dark', 'light'] as const
 const PATHS = [
   '',
@@ -14,6 +14,7 @@ const PATHS = [
   '/contato',
   '/journal',
   '/journal/observabilidade-na-pratica',
+  '/ai-policy',
 ]
 
 for (const theme of THEMES) {

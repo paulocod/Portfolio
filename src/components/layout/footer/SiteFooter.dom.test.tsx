@@ -59,7 +59,7 @@ describe('navegação do rodapé', () => {
       '/pt/contato',
     ])
     expect(links.map((link) => link.textContent)).toEqual([
-      'Home',
+      pt.Layout.Nav.home,
       'Sobre',
       'Projetos',
       'Experiência',
@@ -97,7 +97,7 @@ describe('links externos', () => {
     const [, linkedin, github] = externalLinks()
     for (const link of [linkedin, github]) {
       expect(link.getAttribute('target')).toBe('_blank')
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.getAttribute('rel')).toBe('me noopener noreferrer')
     }
     expect(within(footer()).getByRole('link', { name: 'LinkedIn (abre em nova aba)' })).toBe(
       linkedin,

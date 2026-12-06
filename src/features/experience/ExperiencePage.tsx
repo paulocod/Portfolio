@@ -8,6 +8,7 @@ import Tag from '@/components/ui/Tag'
 import { getResumePath } from '@/lib/content/resume'
 import { getRoles, type Role } from '@/lib/content/roles'
 import { isLocale } from '@/lib/i18n/routing'
+import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import { cn } from '@/lib/utils/cn'
 import RoleDisclosure from './RoleDisclosure'
 
@@ -127,6 +128,7 @@ const ExperiencePage = () => {
 
   return (
     <>
+      <BreadcrumbJsonLd page="experience" />
       <PageHero
         labelledBy="experience-title"
         dots="laptop"
