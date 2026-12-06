@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  turbopack: {
+    rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
+    },
+  },
   outputFileTracingIncludes: {
     '/**': ['./content/journal/**/*'],
     '/[locale]/opengraph-image': ['./src/lib/fonts/og/**/*', './src/styles/tokens.css'],

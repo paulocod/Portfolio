@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import '@/styles/tokens.css'
+import '@/styles/tailwind.css'
 import '@/components/layout/layout.css'
 import '@/lib/motion/magnetic.css'
 import '@/lib/motion/motion-off.css'
