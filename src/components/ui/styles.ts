@@ -10,3 +10,10 @@ export const arrowLinkText = 'border-b-bw border-solid border-accent pb-1 group-
 
 export const dotGrid =
   'absolute inset-0 bg-[radial-gradient(circle,var(--divider)_1px,transparent_1.5px)] bg-size-[24px_24px] opacity-60'
+
+export const siteLogo = `inline-flex items-center gap-2 font-display text-[1.375rem] font-bold tracking-[-0.04em] whitespace-nowrap text-text uppercase no-underline pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] ${focusRing}`
+
+export const siteLogoMark = 'block size-[16px] rounded-full bg-accent'
+
+export const skipLink =
+  'absolute top-3 left-3 z-100 inline-flex min-h-[44px] -translate-y-[300%] items-center bg-accent px-4 font-mono font-bold text-on-accent uppercase no-underline focus:translate-y-0 focus:outline-3 focus:outline-solid focus:outline-focus focus:outline-offset-3'

@@ -1,7 +1,7 @@
 import { act, fireEvent, render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { en, pt } from '@/messages'
 import SiteHeader from './SiteHeader'
 
@@ -28,15 +28,7 @@ const render = (locale: 'pt' | 'en' = 'pt', pathname = `/${locale}`) => {
   return { ...view, navigate }
 }
 
-const phoneWidth = document.createElement('style')
-phoneWidth.textContent = '.mobile-menu { display: block !important; }'
-
-beforeEach(() => {
-  document.head.append(phoneWidth)
-})
-
 afterEach(() => {
-  phoneWidth.remove()
   document.documentElement.removeAttribute('data-menu-open')
 })
 
@@ -258,7 +250,7 @@ describe('itens do menu', () => {
     render()
     const cta = within(menuNav(await openMenu()))
       .getAllByRole('link')
-      .filter((link) => link.classList.contains('mobile-menu__cta'))
+      .filter((link) => link.dataset.variant === 'cta')
     expect(cta.map((link) => link.getAttribute('href'))).toEqual(['/pt/contato'])
   })
 
@@ -291,7 +283,7 @@ describe('rodapé do painel', () => {
     render()
     const panel = await openMenu()
     expect(panel.textContent).not.toContain('作品集')
-    const sun = panel.querySelector('svg.mobile-menu__sun')
+    const sun = panel.querySelector('svg[viewBox="0 0 200 200"]')
     expect(sun?.getAttribute('aria-hidden')).toBe('true')
   })
 })
@@ -374,7 +366,7 @@ describe('fechamento automático', () => {
     expect(isOpen()).toBe(true)
     media.widen(true)
     expect(isOpen()).toBe(false)
-    const logo = screen.getByRole('banner').querySelector('.site-header__bar > .site-logo')
+    const logo = screen.getByRole('banner').querySelector('[data-site-logo="header"]')
     expect(document.activeElement).toBe(logo)
     expect(media.listeners.size).toBe(0)
   })
