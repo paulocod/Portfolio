@@ -11,11 +11,30 @@ const sentryOrigin = (dsn: string | undefined): string[] => {
   }
 }
 
+type UmamiCsp = { src?: string; host?: string }
+
+const httpsOrigin = (value: string | undefined): string | null => {
+  try {
+    const url = new URL(value?.trim() ?? '')
+    return url.protocol === 'https:' ? url.origin : null
+  } catch {
+    return null
+  }
+}
+
+const umamiOrigins = (umami: UmamiCsp | undefined) => {
+  const script = httpsOrigin(umami?.src)
+  if (!script) return { script: [], connect: [] }
+  return { script: [script], connect: [httpsOrigin(umami?.host) ?? script] }
+}
+
 export const cspDirectives = (
   env: string | undefined,
   sentryDsn?: string,
+  umami?: UmamiCsp,
 ): [string, string[]][] => {
   const development = env === 'development'
+  const analytics = umamiOrigins(umami)
   return [
     ['default-src', ["'self'"]],
     [
@@ -23,6 +42,7 @@ export const cspDirectives = (
       [
         "'self'",
         "'unsafe-inline'",
+        ...analytics.script,
         ...(development ? ["'unsafe-eval'", 'https://va.vercel-scripts.com'] : []),
       ],
     ],
@@ -31,7 +51,7 @@ export const cspDirectives = (
     ['style-src-attr', ["'unsafe-inline'"]],
     ['img-src', ["'self'", 'data:']],
     ['font-src', ["'self'"]],
-    ['connect-src', ["'self'", ...sentryOrigin(sentryDsn)]],
+    ['connect-src', ["'self'", ...sentryOrigin(sentryDsn), ...analytics.connect]],
     ['media-src', ["'self'"]],
     ['frame-src', ['https://www.youtube-nocookie.com']],
     ['worker-src', ["'self'"]],
@@ -43,12 +63,15 @@ export const cspDirectives = (
   ]
 }
 
-export const buildCsp = (env: string | undefined, sentryDsn?: string) =>
-  cspDirectives(env, sentryDsn)
+export const buildCsp = (env: string | undefined, sentryDsn?: string, umami?: UmamiCsp) =>
+  cspDirectives(env, sentryDsn, umami)
     .map(([name, sources]) => [name, ...sources].join(' '))
     .join('; ')
 
-export const csp = buildCsp(process.env.NODE_ENV, process.env.NEXT_PUBLIC_SENTRY_DSN)
+export const csp = buildCsp(process.env.NODE_ENV, process.env.NEXT_PUBLIC_SENTRY_DSN, {
+  src: process.env.NEXT_PUBLIC_UMAMI_SRC,
+  host: process.env.NEXT_PUBLIC_UMAMI_HOST,
+})
 
 export const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
