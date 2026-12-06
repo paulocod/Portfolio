@@ -1,8 +1,6 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { parseBlocks, readTokens } from './parseTokens'
+import { parseBlocks, readTokens, tokensFromCss } from './parseTokens'
 
 describe('parseBlocks', () => {
   it('lê as declarações de cada bloco', () => {
@@ -27,13 +25,8 @@ describe('parseBlocks', () => {
   })
 })
 
-describe('readTokens', () => {
-  const read = (css: string) => {
-    const directory = mkdtempSync(join(tmpdir(), 'tokens-'))
-    const path = join(directory, 'tokens.css')
-    writeFileSync(path, css)
-    return readTokens(path)
-  }
+describe('tokensFromCss', () => {
+  const read = tokensFromCss
 
   it('junta o :root e o @theme static na base', () => {
     const { base } = read('@theme static { --*: initial; --spacing-3: 16px; } :root { --bw: 2px; }')
@@ -51,5 +44,18 @@ describe('readTokens', () => {
     )
     expect(dark).toEqual({ bg: '#000' })
     expect(light).toEqual({ bg: '#fff' })
+  })
+})
+
+describe('readTokens', () => {
+  it('lê o tokens.css do projeto, igual ao que tokensFromCss tira do mesmo texto', () => {
+    expect(readTokens()).toEqual(tokensFromCss(readFileSync('src/styles/tokens.css', 'utf8')))
+  })
+
+  it('traz tokens de base, do escuro e do claro', () => {
+    const { base, dark, light } = readTokens()
+    expect(Object.keys(base).length).toBeGreaterThan(0)
+    expect(Object.keys(dark).length).toBeGreaterThan(0)
+    expect(Object.keys(light).length).toBeGreaterThan(0)
   })
 })
