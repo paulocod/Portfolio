@@ -1,6 +1,7 @@
 import { localizedHref } from '@/components/layout/nav'
 import type { PostType } from '@/lib/content/journalPost'
 import { isSubject, subjectLabel } from '@/lib/content/journalSubjects'
+import { JOURNAL_PAGE_SEGMENT } from '@/lib/i18n/knownRoutes'
 import type { Locale } from '@/lib/i18n/routing'
 import type { PostSummary } from './posts'
 
@@ -41,14 +42,15 @@ export const parseJournalQuery = (params: SearchParams): JournalQuery => {
   }
 }
 
-export const journalHref = (locale: string, query: JournalQuery): string => {
+export const journalHref = (locale: string, query: JournalQuery, page = 1): string => {
   const params = new URLSearchParams()
   if (query.type) params.set('tipo', query.type)
   if (query.subject) params.set('assunto', query.subject)
   if (query.q) params.set('q', query.q)
   if (query.view !== 'grade') params.set('vista', query.view)
   const search = params.toString()
-  return `${localizedHref(locale, '/journal')}${search ? `?${search}` : ''}`
+  const path = page > 1 ? `/journal/${JOURNAL_PAGE_SEGMENT}/${page}` : '/journal'
+  return `${localizedHref(locale, path)}${search ? `?${search}` : ''}`
 }
 
 const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()

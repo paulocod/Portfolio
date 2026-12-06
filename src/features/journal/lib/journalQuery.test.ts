@@ -60,6 +60,26 @@ describe('consulta do Journal na URL', () => {
   })
 })
 
+describe('endereço de uma página da lista', () => {
+  const none = { view: 'grade', type: null, subject: null, q: '' } as const
+
+  it('a página 1 é o próprio /journal, com ou sem número', () => {
+    expect(journalHref('pt', none, 1)).toBe('/pt/journal')
+    expect(journalHref('pt', none)).toBe('/pt/journal')
+  })
+
+  it('da página 2 em diante vai para /journal/pagina/N', () => {
+    expect(journalHref('pt', none, 2)).toBe('/pt/journal/pagina/2')
+    expect(journalHref('en', none, 13)).toBe('/en/journal/pagina/13')
+  })
+
+  it('mantém os filtros na consulta, na ordem de sempre', () => {
+    expect(journalHref('en', { view: 'lista', type: 'video', subject: 'infra', q: 'a b' }, 3)).toBe(
+      '/en/journal/pagina/3?tipo=video&assunto=infra&q=a+b&vista=lista',
+    )
+  })
+})
+
 describe('filtro dos posts', () => {
   const none = { view: 'grade', type: null, subject: null, q: '' } as const
 

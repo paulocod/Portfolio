@@ -122,6 +122,12 @@ describe('validação', () => {
     )
   })
 
+  it('falha com o nome pagina, que é o caminho da paginação', () => {
+    expect(() => createJournal(fixtures('slug-reservado')).getPosts('pt')).toThrow(
+      /pagina.*reservado/,
+    )
+  })
+
   it('falha com cabeçalho inválido, nomeando o arquivo e o campo', () => {
     const journal = createJournal(fixtures('cabecalho-invalido'))
     expect(() => journal.getPosts('pt')).toThrow(/ruim\.(pt|en)\.mdx.*type/)
