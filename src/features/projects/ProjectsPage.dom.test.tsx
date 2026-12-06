@@ -207,9 +207,9 @@ describe('vista em grade', () => {
     expect(card.textContent).not.toContain('Ler estudo de caso')
   })
 
-  it('nenhum cartão tem figura, imagem nem desenho animado', () => {
+  it('sem imagem cadastrada, nenhum cartão tem figura nem imagem, só a moldura', () => {
     const { container } = render('pt')
-    expect(container.querySelector('figure, img, svg[data-wireframe]')).toBeNull()
+    expect(container.querySelector('figure, img')).toBeNull()
     expect(featuredCard().textContent).not.toContain('Figura')
   })
 
@@ -361,5 +361,17 @@ describe('métricas do GitHub', () => {
   it('sem números, nenhum cartão mostra estrelas nem forks', () => {
     const { container } = render('pt')
     expect(container.textContent).not.toMatch(/estrela|fork/i)
+  })
+})
+
+describe('moldura de imagem', () => {
+  it('o destaque e todos os cartões têm a moldura quando não há imagem', () => {
+    render('pt')
+    expect(screen.getAllByText(pt.Projects.ImagePlaceholder)).toHaveLength(all.length)
+  })
+
+  it('a vista em lista não tem moldura', () => {
+    render('pt', { view: 'lista', theme: null })
+    expect(screen.queryByText(pt.Projects.ImagePlaceholder)).toBeNull()
   })
 })

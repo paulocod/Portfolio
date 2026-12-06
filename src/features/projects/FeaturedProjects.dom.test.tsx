@@ -127,3 +127,11 @@ describe('métricas do GitHub', () => {
     expect(container.textContent).not.toMatch(/estrela|fork/i)
   })
 })
+
+describe('moldura de imagem', () => {
+  it('o destaque principal mostra a moldura quando não há imagem', () => {
+    render('pt')
+    const card = screen.getByRole('article')
+    expect(within(card).getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
+  })
+})

@@ -9,6 +9,13 @@ export type ProjectText = {
   readonly tags: readonly string[]
 }
 
+export type ProjectImage = {
+  readonly src: string
+  readonly width: number
+  readonly height: number
+  readonly alt: Localized<string>
+}
+
 export type ProjectTheme = 'backend' | 'infra' | 'iot' | 'open-source'
 
 export type ProjectContent = {
@@ -19,19 +26,26 @@ export type ProjectContent = {
   readonly stack: readonly StackId[]
   readonly repository?: string
   readonly url?: string
+  readonly image?: ProjectImage
   readonly text: Localized<ProjectText>
 }
 
-export type Project = Omit<ProjectContent, 'stack' | 'text'> &
+export type Project = Omit<ProjectContent, 'stack' | 'text' | 'image'> &
   ProjectText & {
     readonly stack: readonly StackItem[]
+    readonly image?: Omit<ProjectImage, 'alt'> & { readonly alt: string }
   }
 
 export const PROJECT_CONTENT: readonly ProjectContent[] = PROJECTS_DATA
 
 const toProject = (entry: ProjectContent, locale: Locale): Project => {
-  const { stack, text, ...base } = entry
-  return { ...base, ...text[locale], stack: resolveStack(stack) }
+  const { stack, text, image, ...base } = entry
+  return {
+    ...base,
+    ...text[locale],
+    stack: resolveStack(stack),
+    ...(image ? { image: { ...image, alt: image.alt[locale] } } : {}),
+  }
 }
 
 export const getProjects = (locale: Locale): readonly Project[] =>
