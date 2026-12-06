@@ -52,7 +52,7 @@ describe('links do cartão de projeto', () => {
   })
 
   it('nenhum link leva à página de detalhe do projeto', () => {
-    mount({ kind: 'case', repository: REPOSITORY, url: SITE })
+    mount({ repository: REPOSITORY, url: SITE })
     for (const link of links()) expect(link.getAttribute('href')).not.toContain('/projetos/')
   })
 

@@ -41,11 +41,7 @@
     "Title": "Featured project",
     "Eyebrow": "Projects",
     "All": "See all",
-    "More": "See all projects",
-    "Diagram": "case diagram",
-    "Context": "Context",
-    "Decision": "Decision",
-    "Result": "Outcome"
+    "More": "See all projects"
   },
   "Posts": {
     "Title": "Recent posts",

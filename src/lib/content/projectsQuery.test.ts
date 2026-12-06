@@ -59,16 +59,25 @@ describe('temas', () => {
 })
 
 describe('destaque da grade', () => {
-  it('é o primeiro estudo de caso marcado como destaque', () => {
+  it('é o primeiro projeto marcado como destaque', () => {
     expect(pickFeatured(projects)?.slug).toBe('plataforma-de-servicos')
     expect(pickFeatured(filterProjects(projects, 'iot'))?.slug).toBe('rede-de-maquinas')
   })
 
-  it('sem caso marcado, é o primeiro estudo de caso da lista', () => {
+  it('sem projeto marcado, é o primeiro da lista', () => {
     expect(pickFeatured(filterProjects(projects, 'infra'))?.slug).toBe('infra-como-codigo')
   })
 
-  it('o open source nunca é destaque', () => {
-    expect(pickFeatured(projects.filter(({ kind }) => kind === 'open'))).toBeUndefined()
+  it('não depende de tipo: serve para qualquer projeto marcado ou da lista', () => {
+    const items = [
+      { slug: 'a', featured: false },
+      { slug: 'b', featured: true },
+    ]
+    expect(pickFeatured(items)?.slug).toBe('b')
+    expect(pickFeatured(items.map((item) => ({ ...item, featured: false })))?.slug).toBe('a')
+  })
+
+  it('sem projetos, não há destaque', () => {
+    expect(pickFeatured([])).toBeUndefined()
   })
 })

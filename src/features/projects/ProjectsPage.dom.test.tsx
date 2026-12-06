@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
@@ -186,17 +186,12 @@ describe('vista em grade', () => {
     expect(container.querySelectorAll('article')).toHaveLength(1)
   })
 
-  it('traz destaque e ano, contexto, decisão, resultado, etiquetas e a chamada', () => {
+  it('traz destaque, ano, título, resumo, etiquetas e os botões', () => {
     render('pt')
     const card = featuredCard()
     const [project] = all
-    for (const text of [
-      project.title,
-      project.highlight.context,
-      project.highlight.decision,
-      project.highlight.result,
-    ])
-      expect(card.textContent).toContain(text)
+    for (const text of [project.title, project.summary]) expect(card.textContent).toContain(text)
+    expect(card.textContent).not.toContain('Caso')
     expect(card.textContent).toContain('Destaque')
     for (const tag of project.tags) expect(within(card).getByText(tag)).toBeTruthy()
     const titleId = within(card).getByRole('heading', { level: 2 }).id
@@ -208,18 +203,10 @@ describe('vista em grade', () => {
     expect(card.textContent).not.toContain('Ler estudo de caso')
   })
 
-  it('a figura tem texto alternativo e legenda, e o desenho animado é decorativo e só no destaque', () => {
+  it('nenhum cartão tem figura, imagem nem desenho animado', () => {
     const { container } = render('pt')
-    const card = featuredCard()
-    expect(
-      within(card).getByRole('img', { name: 'Diagrama de arquitetura do caso', hidden: true }),
-    ).toBeTruthy()
-    expect(within(card).getByText('Figura 1 · visão geral')).toBeTruthy()
-    const wires = container.querySelectorAll('svg[data-wireframe]')
-    expect(wires).toHaveLength(1)
-    expect(wires[0].closest('[aria-hidden="true"]')).toBeTruthy()
-    expect(card.contains(wires[0])).toBe(true)
-    expect(wires[0].closest('[data-wireframe-card]')).toBe(card)
+    expect(container.querySelector('figure, img, svg[data-wireframe]')).toBeNull()
+    expect(featuredCard().textContent).not.toContain('Figura')
   })
 
   it('os outros projetos são cartões com os botões de repositório e site, sem link para o detalhe', () => {
@@ -266,19 +253,11 @@ describe('vista em grade', () => {
     expect(compact.querySelector('article')).toBeNull()
   })
 
-  it('com tema sem caso marcado, o destaque é o primeiro caso do tema, sem figura vazia', () => {
+  it('com tema sem projeto marcado, o destaque é o primeiro do tema', () => {
     render('pt', { view: 'grade', theme: 'infra' })
     const card = featuredCard()
     expect(card.getAttribute('aria-labelledby')).toBe('project-infra-como-codigo-title')
     expect(card.querySelector('figure')).toBeNull()
-    expect(within(card).queryByRole('img', { hidden: true })).toBeNull()
-    const caption = within(card).getByText('diagrama do caso em destaque')
-    expect(isInaccessible(caption)).toBe(true)
-  })
-
-  it('em inglês a moldura sem visual avisa em inglês', () => {
-    render('en', { view: 'grade', theme: 'infra' })
-    expect(featuredCard().textContent).toContain('featured case diagram')
   })
 })
 

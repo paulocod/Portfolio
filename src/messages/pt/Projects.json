@@ -15,12 +15,6 @@
   "ViewGrid": "Ver em grade",
   "ViewList": "Ver em lista",
   "Featured": "Destaque",
-  "DiagramPlaceholder": "diagrama do caso em destaque",
-  "Kinds": {
-    "case": "Caso",
-    "open": "Open source"
-  },
-  "ReadCase": "Ler estudo de caso",
   "Links": {
     "Repository": "GitHub",
     "Site": "Site"

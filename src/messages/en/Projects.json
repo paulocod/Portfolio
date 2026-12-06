@@ -15,12 +15,6 @@
   "ViewGrid": "View as grid",
   "ViewList": "View as list",
   "Featured": "Featured",
-  "DiagramPlaceholder": "featured case diagram",
-  "Kinds": {
-    "case": "Case",
-    "open": "Open source"
-  },
-  "ReadCase": "Read case study",
   "Links": {
     "Repository": "GitHub",
     "Site": "Website"

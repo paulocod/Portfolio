@@ -28,17 +28,16 @@ describe('projetos em destaque', () => {
     expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('作品')
   })
 
-  it('o destaque é um artigo nomeado pelo título, com ano, contexto, decisão, resultado e etiquetas', () => {
+  it('o destaque é um artigo nomeado pelo título, com ano, resumo e etiquetas', () => {
     render('pt')
     const card = screen.getByRole('article')
     expect(card.getAttribute('aria-labelledby')).toBe(
       within(card).getByRole('heading', { level: 3 }).id,
     )
     expect(within(card).getByRole('heading', { level: 3 }).textContent).toBe(main.title)
-    expect(card.textContent).toContain(`${main.year} · Caso`)
-    expect(card.textContent).toContain(main.highlight.context)
-    expect(card.textContent).toContain(main.highlight.decision)
-    expect(card.textContent).toContain(main.highlight.result)
+    expect(card.textContent).toContain(String(main.year))
+    expect(card.textContent).toContain(main.summary)
+    expect(card.textContent).not.toContain('Caso')
     for (const tag of main.tags) expect(within(card).getByText(tag)).toBeTruthy()
   })
 
@@ -49,7 +48,6 @@ describe('projetos em destaque', () => {
     expect(hrefs(links)).toEqual([main.repository, main.url].filter(Boolean))
     const titleId = within(card).getByRole('heading', { level: 3 }).id
     for (const link of links) expect(link.getAttribute('aria-describedby')).toBe(titleId)
-    expect(card.textContent).not.toContain(pt.Projects.ReadCase)
   })
 
   it('mais dois em lista, com ano, título, etiquetas e os botões de cada um, sem link para o caso', () => {
@@ -84,7 +82,7 @@ describe('projetos em destaque', () => {
     const { container } = render('en')
     const [first] = getFeaturedProjects('en')
     expect(container.textContent).toContain('Featured project')
-    expect(container.textContent).toContain(first.highlight.context)
+    expect(container.textContent).toContain(first.summary)
     for (const link of screen.getAllByRole('link')) {
       const href = link.getAttribute('href') ?? ''
       if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\/projetos/)
@@ -93,16 +91,14 @@ describe('projetos em destaque', () => {
 })
 
 describe('fonte dos dados', () => {
-  it('um projeto open source marcado como destaque não vira caso nem link de caso', () => {
-    const open = getProjects('pt').find((project) => project.kind === 'open')
-    if (!open) throw new Error('falta projeto open nos dados')
+  it('qualquer projeto marcado como destaque pode ser o principal, sem depender de tipo', () => {
+    const open = getProjects('pt').find((project) => project.slug === 'projeto-pessoal')
+    if (!open) throw new Error('falta o projeto pessoal nos dados')
     render('pt', [{ ...open, featured: true }, ...featured])
-    expect(screen.getByRole('article').textContent).toContain(main.title)
-    for (const link of screen.getAllByRole('link'))
-      expect(link.getAttribute('href')).not.toBe(`/pt/projetos/${open.slug}`)
+    expect(screen.getByRole('article').textContent).toContain(open.title)
   })
 
-  it('sem nenhum caso em destaque a seção não monta o cartão nem a lista, só o link para a lista', () => {
+  it('sem nenhum projeto em destaque a seção não monta o cartão nem a lista, só o link para a lista', () => {
     render('pt', [])
     expect(screen.queryByRole('article')).toBeNull()
     const hrefsLeft = screen.getAllByRole('link').map((link) => link.getAttribute('href'))

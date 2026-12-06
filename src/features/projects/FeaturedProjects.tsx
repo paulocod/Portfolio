@@ -1,79 +1,23 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import { buttonClassName } from '@/components/ui/Button'
 import SectionHead, { sectionClassName } from '@/components/ui/SectionHead'
 import Tag from '@/components/ui/Tag'
-import Wireframe from '@/components/wireframe/Wireframe'
 import { getFeaturedProjects, type Project } from '@/lib/content/projects'
 import { isLocale, routing } from '@/lib/i18n/routing'
-import { cn } from '@/lib/utils/cn'
 import ProjectLinks from './ProjectLinks'
 
 const MAIN_TITLE = 'featured-main-title'
 
-const WIRE_ICON =
-  'size-[28px] transition-[color] duration-160 ease-out group-hover/card:text-accent group-focus-within/card:text-accent motion-reduce:transition-none'
-
-const WIRE = cn(
-  'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg',
-  'transition-[transform,border-color] duration-160 ease-out motion-reduce:transition-none',
-  'group-hover/card:border-accent group-focus-within/card:border-accent',
-  'motion-on:group-hover/card:[transform:translate(-2px,-2px)] motion-on:group-focus-within/card:[transform:translate(-2px,-2px)]',
-)
-
-const CAPTION = 'relative font-mono text-label tracking-label text-text-2 uppercase'
-
-const MEDIA =
-  'relative m-0 grid min-h-[200px] place-items-center overflow-hidden border-b-bw border-solid border-divider bg-elevated laptop:min-h-[380px] laptop:border-r-bw laptop:border-b-0'
-
 const ROW =
   'grid grid-cols-[minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-t-bw border-solid border-divider py-3 text-text laptop:min-h-[88px] laptop:grid-cols-[96px_minmax(0,1fr)_260px_auto] laptop:gap-x-4 laptop:py-0'
 
-const Media = ({ project, placeholder }: { project: Project; placeholder: string }) => {
-  const { visual } = project
-  const wire = (
-    <span className={WIRE} aria-hidden="true">
-      <Wireframe className={WIRE_ICON} />
-    </span>
-  )
-  if (visual.kind === 'screenshot')
-    return (
-      <figure className={MEDIA}>
-        <Image
-          className="absolute inset-0 size-full object-cover"
-          src={visual.src}
-          width={visual.width}
-          height={visual.height}
-          alt={visual.alt}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-        <figcaption className={CAPTION}>{visual.caption}</figcaption>
-        {wire}
-      </figure>
-    )
-  return (
-    <div
-      className={MEDIA}
-      {...(visual.kind === 'diagram' ? { role: 'img', 'aria-label': visual.alt } : {})}
-    >
-      <span className={CAPTION} aria-hidden="true">
-        {placeholder}
-      </span>
-      {wire}
-    </div>
-  )
-}
-
 const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
   const t = useTranslations('Home')
-  const project = useTranslations('Projects')
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
-  const [main, ...rest] = (projects ?? getFeaturedProjects(locale)).filter(
-    (item) => item.featured && item.kind === 'case',
-  )
+  const [main, ...rest] = (projects ?? getFeaturedProjects(locale)).filter((item) => item.featured)
 
   return (
     <section className={sectionClassName} aria-labelledby="featured-title">
@@ -89,46 +33,27 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
         {main ? (
           <>
             <article
-              className="group/card grid grid-cols-[minmax(0,1fr)] border-bw border-solid border-divider bg-surface text-text shadow-2 laptop:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+              className="flex flex-col gap-3 border-bw border-solid border-divider bg-surface p-4 text-text shadow-2 laptop:p-5"
               aria-labelledby={MAIN_TITLE}
             >
-              <Media project={main} placeholder={t('Featured.Diagram')} />
-              <div className="flex flex-col gap-3 p-4 laptop:p-5">
-                <p className="m-0 font-mono text-label tracking-label text-accent-text uppercase">
-                  {main.year} · {project('Kinds.case')}
-                </p>
-                <h3
-                  id={MAIN_TITLE}
-                  className="m-0 font-display text-h2 leading-h1 font-bold tracking-display-l uppercase laptop:text-[3.25rem]"
-                >
-                  {main.title}
-                </h3>
-                <dl className="m-0 flex flex-col gap-3">
-                  {(
-                    [
-                      ['Context', main.highlight.context],
-                      ['Decision', main.highlight.decision],
-                      ['Result', main.highlight.result],
-                    ] as const
-                  ).map(([key, value]) => (
-                    <div
-                      key={key}
-                      className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-3"
-                    >
-                      <dt className="font-mono text-caption tracking-label text-text-2 uppercase">
-                        {t(`Featured.${key}`)}
-                      </dt>
-                      <dd className="m-0 text-[0.9375rem] leading-body-l">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <span className="flex flex-wrap gap-2">
-                  {main.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </span>
-                <ProjectLinks project={main} describedBy={MAIN_TITLE} className="self-start" />
-              </div>
+              <p className="m-0 font-mono text-label tracking-label text-accent-text uppercase">
+                {main.year}
+              </p>
+              <h3
+                id={MAIN_TITLE}
+                className="m-0 font-display text-h2 leading-h1 font-bold tracking-display-l uppercase laptop:text-[3.25rem]"
+              >
+                {main.title}
+              </h3>
+              <p className="m-0 max-w-[48rem] font-body text-body leading-body-l text-text-2">
+                {main.summary}
+              </p>
+              <span className="flex flex-wrap gap-2">
+                {main.tags.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </span>
+              <ProjectLinks project={main} describedBy={MAIN_TITLE} className="self-start" />
             </article>
             <ul className="m-0 mt-4 list-none border-b-bw border-solid border-divider p-0 laptop:mt-0">
               {rest.slice(0, 2).map((item) => {
