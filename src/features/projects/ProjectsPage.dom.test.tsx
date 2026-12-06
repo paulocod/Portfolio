@@ -199,7 +199,7 @@ describe('vista em grade', () => {
     ])
       expect(card.textContent).toContain(text)
     expect(card.textContent).toContain('Destaque')
-    expect(card.querySelectorAll('.ui-tag')).toHaveLength(project.tags.length)
+    for (const tag of project.tags) expect(within(card).getByText(tag)).toBeTruthy()
     const cta = within(card).getByRole('link', { name: /^Ler estudo de caso/, hidden: true })
     expect(cta.getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
     expect(cta.getAttribute('aria-describedby')).toBe(

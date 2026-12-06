@@ -39,7 +39,7 @@ describe('projetos em destaque', () => {
     expect(card.textContent).toContain(main.highlight.context)
     expect(card.textContent).toContain(main.highlight.decision)
     expect(card.textContent).toContain(main.highlight.result)
-    expect(card.querySelectorAll('.ui-tag')).toHaveLength(main.tags.length)
+    for (const tag of main.tags) expect(within(card).getByText(tag)).toBeTruthy()
   })
 
   it('o botão leva ao estudo de caso', () => {

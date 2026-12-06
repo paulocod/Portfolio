@@ -4,3 +4,7 @@
 @import "./reset.css" layer(base);
 @import "./globals.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
+
+@utility border-bw {
+  border-width: var(--bw);
+}
