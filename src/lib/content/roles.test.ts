@@ -9,7 +9,7 @@ import {
   type RoleStackItem,
   toRole,
 } from './roles'
-import { isStackId, type StackId, type StackItem } from './stack'
+import { getStackItem, type StackId, type StackItem } from './stack'
 
 const [first, second] = routing.locales
 
@@ -72,7 +72,7 @@ describe('modelo de cargo', () => {
     expect(new Set(slugs).size).toBe(slugs.length)
     for (const entry of ROLE_CONTENT)
       for (const id of entry.stack)
-        if (typeof id === 'string') expect(isStackId(id), `${entry.slug} → ${id}`).toBe(true)
+        if (typeof id === 'string') expect(getStackItem(id), `${entry.slug} → ${id}`).toBeDefined()
   })
 
   it('a imagem é opcional e, quando existe, tem tamanho e texto alternativo nos dois idiomas', () => {

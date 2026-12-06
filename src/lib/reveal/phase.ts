@@ -13,6 +13,3 @@ export const revealPhase = ({
   if (!measured) return revealed ? 'static' : 'pending'
   return revealed ? 'shown' : 'armed'
 }
-
-export const isEntering = (entries: { isIntersecting: boolean }[]): boolean =>
-  entries.some((entry) => entry.isIntersecting)

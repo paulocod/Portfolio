@@ -10,8 +10,6 @@ export const SCREEN_MS = 350
 
 export type Intro = { appear: number; rise: number; screen: number }
 
-export const INTRO_START: Intro = { appear: 0, rise: 0, screen: 0 }
-
 export const INTRO_DONE: Intro = { appear: 1, rise: 1, screen: 1 }
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))

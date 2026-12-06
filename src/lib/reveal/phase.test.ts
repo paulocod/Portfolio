@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isEntering, revealPhase } from './phase'
+import { revealPhase } from './phase'
 
 describe('revealPhase', () => {
   it('antes de medir, está pendente: visível sem JavaScript, escondido com ele', () => {
@@ -25,16 +25,5 @@ describe('revealPhase', () => {
     [false, true],
   ])('com reduzir movimento é sempre static (medido %s, revelado %s)', (measured, revealed) => {
     expect(revealPhase({ reducedMotion: true, measured, revealed })).toBe('static')
-  })
-})
-
-describe('isEntering', () => {
-  it('é verdadeiro quando algum registro está interceptando a tela', () => {
-    expect(isEntering([{ isIntersecting: false }, { isIntersecting: true }])).toBe(true)
-  })
-
-  it('é falso quando nenhum registro intercepta, ou sem registros', () => {
-    expect(isEntering([{ isIntersecting: false }])).toBe(false)
-    expect(isEntering([])).toBe(false)
   })
 })

@@ -1,9 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
   getStackByCategory,
-  getStackByLevel,
   getStackItem,
-  isStackId,
   resolveStack,
   STACK,
   STACK_CATEGORIES,
@@ -60,26 +58,11 @@ describe('stack', () => {
         ),
       },
     ])
-    expect(getStackByLevel('daily').map((item) => item.name)).toEqual([
-      'TypeScript',
-      'SQL',
-      'PostgreSQL',
-      'Docker',
-      'GitHub Actions',
-      'Node.js',
-      'NestJS',
-    ])
-    expect(getStackByLevel('learning').map((item) => item.name)).toEqual([
-      'Rust',
-      'ClickHouse',
-      'Kubernetes',
-    ])
   })
 
   it('acha um item pelo id e recusa id que não existe', () => {
     expect(getStackItem('postgresql')).toMatchObject({ name: 'PostgreSQL', category: 'data' })
-    expect(isStackId('postgresql')).toBe(true)
-    expect(isStackId('cobol')).toBe(false)
+    expect(getStackItem('cobol')).toBeUndefined()
   })
 
   it('resolve ids de stack em itens, na ordem dada', () => {

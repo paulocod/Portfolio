@@ -44,8 +44,6 @@ export type StackId = (typeof STACK)[number]['id']
 
 const byId: ReadonlyMap<string, StackItem> = new Map(STACK.map((item) => [item.id, item]))
 
-export const isStackId = (value: string): value is StackId => byId.has(value)
-
 export function getStackItem(id: StackId): StackItem
 export function getStackItem(id: string): StackItem | undefined
 export function getStackItem(id: string): StackItem | undefined {
@@ -67,6 +65,3 @@ export const getStackByCategory = (): readonly {
     category,
     items: STACK.filter((item) => item.category === category),
   }))
-
-export const getStackByLevel = (level: StackLevel): readonly StackItem[] =>
-  STACK.filter((item) => item.level === level)
