@@ -11,10 +11,12 @@ import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import { createHighlighter } from 'shiki'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
+import { getAuthor } from '@/lib/content/journalAuthors'
 import type { Frontmatter, PostSummary } from '@/lib/content/journalPost'
 import { type Locale, routing } from '@/lib/i18n/routing'
 import { messages } from '@/messages'
 import { type Heading, rehypeOutline, remarkFigureNumbers } from './outline'
+import { buildPostMarkdown } from './postMarkdown'
 import { parseFrontmatter } from './schema'
 
 export type { PostSummary }
@@ -135,6 +137,24 @@ export const createJournal = (dir: string, { cache = false }: JournalOptions = {
     return { ...summary(entry), Body, headings }
   }
 
+  const getPostMarkdown = (locale: Locale, slug: string, siteUrl: string): string | null => {
+    if (!SLUG.test(slug)) return null
+    const entry = read().find((item) => item.meta.slug === slug && item.meta.locale === locale)
+    if (!entry) return null
+    const { meta } = entry
+    return buildPostMarkdown({
+      title: meta.title,
+      summary: meta.summary,
+      date: meta.date,
+      authorName: getAuthor(meta.author).name,
+      body: entry.body,
+      links: meta.links,
+      linksLabel: messages[locale].Journal.Post.Links,
+      siteUrl,
+      videoId: meta.video?.id,
+    })
+  }
+
   const getNeighbors = (locale: Locale, slug: string): Neighbors => {
     const posts = getPosts(locale)
     const index = posts.findIndex((post) => post.slug === slug)
@@ -142,11 +162,11 @@ export const createJournal = (dir: string, { cache = false }: JournalOptions = {
     return { newer: posts[index - 1], older: posts[index + 1] }
   }
 
-  return { getPosts, getPostSlugs, getPost, getNeighbors }
+  return { getPosts, getPostSlugs, getPost, getPostMarkdown, getNeighbors }
 }
 
 const journal = createJournal(join(process.cwd(), 'content', 'journal'), {
   cache: process.env.NODE_ENV !== 'development',
 })
 
-export const { getPosts, getPostSlugs, getPost, getNeighbors } = journal
+export const { getPosts, getPostSlugs, getPost, getPostMarkdown, getNeighbors } = journal
