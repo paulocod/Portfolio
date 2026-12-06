@@ -7,11 +7,11 @@ const directive = (name: string, umami?: { src?: string; host?: string }) =>
   cspDirectives('production', undefined, umami).find(([key]) => key === name)?.[1] ?? []
 
 describe('CSP sem o Umami', () => {
-  it('é a mesma de antes: self e o Sentry, nada de terceiros', () => {
+  it('é só self mais o WebAssembly da busca, nada de terceiros', () => {
     expect(buildCsp('production')).toBe(
       [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline'",
+        "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
         "style-src 'self'",
         "style-src-elem 'self'",
         "style-src-attr 'unsafe-inline'",
@@ -75,6 +75,11 @@ describe('CSP com o Umami', () => {
   it('não libera curinga nem unsafe-eval em produção', () => {
     const csp = buildCsp('production', undefined, UMAMI)
     expect(csp).not.toContain('*')
-    expect(csp).not.toContain('unsafe-eval')
+    expect(csp).not.toMatch(/(?<!wasm-)unsafe-eval/)
+  })
+
+  it('libera só a compilação de WebAssembly, que a busca no texto exige', () => {
+    expect(directive('script-src')).toContain("'wasm-unsafe-eval'")
+    expect(directive('script-src')).not.toContain("'unsafe-eval'")
   })
 })

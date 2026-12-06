@@ -100,7 +100,7 @@ for (const path of HEADER_PATHS) {
     }
     expect(headers['strict-transport-security']?.split(',').length ?? 1).toBe(1)
     expect(headers['x-xss-protection']).toBeUndefined()
-    expect(headers['content-security-policy'] ?? '').not.toContain('unsafe-eval')
+    expect(headers['content-security-policy'] ?? '').not.toMatch(/(?<!wasm-)unsafe-eval/)
   })
 }
 

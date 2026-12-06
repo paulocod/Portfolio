@@ -42,6 +42,7 @@ export const cspDirectives = (
       [
         "'self'",
         "'unsafe-inline'",
+        "'wasm-unsafe-eval'",
         ...analytics.script,
         ...(development ? ["'unsafe-eval'", 'https://va.vercel-scripts.com'] : []),
       ],
