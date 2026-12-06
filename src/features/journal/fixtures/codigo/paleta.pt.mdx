@@ -1,0 +1,35 @@
+---
+type: article
+subject: arquitetura
+date: "2026-01-01"
+author: paulo
+title: "Paleta do código"
+summary: "Um bloco com todos os tipos de token que o realce colore."
+---
+
+```tsx
+// comentário de linha
+/* comentário de bloco */
+import { type Fila, abrir } from './fila'
+
+export interface Pedido<T extends string = 'novo'> {
+  readonly id: number
+  estado: T
+}
+
+const LIMITE = 0x2a
+const padrao = /^pedido-(\d+)$/i
+
+export async function processar(pedido: Pedido, fila: Fila): Promise<string | null> {
+  if (!padrao.test(pedido.id.toString()) || LIMITE < 1.5) return null
+  const texto = `pedido ${pedido.id} em ${pedido.estado}`
+  await fila.enviar({ chave: 'a', valor: texto, tentativas: 3, ativo: true })
+  return <span className="ok">{texto}</span>
+}
+
+export default class Servico extends Error {
+  static criar(): Servico {
+    return new Servico('falhou')
+  }
+}
+```

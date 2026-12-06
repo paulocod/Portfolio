@@ -34,7 +34,7 @@ const refuse = (): never => {
 const MATTER_OPTIONS = { engines: { js: refuse, javascript: refuse } }
 
 const PRETTY_CODE = {
-  theme: { light: 'github-light', dark: 'github-dark' },
+  theme: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
   keepBackground: false,
   getHighlighter: (options: Parameters<typeof createHighlighter>[0]) =>
     createHighlighter({ ...options, engine: createJavaScriptRegexEngine() }),
