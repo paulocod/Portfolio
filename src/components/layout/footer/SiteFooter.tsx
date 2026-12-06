@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { localizedHref, navItems } from '@/components/layout/nav'
 import { focusRing } from '@/components/ui/styles'
 import { getResumePath } from '@/lib/content/resume'
 import type { Locale } from '@/lib/i18n/routing'
 import { footerLinks } from './footerLinks'
-import { localizedHref, navItems } from './nav'
 
 const LINK = `inline-flex items-center gap-1 font-mono text-sm wrap-anywhere text-text no-underline hover:text-accent-text pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] ${focusRing}`
 

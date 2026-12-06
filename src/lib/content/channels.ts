@@ -1,4 +1,4 @@
-import { footerLinks } from '@/components/layout/footerLinks'
+import { footerLinks } from '@/components/layout/footer/footerLinks'
 import { contactLinks } from './contactLinks'
 
 export type Channel =
