@@ -3,8 +3,8 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useReducedMotion } from '@/lib/motion/hooks'
-import { createArrivalGate } from './arrival'
-import { createClickHandler, createCurtain } from './controller'
+import { createArrivalGate } from '@/lib/transition/arrival'
+import { createClickHandler, createCurtain } from '@/lib/transition/controller'
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
 
