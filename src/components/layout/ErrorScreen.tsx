@@ -1,5 +1,5 @@
 import Button from '@/components/ui/Button'
-import { arrowLink, arrowLinkText } from '@/components/ui/styles'
+import { arrowLink, arrowLinkText, dotGrid } from '@/components/ui/styles'
 import { cn } from '@/lib/utils/cn'
 
 export type ErrorCopy = {
@@ -40,10 +40,7 @@ const ErrorScreen = ({
       aria-labelledby={`${id}-title`}
       lang={lang}
     >
-      <div
-        className="absolute inset-0 bg-[radial-gradient(circle,var(--divider)_1px,transparent_1.5px)] bg-size-[24px_24px] opacity-60"
-        aria-hidden="true"
-      />
+      <div className={dotGrid} aria-hidden="true" />
       <div className="page-container relative z-1 flex flex-col gap-4 py-6 laptop:py-8">
         <p className="m-0 font-mono text-label leading-[1.5] tracking-label text-text-2 uppercase">
           {copy.Eyebrow}
