@@ -11,6 +11,7 @@ describe('modelo de projeto', () => {
   it('o projeto tem só os campos do cartão', () => {
     const allowed = [
       'featured',
+      'image',
       'repository',
       'slug',
       'stack',

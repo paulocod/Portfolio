@@ -10,6 +10,15 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     repository: contactLinks.github,
     url: 'https://example.com',
     stack: ['typescript', 'nodejs', 'nestjs', 'postgresql', 'kafka', 'aws'],
+    image: {
+      src: '/imgs/projects/servicos.svg',
+      width: 1200,
+      height: 750,
+      alt: {
+        pt: 'Painel da plataforma de serviços com indicadores e gráfico de barras',
+        en: 'Services platform dashboard with metrics and a bar chart',
+      },
+    },
     text: {
       pt: {
         title: 'Plataforma de serviços',
@@ -30,6 +39,15 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     featured: true,
     url: 'https://example.com',
     stack: ['go', 'python', 'aws', 'dynamodb', 'sqs', 'cloudwatch'],
+    image: {
+      src: '/imgs/projects/maquinas.svg',
+      width: 1200,
+      height: 750,
+      alt: {
+        pt: 'Mapa da frota de máquinas conectadas com o estado de cada uma',
+        en: 'Map of the connected machine fleet with each machine status',
+      },
+    },
     text: {
       pt: {
         title: 'Rede de máquinas conectadas',
@@ -50,6 +68,15 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     featured: true,
     repository: contactLinks.github,
     stack: ['typescript', 'fastify', 'postgresql', 'redis', 'sql'],
+    image: {
+      src: '/imgs/projects/pagamentos.svg',
+      width: 1200,
+      height: 750,
+      alt: {
+        pt: 'Tabela de cobranças com valor, estado e data',
+        en: 'Billing table with amount, status and date',
+      },
+    },
     text: {
       pt: {
         title: 'Pagamentos e cobrança',
@@ -71,6 +98,15 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     repository: contactLinks.github,
     url: 'https://example.com',
     stack: ['terraform', 'aws', 'bash', 'github-actions', 'cloudwatch'],
+    image: {
+      src: '/imgs/projects/infra.svg',
+      width: 1200,
+      height: 750,
+      alt: {
+        pt: 'Saída de um plano do Terraform com mudanças em verde e vermelho',
+        en: 'Terraform plan output with changes in green and red',
+      },
+    },
     text: {
       pt: {
         title: 'Infra como código',
