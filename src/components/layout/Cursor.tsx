@@ -43,12 +43,14 @@ export const CursorRing = () => {
   return (
     <div
       ref={ringRef}
-      className="cursor"
+      className="group/cursor pointer-events-none fixed top-0 left-0 z-[10000] mt-[-12px] ml-[-12px] grid size-[24px] place-items-center rounded-full border-2 border-solid border-text [transition:transform_120ms_ease-out,width_200ms_ease-out,height_200ms_ease-out,margin_200ms_ease-out,background-color_160ms_ease-out,border-color_160ms_ease-out,opacity_160ms_ease-out] motion-off:[transition:none] data-[mode=link]:mt-[-18px] data-[mode=link]:ml-[-18px] data-[mode=link]:size-[36px] data-[mode=view]:mt-[-32px] data-[mode=view]:ml-[-32px] data-[mode=view]:size-[64px] data-[mode=view]:border-bg data-[mode=view]:bg-accent data-[visible=false]:opacity-0"
       data-mode="default"
       data-visible="false"
       aria-hidden="true"
     >
-      <span className="cursor__label">{t('CursorView')}</span>
+      <span className="font-mono text-[12px] font-bold tracking-[0.1em] text-on-accent opacity-0 transition-[opacity] duration-120 ease-out group-data-[mode=view]/cursor:opacity-100">
+        {t('CursorView')}
+      </span>
     </div>
   )
 }

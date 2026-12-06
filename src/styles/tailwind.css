@@ -34,6 +34,16 @@
   }
 }
 
+@custom-variant motion-off {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+
+  html[data-motion="reduced"] & {
+    @slot;
+  }
+}
+
 @custom-variant js (.js &);
 
 @custom-variant light (:root[data-theme="light"] &);

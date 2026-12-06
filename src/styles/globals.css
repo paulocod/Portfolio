@@ -49,3 +49,7 @@ a:focus {
 html[data-menu-open="true"] {
   overflow: hidden;
 }
+
+:root :lang(ja) {
+  font-family: var(--font-jp);
+}

@@ -79,7 +79,6 @@ beforeEach(() => {
 describe('cortina de troca de página no DOM', () => {
   it('é só um painel decorativo, escondido e sem estilo antes de uma transição', async () => {
     const { overlay } = await load()
-    expect(overlay.classList.contains('page-curtain')).toBe(true)
     expect(isInaccessible(overlay)).toBe(true)
     expect(overlay.getAttribute('style')).toBeNull()
   })

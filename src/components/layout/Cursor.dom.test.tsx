@@ -39,7 +39,7 @@ const render = (locale: 'en' | 'pt' = 'pt') =>
     </NextIntlClientProvider>,
   )
 
-const ring = () => document.querySelector<HTMLElement>('.cursor')
+const ring = () => document.querySelector<HTMLElement>('[data-mode]')
 
 const move = (pointerType: string, clientX = 40, clientY = 60) =>
   act(() => {
