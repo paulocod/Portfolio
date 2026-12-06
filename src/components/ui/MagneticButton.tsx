@@ -3,10 +3,10 @@
 import { useMotionValue, useSpring } from 'motion/react'
 import * as m from 'motion/react-m'
 import { type ReactNode, useEffect, useRef } from 'react'
+import { useMedia, useReducedMotion } from '@/lib/motion/hooks'
+import { MAGNETIC_MAX_PX, MAGNETIC_RADIUS_PX, magneticOffset } from '@/lib/motion/magnetic'
+import { pointerMotionEnabled } from '@/lib/motion/pointerMotion'
 import { cn } from '@/lib/utils/cn'
-import { useMedia, useReducedMotion } from './hooks'
-import { MAGNETIC_MAX_PX, MAGNETIC_RADIUS_PX, magneticOffset } from './magnetic'
-import { pointerMotionEnabled } from './pointerMotion'
 
 const POINTERS = ['mouse', 'pen']
 

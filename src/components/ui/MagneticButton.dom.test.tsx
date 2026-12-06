@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_KEY, SYSTEM_MOTION_QUERY } from './motion'
+import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
 
 const FINE = '(pointer: fine)'
 
@@ -20,7 +20,7 @@ const load = async (matching: string[]) => {
   stubMedia(matching)
   vi.resetModules()
   const { default: MagneticButton } = await import('./MagneticButton')
-  const { default: MotionProvider } = await import('./MotionProvider')
+  const { default: MotionProvider } = await import('@/lib/motion/MotionProvider')
   const view = render(
     <MotionProvider>
       <MagneticButton>

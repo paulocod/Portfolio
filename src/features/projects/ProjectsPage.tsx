@@ -2,11 +2,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
 import FilterChip from '@/components/ui/FilterChip'
+import MagneticButton from '@/components/ui/MagneticButton'
 import { dotGrid } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import { getProjects } from '@/lib/content/projects'
 import { isLocale, routing } from '@/lib/i18n/routing'
-import MagneticButton from '@/lib/motion/MagneticButton'
 import {
   filterProjects,
   PROJECT_THEMES,
