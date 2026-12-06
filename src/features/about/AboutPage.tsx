@@ -4,6 +4,7 @@ import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
 import Eyebrow from '@/components/ui/Eyebrow'
 import PageHero from '@/components/ui/PageHero'
+import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import AboutLayers from './AboutLayers'
 import AboutNav from './AboutNav'
 import AboutPhoto from './AboutPhoto'
@@ -32,6 +33,7 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
 
   return (
     <>
+      <BreadcrumbJsonLd page="about" />
       <PageHero
         labelledBy="about-title"
         dots="laptop"

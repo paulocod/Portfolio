@@ -15,6 +15,7 @@ import {
   pickFeatured,
 } from '@/lib/content/projectsQuery'
 import { isLocale, routing } from '@/lib/i18n/routing'
+import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
@@ -45,6 +46,7 @@ const ProjectsPage = ({ query, stats }: Props) => {
 
   return (
     <>
+      <BreadcrumbJsonLd page="projects" />
       <PageHero
         labelledBy="projects-title"
         dots="always"

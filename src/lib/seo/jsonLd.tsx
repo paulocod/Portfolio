@@ -87,3 +87,34 @@ export const postJsonLd = (
     mainEntityOfPage: url,
   }
 }
+
+export type BreadcrumbPage = 'about' | 'projects' | 'experience' | 'journal' | 'contact'
+
+const PAGE_PATHS: Record<BreadcrumbPage, string> = {
+  about: '/sobre',
+  projects: '/projetos',
+  experience: '/experiencia',
+  journal: '/journal',
+  contact: '/contato',
+}
+
+type BreadcrumbOptions = { page: BreadcrumbPage; post?: { slug: string; title: string } }
+
+export const breadcrumbJsonLd = (locale: Locale, { page, post }: BreadcrumbOptions): JsonLdData => {
+  const nav = messages[locale].Layout.Nav
+  const trail = [
+    { name: nav.home, path: '' },
+    { name: nav[page], path: PAGE_PATHS[page] },
+    ...(post ? [{ name: post.title, path: `/journal/${post.slug}` }] : []),
+  ]
+  return {
+    '@context': CONTEXT,
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: localizedUrl(siteUrl, locale, path),
+    })),
+  }
+}

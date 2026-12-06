@@ -11,6 +11,7 @@ import PostAuthor from '@/features/journal/post/PostAuthor'
 import { ACCENT_LABEL, BODY } from '@/features/journal/post/styles'
 import { subjectLabel } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
+import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import JsonLd, { postJsonLd } from '@/lib/seo/jsonLd'
 import PostChapters from './PostChapters'
 import PostFigure from './PostFigure'
@@ -48,6 +49,7 @@ const PostPage = ({ post, neighbors }: { post: Post; neighbors: Neighbors }) => 
   return (
     <div className="bg-bg text-text">
       <JsonLd data={postJsonLd(locale, post)} />
+      <BreadcrumbJsonLd page="journal" post={{ slug: post.slug, title: post.title }} />
       <div className="page-container flex flex-col gap-5 pt-4 pb-6 laptop:gap-6 laptop:pt-6 laptop:pb-8">
         <header className="flex flex-col gap-3">
           <Link
