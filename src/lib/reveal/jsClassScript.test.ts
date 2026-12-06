@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { revealBootScript } from './boot'
+import { revealBootScript } from './jsClassScript'
 
 const fakeDocument = (throwing = false) => {
   const classes = new Set<string>()

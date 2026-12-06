@@ -15,7 +15,7 @@ import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
 import MotionProvider from '@/lib/motion/MotionProvider'
 import { motionBootScript } from '@/lib/motion/motionState'
-import { revealBootScript } from '@/lib/reveal/boot'
+import { revealBootScript } from '@/lib/reveal/jsClassScript'
 import { themeBootScript } from '@/lib/theme/theme'
 import { siteUrl } from '@/lib/utils/siteUrl'
 

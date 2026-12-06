@@ -128,7 +128,7 @@ describe('documento', () => {
     }>
     expect(script.type).toBe('script')
     const { themeBootScript } = await import('@/lib/theme/theme')
-    const { revealBootScript } = await import('@/lib/reveal/boot')
+    const { revealBootScript } = await import('@/lib/reveal/jsClassScript')
     const { motionBootScript } = await import('@/lib/motion/motionState')
     expect(script.props.dangerouslySetInnerHTML.__html).toBe(
       `${themeBootScript};${revealBootScript};${motionBootScript}`,
