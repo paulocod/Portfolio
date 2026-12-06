@@ -31,7 +31,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -69,7 +69,7 @@
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -101,7 +101,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -154,7 +154,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -263,7 +263,7 @@
     color: var(--text-2);
     font-family: var(--font-mono);
     font-size: var(--text-label);
-    letter-spacing: var(--text-label--letter-spacing);
+    letter-spacing: var(--tracking-label);
     text-align: right;
     text-transform: uppercase;
   }

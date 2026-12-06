@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode } from 'react'
 
 const tag = cva(
-  'inline-flex w-fit items-center rounded-0 border-bw border-solid border-divider font-mono text-caption font-bold text-text uppercase',
+  'inline-flex w-fit items-center rounded-0 border-bw border-solid border-divider font-mono text-caption tracking-caption leading-caption font-bold text-text uppercase',
   {
     variants: {
       variant: {

@@ -2,7 +2,7 @@ import { MagnifyingGlass } from '@phosphor-icons/react/ssr'
 import { type InputHTMLAttributes, useId } from 'react'
 import { cn } from '@/lib/utils/cn'
 
-const label = 'font-mono text-label text-text-2 uppercase'
+const label = 'font-mono text-label tracking-label leading-label font-bold text-text-2 uppercase'
 
 const box = cn(
   'flex min-h-[48px] items-center gap-3 rounded-0 border-bw border-solid border-border bg-surface px-3 py-0 text-text-2',

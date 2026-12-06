@@ -26,7 +26,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -41,7 +41,7 @@
   color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -63,7 +63,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-button--letter-spacing);
+  letter-spacing: var(--tracking-button);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -143,7 +143,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -187,7 +187,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -258,7 +258,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -378,7 +378,7 @@ html[data-motion="reduced"] .case-pager__link--next:hover {
   .case-pager__link .case-pager__label {
     font-size: var(--text-button);
     font-weight: 700;
-    letter-spacing: var(--text-button--letter-spacing);
+    letter-spacing: var(--tracking-button);
   }
 
   .case-pager__link--previous {

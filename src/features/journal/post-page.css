@@ -24,7 +24,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -37,7 +37,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -70,7 +70,7 @@
   font-family: var(--font-display);
   font-size: var(--text-h1);
   font-weight: 700;
-  letter-spacing: var(--text-h1--letter-spacing);
+  letter-spacing: var(--tracking-h1);
   line-height: 1.05;
   text-transform: none;
 }
@@ -113,8 +113,8 @@
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 400;
-  letter-spacing: var(--text-label--letter-spacing);
-  line-height: var(--text-label--line-height);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
   text-transform: uppercase;
 }
 
@@ -125,7 +125,7 @@
 .post-body {
   max-width: var(--measure-reading);
   font-size: var(--text-reading);
-  line-height: var(--text-reading--line-height);
+  line-height: var(--leading-reading);
 }
 
 .post-body > * {
@@ -141,7 +141,7 @@
   font-family: var(--font-display);
   font-size: var(--text-h2);
   font-weight: 700;
-  letter-spacing: var(--text-h2--letter-spacing);
+  letter-spacing: var(--tracking-h2);
   line-height: 1.1;
   scroll-margin-top: var(--spacing-6);
 }
@@ -149,7 +149,7 @@
 .post-body h3 {
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  line-height: var(--text-h3--line-height);
+  line-height: var(--leading-h3);
 }
 
 .post-body a {
@@ -213,8 +213,8 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
-  line-height: var(--text-label--line-height);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-label);
   text-align: center;
   text-transform: uppercase;
 }
@@ -232,8 +232,8 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  letter-spacing: var(--text-label--letter-spacing);
-  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-caption);
   text-transform: uppercase;
 }
 
@@ -363,7 +363,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -387,7 +387,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  letter-spacing: var(--text-caption--letter-spacing);
+  letter-spacing: var(--tracking-caption);
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
@@ -424,7 +424,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -454,7 +454,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -462,7 +462,7 @@
   font-family: var(--font-display);
   font-size: var(--text-h3);
   font-weight: 700;
-  letter-spacing: var(--text-h2--letter-spacing);
+  letter-spacing: var(--tracking-h2);
   line-height: 1.1;
 }
 
@@ -553,7 +553,7 @@
     color: var(--text-2);
     font-family: var(--font-mono);
     font-size: var(--text-caption);
-    letter-spacing: var(--text-label--letter-spacing);
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
   }
 

@@ -57,7 +57,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -108,7 +108,7 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: var(--text-button--letter-spacing);
+  letter-spacing: var(--tracking-button);
   text-decoration: none;
   text-transform: uppercase;
 }

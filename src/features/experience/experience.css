@@ -37,7 +37,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -169,7 +169,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-caption);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -249,7 +249,7 @@ button.experience-role__summary:focus:not(:focus-visible) {
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -328,7 +328,7 @@ button.experience-role__summary:focus:not(:focus-visible) {
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 400;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 

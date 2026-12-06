@@ -36,7 +36,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -73,7 +73,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   font-weight: 700;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -152,7 +152,7 @@ a.journal-hero__channel:focus-visible {
   font-family: var(--font-mono);
   font-size: var(--text-label);
   font-weight: 400;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -190,7 +190,7 @@ a.journal-hero__channel:focus-visible {
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 

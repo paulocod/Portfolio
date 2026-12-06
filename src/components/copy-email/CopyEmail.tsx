@@ -40,7 +40,7 @@ const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
   return (
     <span className="hidden js:block">
       <Button
-        className="contact-copy__button w-full min-w-[calc(18ch+18*var(--text-button--letter-spacing)+2*var(--spacing-4))] data-[variant=primary]:border-bw data-[variant=primary]:border-solid data-[variant=primary]:border-transparent"
+        className="contact-copy__button w-full min-w-[calc(18ch+18*var(--tracking-button)+2*var(--spacing-4))] data-[variant=primary]:border-bw data-[variant=primary]:border-solid data-[variant=primary]:border-transparent"
         variant={feedbackVariant(view.state)}
         onClick={() => feedback.current?.copy(email)}
       >

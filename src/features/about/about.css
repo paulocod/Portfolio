@@ -41,7 +41,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -326,7 +326,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -337,7 +337,7 @@
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: var(--text-label--letter-spacing);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -626,7 +626,7 @@
     gap: var(--spacing-2);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: var(--text-label--letter-spacing);
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
   }
 
