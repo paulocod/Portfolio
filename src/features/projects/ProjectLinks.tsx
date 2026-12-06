@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { buttonClassName } from '@/components/ui/Button'
+import Button, { buttonClassName } from '@/components/ui/Button'
 import type { Project } from '@/lib/content/projects'
 import { cn } from '@/lib/utils/cn'
 
@@ -16,26 +16,31 @@ const ProjectLinks = ({ project, describedBy, className }: Props) => {
     { href: project.repository, label: t('Links.Repository'), variant: 'secondary' },
     { href: project.url, label: t('Links.Site'), variant: 'primary' },
   ] as const
-  const links = entries.filter((entry) => entry.href)
-
-  if (links.length === 0) return null
-
   return (
-    <span className={cn('flex flex-wrap gap-3', className)}>
-      {links.map(({ href, label, variant }) => (
-        <a
-          key={label}
-          className={buttonClassName(variant)}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-describedby={describedBy}
-          data-cursor="view"
-        >
-          {label} <span aria-hidden="true">↗</span>
-          <span className="visually-hidden"> {layout('NewTab')}</span>
-        </a>
-      ))}
+    <span className={cn('flex flex-wrap gap-2', className)} data-project-links>
+      {entries.map(({ href, label, variant }) =>
+        href ? (
+          <a
+            key={label}
+            className={buttonClassName(variant, 'sm')}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby={describedBy}
+            data-cursor="view"
+          >
+            {label} <span aria-hidden="true">↗</span>
+            <span className="visually-hidden"> {layout('NewTab')}</span>
+          </a>
+        ) : (
+          <Button key={label} variant={variant} size="sm" disabled aria-describedby={describedBy}>
+            {label}{' '}
+            <span aria-hidden="true" className="invisible">
+              ↗
+            </span>
+          </Button>
+        ),
+      )}
     </span>
   )
 }

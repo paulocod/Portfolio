@@ -36,21 +36,34 @@ describe('links do cartão de projeto', () => {
     )
   })
 
-  it('só com repositório, não mostra o botão do site', () => {
+  const button = (name: string) => screen.queryByRole('button', { name: new RegExp(name) })
+
+  it('só com repositório, o botão do site fica visível e desabilitado', () => {
     mount({ repository: REPOSITORY, url: undefined })
     expect(links()).toHaveLength(1)
     expect(links()[0]).toHaveProperty('href', REPOSITORY)
+    expect(button(pt.Projects.Links.Site)).toHaveProperty('disabled', true)
+    expect(button(pt.Projects.Links.Repository)).toBeNull()
   })
 
-  it('só com site, não mostra o botão do repositório', () => {
+  it('só com site, o botão do repositório fica visível e desabilitado', () => {
     mount({ repository: undefined, url: SITE })
     expect(links()).toHaveLength(1)
     expect(links()[0]).toHaveProperty('href', `${SITE}/`)
+    expect(button(pt.Projects.Links.Repository)).toHaveProperty('disabled', true)
+    expect(button(pt.Projects.Links.Site)).toBeNull()
   })
 
-  it('sem nenhum dos dois, o cartão não tem link', () => {
+  it('sem nenhum dos dois, os dois botões ficam desabilitados e não há link', () => {
     mount({ repository: undefined, url: undefined })
     expect(links()).toHaveLength(0)
+    expect(button(pt.Projects.Links.Repository)).toHaveProperty('disabled', true)
+    expect(button(pt.Projects.Links.Site)).toHaveProperty('disabled', true)
+  })
+
+  it('com os dois links, não sobra botão desabilitado', () => {
+    mount({ repository: REPOSITORY, url: SITE })
+    expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 
   it('nenhum link leva à página de detalhe do projeto', () => {
@@ -92,5 +105,20 @@ describe('métricas do GitHub no cartão', () => {
   it('sem números, o cartão não mostra estrelas nem forks', () => {
     const { container } = mount({ repository: REPOSITORY })
     expect(container.textContent).not.toMatch(/estrela|fork/i)
+  })
+})
+
+describe('imagem do cartão', () => {
+  it('sem imagem, mostra a moldura com o texto de imagem do projeto', () => {
+    const { container } = mount({ image: undefined })
+    expect(screen.getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
+    expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('com imagem, mostra a figura com o texto alternativo e sem o texto de moldura', () => {
+    mount({ image: { src: '/captura.png', width: 1200, height: 800, alt: 'Tela do painel' } })
+    const image = screen.getByRole('img', { name: 'Tela do painel' })
+    expect(image.getAttribute('src')).toContain('captura.png')
+    expect(screen.queryByText(pt.Projects.ImagePlaceholder)).toBeNull()
   })
 })
