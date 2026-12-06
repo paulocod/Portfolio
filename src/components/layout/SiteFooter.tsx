@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { focusRing } from '@/components/ui/styles'
+import { getResumePath } from '@/lib/content/resume'
 import type { Locale } from '@/lib/i18n/routing'
-import { getResumePath } from '@/lib/utils/helpers'
 import { footerLinks } from './footerLinks'
 import { localizedHref, navItems } from './nav'
 
