@@ -70,7 +70,6 @@ describe('posts recentes', () => {
       expect(photo.parentElement?.textContent).toBe('Paulo Campos')
       const link = within(item).getByRole('link')
       expect(link.firstElementChild?.tagName).toBe('SPAN')
-      expect(link.firstElementChild?.className).toMatch(/post-media/)
     }
   })
 

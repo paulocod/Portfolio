@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
+import { cn } from '@/lib/utils/cn'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import type { PostSummary } from './posts'
+import { CARD_LINK, POST_TITLE, WIRE } from './styles'
 import usePost from './usePost'
 
 type Props = { post: PostSummary }
@@ -12,18 +14,22 @@ type Props = { post: PostSummary }
 const PostCard = ({ post }: Props) => {
   const { t, href } = usePost(post)
   return (
-    <li className="post-card">
-      <Link className="post-card__link" href={href} prefetch={false}>
-        <PostMedia post={post} className="post-card__media" sizes="(min-width: 1024px) 30vw, 50vw">
-          <span className="post-card__wire" aria-hidden="true">
+    <li className="flex">
+      <Link className={cn(CARD_LINK, 'flex-1')} href={href} prefetch={false} data-wireframe-card>
+        <PostMedia
+          post={post}
+          className="aspect-[16/8] border-b-bw border-solid border-divider"
+          sizes="(min-width: 1024px) 30vw, 50vw"
+        >
+          <span className={WIRE} data-post-wire aria-hidden="true">
             <Wireframe />
           </span>
         </PostMedia>
-        <span className="post-card__body">
-          <PostMeta post={post} className="post-meta" />
-          <h2 className="post-card__title">{post.title}</h2>
+        <span className="flex flex-1 flex-col gap-2 px-4 py-3">
+          <PostMeta post={post} />
+          <h2 className={cn(POST_TITLE, 'text-[1.625rem] leading-[1.05]')}>{post.title}</h2>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>
-          <PostAuthor id={post.author} />
+          <PostAuthor id={post.author} className="mt-auto self-end pt-1" />
         </span>
       </Link>
     </li>

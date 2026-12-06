@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils/cn'
 import type { PostSummary } from './posts'
-import './post-parts.css'
 
 type Props = {
   post: PostSummary
@@ -12,13 +12,16 @@ type Props = {
   children?: ReactNode
 }
 
+const BASE =
+  'relative grid place-items-center overflow-hidden bg-[repeating-linear-gradient(135deg,var(--elevated)_0_10px,var(--surface)_10px_20px)]'
+
 const PostMedia = ({ post, className, sizes, mark = true, children }: Props) => {
   const t = useTranslations('Journal')
   if (post.cover)
     return (
-      <span className={`post-media ${className}`}>
+      <span className={cn(BASE, className)}>
         <Image
-          className="post-media__img"
+          className="absolute inset-0 size-full object-cover"
           src={post.cover.src}
           width={post.cover.width}
           height={post.cover.height}
@@ -29,8 +32,12 @@ const PostMedia = ({ post, className, sizes, mark = true, children }: Props) => 
       </span>
     )
   return (
-    <span className={`post-media post-media--empty ${className}`} aria-hidden="true">
-      {mark && post.type === 'video' && <span className="post-media__mark">{t('VideoMark')}</span>}
+    <span className={cn(BASE, className)} aria-hidden="true">
+      {mark && post.type === 'video' && (
+        <span className="font-mono text-caption tracking-label text-text-2 uppercase">
+          {t('VideoMark')}
+        </span>
+      )}
       {children}
     </span>
   )

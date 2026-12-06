@@ -3,26 +3,25 @@ import { subjectLabel } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import { formatPostDate } from './format'
 import type { PostSummary } from './posts'
-import './post-parts.css'
 
 type Props = {
   post: PostSummary
   lead?: string
   minutes?: boolean
-  className: string
+  minutesClassName?: string
 }
 
-const PostMeta = ({ post, lead, minutes = false, className }: Props) => {
+const PostMeta = ({ post, lead, minutes = false, minutesClassName }: Props) => {
   const t = useTranslations('Journal')
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
   return (
-    <span className={className}>
-      <b className="post-meta__lead">{lead ?? subjectLabel(post.subject, locale)}</b>
+    <span className="font-mono text-label tracking-label text-text-2 uppercase">
+      <b className="text-accent-text">{lead ?? subjectLabel(post.subject, locale)}</b>
       {' · '}
       <time dateTime={post.date}>{formatPostDate(post.date, locale)}</time>
       {minutes && (
-        <span className="post-meta__minutes">
+        <span className={minutesClassName}>
           {' · '}
           {t('ReadingTime', { minutes: post.readingMinutes })}
         </span>
