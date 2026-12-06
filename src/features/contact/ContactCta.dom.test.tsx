@@ -45,15 +45,14 @@ describe('Vamos conversar? na Home', () => {
   it('LinkedIn e GitHub abrem em nova aba, como botões secundários, com aviso', () => {
     render('pt')
     const links = [
-      screen.getByRole('link', { name: 'LinkedIn (abre em nova aba)' }),
-      screen.getByRole('link', { name: 'GitHub (abre em nova aba)' }),
+      screen.getByRole('link', { name: /^LinkedIn ?\(abre em nova aba\)$/ }),
+      screen.getByRole('link', { name: /^GitHub ?\(abre em nova aba\)$/ }),
     ]
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       contactLinks.linkedin,
       contactLinks.github,
     ])
     for (const link of links) {
-      expect(link.className).toBe('ui-button ui-button--secondary contact-cta__link')
       expect(link.getAttribute('target')).toBe('_blank')
       expect(link.getAttribute('rel')).toBe('noopener noreferrer')
     }

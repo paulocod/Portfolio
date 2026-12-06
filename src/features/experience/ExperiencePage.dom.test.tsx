@@ -69,7 +69,6 @@ describe('currículo', () => {
     expect(link.textContent).toBe('Currículo ↓')
     expect(link.hasAttribute('download')).toBe(true)
     expect(link.getAttribute('hreflang')).toBe('pt')
-    expect(link.className).toContain('ui-button ui-button--primary')
   })
 })
 

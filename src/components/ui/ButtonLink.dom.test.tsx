@@ -7,7 +7,7 @@ describe('ButtonLink no DOM', () => {
     render(<ButtonLink href="/pt/projetos">Ver projetos</ButtonLink>)
     const link = screen.getByRole('link', { name: 'Ver projetos' })
     expect(link.getAttribute('href')).toBe('/pt/projetos')
-    expect(link.className).toBe('ui-button ui-button--primary')
+    expect(link.dataset.variant).toBe('primary')
   })
 
   it('aceita a variante secundária e classe extra de layout', () => {
@@ -16,9 +16,9 @@ describe('ButtonLink no DOM', () => {
         a
       </ButtonLink>,
     )
-    expect(screen.getByRole('link', { name: 'a' }).className).toBe(
-      'ui-button ui-button--secondary cta',
-    )
+    const link = screen.getByRole('link', { name: 'a' })
+    expect(link.dataset.variant).toBe('secondary')
+    expect(link.classList.contains('cta')).toBe(true)
   })
 
   it('desabilitado vira um botão sem destino, então clique e Enter não navegam', () => {
@@ -31,7 +31,8 @@ describe('ButtonLink no DOM', () => {
     const button = screen.getByRole('button', { name: 'Ver projetos' })
     expect(button).toHaveProperty('disabled', true)
     expect(button.hasAttribute('href')).toBe(false)
-    expect(button.className).toBe('ui-button ui-button--secondary cta')
+    expect(button.dataset.variant).toBe('secondary')
+    expect(button.classList.contains('cta')).toBe(true)
   })
 
   it('ativo repassa ao link o aria-label, o target e o rel', () => {

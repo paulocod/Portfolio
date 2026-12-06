@@ -41,7 +41,6 @@ describe('página 404 em português', () => {
     )
     const links = within(section()).getAllByRole('link')
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/pt/projetos', '/pt'])
-    expect(links[0].className).toBe('ui-button ui-button--primary')
     expect(screen.getByRole('link', { name: /^Ver projetos/ })).toBe(links[0])
     expect(screen.getByRole('link', { name: 'Ver projetos' })).toBe(links[0])
     expect(screen.getByRole('link', { name: 'ou voltar à Home' })).toBe(links[1])

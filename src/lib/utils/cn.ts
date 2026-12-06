@@ -20,6 +20,9 @@ const SHADOWS = ['1', '2', '3']
 
 const merge = extendTailwindMerge({
   extend: {
+    classGroups: {
+      'border-w': [{ border: ['bw'] }],
+    },
     theme: {
       text: TEXT_SIZES,
       shadow: SHADOWS,

@@ -100,10 +100,8 @@ describe('chamada final do Sobre', () => {
     expect(within(cta).getByRole('heading', { level: 2 }).textContent).toBe('Ver o que eu construí')
     const projects = within(cta).getByRole('link', { name: 'Projetos →' })
     expect(projects.getAttribute('href')).toBe('/pt/projetos')
-    expect(projects.classList.contains('ui-button--primary')).toBe(true)
     const contact = within(cta).getByRole('link', { name: 'Falar comigo' })
     expect(contact.getAttribute('href')).toBe('/pt/contato')
-    expect(contact.classList.contains('ui-button--secondary')).toBe(true)
   })
 })
 

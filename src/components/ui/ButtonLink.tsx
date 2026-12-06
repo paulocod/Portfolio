@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ComponentProps } from 'react'
+import { cn } from '@/lib/utils/cn'
 import Button, { type ButtonVariant, buttonClassName } from './Button'
 
 type ButtonLinkProps = Omit<ComponentProps<typeof Link>, 'className'> & {
@@ -24,7 +25,8 @@ const ButtonLink = ({
     <Link
       {...link}
       prefetch={prefetch}
-      className={className ? `${buttonClassName(variant)} ${className}` : buttonClassName(variant)}
+      data-variant={variant}
+      className={cn(buttonClassName(variant), className)}
     >
       {children}
     </Link>

@@ -22,6 +22,14 @@ describe('cn', () => {
     expect(cn('text-h1', 'text-label')).toBe('text-label')
   })
 
+  it('espessura de borda do tema e cor de borda não se anulam', () => {
+    expect(cn('border-bw', 'border-border')).toBe('border-bw border-border')
+    expect(cn('border-0', 'border-bw')).toBe('border-bw')
+    expect(cn('disabled:border-bw', 'disabled:border-border')).toBe(
+      'disabled:border-bw disabled:border-border',
+    )
+  })
+
   it('sombra do tema e cor de sombra não se anulam', () => {
     expect(cn('shadow-2', 'shadow-shadow')).toBe('shadow-2 shadow-shadow')
     expect(cn('shadow-2', 'shadow-3')).toBe('shadow-3')

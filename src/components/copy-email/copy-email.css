@@ -11,6 +11,6 @@
   min-width: calc(18ch + 18 * var(--text-button--letter-spacing) + 2 * var(--spacing-4));
 }
 
-.contact-copy__button.ui-button--primary {
+.contact-copy__button[data-variant="primary"] {
   border: var(--bw) solid transparent;
 }

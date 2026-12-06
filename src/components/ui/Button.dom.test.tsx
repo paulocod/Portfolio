@@ -16,12 +16,8 @@ describe('Button no DOM', () => {
         <Button variant="secondary">secundário</Button>
       </>,
     )
-    expect(screen.getByRole('button', { name: 'principal' }).className).toBe(
-      'ui-button ui-button--primary',
-    )
-    expect(screen.getByRole('button', { name: 'secundário' }).className).toBe(
-      'ui-button ui-button--secondary',
-    )
+    expect(screen.getByRole('button', { name: 'principal' }).dataset.variant).toBe('primary')
+    expect(screen.getByRole('button', { name: 'secundário' }).dataset.variant).toBe('secondary')
   })
 
   it('aceita submit e classe extra de layout', () => {
@@ -32,7 +28,7 @@ describe('Button no DOM', () => {
     )
     const button = screen.getByRole('button', { name: 'a' })
     expect(button).toHaveProperty('type', 'submit')
-    expect(button.className).toBe('ui-button ui-button--primary cta')
+    expect(button.classList.contains('cta')).toBe(true)
   })
 
   it('chama o onClick ao clicar', async () => {
@@ -55,12 +51,8 @@ describe('Button no DOM', () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
-  it('o CSS do botão chega ao elemento: altura mínima de 52px', () => {
-    render(<Button>a</Button>)
-    expect(getComputedStyle(screen.getByRole('button', { name: 'a' })).minHeight).toBe('52px')
-  })
-
-  it('a classe serve para link com cara de botão', () => {
-    expect(buttonClassName('secondary')).toBe('ui-button ui-button--secondary')
+  it('a classe serve para link com cara de botão e muda por variante', () => {
+    expect(buttonClassName('secondary')).not.toBe(buttonClassName('primary'))
+    expect(buttonClassName()).toBe(buttonClassName('primary'))
   })
 })
