@@ -199,11 +199,13 @@ describe('vista em grade', () => {
       expect(card.textContent).toContain(text)
     expect(card.textContent).toContain('Destaque')
     for (const tag of project.tags) expect(within(card).getByText(tag)).toBeTruthy()
-    const cta = within(card).getByRole('link', { name: /^Ler estudo de caso/, hidden: true })
-    expect(cta.getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
-    expect(cta.getAttribute('aria-describedby')).toBe(
-      within(card).getByRole('heading', { level: 2 }).id,
+    const titleId = within(card).getByRole('heading', { level: 2 }).id
+    const links = within(card).getAllByRole('link', { hidden: true })
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      [project.repository, project.url].filter(Boolean),
     )
+    for (const link of links) expect(link.getAttribute('aria-describedby')).toBe(titleId)
+    expect(card.textContent).not.toContain('Ler estudo de caso')
   })
 
   it('a figura tem texto alternativo e legenda, e o desenho animado é decorativo e só no destaque', () => {
@@ -345,7 +347,6 @@ describe('bloco final', () => {
 describe('inglês', () => {
   it('traduz e mantém as rotas internas em /en', () => {
     const { container } = render('en')
-    expect(container.textContent).toContain('Read case study →')
     expect(container.textContent).toContain('Have a similar problem?')
     expect(container.textContent).toContain('Services platform')
     expect(

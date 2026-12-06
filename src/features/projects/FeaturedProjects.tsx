@@ -3,14 +3,13 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import { buttonClassName } from '@/components/ui/Button'
-import ButtonLink from '@/components/ui/ButtonLink'
 import SectionHead, { sectionClassName } from '@/components/ui/SectionHead'
-import { focusRing } from '@/components/ui/styles'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
 import { getFeaturedProjects, type Project } from '@/lib/content/projects'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import { cn } from '@/lib/utils/cn'
+import ProjectLinks from './ProjectLinks'
 
 const MAIN_TITLE = 'featured-main-title'
 
@@ -29,7 +28,8 @@ const CAPTION = 'relative font-mono text-label tracking-label text-text-2 upperc
 const MEDIA =
   'relative m-0 grid min-h-[200px] place-items-center overflow-hidden border-b-bw border-solid border-divider bg-elevated laptop:min-h-[380px] laptop:border-r-bw laptop:border-b-0'
 
-const ROW = `group/row grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-3 gap-y-1 border-t-bw border-solid border-divider py-3 text-text no-underline laptop:min-h-[88px] laptop:grid-cols-[96px_minmax(0,1fr)_260px_52px] laptop:gap-x-4 laptop:py-0 ${focusRing}`
+const ROW =
+  'grid grid-cols-[minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-t-bw border-solid border-divider py-3 text-text laptop:min-h-[88px] laptop:grid-cols-[96px_minmax(0,1fr)_260px_auto] laptop:gap-x-4 laptop:py-0'
 
 const Media = ({ project, placeholder }: { project: Project; placeholder: string }) => {
   const { visual } = project
@@ -74,7 +74,6 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
   const [main, ...rest] = (projects ?? getFeaturedProjects(locale)).filter(
     (item) => item.featured && item.kind === 'case',
   )
-  const href = (slug: string) => localizedHref(locale, `/projetos/${slug}`)
 
   return (
     <section className={sectionClassName} aria-labelledby="featured-title">
@@ -128,36 +127,34 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </span>
-                <ButtonLink
-                  className="min-h-[52px] self-stretch laptop:self-start"
-                  href={href(main.slug)}
-                >
-                  {project('ReadCase')} <span aria-hidden="true">→</span>
-                </ButtonLink>
+                <ProjectLinks project={main} describedBy={MAIN_TITLE} className="self-start" />
               </div>
             </article>
             <ul className="m-0 mt-4 list-none border-b-bw border-solid border-divider p-0 laptop:mt-0">
-              {rest.slice(0, 2).map((item) => (
-                <li key={item.slug}>
-                  <Link className={ROW} href={href(item.slug)} prefetch={false}>
-                    <span className="col-start-1 row-start-1 font-mono text-label tracking-label text-text-2 uppercase">
+              {rest.slice(0, 2).map((item) => {
+                const titleId = `featured-row-${item.slug}-title`
+                return (
+                  <li key={item.slug} className={ROW}>
+                    <span className="font-mono text-label tracking-label text-text-2 uppercase">
                       {item.year}
                     </span>
-                    <span className="col-start-1 row-start-2 font-display text-h3 leading-none font-bold tracking-display-l uppercase laptop:col-start-2 laptop:row-start-1 laptop:text-[2.25rem]">
+                    <span
+                      id={titleId}
+                      className="font-display text-h3 leading-none font-bold tracking-display-l uppercase laptop:text-[2.25rem]"
+                    >
                       {item.title}
                     </span>
-                    <span className="hidden text-right font-mono text-label tracking-label text-text-2 uppercase laptop:col-start-3 laptop:row-start-1 laptop:block">
+                    <span className="font-mono text-label tracking-label text-text-2 uppercase">
                       {item.tags.join(' · ')}
                     </span>
-                    <span
-                      className="col-start-2 row-span-2 row-start-1 box-border grid size-[44px] place-items-center rounded-full border-bw border-solid border-divider transition-[background-color,color] duration-160 ease-out motion-reduce:transition-none group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-on-accent laptop:col-start-4 laptop:row-span-1"
-                      aria-hidden="true"
-                    >
-                      ↗
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                    <ProjectLinks
+                      project={item}
+                      describedBy={titleId}
+                      className="laptop:justify-end"
+                    />
+                  </li>
+                )
+              })}
             </ul>
           </>
         ) : null}

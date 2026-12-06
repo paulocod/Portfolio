@@ -42,28 +42,29 @@ describe('projetos em destaque', () => {
     for (const tag of main.tags) expect(within(card).getByText(tag)).toBeTruthy()
   })
 
-  it('o botão leva ao estudo de caso', () => {
+  it('o destaque tem os botões de repositório e site do projeto, sem link para o caso', () => {
     render('pt')
-    const cta = within(screen.getByRole('article')).getByRole('link', {
-      name: /^Ler estudo de caso/,
-    })
-    expect(cta.getAttribute('href')).toBe(`/pt/projetos/${main.slug}`)
+    const card = screen.getByRole('article')
+    const links = within(card).getAllByRole('link')
+    expect(hrefs(links)).toEqual([main.repository, main.url].filter(Boolean))
+    const titleId = within(card).getByRole('heading', { level: 3 }).id
+    for (const link of links) expect(link.getAttribute('aria-describedby')).toBe(titleId)
+    expect(card.textContent).not.toContain(pt.Projects.ReadCase)
   })
 
-  it('mais dois em lista, cada um levando ao caso, com ano, título e etiquetas', () => {
+  it('mais dois em lista, com ano, título, etiquetas e os botões de cada um, sem link para o caso', () => {
     render('pt')
     const section = screen.getByRole('region', { name: 'Projeto em destaque' })
-    const rows = within(section)
-      .getAllByRole('link')
-      .filter((link) =>
-        rest.slice(0, 2).some((p) => link.getAttribute('href') === `/pt/projetos/${p.slug}`),
-      )
-    expect(hrefs(rows)).toEqual(rest.slice(0, 2).map((p) => `/pt/projetos/${p.slug}`))
+    const rows = within(section).getAllByRole('listitem')
+    expect(rows).toHaveLength(2)
     rows.forEach((row, index) => {
       const project = rest[index]
       expect(row.textContent).toContain(String(project.year))
       expect(row.textContent).toContain(project.title)
       expect(row.textContent).toContain(project.tags.join(' · '))
+      expect(hrefs(within(row).queryAllByRole('link'))).toEqual(
+        [project.repository, project.url].filter(Boolean),
+      )
     })
   })
 
@@ -85,7 +86,8 @@ describe('projetos em destaque', () => {
     expect(container.textContent).toContain('Featured project')
     expect(container.textContent).toContain(first.highlight.context)
     for (const link of screen.getAllByRole('link')) {
-      expect(link.getAttribute('href')).toMatch(/^\/en\/projetos/)
+      const href = link.getAttribute('href') ?? ''
+      if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\/projetos/)
     }
   })
 })

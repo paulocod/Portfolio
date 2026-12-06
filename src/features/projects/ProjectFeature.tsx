@@ -1,11 +1,10 @@
 import Image from 'next/image'
-import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '@/components/layout/nav'
-import ButtonLink from '@/components/ui/ButtonLink'
+import { useTranslations } from 'next-intl'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
 import type { Project } from '@/lib/content/projects'
 import { cn } from '@/lib/utils/cn'
+import ProjectLinks from './ProjectLinks'
 import { CARD } from './styles'
 
 const MEDIA =
@@ -26,7 +25,6 @@ type Props = {
 
 const ProjectFeature = ({ project }: Props) => {
   const t = useTranslations('Projects')
-  const locale = useLocale()
   const titleId = `project-${project.slug}-title`
   const { visual, highlight } = project
   const wire = (
@@ -86,13 +84,7 @@ const ProjectFeature = ({ project }: Props) => {
             <Tag key={tag}>{tag}</Tag>
           ))}
         </span>
-        <ButtonLink
-          className="self-start"
-          href={localizedHref(locale, `/projetos/${project.slug}`)}
-          aria-describedby={titleId}
-        >
-          {t('ReadCase')} <span aria-hidden="true">→</span>
-        </ButtonLink>
+        <ProjectLinks project={project} describedBy={titleId} className="self-start" />
       </div>
     </article>
   )
