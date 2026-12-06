@@ -4,8 +4,8 @@ import { Play } from '@phosphor-icons/react'
 import { useTranslations } from 'next-intl'
 import IconButton from '@/components/ui/IconButton'
 import { PauseIcon } from '@/components/ui/icons'
+import { useMotion } from '@/lib/motion/hooks'
 import { cn } from '@/lib/utils/cn'
-import { useMotion } from './hooks'
 
 const MotionToggle: React.FC<{ className?: string }> = ({ className }) => {
   const t = useTranslations('Motion')

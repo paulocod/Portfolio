@@ -1,8 +1,8 @@
 import { act, isInaccessible, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MOTION_KEY, SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
 import { en, pt } from '@/messages'
-import { MOTION_KEY, SYSTEM_MOTION_QUERY } from './motion'
 
 const stubSystem = (initial: boolean) => {
   const listeners = new Set<() => void>()

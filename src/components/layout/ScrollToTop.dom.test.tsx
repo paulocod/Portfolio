@@ -2,7 +2,7 @@ import { act, fireEvent, render as mount, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import MotionToggle from '@/lib/motion/MotionToggle'
+import MotionToggle from '@/components/layout/MotionToggle'
 import { en, pt } from '@/messages'
 import ScrollToTop from './ScrollToTop'
 

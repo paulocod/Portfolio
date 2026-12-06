@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl'
 import IconButton from '@/components/ui/IconButton'
 import { ThemeIcon } from '@/components/ui/icons'
+import { useTheme } from '@/lib/theme/useTheme'
 import { cn } from '@/lib/utils/cn'
-import { useTheme } from './useTheme'
 
 const ThemeToggle: React.FC<{ className?: string }> = ({ className }) => {
   const t = useTranslations('Theme')

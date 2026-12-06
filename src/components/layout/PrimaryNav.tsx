@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import MotionToggle from '@/components/layout/MotionToggle'
+import ThemeToggle from '@/components/layout/ThemeToggle'
 import { focusRing } from '@/components/ui/styles'
 import type { Locale } from '@/lib/i18n/routing'
-import MotionToggle from '@/lib/motion/MotionToggle'
-import ThemeToggle from '@/lib/theme/ThemeToggle'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 
