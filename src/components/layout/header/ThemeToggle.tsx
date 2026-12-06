@@ -1,15 +1,32 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { useTheme } from 'next-themes'
+import { useSyncExternalStore } from 'react'
 import IconButton from '@/components/ui/IconButton'
 import { ThemeIcon } from '@/components/ui/icons'
-import { useTheme } from '@/lib/theme/useTheme'
+import { startThemeFade } from '@/lib/theme/themeFade'
 import { cn } from '@/lib/utils/cn'
+
+const noop = () => {}
+
+const useMounted = () =>
+  useSyncExternalStore(
+    () => noop,
+    () => true,
+    () => false,
+  )
 
 const ThemeToggle: React.FC<{ className?: string }> = ({ className }) => {
   const t = useTranslations('Theme')
-  const [theme, toggle] = useTheme()
-  const dark = theme === 'dark'
+  const { resolvedTheme, setTheme } = useTheme()
+  const mounted = useMounted()
+  const dark = !mounted || resolvedTheme !== 'light'
+
+  const toggle = () => {
+    startThemeFade(document)
+    setTheme(dark ? 'light' : 'dark')
+  }
 
   return (
     <IconButton

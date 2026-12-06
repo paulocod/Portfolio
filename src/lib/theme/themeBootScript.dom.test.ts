@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { SYSTEM_LIGHT_QUERY, THEME_KEY, themeBootScript } from './theme'
-import { createThemeStore } from './themeStore'
+import { resolveTheme, SYSTEM_LIGHT_QUERY, THEME_KEY, themeBootScript } from './theme'
 
 const html = () => document.documentElement
 
@@ -90,15 +89,19 @@ describe('themeBootScript no DOM, antes da primeira pintura', () => {
   })
 })
 
-describe('themeBootScript e o store juntos', () => {
-  it('o store começa no mesmo tema que o script aplicou', () => {
-    localStorage.setItem(THEME_KEY, 'light')
-    const applied = boot()
-    expect(createThemeStore(localStorage, document).get()).toBe(applied)
-  })
-
-  it('depois da troca, o próximo carregamento aplica o tema escolhido', () => {
-    createThemeStore(localStorage, document).toggle()
-    expect(boot()).toBe('light')
+describe('themeBootScript e resolveTheme juntos', () => {
+  it.each([
+    [null, false],
+    [null, true],
+    ['light', false],
+    ['light', true],
+    ['dark', false],
+    ['dark', true],
+    ['azul', true],
+    ['', false],
+  ])('com valor salvo %j e sistema claro %s, os dois chegam ao mesmo tema', (stored, light) => {
+    if (stored !== null) localStorage.setItem(THEME_KEY, stored)
+    systemPrefersLight(light)
+    expect(boot()).toBe(resolveTheme(stored, light))
   })
 })

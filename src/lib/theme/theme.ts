@@ -9,8 +9,6 @@ export const resolveTheme = (stored: string | null, prefersLight = false): Theme
   return prefersLight ? 'light' : 'dark'
 }
 
-export const nextTheme = (theme: Theme): Theme => (theme === 'dark' ? 'light' : 'dark')
-
 export const prefersLightOf = (win: Window) => (): boolean => {
   try {
     return win.matchMedia(SYSTEM_LIGHT_QUERY).matches

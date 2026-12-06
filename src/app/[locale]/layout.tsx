@@ -18,7 +18,7 @@ import { routing } from '@/lib/i18n/routing'
 import MotionProvider from '@/lib/motion/MotionProvider'
 import { motionBootScript } from '@/lib/motion/motionState'
 import { revealBootScript } from '@/lib/reveal/jsClassScript'
-import { themeBootScript } from '@/lib/theme/theme'
+import ThemeProvider from '@/lib/theme/ThemeProvider'
 import { siteUrl } from '@/lib/utils/siteUrl'
 
 export const dynamicParams = false
@@ -60,29 +60,31 @@ export default async function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: script inline e constante do tema
           dangerouslySetInnerHTML={{
-            __html: `${themeBootScript};${revealBootScript};${motionBootScript}`,
+            __html: `${revealBootScript};${motionBootScript}`,
           }}
         />
       </head>
       <body>
-        <a className={skipLink} href="#main-content">
-          {t('SkipLink')}
-        </a>
-        <NextIntlClientProvider>
-          <MotionProvider>
-            <SiteHeader />
-            <main id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <SiteFooter locale={locale} />
-            <Analytics />
-            <SpeedInsights />
-            <UmamiScript config={umami} />
-            <ScrollToTop />
-            <Cursor />
-            <PageCurtain />
-          </MotionProvider>
-        </NextIntlClientProvider>
+        <ThemeProvider>
+          <a className={skipLink} href="#main-content">
+            {t('SkipLink')}
+          </a>
+          <NextIntlClientProvider>
+            <MotionProvider>
+              <SiteHeader />
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
+              <SiteFooter locale={locale} />
+              <Analytics />
+              <SpeedInsights />
+              <UmamiScript config={umami} />
+              <ScrollToTop />
+              <Cursor />
+              <PageCurtain />
+            </MotionProvider>
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
