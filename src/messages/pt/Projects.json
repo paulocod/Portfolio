@@ -19,6 +19,10 @@
     "Repository": "GitHub",
     "Site": "Site"
   },
+  "Stats": {
+    "Stars": "{count, plural, one {# estrela} other {# estrelas}}",
+    "Forks": "{count, plural, one {# fork} other {# forks}}"
+  },
   "CtaTitle": "Tem um problema parecido?",
   "CtaButton": "Escrever"
 }

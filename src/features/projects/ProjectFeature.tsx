@@ -1,15 +1,18 @@
 import { useTranslations } from 'next-intl'
 import Tag from '@/components/ui/Tag'
+import type { RepoStats } from '@/lib/content/githubStats'
 import type { Project } from '@/lib/content/projects'
 import { cn } from '@/lib/utils/cn'
 import ProjectLinks from './ProjectLinks'
+import RepoStatsLine from './RepoStatsLine'
 import { CARD } from './styles'
 
 type Props = {
   project: Project
+  stats?: RepoStats
 }
 
-const ProjectFeature = ({ project }: Props) => {
+const ProjectFeature = ({ project, stats }: Props) => {
   const t = useTranslations('Projects')
   const titleId = `project-${project.slug}-title`
 
@@ -32,6 +35,7 @@ const ProjectFeature = ({ project }: Props) => {
           <Tag key={tag}>{tag}</Tag>
         ))}
       </span>
+      <RepoStatsLine stats={stats} />
       <ProjectLinks project={project} describedBy={titleId} className="self-start" />
     </article>
   )

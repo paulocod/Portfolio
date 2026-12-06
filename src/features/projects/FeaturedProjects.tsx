@@ -4,16 +4,20 @@ import { localizedHref } from '@/components/layout/nav'
 import { buttonClassName } from '@/components/ui/Button'
 import SectionHead, { sectionClassName } from '@/components/ui/SectionHead'
 import Tag from '@/components/ui/Tag'
+import type { ProjectStats } from '@/lib/content/githubStats'
 import { getFeaturedProjects, type Project } from '@/lib/content/projects'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import ProjectLinks from './ProjectLinks'
+import RepoStatsLine from './RepoStatsLine'
 
 const MAIN_TITLE = 'featured-main-title'
 
 const ROW =
   'grid grid-cols-[minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-t-bw border-solid border-divider py-3 text-text laptop:min-h-[88px] laptop:grid-cols-[96px_minmax(0,1fr)_260px_auto] laptop:gap-x-4 laptop:py-0'
 
-const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
+type Props = { projects?: readonly Project[]; stats?: ProjectStats }
+
+const FeaturedProjects = ({ projects, stats }: Props) => {
   const t = useTranslations('Home')
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
@@ -53,6 +57,7 @@ const FeaturedProjects = ({ projects }: { projects?: readonly Project[] }) => {
                   <Tag key={tag}>{tag}</Tag>
                 ))}
               </span>
+              <RepoStatsLine stats={main.repository ? stats?.[main.repository] : undefined} />
               <ProjectLinks project={main} describedBy={MAIN_TITLE} className="self-start" />
             </article>
             <ul className="m-0 mt-4 list-none border-b-bw border-solid border-divider p-0 laptop:mt-0">

@@ -10,10 +10,14 @@ import ProjectsPage from './ProjectsPage'
 const grid: ProjectsQuery = { view: 'grade', theme: null }
 const list: ProjectsQuery = { view: 'lista', theme: null }
 
-const render = (locale: 'en' | 'pt', query: ProjectsQuery = grid) =>
+const render = (
+  locale: 'en' | 'pt',
+  query: ProjectsQuery = grid,
+  stats?: Record<string, { stars: number; forks: number }>,
+) =>
   mount(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <ProjectsPage query={query} />
+      <ProjectsPage query={query} stats={stats} />
     </NextIntlClientProvider>,
   )
 
@@ -337,5 +341,25 @@ describe('inglês', () => {
       const href = link.getAttribute('href') ?? ''
       if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\//)
     }
+  })
+})
+
+describe('métricas do GitHub', () => {
+  const repository = all.find((project) => project.repository)?.repository ?? ''
+  const stats = { [repository]: { stars: 42, forks: 7 } }
+
+  it('o destaque e os cartões do repositório mostram estrelas e forks', () => {
+    const { container } = render('pt', grid, stats)
+    const card = featuredCard()
+    expect(within(card).getByText('42 estrelas')).toBeTruthy()
+    expect(within(card).getByText('7 forks')).toBeTruthy()
+    const grade = container.querySelector('[data-projects-grid]') as HTMLElement
+    const withRepository = all.slice(1).filter((project) => project.repository === repository)
+    expect(within(grade).getAllByText('42 estrelas')).toHaveLength(withRepository.length)
+  })
+
+  it('sem números, nenhum cartão mostra estrelas nem forks', () => {
+    const { container } = render('pt')
+    expect(container.textContent).not.toMatch(/estrela|fork/i)
   })
 })

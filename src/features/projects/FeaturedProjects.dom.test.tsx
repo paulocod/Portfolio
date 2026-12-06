@@ -5,10 +5,14 @@ import { getFeaturedProjects, getProjects, type Project } from '@/lib/content/pr
 import { en, pt } from '@/messages'
 import FeaturedProjects from './FeaturedProjects'
 
-const render = (locale: 'en' | 'pt', projects?: readonly Project[]) =>
+const render = (
+  locale: 'en' | 'pt',
+  projects?: readonly Project[],
+  stats?: Record<string, { stars: number; forks: number }>,
+) =>
   mount(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <FeaturedProjects projects={projects} />
+      <FeaturedProjects projects={projects} stats={stats} />
     </NextIntlClientProvider>,
   )
 
@@ -104,5 +108,22 @@ describe('fonte dos dados', () => {
     const hrefsLeft = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
     expect(hrefsLeft).toContain('/pt/projetos')
     expect(hrefsLeft.every((href) => href === '/pt/projetos')).toBe(true)
+  })
+})
+
+describe('métricas do GitHub', () => {
+  it('o destaque mostra estrelas e forks do repositório dele, e a lista não', () => {
+    const repository = main.repository ?? ''
+    render('pt', undefined, { [repository]: { stars: 42, forks: 7 } })
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('42 estrelas')).toBeTruthy()
+    expect(within(card).getByText('7 forks')).toBeTruthy()
+    const section = screen.getByRole('region', { name: 'Projeto em destaque' })
+    expect(within(section).getAllByText('42 estrelas')).toHaveLength(1)
+  })
+
+  it('sem números, o destaque não mostra estrelas nem forks', () => {
+    const { container } = render('pt')
+    expect(container.textContent).not.toMatch(/estrela|fork/i)
   })
 })

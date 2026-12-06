@@ -1,13 +1,16 @@
 import Tag from '@/components/ui/Tag'
+import type { RepoStats } from '@/lib/content/githubStats'
 import type { Project } from '@/lib/content/projects'
 import ProjectLinks from './ProjectLinks'
+import RepoStatsLine from './RepoStatsLine'
 import { CARD } from './styles'
 
 type Props = {
   project: Project
+  stats?: RepoStats
 }
 
-const ProjectCard = ({ project }: Props) => {
+const ProjectCard = ({ project, stats }: Props) => {
   const titleId = `project-card-${project.slug}-title`
 
   return (
@@ -26,6 +29,7 @@ const ProjectCard = ({ project }: Props) => {
             <Tag key={tag}>{tag}</Tag>
           ))}
         </span>
+        <RepoStatsLine stats={stats} />
         <ProjectLinks project={project} describedBy={titleId} className="mt-auto" />
       </div>
     </li>

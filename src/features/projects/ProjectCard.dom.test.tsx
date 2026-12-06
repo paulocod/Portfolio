@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
-import { NextIntlClientProvider } from 'next-intl'
+import { createTranslator, NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { getProjects, type Project } from '@/lib/content/projects'
 import { pt } from '@/messages'
@@ -11,11 +11,13 @@ const REPOSITORY = 'https://github.com/exemplo/repositorio'
 
 const SITE = 'https://exemplo.dev'
 
-const mount = (overrides: Partial<Project>) =>
+const t = createTranslator({ locale: 'pt', messages: pt, namespace: 'Projects' })
+
+const mount = (overrides: Partial<Project>, stats?: { stars: number; forks: number }) =>
   render(
     <NextIntlClientProvider locale="pt" messages={pt}>
       <ul>
-        <ProjectCard project={{ ...base, ...overrides }} />
+        <ProjectCard project={{ ...base, ...overrides }} stats={stats} />
       </ul>
     </NextIntlClientProvider>,
   )
@@ -71,5 +73,24 @@ describe('links do cartão de projeto', () => {
     expect(title.id).not.toBe('')
     expect(links()).toHaveLength(2)
     for (const link of links()) expect(link.getAttribute('aria-describedby')).toBe(title.id)
+  })
+})
+
+describe('métricas do GitHub no cartão', () => {
+  it('mostra estrelas e forks quando o repositório tem números', () => {
+    mount({ repository: REPOSITORY }, { stars: 12, forks: 3 })
+    expect(screen.getByText(t('Stats.Stars', { count: 12 }))).toBeTruthy()
+    expect(screen.getByText(t('Stats.Forks', { count: 3 }))).toBeTruthy()
+  })
+
+  it('usa o singular para um só', () => {
+    mount({ repository: REPOSITORY }, { stars: 1, forks: 1 })
+    expect(screen.getByText(t('Stats.Stars', { count: 1 }))).toBeTruthy()
+    expect(screen.getByText(t('Stats.Forks', { count: 1 }))).toBeTruthy()
+  })
+
+  it('sem números, o cartão não mostra estrelas nem forks', () => {
+    const { container } = mount({ repository: REPOSITORY })
+    expect(container.textContent).not.toMatch(/estrela|fork/i)
   })
 })
