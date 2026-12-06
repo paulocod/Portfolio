@@ -4,14 +4,22 @@ import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react'
 import { useMedia, useReducedMotion } from '@/lib/motion/hooks'
 import { isStageVisible } from '@/lib/scene/orbit'
 import { cn } from '@/lib/utils/cn'
-import { layerShiftY, normalizePointer, scrollProgress } from './layers'
+import {
+  approach,
+  isSettled,
+  layerShiftY,
+  normalizePointer,
+  planeTransform,
+  scrollProgress,
+} from './layers'
 
 const factor = (value: number): CSSProperties => ({ '--plane-factor': value }) as CSSProperties
 
-const LAYER =
-  'absolute box-border motion-on:transition-transform motion-on:duration-120 motion-on:ease-out motion-on:[transform:translate3d(calc(var(--layer-x,0)*var(--plane-range)*var(--plane-factor)),calc(var(--layer-y,0)*var(--plane-range)*var(--plane-factor)),0)]'
+const LAYER = 'absolute box-border'
 
-const VARIABLES = ['--layer-x', '--layer-y'] as const
+const FRAME_MS = 16
+
+const MAX_STEP_MS = 50
 
 const AboutLayers = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null)
@@ -21,48 +29,85 @@ const AboutLayers = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const element = ref.current
     if (reducedMotion || !element) return
+    const planes = [...element.children] as HTMLElement[]
+    const factors = planes.map(
+      (plane) => Number.parseFloat(plane.style.getPropertyValue('--plane-factor')) || 0,
+    )
     const hero = element.closest('[data-about-hero]')
+    const target = { x: 0, y: 0 }
+    const current = { x: 0, y: 0 }
+    let pointerX = 0
+    let pointerY = 0
     let frame = 0
-    let x = 0
-    let y = 0
+    let last = 0
+    let dirty = false
 
-    const update = () => {
-      frame = 0
+    const write = () => {
+      planes.forEach((plane, index) => {
+        plane.style.transform = planeTransform(current.x, current.y, factors[index])
+      })
+    }
+
+    const measure = () => {
+      dirty = false
       if (!isStageVisible(element.getBoundingClientRect(), window.innerHeight)) return
       const range = hero?.getBoundingClientRect().height ?? 0
-      element.style.setProperty('--layer-x', String(x))
-      element.style.setProperty(
-        '--layer-y',
-        String(layerShiftY(y, scrollProgress(window.scrollY, range))),
-      )
-    }
-    const schedule = () => {
-      if (frame === 0) frame = requestAnimationFrame(update)
-    }
-    const onPointer = (event: PointerEvent) => {
-      x = normalizePointer(event.clientX, window.innerWidth)
-      y = normalizePointer(event.clientY, window.innerHeight)
-      schedule()
+      target.x = pointerX
+      target.y = layerShiftY(pointerY, scrollProgress(window.scrollY, range))
     }
 
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    const settled = () => isSettled(current.x, target.x) && isSettled(current.y, target.y)
+
+    const step = (time: number) => {
+      frame = 0
+      if (dirty) measure()
+      const elapsed = last === 0 ? FRAME_MS : Math.min(time - last, MAX_STEP_MS)
+      last = time
+      current.x = approach(current.x, target.x, elapsed)
+      current.y = approach(current.y, target.y, elapsed)
+      if (settled()) {
+        current.x = target.x
+        current.y = target.y
+        last = 0
+      } else frame = requestAnimationFrame(step)
+      write()
+    }
+
+    const request = () => {
+      dirty = true
+      if (frame === 0) frame = requestAnimationFrame(step)
+    }
+
+    const onPointer = (event: PointerEvent) => {
+      pointerX = normalizePointer(event.clientX, window.innerWidth)
+      pointerY = normalizePointer(event.clientY, window.innerHeight)
+      request()
+    }
+
+    for (const plane of planes) plane.style.willChange = 'transform'
+    measure()
+    write()
+    if (!settled()) frame = requestAnimationFrame(step)
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
     if (finePointer) window.addEventListener('pointermove', onPointer, { passive: true })
 
     return () => {
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
       window.removeEventListener('pointermove', onPointer)
       if (frame !== 0) cancelAnimationFrame(frame)
-      for (const name of VARIABLES) element.style.removeProperty(name)
+      for (const plane of planes) {
+        plane.style.removeProperty('transform')
+        plane.style.removeProperty('will-change')
+      }
     }
   }, [reducedMotion, finePointer])
 
   return (
     <div
       ref={ref}
-      className="relative mx-auto mt-2 h-[304px] w-[340px] max-w-full [--plane-range:100px] laptop:mt-0 min-[1366px]:h-[420px] min-[1366px]:w-[460px]"
+      className="relative mx-auto mt-2 h-[304px] w-[340px] max-w-full laptop:mt-0 min-[1366px]:h-[420px] min-[1366px]:w-[460px]"
       data-about-layers
     >
       <div
