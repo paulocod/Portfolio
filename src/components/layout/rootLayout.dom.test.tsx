@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createTranslator } from 'next-intl'
-import type { ReactElement, ReactNode } from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import type { ReactElement, ReactNode, ScriptHTMLAttributes } from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import RootLayout, { generateStaticParams } from '@/app/[locale]/layout'
 import { pt } from '@/messages'
 
@@ -11,6 +11,9 @@ const route = vi.hoisted(() => ({ locale: 'pt' as 'pt' | 'en' }))
 vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }))
 vi.mock('@vercel/speed-insights/next', () => ({ SpeedInsights: () => null }))
+vi.mock('next/script', () => ({
+  default: (props: ScriptHTMLAttributes<HTMLScriptElement>) => <script {...props} />,
+}))
 
 vi.mock('next/navigation', () => ({
   usePathname: () => `/${route.locale}`,
@@ -141,5 +144,30 @@ describe('documento', () => {
 
   it('gera uma rota estática por idioma', () => {
     expect(generateStaticParams()).toEqual([{ locale: 'en' }, { locale: 'pt' }])
+  })
+})
+
+describe('Umami', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('sem as variáveis, a página não carrega script de métricas', async () => {
+    await mount('pt')
+    expect(document.querySelector('script[data-website-id]')).toBeNull()
+  })
+
+  it('com o endereço e o id, carrega o script no domínio do site', async () => {
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_SRC', 'https://stats.exemplo.dev/script.js')
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_ID', 'abc-123')
+    await mount('pt')
+    const script = document.querySelector('script[data-website-id]')
+    expect(script?.getAttribute('src')).toBe('https://stats.exemplo.dev/script.js')
+    expect(script?.getAttribute('data-website-id')).toBe('abc-123')
+    expect(script?.getAttribute('data-domains')).toBeTruthy()
+  })
+
+  it('só o endereço, sem o id, deixa desligado', async () => {
+    vi.stubEnv('NEXT_PUBLIC_UMAMI_SRC', 'https://stats.exemplo.dev/script.js')
+    await mount('pt')
+    expect(document.querySelector('script[data-website-id]')).toBeNull()
   })
 })
