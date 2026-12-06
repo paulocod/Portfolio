@@ -49,18 +49,44 @@ const expectBrandIcon = async (input: Buffer, size: number) => {
   expect(icon.topTwo.sort()).toEqual([brand.accent, brand.background].sort())
 }
 
+const rgba = async (input: Buffer) => {
+  const { data, info } = await sharp(input)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return (x: number, y: number) => {
+    const at = (Math.round(y) * info.width + Math.round(x)) * 4
+    return { color: [data[at], data[at + 1], data[at + 2]], alpha: data[at + 3] }
+  }
+}
+
+const expectBallOnly = async (input: Buffer, size: number) => {
+  const pixel = await rgba(input)
+  expect(pixel(0, 0).alpha).toBe(0)
+  expect(pixel(size - 1, 0).alpha).toBe(0)
+  expect(pixel(0, size - 1).alpha).toBe(0)
+  expect(pixel(size - 1, size - 1).alpha).toBe(0)
+  const center = pixel(size / 2, size / 2)
+  expect(center.alpha).toBe(255)
+  expectColor(center.color, brand.accent)
+}
+
+const expectUnderscore = async (input: Buffer, size: number) => {
+  const pixel = await rgba(input)
+  const mark = pixel(size / 2, (size * 90) / 120)
+  expect(mark.alpha).toBe(255)
+  expectColor(mark.color, brand.background)
+}
+
 describe('icon.svg', () => {
   const svg = existsSync('src/app/icon.svg') ? readFileSync('src/app/icon.svg', 'utf8') : ''
 
-  it('é um SVG quadrado com o fundo escuro do tema ocupando tudo', () => {
-    expect(svg).toMatch(/<svg[^>]*viewBox="0 0 120 120"/)
-    expect(svg).toMatch(
-      new RegExp(`<rect width="120" height="120" fill="${brand.background}"`, 'i'),
-    )
+  it('renderizado, é só a bola laranja: os cantos são transparentes e o centro é o sol', async () => {
+    await expectBallOnly(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
   })
 
-  it('renderizado, tem o fundo nas bordas e o sol no centro', async () => {
-    await expectBrandIcon(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
+  it('o sublinhado escuro continua dentro da bola', async () => {
+    await expectUnderscore(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
   })
 })
 
@@ -88,10 +114,16 @@ describe('favicon.ico', () => {
     }
   })
 
-  it('o de 32 tem o fundo e o sol do tema escuro', async () => {
-    const entry = entries.find((item) => item.side === 32)
-    expect(entry).toBeDefined()
-    await expectBrandIcon(entry?.image ?? Buffer.alloc(0), 32)
+  it('cada tamanho é só a bola laranja, com os cantos transparentes', async () => {
+    for (const entry of entries) await expectBallOnly(entry.image, entry.side)
+  })
+
+  it('o de 32 e o de 48 mostram o sublinhado escuro dentro da bola', async () => {
+    for (const side of [32, 48]) {
+      const entry = entries.find((item) => item.side === side)
+      expect(entry).toBeDefined()
+      await expectUnderscore(entry?.image ?? Buffer.alloc(0), side)
+    }
   })
 })
 
