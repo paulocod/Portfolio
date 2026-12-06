@@ -1,8 +1,8 @@
 import { localizedHref } from '@/components/layout/nav'
 import { isCaseSlug } from '@/lib/content/projects'
+import { PROJECT_THEMES, type ProjectsFilter } from '@/lib/content/projectsQuery'
 import { getStackUsage } from '@/lib/content/usage'
 import type { Locale } from '@/lib/i18n/routing'
-import { PROJECT_THEMES, type ProjectsFilter } from '@/lib/projectsQuery/projectsQuery'
 
 const path = (locale: Locale, id: string): string => {
   const { projects } = getStackUsage(locale, id)

@@ -1,12 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { getProjects } from '@/lib/content/projects'
+import { filterProjects, PROJECT_THEMES, type ProjectsFilter } from '@/lib/content/projectsQuery'
 import { STACK } from '@/lib/content/stack'
 import { getStackUsage } from '@/lib/content/usage'
-import {
-  filterProjects,
-  PROJECT_THEMES,
-  type ProjectsFilter,
-} from '@/lib/projectsQuery/projectsQuery'
 import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {

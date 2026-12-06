@@ -6,13 +6,13 @@ import MagneticButton from '@/components/ui/MagneticButton'
 import { dotGrid } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import { getProjects } from '@/lib/content/projects'
-import { isLocale, routing } from '@/lib/i18n/routing'
 import {
   filterProjects,
   PROJECT_THEMES,
   type ProjectsQuery,
   pickFeatured,
-} from '@/lib/projectsQuery/projectsQuery'
+} from '@/lib/content/projectsQuery'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
