@@ -1,5 +1,4 @@
 import about from './About.json'
-import caseStudy from './Case.json'
 import contact from './Contact.json'
 import error from './Error.json'
 import experience from './Experience.json'
@@ -23,7 +22,6 @@ const en = {
   Footer: footer,
   Home: home,
   Projects: projects,
-  Case: caseStudy,
   Contact: contact,
   About: about,
   Experience: experience,

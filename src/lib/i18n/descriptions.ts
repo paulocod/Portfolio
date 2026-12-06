@@ -1,5 +1,4 @@
 import { createTranslator } from 'next-intl'
-import { getProject } from '@/lib/content/projects'
 import { messages as catalogs } from '@/messages'
 import type { Locale } from './routing'
 import type { TitleSpec } from './titles'
@@ -10,7 +9,6 @@ export const pageDescription = (locale: Locale, spec: TitleSpec): string => {
     messages: catalogs[locale],
     namespace: 'Seo.Descriptions',
   })
-  if (spec.key === 'case') return getProject(locale, spec.slug)?.summary ?? descriptions('projects')
   if (spec.key === 'post') return descriptions('journal')
   return descriptions(spec.key)
 }

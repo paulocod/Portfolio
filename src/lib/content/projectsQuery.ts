@@ -1,4 +1,4 @@
-import type { ProjectKind, ProjectTheme } from '@/lib/content/projects'
+import type { ProjectTheme } from '@/lib/content/projects'
 
 export const PROJECT_THEMES = ['backend', 'iot', 'infra'] as const satisfies readonly ProjectTheme[]
 
@@ -28,9 +28,6 @@ export const filterProjects = <T extends { readonly theme: ProjectTheme }>(
   theme: ProjectsFilter | null,
 ): T[] => items.filter((item) => theme === null || item.theme === theme)
 
-export const pickFeatured = <T extends { readonly kind: ProjectKind; readonly featured: boolean }>(
+export const pickFeatured = <T extends { readonly featured: boolean }>(
   items: readonly T[],
-): T | undefined => {
-  const cases = items.filter((item) => item.kind === 'case')
-  return cases.find((item) => item.featured) ?? cases[0]
-}
+): T | undefined => items.find((item) => item.featured) ?? items[0]

@@ -6,6 +6,7 @@ import FilterChip from '@/components/ui/FilterChip'
 import MagneticButton from '@/components/ui/MagneticButton'
 import PageHero from '@/components/ui/PageHero'
 import ViewToggle from '@/components/ui/ViewToggle'
+import type { ProjectStats } from '@/lib/content/githubStats'
 import { getProjects } from '@/lib/content/projects'
 import {
   filterProjects,
@@ -26,9 +27,10 @@ const FILTERS_ID = 'projetos-filtros'
 
 type Props = {
   query: ProjectsQuery
+  stats?: ProjectStats
 }
 
-const ProjectsPage = ({ query }: Props) => {
+const ProjectsPage = ({ query, stats }: Props) => {
   const t = useTranslations('Projects')
   const locale = useLocale()
   const action = `${localizedHref(locale, '/projetos')}#${FILTERS_ID}`
@@ -37,6 +39,7 @@ const ProjectsPage = ({ query }: Props) => {
     query.theme,
   )
   const isList = query.view === 'lista'
+  const statsOf = (repository?: string) => (repository ? stats?.[repository] : undefined)
   const featured = isList ? undefined : pickFeatured(visible)
   const cards = visible.filter((project) => project !== featured)
 
@@ -114,7 +117,9 @@ const ProjectsPage = ({ query }: Props) => {
         <div className="page-container pt-4 pb-5 tablet:py-6 [#projetos-filtros:target+&]:motion-on:animate-list-swap-in">
           {!isList && (
             <div className="hidden tablet:flex tablet:flex-col tablet:gap-5">
-              {featured && <ProjectFeature project={featured} />}
+              {featured && (
+                <ProjectFeature project={featured} stats={statsOf(featured.repository)} />
+              )}
               {cards.length > 0 && (
                 <ul
                   className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))]"
@@ -122,7 +127,11 @@ const ProjectsPage = ({ query }: Props) => {
                   aria-label={t('ListLabel')}
                 >
                   {cards.map((project) => (
-                    <ProjectCard key={project.slug} project={project} />
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      stats={statsOf(project.repository)}
+                    />
                   ))}
                 </ul>
               )}

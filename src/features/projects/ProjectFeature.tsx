@@ -1,73 +1,37 @@
-import Image from 'next/image'
-import { useLocale, useTranslations } from 'next-intl'
-import { localizedHref } from '@/components/layout/nav'
-import ButtonLink from '@/components/ui/ButtonLink'
+import { useTranslations } from 'next-intl'
 import Tag from '@/components/ui/Tag'
-import Wireframe from '@/components/wireframe/Wireframe'
+import type { RepoStats } from '@/lib/content/githubStats'
 import type { Project } from '@/lib/content/projects'
 import { cn } from '@/lib/utils/cn'
+import ProjectLinks from './ProjectLinks'
+import ProjectMedia from './ProjectMedia'
+import RepoStatsLine from './RepoStatsLine'
 import { CARD } from './styles'
-
-const MEDIA =
-  'relative m-0 grid min-h-[380px] place-items-center overflow-hidden border-b-bw border-solid border-divider bg-elevated tablet:border-r-bw tablet:border-b-0'
-
-const ART = 'absolute inset-0 size-full object-cover'
-
-const CAPTION = 'relative p-3 text-center font-mono text-label tracking-label text-text-2 uppercase'
-
-const WIRE =
-  'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg'
-
-const WIRE_ICON = 'size-[28px] group-hover/card:text-accent'
 
 type Props = {
   project: Project
+  stats?: RepoStats
 }
 
-const ProjectFeature = ({ project }: Props) => {
+const ProjectFeature = ({ project, stats }: Props) => {
   const t = useTranslations('Projects')
-  const locale = useLocale()
   const titleId = `project-${project.slug}-title`
-  const { visual, highlight } = project
-  const wire = (
-    <span className={WIRE} aria-hidden="true">
-      <Wireframe className={WIRE_ICON} />
-    </span>
-  )
 
   return (
     <article
       className={cn(
         CARD,
-        'group/card grid grid-cols-[minmax(0,1fr)] p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))] tablet:gap-x-4',
+        'group/card grid grid-cols-[minmax(0,1fr)] gap-0 p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))]',
       )}
       data-wireframe-card
       aria-labelledby={titleId}
     >
-      {visual.kind === 'none' ? (
-        <div className={MEDIA} aria-hidden="true">
-          <span className={CAPTION}>{t('DiagramPlaceholder')}</span>
-          {wire}
-        </div>
-      ) : (
-        <figure className={MEDIA}>
-          {visual.kind === 'diagram' ? (
-            <span className={ART} role="img" aria-label={visual.alt}></span>
-          ) : (
-            <Image
-              className={ART}
-              src={visual.src}
-              width={visual.width}
-              height={visual.height}
-              alt={visual.alt}
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          )}
-          <figcaption className={CAPTION}>{visual.caption}</figcaption>
-          {wire}
-        </figure>
-      )}
-      <div className="flex flex-col gap-3 p-5 tablet:border-l-bw tablet:border-solid tablet:border-transparent tablet:p-4">
+      <ProjectMedia
+        image={project.image}
+        className="min-h-[200px] tablet:min-h-[320px] tablet:border-r-bw tablet:border-b-0"
+        sizes="(min-width: 768px) 50vw, 100vw"
+      />
+      <div className="flex flex-col gap-4 p-5 tablet:p-6">
         <p className="m-0 font-mono text-label text-accent-text uppercase">
           {t('Featured')} · {project.year}
         </p>
@@ -77,22 +41,16 @@ const ProjectFeature = ({ project }: Props) => {
         >
           {project.title}
         </h2>
-        <p className="m-0 font-body text-body leading-body-l text-text-2 [&>span]:block">
-          <span>{highlight.context}</span> <span>{highlight.decision}</span>{' '}
-          <span>{highlight.result}</span>
+        <p className="m-0 max-w-[48rem] font-body text-body leading-body-l text-text-2">
+          {project.summary}
         </p>
         <span className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </span>
-        <ButtonLink
-          className="self-start"
-          href={localizedHref(locale, `/projetos/${project.slug}`)}
-          aria-describedby={titleId}
-        >
-          {t('ReadCase')} <span aria-hidden="true">→</span>
-        </ButtonLink>
+        <RepoStatsLine stats={stats} />
+        <ProjectLinks project={project} describedBy={titleId} className="self-start" />
       </div>
     </article>
   )

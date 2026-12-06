@@ -15,12 +15,15 @@
   "ViewGrid": "View as grid",
   "ViewList": "View as list",
   "Featured": "Featured",
-  "DiagramPlaceholder": "featured case diagram",
-  "Kinds": {
-    "case": "Case",
-    "open": "Open source"
+  "ImagePlaceholder": "project image",
+  "Links": {
+    "Repository": "GitHub",
+    "Site": "Website"
   },
-  "ReadCase": "Read case study",
+  "Stats": {
+    "Stars": "{count, plural, one {# star} other {# stars}}",
+    "Forks": "{count, plural, one {# fork} other {# forks}}"
+  },
   "CtaTitle": "Have a similar problem?",
   "CtaButton": "Write"
 }

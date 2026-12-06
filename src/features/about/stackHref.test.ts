@@ -6,9 +6,9 @@ import { getStackUsage } from '@/lib/content/usage'
 import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {
-  it('com um estudo de caso só, leva direto ao caso', () => {
-    expect(stackHref('pt', 'kafka')).toBe('/pt/projetos/plataforma-de-servicos')
-    expect(stackHref('en', 'terraform')).toBe('/en/projetos/infra-como-codigo')
+  it('com um projeto só, leva à lista filtrada pelo tema dele, sem página de projeto', () => {
+    expect(stackHref('pt', 'kafka')).toBe('/pt/projetos?tema=backend')
+    expect(stackHref('en', 'terraform')).toBe('/en/projetos?tema=infra')
   })
 
   it('com vários projetos do mesmo tema, leva à lista filtrada pelo tema', () => {

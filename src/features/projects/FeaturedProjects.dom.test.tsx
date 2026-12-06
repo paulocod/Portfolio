@@ -5,10 +5,14 @@ import { getFeaturedProjects, getProjects, type Project } from '@/lib/content/pr
 import { en, pt } from '@/messages'
 import FeaturedProjects from './FeaturedProjects'
 
-const render = (locale: 'en' | 'pt', projects?: readonly Project[]) =>
+const render = (
+  locale: 'en' | 'pt',
+  projects?: readonly Project[],
+  stats?: Record<string, { stars: number; forks: number }>,
+) =>
   mount(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <FeaturedProjects projects={projects} />
+      <FeaturedProjects projects={projects} stats={stats} />
     </NextIntlClientProvider>,
   )
 
@@ -28,42 +32,41 @@ describe('projetos em destaque', () => {
     expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('作品')
   })
 
-  it('o destaque é um artigo nomeado pelo título, com ano, contexto, decisão, resultado e etiquetas', () => {
+  it('o destaque é um artigo nomeado pelo título, com ano, resumo e etiquetas', () => {
     render('pt')
     const card = screen.getByRole('article')
     expect(card.getAttribute('aria-labelledby')).toBe(
       within(card).getByRole('heading', { level: 3 }).id,
     )
     expect(within(card).getByRole('heading', { level: 3 }).textContent).toBe(main.title)
-    expect(card.textContent).toContain(`${main.year} · Caso`)
-    expect(card.textContent).toContain(main.highlight.context)
-    expect(card.textContent).toContain(main.highlight.decision)
-    expect(card.textContent).toContain(main.highlight.result)
+    expect(card.textContent).toContain(String(main.year))
+    expect(card.textContent).toContain(main.summary)
+    expect(card.textContent).not.toContain('Caso')
     for (const tag of main.tags) expect(within(card).getByText(tag)).toBeTruthy()
   })
 
-  it('o botão leva ao estudo de caso', () => {
+  it('o destaque tem os botões de repositório e site do projeto, sem link para o caso', () => {
     render('pt')
-    const cta = within(screen.getByRole('article')).getByRole('link', {
-      name: /^Ler estudo de caso/,
-    })
-    expect(cta.getAttribute('href')).toBe(`/pt/projetos/${main.slug}`)
+    const card = screen.getByRole('article')
+    const links = within(card).getAllByRole('link')
+    expect(hrefs(links)).toEqual([main.repository, main.url].filter(Boolean))
+    const titleId = within(card).getByRole('heading', { level: 3 }).id
+    for (const link of links) expect(link.getAttribute('aria-describedby')).toBe(titleId)
   })
 
-  it('mais dois em lista, cada um levando ao caso, com ano, título e etiquetas', () => {
+  it('mais dois em lista, com ano, título, etiquetas e os botões de cada um, sem link para o caso', () => {
     render('pt')
     const section = screen.getByRole('region', { name: 'Projeto em destaque' })
-    const rows = within(section)
-      .getAllByRole('link')
-      .filter((link) =>
-        rest.slice(0, 2).some((p) => link.getAttribute('href') === `/pt/projetos/${p.slug}`),
-      )
-    expect(hrefs(rows)).toEqual(rest.slice(0, 2).map((p) => `/pt/projetos/${p.slug}`))
+    const rows = within(section).getAllByRole('listitem')
+    expect(rows).toHaveLength(2)
     rows.forEach((row, index) => {
       const project = rest[index]
       expect(row.textContent).toContain(String(project.year))
       expect(row.textContent).toContain(project.title)
       expect(row.textContent).toContain(project.tags.join(' · '))
+      expect(hrefs(within(row).queryAllByRole('link'))).toEqual(
+        [project.repository, project.url].filter(Boolean),
+      )
     })
   })
 
@@ -83,28 +86,52 @@ describe('projetos em destaque', () => {
     const { container } = render('en')
     const [first] = getFeaturedProjects('en')
     expect(container.textContent).toContain('Featured project')
-    expect(container.textContent).toContain(first.highlight.context)
+    expect(container.textContent).toContain(first.summary)
     for (const link of screen.getAllByRole('link')) {
-      expect(link.getAttribute('href')).toMatch(/^\/en\/projetos/)
+      const href = link.getAttribute('href') ?? ''
+      if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\/projetos/)
     }
   })
 })
 
 describe('fonte dos dados', () => {
-  it('um projeto open source marcado como destaque não vira caso nem link de caso', () => {
-    const open = getProjects('pt').find((project) => project.kind === 'open')
-    if (!open) throw new Error('falta projeto open nos dados')
+  it('qualquer projeto marcado como destaque pode ser o principal, sem depender de tipo', () => {
+    const open = getProjects('pt').find((project) => project.slug === 'projeto-pessoal')
+    if (!open) throw new Error('falta o projeto pessoal nos dados')
     render('pt', [{ ...open, featured: true }, ...featured])
-    expect(screen.getByRole('article').textContent).toContain(main.title)
-    for (const link of screen.getAllByRole('link'))
-      expect(link.getAttribute('href')).not.toBe(`/pt/projetos/${open.slug}`)
+    expect(screen.getByRole('article').textContent).toContain(open.title)
   })
 
-  it('sem nenhum caso em destaque a seção não monta o cartão nem a lista, só o link para a lista', () => {
+  it('sem nenhum projeto em destaque a seção não monta o cartão nem a lista, só o link para a lista', () => {
     render('pt', [])
     expect(screen.queryByRole('article')).toBeNull()
     const hrefsLeft = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
     expect(hrefsLeft).toContain('/pt/projetos')
     expect(hrefsLeft.every((href) => href === '/pt/projetos')).toBe(true)
+  })
+})
+
+describe('métricas do GitHub', () => {
+  it('o destaque mostra estrelas e forks do repositório dele, e a lista não', () => {
+    const repository = main.repository ?? ''
+    render('pt', undefined, { [repository]: { stars: 42, forks: 7 } })
+    const card = screen.getByRole('article')
+    expect(within(card).getByText('42 estrelas')).toBeTruthy()
+    expect(within(card).getByText('7 forks')).toBeTruthy()
+    const section = screen.getByRole('region', { name: 'Projeto em destaque' })
+    expect(within(section).getAllByText('42 estrelas')).toHaveLength(1)
+  })
+
+  it('sem números, o destaque não mostra estrelas nem forks', () => {
+    const { container } = render('pt')
+    expect(container.textContent).not.toMatch(/estrela|fork/i)
+  })
+})
+
+describe('moldura de imagem', () => {
+  it('o destaque principal mostra a moldura quando não há imagem', () => {
+    render('pt', [{ ...main, image: undefined }])
+    const card = screen.getByRole('article')
+    expect(within(card).getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
   })
 })

@@ -11,7 +11,6 @@ const PATHS = [
   '/sobre',
   '/experiencia',
   '/projetos',
-  '/projetos/plataforma-de-servicos',
   '/contato',
   '/journal',
   '/journal/observabilidade-na-pratica',

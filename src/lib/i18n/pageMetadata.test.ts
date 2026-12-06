@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
 import { getPost, getPostSlugs } from '@/features/journal/lib/posts'
-import { getProject } from '@/lib/content/projects'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
 import { pageDescription } from './descriptions'
@@ -36,15 +35,6 @@ describe('descrição por página e idioma', () => {
       expect(new Set(texts).size).toBe(texts.length)
     }
     expect(pageDescription('pt', { key: 'home' })).not.toBe(pageDescription('en', { key: 'home' }))
-  })
-
-  it('o caso usa o resumo do projeto no idioma da página', () => {
-    expect(pageDescription('pt', { key: 'case', slug: 'rede-de-maquinas' })).toBe(
-      getProject('pt', 'rede-de-maquinas')?.summary,
-    )
-    expect(pageDescription('en', { key: 'case', slug: 'rede-de-maquinas' })).toBe(
-      getProject('en', 'rede-de-maquinas')?.summary,
-    )
   })
 })
 

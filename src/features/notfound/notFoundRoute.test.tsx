@@ -1,7 +1,6 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as post from '@/app/[locale]/journal/[slug]/page'
-import * as project from '@/app/[locale]/projetos/[slug]/page'
 import * as route from '@/app/global-not-found'
 import SiteFooter from '@/components/layout/footer/SiteFooter'
 import SiteHeader from '@/components/layout/header/SiteHeader'
@@ -100,8 +99,7 @@ describe('404 global', () => {
     ])
   })
 
-  it('o cartão de projeto e o post só aceitam os slugs conhecidos, para o resto cair na 404 global', () => {
-    expect(project.dynamicParams).toBe(false)
+  it('o post só aceita os slugs conhecidos, para o resto cair na 404 global', () => {
     expect(post.dynamicParams).toBe(false)
   })
 })

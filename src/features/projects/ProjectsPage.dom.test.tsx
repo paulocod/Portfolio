@@ -1,4 +1,4 @@
-import { isInaccessible, render as mount, screen, within } from '@testing-library/react'
+import { render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
@@ -10,10 +10,14 @@ import ProjectsPage from './ProjectsPage'
 const grid: ProjectsQuery = { view: 'grade', theme: null }
 const list: ProjectsQuery = { view: 'lista', theme: null }
 
-const render = (locale: 'en' | 'pt', query: ProjectsQuery = grid) =>
+const render = (
+  locale: 'en' | 'pt',
+  query: ProjectsQuery = grid,
+  stats?: Record<string, { stars: number; forks: number }>,
+) =>
   mount(
     <NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>
-      <ProjectsPage query={query} />
+      <ProjectsPage query={query} stats={stats} />
     </NextIntlClientProvider>,
   )
 
@@ -125,10 +129,11 @@ describe('filtro por tema', () => {
     expect(screen.getByRole('button', { name: 'Infra', pressed: true })).toBeTruthy()
     for (const name of ['Todos', 'Backend', 'IoT'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
-    expect(linkHrefs(listNamed('Lista de projetos'))).toEqual([
-      '/pt/projetos/infra-como-codigo',
-      '/pt/projetos/pipelines-de-entrega',
-    ])
+    expect(
+      within(listNamed('Lista de projetos'))
+        .getAllByRole('heading', { level: 2, hidden: true })
+        .map((heading) => heading.textContent),
+    ).toEqual(all.filter((project) => project.theme === 'infra').map((project) => project.title))
     expect(screen.getByText('2 projetos')).toBeTruthy()
   })
 
@@ -185,71 +190,59 @@ describe('vista em grade', () => {
     expect(container.querySelectorAll('article')).toHaveLength(1)
   })
 
-  it('traz destaque e ano, contexto, decisão, resultado, etiquetas e a chamada', () => {
+  it('traz destaque, ano, título, resumo, etiquetas e os botões', () => {
     render('pt')
     const card = featuredCard()
     const [project] = all
-    for (const text of [
-      project.title,
-      project.highlight.context,
-      project.highlight.decision,
-      project.highlight.result,
-    ])
-      expect(card.textContent).toContain(text)
+    for (const text of [project.title, project.summary]) expect(card.textContent).toContain(text)
+    expect(card.textContent).not.toContain('Caso')
     expect(card.textContent).toContain('Destaque')
     for (const tag of project.tags) expect(within(card).getByText(tag)).toBeTruthy()
-    const cta = within(card).getByRole('link', { name: /^Ler estudo de caso/, hidden: true })
-    expect(cta.getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
-    expect(cta.getAttribute('aria-describedby')).toBe(
-      within(card).getByRole('heading', { level: 2 }).id,
+    const titleId = within(card).getByRole('heading', { level: 2 }).id
+    const links = within(card).getAllByRole('link', { hidden: true })
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      [project.repository, project.url].filter(Boolean),
     )
+    for (const link of links) expect(link.getAttribute('aria-describedby')).toBe(titleId)
+    expect(card.textContent).not.toContain('Ler estudo de caso')
   })
 
-  it('a figura tem texto alternativo e legenda, e o desenho animado é decorativo e só no destaque', () => {
+  it('só os projetos com imagem têm figura', () => {
     const { container } = render('pt')
-    const card = featuredCard()
-    expect(
-      within(card).getByRole('img', { name: 'Diagrama de arquitetura do caso', hidden: true }),
-    ).toBeTruthy()
-    expect(within(card).getByText('Figura 1 · visão geral')).toBeTruthy()
-    const wires = container.querySelectorAll('svg[data-wireframe]')
-    expect(wires).toHaveLength(1)
-    expect(wires[0].closest('[aria-hidden="true"]')).toBeTruthy()
-    expect(card.contains(wires[0])).toBe(true)
-    expect(wires[0].closest('[data-wireframe-card]')).toBe(card)
+    expect(container.querySelectorAll('figure')).toHaveLength(
+      all.filter((project) => project.image).length,
+    )
+    expect(featuredCard().textContent).not.toContain('Figura')
   })
 
-  it('os outros projetos são cartões com link para o caso, sem nome próprio duplicado', () => {
+  it('os outros projetos são cartões com os botões de repositório e site, sem link para o detalhe', () => {
     const { container } = render('pt')
     const cards = container.querySelector('[data-projects-grid]') as HTMLElement
-    expect(linkHrefs(cards)).toEqual([
-      '/pt/projetos/rede-de-maquinas',
-      '/pt/projetos/pagamentos-e-cobranca',
-      '/pt/projetos/infra-como-codigo',
-      '/pt/projetos/pipelines-de-entrega',
-      'https://github.com/paulocod',
-    ])
+    const expected = all
+      .slice(1)
+      .flatMap((project) => [project.repository, project.url])
+      .filter(Boolean)
+    expect(linkHrefs(cards)).toEqual(expected)
     for (const link of within(cards).getAllByRole('link', { hidden: true })) {
-      expect(link.hasAttribute('aria-label')).toBe(false)
-      expect(link.hasAttribute('aria-labelledby')).toBe(false)
-      expect(link.hasAttribute('aria-describedby')).toBe(false)
+      expect(link.getAttribute('href')).not.toContain('/projetos/')
       expect(link.getAttribute('data-cursor')).toBe('view')
+      const title = document.getElementById(link.getAttribute('aria-describedby') ?? '')
+      expect(title?.tagName).toBe('H2')
+      expect(cards.contains(title)).toBe(true)
     }
-    const first = within(cards).getAllByRole('link', { hidden: true })[0]
-    expect(first.textContent).toContain('Rede de máquinas conectadas')
-    expect(first.textContent).toContain(
-      'Identidade, sincronização e atualização de dispositivos em campo.',
-    )
+    const [first] = within(cards).getAllByRole('heading', { level: 2, hidden: true })
+    expect(first.textContent).toBe(all[1].title)
+    expect(cards.textContent).toContain(all[1].summary)
   })
 
-  it('o open source abre em nova aba e avisa', () => {
+  it('os botões dos cartões abrem em nova aba e avisam', () => {
     const { container } = render('pt')
     const cards = container.querySelector('[data-projects-grid]') as HTMLElement
-    const open = within(cards).getByRole('link', { name: /Open source/, hidden: true })
-    expect(open.getAttribute('href')).toBe('https://github.com/paulocod')
-    expect(open.getAttribute('target')).toBe('_blank')
-    expect(open.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(open.textContent).toContain('(abre em nova aba)')
+    for (const link of within(cards).getAllByRole('link', { hidden: true })) {
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.textContent).toContain('(abre em nova aba)')
+    }
   })
 
   it('cada título é um h2, sem pular nível', () => {
@@ -262,23 +255,15 @@ describe('vista em grade', () => {
   it('a lista compacta para o celular vem junto, sem destaque, com todos os projetos', () => {
     const { container } = render('pt')
     const compact = container.querySelector('[data-projects-list="compact"]') as HTMLElement
-    expect(linkHrefs(compact)).toHaveLength(all.length)
+    expect(compact.querySelectorAll(':scope > li')).toHaveLength(all.length)
     expect(compact.querySelector('article')).toBeNull()
   })
 
-  it('com tema sem caso marcado, o destaque é o primeiro caso do tema, sem figura vazia', () => {
+  it('com tema sem projeto marcado, o destaque é o primeiro do tema', () => {
     render('pt', { view: 'grade', theme: 'infra' })
     const card = featuredCard()
     expect(card.getAttribute('aria-labelledby')).toBe('project-infra-como-codigo-title')
-    expect(card.querySelector('figure')).toBeNull()
-    expect(within(card).queryByRole('img', { hidden: true })).toBeNull()
-    const caption = within(card).getByText('diagrama do caso em destaque')
-    expect(isInaccessible(caption)).toBe(true)
-  })
-
-  it('em inglês a moldura sem visual avisa em inglês', () => {
-    render('en', { view: 'grade', theme: 'infra' })
-    expect(featuredCard().textContent).toContain('featured case diagram')
+    expect(card.querySelector('figure')).toBeTruthy()
   })
 })
 
@@ -292,30 +277,33 @@ describe('vista em lista', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
-  it('cada linha leva ano, título em h2, etiquetas e tipo, e o nome vem do conteúdo do link', () => {
+  it('cada linha leva ano, título em h2, etiquetas e tipo, e os botões apontam para fora', () => {
     render('pt', list)
-    const rows = within(listNamed('Lista de projetos')).getAllByRole('link', { hidden: true })
+    const rows = within(listNamed('Lista de projetos')).getAllByRole('listitem', { hidden: true })
     expect(rows).toHaveLength(all.length)
-    expect(rows[0].getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
     expect(rows[0].textContent).toContain('Plataforma de serviços')
     expect(rows[0].textContent).toContain('TypeScript · Eventos · Postgres')
     expect(within(rows[0]).getByRole('heading', { level: 2, hidden: true })).toBeTruthy()
-    for (const row of rows) {
-      expect(row.hasAttribute('aria-label')).toBe(false)
-      expect(row.hasAttribute('aria-labelledby')).toBe(false)
-      expect(row.hasAttribute('aria-describedby')).toBe(false)
-    }
+    const hrefs = rows.flatMap((row) =>
+      within(row)
+        .queryAllByRole('link', { hidden: true })
+        .map((link) => link.getAttribute('href')),
+    )
+    expect(hrefs).toEqual(
+      all.flatMap((project) => [project.repository, project.url]).filter(Boolean),
+    )
+    for (const href of hrefs) expect(href).not.toContain('/projetos/')
   })
 
-  it('o open source abre em nova aba e avisa', () => {
+  it('os botões das linhas abrem em nova aba e avisam', () => {
     render('pt', list)
-    const open = within(listNamed('Lista de projetos')).getByRole('link', {
-      name: /Open source/,
-      hidden: true,
-    })
-    expect(open.getAttribute('target')).toBe('_blank')
-    expect(open.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(open.textContent).toContain('(abre em nova aba)')
+    const links = within(listNamed('Lista de projetos')).getAllByRole('link', { hidden: true })
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.textContent).toContain('(abre em nova aba)')
+    }
   })
 })
 
@@ -344,7 +332,6 @@ describe('bloco final', () => {
 describe('inglês', () => {
   it('traduz e mantém as rotas internas em /en', () => {
     const { container } = render('en')
-    expect(container.textContent).toContain('Read case study →')
     expect(container.textContent).toContain('Have a similar problem?')
     expect(container.textContent).toContain('Services platform')
     expect(
@@ -356,5 +343,39 @@ describe('inglês', () => {
       const href = link.getAttribute('href') ?? ''
       if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\//)
     }
+  })
+})
+
+describe('métricas do GitHub', () => {
+  const repository = all.find((project) => project.repository)?.repository ?? ''
+  const stats = { [repository]: { stars: 42, forks: 7 } }
+
+  it('o destaque e os cartões do repositório mostram estrelas e forks', () => {
+    const { container } = render('pt', grid, stats)
+    const card = featuredCard()
+    expect(within(card).getByText('42 estrelas')).toBeTruthy()
+    expect(within(card).getByText('7 forks')).toBeTruthy()
+    const grade = container.querySelector('[data-projects-grid]') as HTMLElement
+    const withRepository = all.slice(1).filter((project) => project.repository === repository)
+    expect(within(grade).getAllByText('42 estrelas')).toHaveLength(withRepository.length)
+  })
+
+  it('sem números, nenhum cartão mostra estrelas nem forks', () => {
+    const { container } = render('pt')
+    expect(container.textContent).not.toMatch(/estrela|fork/i)
+  })
+})
+
+describe('moldura de imagem', () => {
+  it('só os projetos sem imagem mostram o texto da moldura', () => {
+    render('pt')
+    expect(screen.getAllByText(pt.Projects.ImagePlaceholder)).toHaveLength(
+      all.filter((project) => !project.image).length,
+    )
+  })
+
+  it('a vista em lista não tem moldura', () => {
+    render('pt', { view: 'lista', theme: null })
+    expect(screen.queryByText(pt.Projects.ImagePlaceholder)).toBeNull()
   })
 })
