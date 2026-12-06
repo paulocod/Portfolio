@@ -125,10 +125,11 @@ describe('filtro por tema', () => {
     expect(screen.getByRole('button', { name: 'Infra', pressed: true })).toBeTruthy()
     for (const name of ['Todos', 'Backend', 'IoT'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
-    expect(linkHrefs(listNamed('Lista de projetos'))).toEqual([
-      '/pt/projetos/infra-como-codigo',
-      '/pt/projetos/pipelines-de-entrega',
-    ])
+    expect(
+      within(listNamed('Lista de projetos'))
+        .getAllByRole('heading', { level: 2, hidden: true })
+        .map((heading) => heading.textContent),
+    ).toEqual(all.filter((project) => project.theme === 'infra').map((project) => project.title))
     expect(screen.getByText('2 projetos')).toBeTruthy()
   })
 
@@ -219,37 +220,34 @@ describe('vista em grade', () => {
     expect(wires[0].closest('[data-wireframe-card]')).toBe(card)
   })
 
-  it('os outros projetos são cartões com link para o caso, sem nome próprio duplicado', () => {
+  it('os outros projetos são cartões com os botões de repositório e site, sem link para o detalhe', () => {
     const { container } = render('pt')
     const cards = container.querySelector('[data-projects-grid]') as HTMLElement
-    expect(linkHrefs(cards)).toEqual([
-      '/pt/projetos/rede-de-maquinas',
-      '/pt/projetos/pagamentos-e-cobranca',
-      '/pt/projetos/infra-como-codigo',
-      '/pt/projetos/pipelines-de-entrega',
-      'https://github.com/paulocod',
-    ])
+    const expected = all
+      .slice(1)
+      .flatMap((project) => [project.repository, project.url])
+      .filter(Boolean)
+    expect(linkHrefs(cards)).toEqual(expected)
     for (const link of within(cards).getAllByRole('link', { hidden: true })) {
-      expect(link.hasAttribute('aria-label')).toBe(false)
-      expect(link.hasAttribute('aria-labelledby')).toBe(false)
-      expect(link.hasAttribute('aria-describedby')).toBe(false)
+      expect(link.getAttribute('href')).not.toContain('/projetos/')
       expect(link.getAttribute('data-cursor')).toBe('view')
+      const title = document.getElementById(link.getAttribute('aria-describedby') ?? '')
+      expect(title?.tagName).toBe('H2')
+      expect(cards.contains(title)).toBe(true)
     }
-    const first = within(cards).getAllByRole('link', { hidden: true })[0]
-    expect(first.textContent).toContain('Rede de máquinas conectadas')
-    expect(first.textContent).toContain(
-      'Identidade, sincronização e atualização de dispositivos em campo.',
-    )
+    const [first] = within(cards).getAllByRole('heading', { level: 2, hidden: true })
+    expect(first.textContent).toBe(all[1].title)
+    expect(cards.textContent).toContain(all[1].summary)
   })
 
-  it('o open source abre em nova aba e avisa', () => {
+  it('os botões dos cartões abrem em nova aba e avisam', () => {
     const { container } = render('pt')
     const cards = container.querySelector('[data-projects-grid]') as HTMLElement
-    const open = within(cards).getByRole('link', { name: /Open source/, hidden: true })
-    expect(open.getAttribute('href')).toBe('https://github.com/paulocod')
-    expect(open.getAttribute('target')).toBe('_blank')
-    expect(open.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(open.textContent).toContain('(abre em nova aba)')
+    for (const link of within(cards).getAllByRole('link', { hidden: true })) {
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.textContent).toContain('(abre em nova aba)')
+    }
   })
 
   it('cada título é um h2, sem pular nível', () => {
@@ -262,7 +260,7 @@ describe('vista em grade', () => {
   it('a lista compacta para o celular vem junto, sem destaque, com todos os projetos', () => {
     const { container } = render('pt')
     const compact = container.querySelector('[data-projects-list="compact"]') as HTMLElement
-    expect(linkHrefs(compact)).toHaveLength(all.length)
+    expect(compact.querySelectorAll(':scope > li')).toHaveLength(all.length)
     expect(compact.querySelector('article')).toBeNull()
   })
 
@@ -292,30 +290,33 @@ describe('vista em lista', () => {
     expect(container.querySelector('img')).toBeNull()
   })
 
-  it('cada linha leva ano, título em h2, etiquetas e tipo, e o nome vem do conteúdo do link', () => {
+  it('cada linha leva ano, título em h2, etiquetas e tipo, e os botões apontam para fora', () => {
     render('pt', list)
-    const rows = within(listNamed('Lista de projetos')).getAllByRole('link', { hidden: true })
+    const rows = within(listNamed('Lista de projetos')).getAllByRole('listitem', { hidden: true })
     expect(rows).toHaveLength(all.length)
-    expect(rows[0].getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
     expect(rows[0].textContent).toContain('Plataforma de serviços')
     expect(rows[0].textContent).toContain('TypeScript · Eventos · Postgres')
     expect(within(rows[0]).getByRole('heading', { level: 2, hidden: true })).toBeTruthy()
-    for (const row of rows) {
-      expect(row.hasAttribute('aria-label')).toBe(false)
-      expect(row.hasAttribute('aria-labelledby')).toBe(false)
-      expect(row.hasAttribute('aria-describedby')).toBe(false)
-    }
+    const hrefs = rows.flatMap((row) =>
+      within(row)
+        .queryAllByRole('link', { hidden: true })
+        .map((link) => link.getAttribute('href')),
+    )
+    expect(hrefs).toEqual(
+      all.flatMap((project) => [project.repository, project.url]).filter(Boolean),
+    )
+    for (const href of hrefs) expect(href).not.toContain('/projetos/')
   })
 
-  it('o open source abre em nova aba e avisa', () => {
+  it('os botões das linhas abrem em nova aba e avisam', () => {
     render('pt', list)
-    const open = within(listNamed('Lista de projetos')).getByRole('link', {
-      name: /Open source/,
-      hidden: true,
-    })
-    expect(open.getAttribute('target')).toBe('_blank')
-    expect(open.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(open.textContent).toContain('(abre em nova aba)')
+    const links = within(listNamed('Lista de projetos')).getAllByRole('link', { hidden: true })
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank')
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+      expect(link.textContent).toContain('(abre em nova aba)')
+    }
   })
 })
 

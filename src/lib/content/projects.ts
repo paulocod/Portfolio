@@ -72,6 +72,7 @@ export type ProjectContent = {
   readonly featured: boolean
   readonly stack: readonly StackId[]
   readonly repository?: string
+  readonly url?: string
   readonly visual: ProjectVisualContent
   readonly text: Localized<ProjectText>
 }

@@ -21,6 +21,10 @@
     "open": "Open source"
   },
   "ReadCase": "Read case study",
+  "Links": {
+    "Repository": "GitHub",
+    "Site": "Website"
+  },
   "CtaTitle": "Have a similar problem?",
   "CtaButton": "Write"
 }

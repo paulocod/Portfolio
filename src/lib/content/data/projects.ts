@@ -51,6 +51,8 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'backend',
     year: '[AAAA]',
     featured: true,
+    repository: contactLinks.github,
+    url: 'https://example.com',
     stack: ['typescript', 'nodejs', 'nestjs', 'postgresql', 'kafka', 'aws'],
     visual: DIAGRAM,
     text: {
@@ -86,6 +88,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'iot',
     year: '[AAAA]',
     featured: true,
+    url: 'https://example.com',
     stack: ['go', 'python', 'aws', 'dynamodb', 'sqs', 'cloudwatch'],
     visual: DIAGRAM,
     text: {
@@ -113,6 +116,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'backend',
     year: '[AAAA]',
     featured: true,
+    repository: contactLinks.github,
     stack: ['typescript', 'fastify', 'postgresql', 'redis', 'sql'],
     visual: { kind: 'none' },
     text: {
@@ -140,6 +144,8 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     theme: 'infra',
     year: '[AAAA]',
     featured: false,
+    repository: contactLinks.github,
+    url: 'https://example.com',
     stack: ['terraform', 'aws', 'bash', 'github-actions', 'cloudwatch'],
     visual: { kind: 'none' },
     text: {
