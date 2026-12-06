@@ -1,6 +1,36 @@
 @theme {
   --animate-marquee: marquee 40s linear infinite;
 
+  --animate-trajectory-fill-y: trajectory-fill-y 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+  --animate-trajectory-fill-x: trajectory-fill-x 1800ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+  --animate-trajectory-failsafe: trajectory-failsafe 0s 3s forwards;
+
+  @keyframes trajectory-fill-y {
+    from {
+      transform: scaleY(0);
+    }
+
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes trajectory-fill-x {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes trajectory-failsafe {
+    to {
+      transform: none;
+    }
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-20%);
