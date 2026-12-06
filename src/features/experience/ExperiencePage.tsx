@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { buttonClassName } from '@/components/ui/Button'
+import Eyebrow from '@/components/ui/Eyebrow'
 import MagneticButton from '@/components/ui/MagneticButton'
-import { dotGrid } from '@/components/ui/styles'
+import PageHero from '@/components/ui/PageHero'
 import Tag from '@/components/ui/Tag'
 import { getResumePath } from '@/lib/content/resume'
 import { getRoles, type Role } from '@/lib/content/roles'
@@ -126,43 +127,35 @@ const ExperiencePage = () => {
 
   return (
     <>
-      <section
-        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
-        aria-labelledby="experience-title"
+      <PageHero
+        labelledBy="experience-title"
+        dots="laptop"
+        className="flex flex-col gap-4 py-6 laptop:flex-row laptop:items-end laptop:justify-between"
       >
-        <div className={`${dotGrid} hidden laptop:block`} aria-hidden="true" />
-        <div
-          className={`page-container relative flex flex-col gap-4 py-6 laptop:flex-row laptop:items-end laptop:justify-between`}
-        >
-          <div className="flex flex-col gap-3">
-            <p className="m-0 flex items-center gap-3 font-mono text-label tracking-label text-text-2 uppercase">
-              <span
-                className="hidden size-[12px] rounded-full bg-accent laptop:block"
-                aria-hidden="true"
-              />
-              <span>
-                {t('Eyebrow')} <span lang="ja">経歴</span>
-              </span>
-            </p>
-            <h1
-              id="experience-title"
-              className="m-0 font-display text-display-l leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:leading-display-xl"
-            >
-              {t('Title')}
-            </h1>
-          </div>
-          <MagneticButton className={MAGNETIC} innerClassName={MAGNETIC}>
-            <a
-              className={`${buttonClassName('primary')} w-full laptop:mb-2 laptop:w-auto`}
-              hrefLang={locale}
-              href={`/files/${getResumePath(locale)}`}
-              download
-            >
-              {t('Resume')} <span aria-hidden="true">↓</span>
-            </a>
-          </MagneticButton>
+        <div className="flex flex-col gap-3">
+          <Eyebrow from="laptop">
+            <span>
+              {t('Eyebrow')} <span lang="ja">経歴</span>
+            </span>
+          </Eyebrow>
+          <h1
+            id="experience-title"
+            className="m-0 font-display text-display-l leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:leading-display-xl"
+          >
+            {t('Title')}
+          </h1>
         </div>
-      </section>
+        <MagneticButton className={MAGNETIC} innerClassName={MAGNETIC}>
+          <a
+            className={`${buttonClassName('primary')} w-full laptop:mb-2 laptop:w-auto`}
+            hrefLang={locale}
+            href={`/files/${getResumePath(locale)}`}
+            download
+          >
+            {t('Resume')} <span aria-hidden="true">↓</span>
+          </a>
+        </MagneticButton>
+      </PageHero>
       <div className={`page-container relative mt-2 mb-6 text-text laptop:my-6 ${TIMELINE_VARS}`}>
         <span
           className={`${RAIL} bg-divider motion-on:animate-experience-draw-rail`}

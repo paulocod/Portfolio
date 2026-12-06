@@ -1,9 +1,11 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
+import Eyebrow from '@/components/ui/Eyebrow'
 import FilterChip from '@/components/ui/FilterChip'
+import PageHero from '@/components/ui/PageHero'
 import SearchField from '@/components/ui/SearchField'
-import { dotGrid, focusRing } from '@/components/ui/styles'
+import { focusRing } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import {
   filterPosts,
@@ -59,40 +61,34 @@ const JournalPage = ({ query, posts }: Props) => {
 
   return (
     <>
-      <section
-        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
-        aria-labelledby="journal-title"
+      <PageHero
+        labelledBy="journal-title"
+        dots="always"
+        className="flex flex-col gap-4 py-6 tablet:flex-row tablet:items-end tablet:justify-between"
       >
-        <div className={dotGrid} aria-hidden="true" />
-        <div className="page-container relative flex flex-col gap-4 py-6 tablet:flex-row tablet:items-end tablet:justify-between">
-          <div className="flex flex-col gap-4">
-            <p className="m-0 flex items-center gap-2 font-mono text-label tracking-label text-text-2 uppercase tablet:gap-3">
-              <span
-                className="hidden size-[12px] rounded-full bg-accent tablet:block"
-                aria-hidden="true"
-              />
-              {t('Eyebrow')} <span lang="ja">記事</span>
-            </p>
-            <h1
-              id="journal-title"
-              className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
-            >
-              {t('Title')}
-            </h1>
-          </div>
-          <p className="m-0 flex flex-wrap gap-2 tablet:pb-2">
-            <a
-              className={cn(CHANNEL, CHANNEL_LINK)}
-              href={localizedHref(locale, '/journal/feed.xml')}
-              type="application/rss+xml"
-              title={t('RssLabel')}
-            >
-              {t('Rss')}
-            </a>
-            <span className={CHANNEL}>{t('Newsletter')}</span>
-          </p>
+        <div className="flex flex-col gap-4">
+          <Eyebrow from="tablet">
+            {t('Eyebrow')} <span lang="ja">記事</span>
+          </Eyebrow>
+          <h1
+            id="journal-title"
+            className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
+          >
+            {t('Title')}
+          </h1>
         </div>
-      </section>
+        <p className="m-0 flex flex-wrap gap-2 tablet:pb-2">
+          <a
+            className={cn(CHANNEL, CHANNEL_LINK)}
+            href={localizedHref(locale, '/journal/feed.xml')}
+            type="application/rss+xml"
+            title={t('RssLabel')}
+          >
+            {t('Rss')}
+          </a>
+          <span className={CHANNEL}>{t('Newsletter')}</span>
+        </p>
+      </PageHero>
       <section className="bg-bg text-text" aria-label={t('ListLabel')}>
         <div className="page-container flex flex-col gap-4 py-6 tablet:gap-5">
           <form
