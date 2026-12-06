@@ -14,7 +14,15 @@ describe('buildSitemap', () => {
   const urls = entries.map((entry) => entry.url)
 
   it('lista as páginas fixas e os posts nos dois idiomas, sem página de projeto', () => {
-    for (const path of ['', '/sobre', '/projetos', '/experiencia', '/contato', '/journal']) {
+    for (const path of [
+      '',
+      '/sobre',
+      '/projetos',
+      '/experiencia',
+      '/contato',
+      '/journal',
+      '/ai-policy',
+    ]) {
       expect(urls).toContain(`${SITE}/pt${path}`)
       expect(urls).toContain(`${SITE}/en${path}`)
     }

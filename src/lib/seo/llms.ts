@@ -8,6 +8,7 @@ const PAGES = [
   ['/projetos', 'projects'],
   ['/journal', 'journal'],
   ['/contato', 'contact'],
+  ['/ai-policy', 'aiPolicy'],
 ] as const
 
 const LANGUAGE_NAMES = { pt: 'Português', en: 'English' } as const

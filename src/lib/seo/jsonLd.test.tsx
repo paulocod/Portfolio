@@ -149,6 +149,21 @@ describe('BreadcrumbList', () => {
     },
   )
 
+  it.each([
+    ['pt', pt],
+    ['en', en],
+  ] as const)(
+    'em %s, a política de IA leva Início e o título da própria página',
+    (locale, catalog) => {
+      expect(breadcrumbJsonLd(locale, { page: 'aiPolicy' })).toMatchObject({
+        itemListElement: [
+          { position: 1, name: catalog.Layout.Nav.home, item: `${base}/${locale}` },
+          { position: 2, name: catalog.AiPolicy.Title, item: `${base}/${locale}/ai-policy` },
+        ],
+      })
+    },
+  )
+
   it('o post leva Início, Conteúdo e o título do post, com a URL do post no fim', () => {
     expect(
       breadcrumbJsonLd('pt', { page: 'journal', post: { slug: 'meu-post', title: 'Meu post' } }),

@@ -1,0 +1,23 @@
+{
+  "Title": "AI policy",
+  "Eyebrow": "Policy ·",
+  "Intro": "How AI assistants and crawlers may use this site's content. It applies to both languages and matches what robots.txt publishes.",
+  "Search": {
+    "Title": "Search and assistants",
+    "Text": "They may crawl and cite the content. These agents answer a person's question, and the citation should link back to the source page."
+  },
+  "Training": {
+    "Title": "Model training",
+    "Text": "I do not allow the content to be used to train models. These agents are blocked in robots.txt."
+  },
+  "Files": {
+    "Title": "Files for machines",
+    "Robots": "robots.txt",
+    "Llms": "llms.txt",
+    "Sitemap": "sitemap.xml"
+  },
+  "Contact": {
+    "Text": "Question or exception request? Get in touch.",
+    "Link": "Go to contact"
+  }
+}

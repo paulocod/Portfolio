@@ -1,5 +1,6 @@
 import type { Messages } from '@/messages/en'
 import about from './About.json'
+import aiPolicy from './AiPolicy.json'
 import contact from './Contact.json'
 import error from './Error.json'
 import experience from './Experience.json'
@@ -27,6 +28,7 @@ const pt: Messages = {
   About: about,
   Experience: experience,
   Journal: journal,
+  AiPolicy: aiPolicy,
   Titles: titles,
   Seo: seo,
 }

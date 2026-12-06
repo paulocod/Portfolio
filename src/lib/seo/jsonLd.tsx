@@ -88,7 +88,13 @@ export const postJsonLd = (
   }
 }
 
-export type BreadcrumbPage = 'about' | 'projects' | 'experience' | 'journal' | 'contact'
+export type BreadcrumbPage =
+  | 'about'
+  | 'projects'
+  | 'experience'
+  | 'journal'
+  | 'contact'
+  | 'aiPolicy'
 
 const PAGE_PATHS: Record<BreadcrumbPage, string> = {
   about: '/sobre',
@@ -96,6 +102,7 @@ const PAGE_PATHS: Record<BreadcrumbPage, string> = {
   experience: '/experiencia',
   journal: '/journal',
   contact: '/contato',
+  aiPolicy: '/ai-policy',
 }
 
 type BreadcrumbOptions = { page: BreadcrumbPage; post?: { slug: string; title: string } }
@@ -104,7 +111,10 @@ export const breadcrumbJsonLd = (locale: Locale, { page, post }: BreadcrumbOptio
   const nav = messages[locale].Layout.Nav
   const trail = [
     { name: nav.home, path: '' },
-    { name: nav[page], path: PAGE_PATHS[page] },
+    {
+      name: page === 'aiPolicy' ? messages[locale].AiPolicy.Title : nav[page],
+      path: PAGE_PATHS[page],
+    },
     ...(post ? [{ name: post.title, path: `/journal/${post.slug}` }] : []),
   ]
   return {

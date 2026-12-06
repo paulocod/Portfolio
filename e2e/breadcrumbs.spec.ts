@@ -1,5 +1,6 @@
 import { expect, test } from 'playwright/test'
 import en from '../src/messages/en/Layout.json' with { type: 'json' }
+import ptPolicy from '../src/messages/pt/AiPolicy.json' with { type: 'json' }
 import pt from '../src/messages/pt/Layout.json' with { type: 'json' }
 
 const ROUTES = [
@@ -8,6 +9,7 @@ const ROUTES = [
   { path: '/pt/experiencia', last: pt.Nav.experience, size: 2 },
   { path: '/pt/contato', last: pt.Nav.contact, size: 2 },
   { path: '/pt/journal', last: pt.Nav.journal, size: 2 },
+  { path: '/pt/ai-policy', last: ptPolicy.Title, size: 2 },
   { path: '/en/sobre', last: en.Nav.about, size: 2 },
 ]
 

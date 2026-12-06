@@ -22,6 +22,7 @@ describe('llms.txt', () => {
       ['/projetos', 'projects'],
       ['/journal', 'journal'],
       ['/contato', 'contact'],
+      ['/ai-policy', 'aiPolicy'],
     ] as const) {
       expect(text).toContain(
         `- [${messages.Titles[key]}](${base}/${locale}${path}): ${messages.Seo.Descriptions[key]}`,

@@ -8,7 +8,7 @@ export const OG_IMAGE = 'opengraph-image'
 
 const journalSlugs = (): string[] => (process.env.JOURNAL_SLUGS ?? '').split(',').filter(Boolean)
 
-const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'journal', 'contato'])
+const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'journal', 'contato', 'ai-policy'])
 
 const exists = (rest: string[]): boolean => {
   if (rest.length === 0) return true
