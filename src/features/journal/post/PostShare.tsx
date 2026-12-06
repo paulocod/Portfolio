@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import { SHARE_ITEM } from '@/features/journal/styles'
+import { SHARE_ITEM } from '@/features/journal/post/styles'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import CopyLink from './CopyLink'
 

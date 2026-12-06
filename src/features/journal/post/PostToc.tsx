@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { focusRing } from '@/components/ui/styles'
 import type { Heading } from '@/features/journal/lib/outline'
-import { ACCENT_LABEL } from '@/features/journal/styles'
+import { ACCENT_LABEL } from '@/features/journal/post/styles'
 import { activeSection } from '@/lib/utils/scrollSpy'
 
 type Props = { items: readonly Heading[]; title: string }
