@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { siteUrl } from '@/lib/utils/siteUrl'
-import { buildFeed } from './feed'
+import { buildFeed, FEED_LIMIT } from './feed'
 import { getPosts } from './posts'
 
 const SITE = 'https://exemplo.dev'
@@ -58,5 +58,36 @@ describe('RSS do Journal', () => {
       params: Promise.resolve({ locale: 'xx' }),
     })
     expect(missing.status).toBe(404)
+  })
+})
+
+describe('limite do RSS do Journal', () => {
+  const many = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      ...getPosts('pt')[0],
+      slug: `post-${index}`,
+      date: `2026-12-${String(30 - (index % 28)).padStart(2, '0')}`,
+    }))
+
+  it('o limite são 20 posts', () => {
+    expect(FEED_LIMIT).toBe(20)
+  })
+
+  it('com mais posts que o limite, o feed leva só os mais recentes, na ordem recebida', () => {
+    const posts = many(FEED_LIMIT + 5)
+    const xml = buildFeed('pt', posts, SITE)
+    expect(xml.match(/<item>/g)).toHaveLength(FEED_LIMIT)
+    expect(xml).toContain(`/pt/journal/${posts[FEED_LIMIT - 1].slug}</link>`)
+    expect(xml).not.toContain(`/pt/journal/${posts[FEED_LIMIT].slug}</link>`)
+  })
+
+  it('com exatamente o limite, nenhum post é cortado', () => {
+    expect(buildFeed('pt', many(FEED_LIMIT), SITE).match(/<item>/g)).toHaveLength(FEED_LIMIT)
+  })
+
+  it('a data da última construção é a do primeiro post, que é o mais recente', () => {
+    const posts = many(FEED_LIMIT + 5)
+    const first = new Date(`${posts[0].date}T00:00:00Z`).toUTCString()
+    expect(buildFeed('pt', posts, SITE)).toContain(`<lastBuildDate>${first}</lastBuildDate>`)
   })
 })

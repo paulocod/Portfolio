@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 export type TokenMap = Record<string, string>
 
@@ -25,8 +26,8 @@ export type Tokens = {
   light: TokenMap
 }
 
-export const readTokens = (path = 'src/styles/tokens.css'): Tokens => {
-  const blocks = parseBlocks(readFileSync(path, 'utf8'))
+export const tokensFromCss = (css: string): Tokens => {
+  const blocks = parseBlocks(css)
   const pick = (match: (selector: string) => boolean): TokenMap =>
     Object.assign({}, ...blocks.filter((block) => match(block.selector)).map((b) => b.tokens))
   return {
@@ -35,3 +36,6 @@ export const readTokens = (path = 'src/styles/tokens.css'): Tokens => {
     light: pick((selector) => /\[data-theme=["']?light["']?\]/.test(selector)),
   }
 }
+
+export const readTokens = (): Tokens =>
+  tokensFromCss(readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8'))

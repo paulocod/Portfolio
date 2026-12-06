@@ -2,6 +2,8 @@ import type { Locale } from '@/lib/i18n/routing'
 import { messages } from '@/messages'
 import type { PostSummary } from './posts'
 
+export const FEED_LIMIT = 20
+
 const LANGUAGE: Record<Locale, string> = { pt: 'pt-BR', en: 'en' }
 
 const escapeXml = (value: string) =>
@@ -18,7 +20,8 @@ export const buildFeed = (locale: Locale, posts: readonly PostSummary[], site: s
   const base = site.replace(/\/+$/, '')
   const journal = `${base}/${locale}/journal`
   const { Title, Description } = messages[locale].Journal.Feed
-  const items = posts.map((post) => {
+  const recent = posts.slice(0, FEED_LIMIT)
+  const items = recent.map((post) => {
     const url = `${journal}/${post.slug}`
     return [
       '<item>',
@@ -39,7 +42,7 @@ export const buildFeed = (locale: Locale, posts: readonly PostSummary[], site: s
     `<description>${escapeXml(Description)}</description>`,
     `<language>${LANGUAGE[locale]}</language>`,
     `<atom:link href="${journal}/feed.xml" rel="self" type="application/rss+xml"/>`,
-    ...(posts[0] ? [`<lastBuildDate>${pubDate(posts[0].date)}</lastBuildDate>`] : []),
+    ...(recent[0] ? [`<lastBuildDate>${pubDate(recent[0].date)}</lastBuildDate>`] : []),
     ...items,
     '</channel>',
     '</rss>',
