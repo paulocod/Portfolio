@@ -60,6 +60,7 @@
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --ease-out: ease-out;
+  --ease-in-out: ease-in-out;
 }
 
 @theme inline {

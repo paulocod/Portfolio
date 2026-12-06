@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils/cn'
 import { colorTransition, focusRing } from './styles'
 
 const button = cn(
-  'ui-icon-button inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-0 border-bw border-solid border-border bg-surface p-0 text-text',
+  'ui-icon-button group inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-0 border-bw border-solid border-border bg-surface p-0 text-text',
   'pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px]',
   'disabled:cursor-not-allowed disabled:border-dotted disabled:bg-transparent disabled:text-text-2',
   'enabled:not-aria-pressed:hover:bg-elevated enabled:active:bg-text enabled:active:text-bg aria-pressed:bg-text aria-pressed:text-bg',

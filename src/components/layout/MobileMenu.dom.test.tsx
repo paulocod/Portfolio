@@ -75,15 +75,10 @@ describe('botão que abre o menu', () => {
   it('o ícone é o hambúrguer de três linhas, decorativo e fora do foco', () => {
     render()
     const icon = opener().querySelector('svg')
-    expect(icon?.getAttribute('class')).toBe('menu-icon')
+    expect(icon?.dataset.variant).toBe('menu')
     expect(icon?.getAttribute('aria-hidden')).toBe('true')
     expect(icon?.getAttribute('focusable')).toBe('false')
     expect(paths(icon)).toEqual(['M4 7h16', 'M4 12h16', 'M4 17h16'])
-    expect([...(icon?.querySelectorAll('path') ?? [])].map((path) => path.classList[1])).toEqual([
-      'menu-icon__line--top',
-      'menu-icon__line--middle',
-      'menu-icon__line--bottom',
-    ])
   })
 })
 
@@ -123,7 +118,7 @@ describe('abrir e fechar', () => {
     render()
     const panel = await openMenu()
     const icon = within(panel).getByRole('button', { name: 'Fechar menu' }).querySelector('svg')
-    expect(icon?.getAttribute('class')).toBe('menu-icon menu-icon--close')
+    expect(icon?.dataset.variant).toBe('close')
     expect(icon?.getAttribute('aria-hidden')).toBe('true')
     expect(paths(icon)).toEqual(['M4 7h16', 'M4 12h16', 'M4 17h16'])
   })
