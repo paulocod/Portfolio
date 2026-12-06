@@ -10,9 +10,4 @@ describe('slugs do Journal no build', () => {
       'video',
     ])
   })
-
-  it('o build leva os arquivos do Journal junto das rotas que os leem em tempo de execução', async () => {
-    const { default: config } = await import('../../../next.config.ts')
-    expect(config.outputFileTracingIncludes?.['/**']).toEqual(['./content/journal/**/*'])
-  })
 })

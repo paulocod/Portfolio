@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs'
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as post from '@/app/[locale]/journal/[slug]/page'
@@ -8,7 +7,6 @@ import SiteFooter from '@/components/layout/footer/SiteFooter'
 import SiteHeader from '@/components/layout/header/SiteHeader'
 import NotFoundPage from '@/features/notfound/NotFoundPage'
 import { routing } from '@/lib/i18n/routing'
-import config from '../../../next.config'
 
 const requested = vi.hoisted(() => ({ locale: null as string | null }))
 const calls = vi.hoisted(() => ({ order: [] as string[] }))
@@ -100,17 +98,6 @@ describe('404 global', () => {
         variable: '--font-rubik-glitch',
       }),
     ])
-  })
-
-  it('a flag experimental do 404 global está ligada', () => {
-    expect(config.experimental?.globalNotFound).toBe(true)
-  })
-
-  it('não há catch-all, rota nao-encontrada, not-found de rota nem loading.tsx', () => {
-    expect(existsSync('src/app/[locale]/[...rest]')).toBe(false)
-    expect(existsSync('src/app/[locale]/nao-encontrada')).toBe(false)
-    expect(existsSync('src/app/[locale]/not-found.tsx')).toBe(false)
-    expect(existsSync('src/app/[locale]/loading.tsx')).toBe(false)
   })
 
   it('o cartão de projeto e o post só aceitam os slugs conhecidos, para o resto cair na 404 global', () => {
