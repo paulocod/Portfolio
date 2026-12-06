@@ -7,7 +7,7 @@ export type ButtonVariant = 'primary' | 'secondary'
 
 const button = cva(
   [
-    'ui-button inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-0 px-4 py-0 font-mono text-button tracking-button leading-none font-bold no-underline uppercase shadow-2',
+    'inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-0 px-4 py-0 font-mono text-button tracking-button leading-none font-bold no-underline uppercase shadow-2',
     'transition-transform duration-160 ease-out motion-reduce:transition-none',
     'motion-on:enabled:hover:-translate-x-1 motion-on:enabled:hover:-translate-y-1',
     'motion-on:enabled:active:translate-x-1 motion-on:enabled:active:translate-y-1 enabled:active:shadow-none',

@@ -10,8 +10,7 @@ import { cn } from '@/lib/utils/cn'
 import { getResumePath } from '@/lib/utils/helpers'
 import RoleDisclosure from './RoleDisclosure'
 
-const MAGNETIC =
-  '[&>.magnetic]:block [&>.magnetic>span]:block laptop:[&>.magnetic]:inline-block laptop:[&>.magnetic>span]:inline-block'
+const MAGNETIC = 'block laptop:inline-block'
 
 const TIMELINE_VARS =
   '[--when-col:60px] [--rail-col:48px] [--rail-x:82px] [--dot:20px] [--dot-top:26px] [--rail-top:36px] [--rail-bottom:36px] laptop:[--when-col:130px] laptop:[--rail-x:154px] laptop:[--dot:22px] laptop:[--dot-top:36px] laptop:[--rail-top:47px] laptop:[--rail-bottom:48px]'
@@ -133,7 +132,7 @@ const ExperiencePage = () => {
       >
         <div className={`${dotGrid} hidden laptop:block`} aria-hidden="true" />
         <div
-          className={`page-container relative flex flex-col gap-4 py-6 laptop:flex-row laptop:items-end laptop:justify-between ${MAGNETIC}`}
+          className={`page-container relative flex flex-col gap-4 py-6 laptop:flex-row laptop:items-end laptop:justify-between`}
         >
           <div className="flex flex-col gap-3">
             <p className="m-0 flex items-center gap-3 font-mono text-label tracking-label text-text-2 uppercase">
@@ -152,7 +151,7 @@ const ExperiencePage = () => {
               {t('Title')}
             </h1>
           </div>
-          <MagneticButton>
+          <MagneticButton className={MAGNETIC} innerClassName={MAGNETIC}>
             <a
               className={`${buttonClassName('primary')} w-full laptop:mb-2 laptop:w-auto`}
               hrefLang={locale}

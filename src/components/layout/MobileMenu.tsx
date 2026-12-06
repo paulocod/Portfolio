@@ -41,6 +41,8 @@ const LABEL =
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
+const TOGGLE = 'min-h-[44px] min-w-[44px]'
+
 export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   const t = useTranslations('Layout')
   const [open, setOpen] = useState(false)
@@ -197,9 +199,9 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
             pathname={pathname}
             className="text-sm [&_a]:min-h-[44px] [&_a]:min-w-[44px]"
           />
-          <span className="flex items-center gap-2 [&_.ui-icon-button]:min-h-[44px] [&_.ui-icon-button]:min-w-[44px]">
-            <ThemeToggle />
-            <MotionToggle />
+          <span className="flex items-center gap-2">
+            <ThemeToggle className={TOGGLE} />
+            <MotionToggle className={TOGGLE} />
           </span>
         </div>
       </div>

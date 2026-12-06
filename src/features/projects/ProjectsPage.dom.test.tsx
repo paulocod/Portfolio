@@ -212,7 +212,7 @@ describe('vista em grade', () => {
       within(card).getByRole('img', { name: 'Diagrama de arquitetura do caso', hidden: true }),
     ).toBeTruthy()
     expect(within(card).getByText('Figura 1 · visão geral')).toBeTruthy()
-    const wires = container.querySelectorAll('svg.wireframe')
+    const wires = container.querySelectorAll('svg[data-wireframe]')
     expect(wires).toHaveLength(1)
     expect(wires[0].closest('[aria-hidden="true"]')).toBeTruthy()
     expect(card.contains(wires[0])).toBe(true)
@@ -288,7 +288,7 @@ describe('vista em lista', () => {
     expect(listNamed('Lista de projetos')).toBeTruthy()
     expect(container.querySelector('article')).toBeNull()
     expect(container.querySelector('[data-projects-grid]')).toBeNull()
-    expect(container.querySelector('svg.wireframe')).toBeNull()
+    expect(container.querySelector('svg[data-wireframe]')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
   })
 
@@ -337,7 +337,7 @@ describe('bloco final', () => {
     ).toBeTruthy()
     const link = screen.getByRole('link', { name: /^Escrever/, hidden: true })
     expect(link.getAttribute('href')).toBe('/pt/contato')
-    expect(link.closest('.magnetic')).toBeTruthy()
+    expect(link.closest('[data-magnetic]')).toBeTruthy()
   })
 })
 

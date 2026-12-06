@@ -17,8 +17,7 @@ import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
 
-const MAGNETIC =
-  '[&>.magnetic]:block [&>.magnetic>span]:block tablet:[&>.magnetic]:inline-block tablet:[&>.magnetic>span]:inline-block'
+const MAGNETIC = 'block tablet:inline-block'
 
 const LABEL = 'hidden font-mono text-label tracking-label text-text-2 uppercase tablet:inline'
 
@@ -75,7 +74,7 @@ const ProjectsPage = ({ query }: Props) => {
                 {t('FilterLabel')}
               </span>
               <fieldset
-                className="-m-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto border-0 p-2 tablet:flex-wrap tablet:overflow-x-visible [&>.ui-chip]:flex-none"
+                className="-m-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto border-0 p-2 tablet:flex-wrap tablet:overflow-x-visible [&>*]:flex-none"
                 aria-label={t('FiltersLabel')}
               >
                 <FilterChip type="submit" pressed={query.theme === null}>
@@ -150,7 +149,7 @@ const ProjectsPage = ({ query }: Props) => {
         aria-labelledby="projects-cta-title"
       >
         <div
-          className={`page-container flex flex-col gap-4 py-5 tablet:flex-row tablet:items-start tablet:justify-between tablet:py-6 ${MAGNETIC}`}
+          className={`page-container flex flex-col gap-4 py-5 tablet:flex-row tablet:items-start tablet:justify-between tablet:py-6`}
         >
           <h2
             id="projects-cta-title"
@@ -158,7 +157,7 @@ const ProjectsPage = ({ query }: Props) => {
           >
             {t('CtaTitle')}
           </h2>
-          <MagneticButton>
+          <MagneticButton className={MAGNETIC} innerClassName={MAGNETIC}>
             <ButtonLink className="w-full tablet:w-auto" href={localizedHref(locale, '/contato')}>
               {t('CtaButton')} <span aria-hidden="true">→</span>
             </ButtonLink>

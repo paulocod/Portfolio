@@ -6,7 +6,7 @@ import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import type { PostSummary } from './posts'
-import { CARD_LINK, POST_TITLE, WIRE } from './styles'
+import { CARD_LINK, POST_TITLE, WIRE, WIRE_ICON } from './styles'
 import usePost from './usePost'
 
 type Props = { post: PostSummary }
@@ -28,7 +28,7 @@ const PostFeature = ({ post }: Props) => {
           sizes="(min-width: 1024px) 55vw, 100vw"
         >
           <span className={WIRE} data-post-wire aria-hidden="true">
-            <Wireframe />
+            <Wireframe className={WIRE_ICON} />
           </span>
         </PostMedia>
         <span className="flex flex-1 flex-col gap-3 p-5">

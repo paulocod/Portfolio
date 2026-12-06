@@ -146,7 +146,7 @@ describe('menu', () => {
     const cta = pageLinks().at(-1)
     expect(cta?.dataset.variant).toBe('cta')
     expect(cta?.getAttribute('href')).toBe('/pt/contato')
-    expect(container.querySelector('.magnetic')).toBeNull()
+    expect(container.querySelector('[data-magnetic]')).toBeNull()
   })
 })
 

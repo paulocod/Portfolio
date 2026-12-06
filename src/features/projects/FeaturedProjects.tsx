@@ -14,11 +14,13 @@ import { cn } from '@/lib/utils/cn'
 
 const MAIN_TITLE = 'featured-main-title'
 
+const WIRE_ICON =
+  'size-[28px] transition-[color] duration-160 ease-out group-hover/card:text-accent group-focus-within/card:text-accent motion-reduce:transition-none'
+
 const WIRE = cn(
   'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg',
   'transition-[transform,border-color] duration-160 ease-out motion-reduce:transition-none',
-  '[&_.wireframe]:size-[28px] [&_.wireframe]:transition-[color] [&_.wireframe]:duration-160 [&_.wireframe]:ease-out motion-reduce:[&_.wireframe]:transition-none',
-  'group-hover/card:border-accent group-hover/card:[&_.wireframe]:text-accent group-focus-within/card:border-accent group-focus-within/card:[&_.wireframe]:text-accent',
+  'group-hover/card:border-accent group-focus-within/card:border-accent',
   'motion-on:group-hover/card:[transform:translate(-2px,-2px)] motion-on:group-focus-within/card:[transform:translate(-2px,-2px)]',
 )
 
@@ -33,7 +35,7 @@ const Media = ({ project, placeholder }: { project: Project; placeholder: string
   const { visual } = project
   const wire = (
     <span className={WIRE} aria-hidden="true">
-      <Wireframe />
+      <Wireframe className={WIRE_ICON} />
     </span>
   )
   if (visual.kind === 'screenshot')

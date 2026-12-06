@@ -4,9 +4,10 @@ import { Play } from '@phosphor-icons/react'
 import { useTranslations } from 'next-intl'
 import IconButton from '@/components/ui/IconButton'
 import { PauseIcon } from '@/components/ui/icons'
+import { cn } from '@/lib/utils/cn'
 import { useMotion } from './hooks'
 
-const MotionToggle: React.FC = () => {
+const MotionToggle: React.FC<{ className?: string }> = ({ className }) => {
   const t = useTranslations('Motion')
   const { state, toggle } = useMotion()
   const label = state.system ? t('System') : t('Label')
@@ -15,7 +16,7 @@ const MotionToggle: React.FC = () => {
     <IconButton
       label={label}
       icon={state.reduced ? <Play weight="fill" aria-hidden="true" /> : <PauseIcon />}
-      className="aria-disabled:cursor-default"
+      className={cn('aria-disabled:cursor-default', className)}
       data-toggle="motion"
       onClick={toggle}
       aria-pressed={state.reduced}

@@ -16,7 +16,9 @@ const ART = 'absolute inset-0 size-full object-cover'
 const CAPTION = 'relative p-3 text-center font-mono text-label tracking-label text-text-2 uppercase'
 
 const WIRE =
-  'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg group-hover/card:[&_.wireframe]:text-accent [&_.wireframe]:size-[28px]'
+  'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg'
+
+const WIRE_ICON = 'size-[28px] group-hover/card:text-accent'
 
 type Props = {
   project: Project
@@ -29,7 +31,7 @@ const ProjectFeature = ({ project }: Props) => {
   const { visual, highlight } = project
   const wire = (
     <span className={WIRE} aria-hidden="true">
-      <Wireframe />
+      <Wireframe className={WIRE_ICON} />
     </span>
   )
 

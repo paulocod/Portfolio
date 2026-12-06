@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/lib/motion/hooks'
+import { cn } from '@/lib/utils/cn'
 import {
   advanceAngle,
   edgesPath,
@@ -13,7 +14,7 @@ import {
 
 const MAX_FRAME_S = 0.1
 
-const Wireframe = () => {
+const Wireframe = ({ className }: { className?: string }) => {
   const svgRef = useRef<SVGSVGElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const reducedMotion = useReducedMotion()
@@ -76,7 +77,8 @@ const Wireframe = () => {
   return (
     <svg
       ref={svgRef}
-      className="wireframe flex-none text-text"
+      className={cn('flex-none text-text', className)}
+      data-wireframe
       viewBox="0 0 96 96"
       aria-hidden="true"
       focusable="false"

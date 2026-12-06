@@ -36,7 +36,7 @@ const SUBMIT =
 const GROUP = 'm-0 flex min-w-0 flex-col gap-2 border-0 p-0 tablet:flex-row tablet:items-center'
 
 const CHIPS =
-  '-m-1 flex flex-nowrap gap-2 overflow-x-auto p-1 tablet:flex-wrap tablet:overflow-x-visible [&>.ui-chip]:flex-none'
+  '-m-1 flex flex-nowrap gap-2 overflow-x-auto p-1 tablet:flex-wrap tablet:overflow-x-visible [&>*]:flex-none'
 
 const LIST = 'm-0 list-none border-b-bw border-solid border-divider p-0'
 

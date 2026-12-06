@@ -43,8 +43,8 @@ const NotFoundPage = ({ glitchClassName }: Props) => {
         >
           <circle cx="100" cy="100" r="96" />
         </svg>
-        <div className="absolute inset-[15%] [&_.wireframe]:block [&_.wireframe]:size-full laptop:[&_.wireframe_path]:[stroke-width:3.5px]">
-          <Wireframe />
+        <div className="absolute inset-[15%]">
+          <Wireframe className="block size-full laptop:[&_path]:[stroke-width:3.5px]" />
         </div>
       </div>
       <div className="page-container relative z-1 flex flex-col gap-4 py-6 laptop:py-8">

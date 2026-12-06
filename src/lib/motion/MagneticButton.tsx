@@ -3,6 +3,7 @@
 import { useMotionValue, useSpring } from 'motion/react'
 import * as m from 'motion/react-m'
 import { type ReactNode, useEffect, useRef } from 'react'
+import { cn } from '@/lib/utils/cn'
 import { useMedia, useReducedMotion } from './hooks'
 import { MAGNETIC_MAX_PX, MAGNETIC_RADIUS_PX, magneticOffset } from './magnetic'
 import { pointerMotionEnabled } from './pointerMotion'
@@ -11,7 +12,9 @@ const POINTERS = ['mouse', 'pen']
 
 const SPRING = { stiffness: 220, damping: 16, mass: 0.7 }
 
-const MagneticButton = ({ children }: { children: ReactNode }) => {
+type Props = { children: ReactNode; className?: string; innerClassName?: string }
+
+const MagneticButton = ({ children, className, innerClassName }: Props) => {
   const outerRef = useRef<HTMLSpanElement>(null)
   const finePointer = useMedia('(pointer: fine)')
   const reducedMotion = useReducedMotion()
@@ -50,9 +53,9 @@ const MagneticButton = ({ children }: { children: ReactNode }) => {
   }, [enabled, x, y, springX, springY])
 
   return (
-    <span ref={outerRef} className="magnetic inline-block">
+    <span ref={outerRef} className={cn('inline-block', className)} data-magnetic>
       <m.span
-        className="magnetic__inner inline-block will-change-transform"
+        className={cn('inline-block will-change-transform', innerClassName)}
         style={{ x: springX, y: springY }}
       >
         {children}
