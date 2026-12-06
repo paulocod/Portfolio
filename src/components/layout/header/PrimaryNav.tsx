@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import MotionToggle from '@/components/layout/MotionToggle'
-import ThemeToggle from '@/components/layout/ThemeToggle'
+import MotionToggle from '@/components/layout/header/MotionToggle'
+import ThemeToggle from '@/components/layout/header/ThemeToggle'
+import { ctaItem, homeItem, isActive, localizedHref, mainItems } from '@/components/layout/nav'
 import { focusRing } from '@/components/ui/styles'
 import type { Locale } from '@/lib/i18n/routing'
 import { LanguageSwitch } from './LanguageSwitch'
-import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 
 const LINK = `relative inline-flex items-center font-mono text-[0.75rem] tracking-label whitespace-nowrap text-text uppercase no-underline hover:text-accent-text pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] aria-[current=page]:font-bold aria-[current=page]:text-accent-text aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:top-[calc(50%+0.5lh)] aria-[current=page]:after:h-(--bw) aria-[current=page]:after:bg-accent aria-[current=page]:after:content-[''] ${focusRing}`
 

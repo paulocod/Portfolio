@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import MotionToggle from '@/components/layout/MotionToggle'
-import ThemeToggle from '@/components/layout/ThemeToggle'
+import MotionToggle from '@/components/layout/header/MotionToggle'
+import ThemeToggle from '@/components/layout/header/ThemeToggle'
+import { ctaItem, homeItem, isActive, localizedHref, mainItems } from '@/components/layout/nav'
 import IconButton from '@/components/ui/IconButton'
 import { dotGrid, siteLogo, siteLogoMark } from '@/components/ui/styles'
 import type { Locale } from '@/lib/i18n/routing'
@@ -18,7 +19,6 @@ import {
   MENU_ID,
   shouldCloseOnNavigation,
 } from './mobileMenu'
-import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
 
 type MobileMenuProps = {
   locale: Locale
