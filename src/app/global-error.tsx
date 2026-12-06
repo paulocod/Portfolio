@@ -2,8 +2,6 @@
 
 import '@/styles/tailwind.css'
 import '@/components/layout/layout.css'
-import '@/styles/reset.css'
-import './[locale]/globals.css'
 import { captureException } from '@sentry/nextjs'
 import { useEffect, useState } from 'react'
 import ErrorScreen from '@/components/layout/ErrorScreen'
