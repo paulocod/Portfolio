@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/utils/locale'
+import type { Locale } from '@/lib/i18n/locale'
 import { ROLES_DATA } from './data/roles'
 import type { Localized } from './localized'
 import { resolveStack, type StackId, type StackItem } from './stack'

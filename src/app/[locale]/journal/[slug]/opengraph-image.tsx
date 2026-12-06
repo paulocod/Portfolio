@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation'
-import { getPostSlugs, getPosts } from '@/features/journal/posts'
+import { getPostSlugs, getPosts } from '@/features/journal/lib/posts'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
-import { postCard } from '@/lib/seo/ogCard'
-import { renderOgImage } from '@/lib/seo/ogImage'
+import { postCard } from '@/lib/seo/og/ogCard'
+import { renderOgImage } from '@/lib/seo/og/ogImage'
 import { messages } from '@/messages'
 
 export const alt = messages[routing.defaultLocale].Seo.Og.PostAlt

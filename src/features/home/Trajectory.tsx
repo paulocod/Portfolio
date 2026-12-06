@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
-import SectionHead, { sectionClassName } from '@/components/section-head/SectionHead'
+import SectionHead, { sectionClassName } from '@/components/ui/SectionHead'
 import { getRoles, type Role } from '@/lib/content/roles'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import { cn } from '@/lib/utils/cn'

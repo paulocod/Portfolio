@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getNeighbors, getPost, getPostSlugs, getPosts } from './posts'
+import { getNeighbors, getPost, getPostSlugs, getPosts } from '@/features/journal/lib/posts'
 
 const ARTICLE = 'idempotencia-em-apis-de-pagamento'
 const VIDEO = 'entrega-pelo-menos-uma-vez'

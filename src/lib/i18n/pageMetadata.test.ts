@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getPost, getPostSlugs } from '@/features/journal/posts'
+import { getPost, getPostSlugs } from '@/features/journal/lib/posts'
 import { getProject } from '@/lib/content/projects'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'

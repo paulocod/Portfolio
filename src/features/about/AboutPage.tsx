@@ -2,7 +2,8 @@ import type { StaticImageData } from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
-import { dotGrid } from '@/components/ui/styles'
+import Eyebrow from '@/components/ui/Eyebrow'
+import PageHero from '@/components/ui/PageHero'
 import AboutLayers from './AboutLayers'
 import AboutNav from './AboutNav'
 import AboutPhoto from './AboutPhoto'
@@ -31,41 +32,35 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
 
   return (
     <>
-      <section
-        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
+      <PageHero
+        labelledBy="about-title"
+        dots="laptop"
         data-about-hero
-        aria-labelledby="about-title"
+        className="flex flex-col gap-4 py-6 laptop:grid laptop:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] laptop:items-center laptop:gap-x-6 laptop:py-7"
       >
-        <div className={`${dotGrid} hidden laptop:block`} aria-hidden="true" />
-        <div className="page-container relative flex flex-col gap-4 py-6 laptop:grid laptop:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] laptop:items-center laptop:gap-x-6 laptop:py-7">
-          <div className="flex flex-col gap-4">
-            <p className="m-0 flex items-center gap-3 font-mono text-[0.75rem] tracking-label text-text-2 uppercase">
-              <span
-                className="hidden size-[12px] flex-none rounded-full bg-accent laptop:block"
-                aria-hidden="true"
-              />
-              <span>
-                {t('Eyebrow')} <span lang="ja">私</span>
-              </span>
-            </p>
-            <h1
-              id="about-title"
-              className="m-0 font-display text-[min(clamp(4.5rem,calc(4.5rem+60*((100vw-390px)/1050)),8.25rem),21.5vw)] leading-display-xl font-bold tracking-display-l wrap-anywhere uppercase [&>span]:block"
-            >
-              <span>{t('TitleA')}</span>{' '}
-              <span className="text-transparent [-webkit-text-stroke:2px_var(--text)] laptop:[-webkit-text-stroke:3px_var(--text)]">
-                {t('TitleB')}
-              </span>
-            </h1>
-            <p className="m-0 max-w-[720px] font-display text-[1.375rem] leading-[1.3] font-medium tracking-h2 laptop:text-[1.875rem] laptop:leading-[1.25]">
-              {t('Lead')} <span className="text-text-2">{t('LeadMore')}</span>
-            </p>
-          </div>
-          <AboutLayers>
-            <AboutPhoto photo={photo} alt={t('Photo.Alt')} placeholder={t('Photo.Placeholder')} />
-          </AboutLayers>
+        <div className="flex flex-col gap-4">
+          <Eyebrow from="laptop" className="text-[0.75rem]">
+            <span>
+              {t('Eyebrow')} <span lang="ja">私</span>
+            </span>
+          </Eyebrow>
+          <h1
+            id="about-title"
+            className="m-0 font-display text-[min(clamp(4.5rem,calc(4.5rem+60*((100vw-390px)/1050)),8.25rem),21.5vw)] leading-display-xl font-bold tracking-display-l wrap-anywhere uppercase [&>span]:block"
+          >
+            <span>{t('TitleA')}</span>{' '}
+            <span className="text-transparent [-webkit-text-stroke:2px_var(--text)] laptop:[-webkit-text-stroke:3px_var(--text)]">
+              {t('TitleB')}
+            </span>
+          </h1>
+          <p className="m-0 max-w-[720px] font-display text-[1.375rem] leading-[1.3] font-medium tracking-h2 laptop:text-[1.875rem] laptop:leading-[1.25]">
+            {t('Lead')} <span className="text-text-2">{t('LeadMore')}</span>
+          </p>
         </div>
-      </section>
+        <AboutLayers>
+          <AboutPhoto photo={photo} alt={t('Photo.Alt')} placeholder={t('Photo.Placeholder')} />
+        </AboutLayers>
+      </PageHero>
 
       <div className="bg-bg text-text">
         <div className="page-container laptop:py-7 min-[1366px]:grid min-[1366px]:grid-cols-[200px_minmax(0,1fr)] min-[1366px]:items-start min-[1366px]:gap-x-6">

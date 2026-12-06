@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/utils/locale'
+import type { Locale } from '@/lib/i18n/locale'
 
 export const POST_TYPES = ['article', 'video'] as const
 

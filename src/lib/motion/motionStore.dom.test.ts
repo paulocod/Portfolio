@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_KEY } from './motion'
+import { MOTION_KEY } from './motionState'
 import { createMotionStore } from './motionStore'
 
 const brokenStorage = {

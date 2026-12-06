@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { getProjects } from '@/lib/content/projects'
-import { type ProjectsQuery, parseProjectsQuery } from '@/lib/projectsQuery/projectsQuery'
+import { type ProjectsQuery, parseProjectsQuery } from '@/lib/content/projectsQuery'
 import { en, pt } from '@/messages'
 import ProjectsPage from './ProjectsPage'
 

@@ -5,7 +5,6 @@ import {
   getCaseSlugs,
   getFeaturedProjects,
   getProject,
-  getProjectSlugs,
   getProjects,
   isCaseSlug,
   PROJECT_CONTENT,
@@ -13,9 +12,11 @@ import {
   PROJECT_VISUALS,
   resolveVisual,
 } from './projects'
-import { isStackId } from './stack'
+import { getStackItem } from './stack'
 
 const [first, second] = routing.locales
+
+const PROJECT_SLUGS = PROJECT_CONTENT.map((entry) => entry.slug)
 
 describe('modelo de projeto', () => {
   it('tem as 8 seções do CasoFinal, na ordem', () => {
@@ -87,7 +88,7 @@ describe('modelo de projeto', () => {
   })
 
   it('PT e EN têm a mesma quantidade de tags e de parágrafos por seção', () => {
-    for (const slug of getProjectSlugs()) {
+    for (const slug of PROJECT_SLUGS) {
       const a = getProject(first, slug)
       const b = getProject(second, slug)
       if (!a || !b) throw new Error(slug)
@@ -98,7 +99,7 @@ describe('modelo de projeto', () => {
   })
 
   it('slugs únicos, em minúsculas e com hífen', () => {
-    const slugs = getProjectSlugs()
+    const slugs = PROJECT_SLUGS
     expect(new Set(slugs).size).toBe(slugs.length)
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   })
@@ -106,9 +107,9 @@ describe('modelo de projeto', () => {
   it('todo item de stack de um projeto existe', () => {
     for (const entry of PROJECT_CONTENT) {
       expect(entry.stack.length, entry.slug).toBeGreaterThan(0)
-      for (const id of entry.stack) expect(isStackId(id), `${entry.slug} → ${id}`).toBe(true)
+      for (const id of entry.stack) expect(getStackItem(id), `${entry.slug} → ${id}`).toBeDefined()
     }
-    const project = getProject(first, getProjectSlugs()[0])
+    const project = getProject(first, PROJECT_SLUGS[0])
     expect(project?.stack[0]).toMatchObject({ id: expect.any(String), name: expect.any(String) })
   })
 })

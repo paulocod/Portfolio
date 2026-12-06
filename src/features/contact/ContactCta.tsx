@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
-import CopyEmail from '@/components/copy-email/CopyEmail'
-import { buttonClassName } from '@/components/ui/Button'
 import { dotGrid, focusRing } from '@/components/ui/styles'
-import { channels, displayFor, withData } from '@/lib/content/channels'
+import { channels, displayFor, splitChannels } from '@/lib/content/channels'
+import ContactActions from './ContactActions'
 
 const EMAIL_ID = 'home-contact-email'
 
@@ -11,11 +10,7 @@ const emailLink =
 
 const ContactCta = () => {
   const t = useTranslations('Home')
-  const contact = useTranslations('Contact')
-  const layout = useTranslations('Layout')
-  const rows = withData(channels)
-  const email = rows.find((channel) => channel.key === 'email')
-  const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
+  const { email, links } = splitChannels(channels)
 
   return (
     <section
@@ -38,34 +33,13 @@ const ContactCta = () => {
             <span id={EMAIL_ID}>{displayFor(email.href)}</span>
           </a>
         ) : null}
-        <div className="flex flex-col gap-3 laptop:flex-row laptop:items-center">
-          {email ? (
-            <CopyEmail
-              className="laptop:w-auto"
-              email={displayFor(email.href)}
-              targetId={EMAIL_ID}
-              labels={{
-                copy: contact('Copy'),
-                copied: contact('Copied'),
-                failed: contact('CopyFailed'),
-                copiedAnnounce: contact('CopiedAnnounce'),
-                failedAnnounce: contact('CopyFailedAnnounce'),
-              }}
-            />
-          ) : null}
-          {links.map((channel) => (
-            <a
-              key={channel.key}
-              className={`${buttonClassName('secondary')} w-full laptop:w-auto`}
-              href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {contact(channel.label)}
-              <span className="visually-hidden"> {layout('NewTab')}</span>
-            </a>
-          ))}
-        </div>
+        <ContactActions
+          email={email}
+          links={links}
+          emailId={EMAIL_ID}
+          className="flex flex-col gap-3 laptop:flex-row laptop:items-center"
+          linkClassName="w-full laptop:w-auto"
+        />
         <p className="m-0 flex items-center gap-2 font-mono text-label text-text-2">
           <span className="block size-2 rounded-full bg-success" aria-hidden="true" />
           {t('ContactNote')}

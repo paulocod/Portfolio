@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PlanOverride } from '@/lib/motion/capabilities'
-import { SYSTEM_MOTION_QUERY } from '@/lib/motion/motion'
+import { SYSTEM_MOTION_QUERY } from '@/lib/motion/motionState'
 import type { SceneStats } from './types'
 
 const LABEL = 'Cena isométrica: computador, torre e cassete'

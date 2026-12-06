@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/utils/locale'
+import type { Locale } from '@/lib/i18n/locale'
 import data from '../../../content/journal/subjects.json'
 
 export type Subject = { id: string; pt: string; en: string }

@@ -1,18 +1,19 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
+import Eyebrow from '@/components/ui/Eyebrow'
 import FilterChip from '@/components/ui/FilterChip'
-import { dotGrid } from '@/components/ui/styles'
+import MagneticButton from '@/components/ui/MagneticButton'
+import PageHero from '@/components/ui/PageHero'
 import ViewToggle from '@/components/ui/ViewToggle'
 import { getProjects } from '@/lib/content/projects'
-import { isLocale, routing } from '@/lib/i18n/routing'
-import MagneticButton from '@/lib/motion/MagneticButton'
 import {
   filterProjects,
   PROJECT_THEMES,
   type ProjectsQuery,
   pickFeatured,
-} from '@/lib/projectsQuery/projectsQuery'
+} from '@/lib/content/projectsQuery'
+import { isLocale, routing } from '@/lib/i18n/routing'
 import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
@@ -41,27 +42,21 @@ const ProjectsPage = ({ query }: Props) => {
 
   return (
     <>
-      <section
-        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
-        aria-labelledby="projects-title"
+      <PageHero
+        labelledBy="projects-title"
+        dots="always"
+        className="flex flex-col gap-4 py-5 tablet:gap-3 tablet:py-6"
       >
-        <div className={dotGrid} aria-hidden="true" />
-        <div className="page-container relative flex flex-col gap-4 py-5 tablet:gap-3 tablet:py-6">
-          <p className="m-0 flex items-center gap-2 font-mono text-label tracking-label text-text-2 uppercase tablet:gap-3">
-            <span
-              className="hidden size-[12px] rounded-full bg-accent tablet:block"
-              aria-hidden="true"
-            />
-            {t('Eyebrow')} <span lang="ja">作品</span>
-          </p>
-          <h1
-            id="projects-title"
-            className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
-          >
-            {t('Title')}
-          </h1>
-        </div>
-      </section>
+        <Eyebrow from="tablet">
+          {t('Eyebrow')} <span lang="ja">作品</span>
+        </Eyebrow>
+        <h1
+          id="projects-title"
+          className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
+        >
+          {t('Title')}
+        </h1>
+      </PageHero>
       <section className="bg-bg text-text">
         <div
           id={FILTERS_ID}

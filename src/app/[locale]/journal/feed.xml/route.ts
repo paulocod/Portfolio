@@ -1,5 +1,5 @@
-import { buildFeed } from '@/features/journal/feed'
-import { getPosts } from '@/features/journal/posts'
+import { buildFeed } from '@/features/journal/lib/feed'
+import { getPosts } from '@/features/journal/lib/posts'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/utils/siteUrl'
 

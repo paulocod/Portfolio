@@ -8,7 +8,7 @@ import { pt } from '@/messages'
 
 const route = vi.hoisted(() => ({ locale: 'pt' as 'pt' | 'en' }))
 
-vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
+vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }))
 vi.mock('@vercel/speed-insights/next', () => ({ SpeedInsights: () => null }))
 
@@ -128,8 +128,8 @@ describe('documento', () => {
     }>
     expect(script.type).toBe('script')
     const { themeBootScript } = await import('@/lib/theme/theme')
-    const { revealBootScript } = await import('@/lib/reveal/boot')
-    const { motionBootScript } = await import('@/lib/motion/motion')
+    const { revealBootScript } = await import('@/lib/reveal/jsClassScript')
+    const { motionBootScript } = await import('@/lib/motion/motionState')
     expect(script.props.dangerouslySetInnerHTML.__html).toBe(
       `${themeBootScript};${revealBootScript};${motionBootScript}`,
     )

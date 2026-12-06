@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PlanOverride } from './capabilities'
-import { MOTION_KEY, SYSTEM_MOTION_QUERY } from './motion'
+import { MOTION_KEY, SYSTEM_MOTION_QUERY } from './motionState'
 
 let hooks: typeof import('./hooks')
 

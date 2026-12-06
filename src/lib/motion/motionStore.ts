@@ -1,4 +1,4 @@
-import { isReduced, MOTION_KEY, type MotionState, resolveChoice } from './motion'
+import { isReduced, MOTION_KEY, type MotionState, resolveChoice } from './motionState'
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
 

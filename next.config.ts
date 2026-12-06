@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60,
   },
   headers,
+  typescript: {
+    tsconfigPath: 'tsconfig.build.json',
+  },
   experimental: {
     globalNotFound: true,
   },

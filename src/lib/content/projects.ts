@@ -1,4 +1,4 @@
-import type { Locale } from '@/lib/utils/locale'
+import type { Locale } from '@/lib/i18n/locale'
 import { PROJECTS_DATA } from './data/projects'
 import type { Localized } from './localized'
 import { resolveStack, type StackId, type StackItem } from './stack'
@@ -99,8 +99,6 @@ const toProject = (entry: ProjectContent, locale: Locale): Project => {
     visual: resolveVisual(visual, locale),
   }
 }
-
-export const getProjectSlugs = (): readonly string[] => PROJECT_CONTENT.map((entry) => entry.slug)
 
 export const getCaseSlugs = (): readonly string[] =>
   PROJECT_CONTENT.filter((entry) => entry.kind === 'case').map((entry) => entry.slug)

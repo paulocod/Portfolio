@@ -3,7 +3,6 @@ import {
   APPEAR_MS,
   easeOut,
   INTRO_DONE,
-  INTRO_START,
   introAt,
   RISE_MS,
   SCREEN_DELAY_MS,
@@ -43,8 +42,7 @@ describe('easeOut', () => {
 
 describe('introAt', () => {
   it('no instante zero a cena está invisível, o sol embaixo e o monitor apagado', () => {
-    expect(introAt(0)).toEqual(INTRO_START)
-    expect(INTRO_START).toEqual({ appear: 0, rise: 0, screen: 0 })
+    expect(introAt(0)).toEqual({ appear: 0, rise: 0, screen: 0 })
   })
 
   it('aos 800 ms tudo terminou', () => {

@@ -36,6 +36,3 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
-
-# visual baseline
-/e2e/visual/__baseline__/

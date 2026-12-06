@@ -12,10 +12,12 @@
     "next.config.ts",
     "headers.config.ts",
     "journal.config.ts",
+    "vitest.config.ts",
+    "vitest.dom.setup.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"]
+  "exclude": ["node_modules"]
 }

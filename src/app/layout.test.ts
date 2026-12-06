@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
 
-vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
+vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 
 vi.mock('next-intl/server', () => ({
   setRequestLocale: vi.fn(),

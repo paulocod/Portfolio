@@ -11,7 +11,7 @@ import {
   WIDE_QUERY,
 } from './capabilities'
 import { mediaSource } from './media'
-import { type MotionState, SYSTEM_MOTION_QUERY } from './motion'
+import { type MotionState, SYSTEM_MOTION_QUERY } from './motionState'
 import { createMotionStore } from './motionStore'
 
 type NavigatorWithMemory = Navigator & { deviceMemory?: number }

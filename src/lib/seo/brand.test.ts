@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readTokens } from '@/styles/parseTokens'
+import { readTokens } from '@/lib/theme/parseTokens'
 import { readBrandColors } from './brand'
 
 describe('cores da marca', () => {

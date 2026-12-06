@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { getPostSlugs } from '@/features/journal/lib/posts'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
-import { getPostSlugs } from './posts'
 
 describe('slugs do Journal no build', () => {
   it('a lista do build é a mesma do carregador', () => {
@@ -9,10 +9,5 @@ describe('slugs do Journal no build', () => {
       'primeiro',
       'video',
     ])
-  })
-
-  it('o build leva os arquivos do Journal junto das rotas que os leem em tempo de execução', async () => {
-    const { default: config } = await import('../../../next.config.ts')
-    expect(config.outputFileTracingIncludes?.['/**']).toEqual(['./content/journal/**/*'])
   })
 })

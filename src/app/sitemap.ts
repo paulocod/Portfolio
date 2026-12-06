@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getPosts } from '@/features/journal/posts'
+import { getPosts } from '@/features/journal/lib/posts'
 import { getCaseSlugs } from '@/lib/content/projects'
 import { routing } from '@/lib/i18n/routing'
 import { buildSitemap } from '@/lib/seo/sitemap'
