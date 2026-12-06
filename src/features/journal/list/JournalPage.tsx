@@ -15,6 +15,7 @@ import {
   QUERY_MAX,
 } from '@/features/journal/lib/journalQuery'
 import type { PostSummary } from '@/features/journal/lib/posts'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { SUBJECTS } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
 import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
@@ -85,6 +86,7 @@ const JournalPage = ({ query, posts }: Props) => {
             href={localizedHref(locale, '/journal/feed.xml')}
             type="application/rss+xml"
             title={t('RssLabel')}
+            {...umamiEvent('rss-subscribe', { onde: 'lista' })}
           >
             {t('Rss')}
           </a>

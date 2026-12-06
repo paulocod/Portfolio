@@ -4,6 +4,7 @@ import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 're
 import { PlayIcon } from '@/components/ui/icons'
 import { focusRing } from '@/components/ui/styles'
 import { STRIPES } from '@/features/journal/post/styles'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { embedUrl, prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Props = {
@@ -72,6 +73,7 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
             className={`relative grid size-7 place-items-center rounded-full bg-accent text-h3 text-on-accent no-underline transition-transform duration-160 ease-out motion-off:transition-none motion-on:hover:scale-[1.06] laptop:size-8 laptop:text-h2 ${focusRing}`}
             href={watchUrl(id)}
             onClick={play}
+            {...umamiEvent('post-video-play')}
           >
             <PlayIcon className="size-[50%]" />
             <span className="visually-hidden">{playLabel}</span>

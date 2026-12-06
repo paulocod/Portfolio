@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { SHARE_ITEM } from '@/features/journal/post/styles'
+import { umamiEvent } from '@/lib/analytics/umami'
 
 type Props = { label: string; copied: string; failed: string }
 
@@ -31,7 +32,13 @@ const CopyLink = ({ label, copied, failed }: Props) => {
 
   return (
     <>
-      <button className={SHARE_ITEM} type="button" onClick={copy} data-state={state}>
+      <button
+        className={SHARE_ITEM}
+        type="button"
+        onClick={copy}
+        data-state={state}
+        {...umamiEvent('post-copy-link')}
+      >
         {state === 'idle' ? label : message}
       </button>
       <span className="visually-hidden" role="status">
