@@ -17,6 +17,7 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
+import MotionProvider from '@/lib/motion/MotionProvider'
 import { motionBootScript } from '@/lib/motion/motion'
 import { revealBootScript } from '@/lib/reveal/boot'
 import { themeBootScript } from '@/lib/theme/theme'
@@ -63,16 +64,18 @@ export default async function RootLayout({
           {t('SkipLink')}
         </a>
         <NextIntlClientProvider>
-          <SiteHeader />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <SiteFooter locale={locale} />
-          <Analytics />
-          <SpeedInsights />
-          <ScrollToTop />
-          <Cursor />
-          <PageCurtain />
+          <MotionProvider>
+            <SiteHeader />
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <SiteFooter locale={locale} />
+            <Analytics />
+            <SpeedInsights />
+            <ScrollToTop />
+            <Cursor />
+            <PageCurtain />
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>
