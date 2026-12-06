@@ -10,6 +10,8 @@ export const MARKDOWN_SUFFIX = '.md'
 
 export const MARKDOWN_SEGMENT = 'markdown'
 
+export const JOURNAL_PAGE_SEGMENT = 'pagina'
+
 const journalSlugs = (): string[] => (process.env.JOURNAL_SLUGS ?? '').split(',').filter(Boolean)
 
 const topLevel = new Set(['sobre', 'projetos', 'experiencia', 'journal', 'contato', 'ai-policy'])
@@ -23,6 +25,8 @@ const exists = (rest: string[]): boolean => {
   if (child === undefined) return true
   if (section === 'journal' && extra.length === 1 && extra[0] === OG_IMAGE)
     return journalSlugs().includes(child)
+  if (section === 'journal' && child === JOURNAL_PAGE_SEGMENT)
+    return extra.length === 1 && /^[1-9]\d*$/.test(extra[0])
   if (extra.length > 0) return false
   if (section === 'journal')
     return (

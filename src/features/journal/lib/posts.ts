@@ -13,6 +13,7 @@ import { createHighlighter } from 'shiki'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import { getAuthor } from '@/lib/content/journalAuthors'
 import type { Frontmatter, PostSummary } from '@/lib/content/journalPost'
+import { JOURNAL_PAGE_SEGMENT } from '@/lib/i18n/knownRoutes'
 import { type Locale, routing } from '@/lib/i18n/routing'
 import { messages } from '@/messages'
 import { type Heading, rehypeOutline, remarkFigureNumbers } from './outline'
@@ -81,6 +82,10 @@ export const createJournal = (dir: string, { cache = false }: JournalOptions = {
       const match = FILE.exec(name)
       if (!match) throw new Error(`Journal: ${name}: o nome precisa ser <slug>.<pt|en>.mdx`)
       const [, slug, locale] = match
+      if (slug === JOURNAL_PAGE_SEGMENT)
+        throw new Error(
+          `Journal: ${name}: o nome "${JOURNAL_PAGE_SEGMENT}" é reservado para a paginação`,
+        )
       if (!routing.locales.includes(locale as Locale))
         throw new Error(`Journal: ${name}: idioma "${locale}" não existe`)
       const { data, content } = matter(readFileSync(join(dir, name), 'utf8'), MATTER_OPTIONS)

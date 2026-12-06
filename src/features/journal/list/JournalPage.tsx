@@ -12,6 +12,7 @@ import {
   type JournalQuery,
   journalHref,
 } from '@/features/journal/lib/journalQuery'
+import { PAGE_SIZE, pageCount, paginate } from '@/features/journal/lib/pagination'
 import type { PostSummary } from '@/features/journal/lib/posts'
 import { umamiEvent } from '@/lib/analytics/umami'
 import { SUBJECTS } from '@/lib/content/journalSubjects'
@@ -19,6 +20,7 @@ import { isLocale, routing } from '@/lib/i18n/routing'
 import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 import { cn } from '@/lib/utils/cn'
 import BodySearch from './BodySearch'
+import Pagination from './Pagination'
 import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
@@ -50,13 +52,21 @@ const RECENT = 3
 type Props = {
   query: JournalQuery
   posts: readonly PostSummary[]
+  page?: number
+  pageSize?: number
 }
 
-const JournalPage = ({ query, posts }: Props) => {
+const JournalPage = ({ query, posts, page = 1, pageSize = PAGE_SIZE }: Props) => {
   const t = useTranslations('Journal')
   const raw = useLocale()
   const locale = isLocale(raw) ? raw : routing.defaultLocale
-  const visible = filterPosts(posts, query, locale)
+  const matches = filterPosts(posts, query, locale)
+  const slice = paginate(matches, page, pageSize) ?? {
+    items: [],
+    page,
+    pages: pageCount(matches.length, pageSize),
+  }
+  const visible = slice.items
   const isList = query.view === 'lista'
   const [featured, ...cards] = visible
 
@@ -175,10 +185,10 @@ const JournalPage = ({ query, posts }: Props) => {
               </fieldset>
             </div>
             <p className={cn(LABEL, 'tablet:visually-hidden')}>
-              {t('Count', { count: visible.length })}
+              {t('Count', { count: matches.length })}
             </p>
           </form>
-          {visible.length === 0 ? (
+          {matches.length === 0 ? (
             <>
               <section
                 className={cn(
@@ -240,6 +250,7 @@ const JournalPage = ({ query, posts }: Props) => {
                   <PostRow key={post.slug} post={post} />
                 ))}
               </ul>
+              <Pagination query={query} page={slice.page} pages={slice.pages} />
             </>
           )}
         </div>

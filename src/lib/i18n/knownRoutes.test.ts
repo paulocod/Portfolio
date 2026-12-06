@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { getPostSlugs } from '@/features/journal/lib/posts'
 import { getProjects } from '@/lib/content/projects'
 import { publishedJournalSlugs } from '../../../journal.config.ts'
-import { NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
+import { JOURNAL_PAGE_SEGMENT, NOT_FOUND_SEGMENT, notFoundTarget } from './knownRoutes'
 
 const slug = getProjects('pt')[0].slug
 
@@ -30,6 +30,9 @@ describe('rotas que existem', () => {
     `/en/journal/${post}.md`,
     '/pt/journal/feed.xml',
     '/en/journal/feed.xml',
+    '/pt/journal/pagina/2',
+    '/en/journal/pagina/10/',
+    '/pt/journal/pagina/1',
     '/pt/opengraph-image',
     '/en/opengraph-image',
     `/pt/journal/${post}/opengraph-image`,
@@ -57,6 +60,15 @@ describe('rotas inexistentes com idioma válido mostram a 404 no idioma da URL',
     [`/en/projetos/${slug}/extra`, 'en'],
     ['/pt/projetos/a/b', 'pt'],
     ['/pt/journal/nao-existe', 'pt'],
+    ['/pt/journal/pagina', 'pt'],
+    ['/pt/journal/pagina/0', 'pt'],
+    ['/en/journal/pagina/abc', 'en'],
+    ['/pt/journal/pagina/-1', 'pt'],
+    ['/pt/journal/pagina/1.5', 'pt'],
+    ['/pt/journal/pagina/02', 'pt'],
+    ['/pt/journal/pagina/2/extra', 'pt'],
+    ['/pt/journal/pagina/2.md', 'pt'],
+    ['/pt/sobre/pagina/2', 'pt'],
     [`/en/journal/${post}/extra`, 'en'],
     ['/en/journal/feed.json', 'en'],
     ['/pt/journal/nao-existe.md', 'pt'],
@@ -90,9 +102,11 @@ describe('a tabela de rotas acompanha as páginas de app/[locale]', () => {
   const concrete = (route: string) =>
     route
       .split('/')
-      .map((segment, index, all) =>
-        segment.startsWith('[') ? (all[index - 1] === 'journal' ? post : slug) : segment,
-      )
+      .map((segment, index, all) => {
+        if (!segment.startsWith('[')) return segment
+        if (all[index - 1] === JOURNAL_PAGE_SEGMENT) return '2'
+        return all[index - 1] === 'journal' ? post : slug
+      })
       .join('/')
 
   const pages = pagesUnder(root)
