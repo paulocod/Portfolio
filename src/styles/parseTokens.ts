@@ -30,7 +30,7 @@ export const readTokens = (path = 'src/styles/tokens.css'): Tokens => {
   const pick = (match: (selector: string) => boolean): TokenMap =>
     Object.assign({}, ...blocks.filter((block) => match(block.selector)).map((b) => b.tokens))
   return {
-    base: pick((selector) => selector === ':root'),
+    base: pick((selector) => selector === ':root' || selector === '@theme static'),
     dark: pick((selector) => /\[data-theme=["']?dark["']?\]/.test(selector)),
     light: pick((selector) => /\[data-theme=["']?light["']?\]/.test(selector)),
   }

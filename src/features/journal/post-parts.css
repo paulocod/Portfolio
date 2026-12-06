@@ -1,8 +1,8 @@
 .post-meta {
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -29,8 +29,8 @@
 .post-media__mark {
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-caption);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -38,7 +38,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
 }
 
 .post-author__photo {
@@ -54,6 +54,6 @@
 .post-author__name {
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--text-label);
   font-weight: 700;
 }

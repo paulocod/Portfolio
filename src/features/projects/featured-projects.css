@@ -30,15 +30,15 @@
   position: relative;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
 .featured__wire {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
+  top: var(--spacing-3);
+  right: var(--spacing-3);
   display: grid;
   place-items: center;
   width: 44px;
@@ -60,23 +60,23 @@
 .featured__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
 }
 
 .featured__label {
   margin: 0;
   color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
 .featured__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-h2);
+  font-size: var(--text-h2);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -86,7 +86,7 @@
 .featured__facts {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--spacing-3);
   margin: 0;
 }
 
@@ -94,14 +94,14 @@
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   align-items: baseline;
-  gap: var(--space-3);
+  gap: var(--spacing-3);
 }
 
 .featured__fact dt {
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-caption);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -114,7 +114,7 @@
 .featured__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
 }
 
 .featured__cta {
@@ -123,7 +123,7 @@
 }
 
 .featured__list {
-  margin: var(--space-4) 0 0;
+  margin: var(--spacing-4) 0 0;
   padding: 0;
   list-style: none;
   border-bottom: var(--bw) solid var(--divider);
@@ -136,9 +136,9 @@
     "year arrow"
     "name arrow";
   align-items: center;
-  column-gap: var(--space-3);
-  row-gap: var(--space-1);
-  padding-block: var(--space-3);
+  column-gap: var(--spacing-3);
+  row-gap: var(--spacing-1);
+  padding-block: var(--spacing-3);
   border-top: var(--bw) solid var(--divider);
   color: var(--text);
   text-decoration: none;
@@ -153,15 +153,15 @@
   grid-area: year;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
 .featured__name {
   grid-area: name;
   font-family: var(--font-display);
-  font-size: var(--fs-h3);
+  font-size: var(--text-h3);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -188,7 +188,7 @@
 
 .featured__more {
   width: 100%;
-  margin-top: var(--space-4);
+  margin-top: var(--spacing-4);
 }
 
 :where(.featured__card:focus-within) .featured__wire {
@@ -229,7 +229,7 @@
   }
 
   .featured__body {
-    padding: var(--space-5);
+    padding: var(--spacing-5);
   }
 
   .featured__title {
@@ -248,7 +248,7 @@
   .featured__row {
     grid-template-columns: 96px minmax(0, 1fr) 260px 52px;
     grid-template-areas: "year name tags arrow";
-    column-gap: var(--space-4);
+    column-gap: var(--spacing-4);
     min-height: 88px;
     padding-block: 0;
   }
@@ -262,8 +262,8 @@
     grid-area: tags;
     color: var(--text-2);
     font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: var(--ls-label);
+    font-size: var(--text-label);
+    letter-spacing: var(--text-label--letter-spacing);
     text-align: right;
     text-transform: uppercase;
   }

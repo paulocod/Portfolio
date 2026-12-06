@@ -8,7 +8,7 @@
 
 .contact-copy__button {
   width: 100%;
-  min-width: calc(18ch + 18 * var(--ls-button) + 2 * var(--space-4));
+  min-width: calc(18ch + 18 * var(--text-button--letter-spacing) + 2 * var(--spacing-4));
 }
 
 .contact-copy__button.ui-button--primary {

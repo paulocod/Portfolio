@@ -18,25 +18,25 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-6);
 }
 
 .journal-hero__heading {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--spacing-4);
 }
 
 .journal-hero__eyebrow {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   margin: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -47,7 +47,7 @@
 .journal-hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-display-l);
+  font-size: var(--text-display-l);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.86;
@@ -57,7 +57,7 @@
 .journal-hero__channels {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   margin: 0;
 }
 
@@ -66,14 +66,14 @@
   align-items: center;
   min-height: 44px;
   box-sizing: border-box;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--spacing-2) var(--spacing-3);
   border: var(--bw) solid var(--divider);
   background: var(--elevated);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-caption);
+  font-size: var(--text-caption);
   font-weight: 700;
-  letter-spacing: var(--ls-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -94,20 +94,20 @@ a.journal-hero__channel:focus-visible {
 .journal__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
+  gap: var(--spacing-4);
+  padding-block: var(--spacing-6);
 }
 
 .journal__filters {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--spacing-4);
 }
 
 .journal__row {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--spacing-4);
 }
 
 .journal__search {
@@ -128,14 +128,14 @@ a.journal-hero__channel:focus-visible {
   position: static;
   width: auto;
   height: 46px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--spacing-3);
   overflow: visible;
   clip-path: none;
   border: var(--bw) solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--text-sm);
   font-weight: 700;
   text-transform: uppercase;
   outline: 3px solid var(--focus);
@@ -150,22 +150,22 @@ a.journal-hero__channel:focus-visible {
   margin: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--text-label);
   font-weight: 400;
-  letter-spacing: var(--ls-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
 .journal__groups {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--spacing-3);
 }
 
 .journal__group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
@@ -175,9 +175,9 @@ a.journal-hero__channel:focus-visible {
 .journal__chips {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--space-2);
-  margin: calc(-1 * var(--space-1));
-  padding: var(--space-1);
+  gap: var(--spacing-2);
+  margin: calc(-1 * var(--spacing-1));
+  padding: var(--spacing-1);
   overflow-x: auto;
 }
 
@@ -189,8 +189,8 @@ a.journal-hero__channel:focus-visible {
   margin: 0;
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
 }
 
@@ -201,7 +201,7 @@ a.journal-hero__channel:focus-visible {
 .journal__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--spacing-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -238,8 +238,8 @@ a.journal-hero__channel:focus-visible {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
+  gap: var(--spacing-3);
+  padding: var(--spacing-5);
 }
 
 .post-feature__title {
@@ -255,7 +255,7 @@ a.journal-hero__channel:focus-visible {
 .post-feature__summary,
 .post-row__summary {
   color: var(--text-2);
-  font-size: var(--fs-body);
+  font-size: var(--text-body);
   line-height: 1.55;
 }
 
@@ -263,7 +263,7 @@ a.journal-hero__channel:focus-visible {
 .post-card__body .post-author {
   align-self: flex-end;
   margin-top: auto;
-  padding-top: var(--space-1);
+  padding-top: var(--spacing-1);
 }
 
 .post-card {
@@ -281,8 +281,8 @@ a.journal-hero__channel:focus-visible {
 
 .post-card__wire {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
+  top: var(--spacing-3);
+  right: var(--spacing-3);
   display: grid;
   place-items: center;
   width: 44px;
@@ -301,8 +301,8 @@ a.journal-hero__channel:focus-visible {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
 }
 
 .post-card__title {
@@ -318,8 +318,8 @@ a.journal-hero__channel:focus-visible {
 .post-row__link {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--space-3);
-  padding-block: var(--space-3);
+  gap: var(--spacing-3);
+  padding-block: var(--spacing-3);
   border-top: var(--bw) solid var(--divider);
   color: var(--text);
   text-decoration: none;
@@ -334,7 +334,7 @@ a.journal-hero__channel:focus-visible {
 .post-row__body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--spacing-2);
   min-width: 0;
 }
 
@@ -370,8 +370,8 @@ a.journal-hero__channel:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
   border: var(--bw) solid var(--divider);
   background: var(--surface);
   box-shadow: var(--shadow-2);
@@ -395,7 +395,7 @@ a.journal-hero__channel:focus-visible {
 .journal-recent {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--spacing-3);
 }
 
 @media (hover: hover) {
@@ -429,7 +429,7 @@ a.journal-hero__channel:focus-visible {
   }
 
   .journal-hero__eyebrow {
-    gap: var(--space-3);
+    gap: var(--spacing-3);
   }
 
   .journal-hero__dot {
@@ -441,36 +441,36 @@ a.journal-hero__channel:focus-visible {
   }
 
   .journal-hero__channels {
-    padding-bottom: var(--space-2);
+    padding-bottom: var(--spacing-2);
   }
 
   .journal-hero__channel {
     min-height: 0;
     background: transparent;
     color: var(--text-2);
-    font-size: var(--fs-label);
+    font-size: var(--text-label);
     font-weight: 400;
   }
 
   .journal__body {
-    gap: var(--space-5);
+    gap: var(--spacing-5);
   }
 
   .journal__filters {
-    gap: var(--space-3);
+    gap: var(--spacing-3);
   }
 
   .journal__view {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--spacing-3);
   }
 
   .journal__groups {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: var(--space-5);
+    column-gap: var(--spacing-5);
   }
 
   .journal__group {
@@ -479,7 +479,7 @@ a.journal-hero__channel:focus-visible {
   }
 
   .journal__group > .journal__label {
-    margin-right: var(--space-2);
+    margin-right: var(--spacing-2);
   }
 
   .journal__chips {
@@ -499,7 +499,7 @@ a.journal-hero__channel:focus-visible {
   .journal__grid-view {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--spacing-5);
   }
 
   .journal__list--compact {
@@ -508,8 +508,8 @@ a.journal-hero__channel:focus-visible {
 
   .post-row__link {
     grid-template-columns: 200px minmax(0, 1fr) auto;
-    gap: var(--space-4);
-    padding-block: var(--space-4);
+    gap: var(--spacing-4);
+    padding-block: var(--spacing-4);
   }
 
   .post-row__thumb {

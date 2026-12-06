@@ -48,8 +48,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: 0 0 var(--space-5) calc(var(--dot) + var(--space-3));
+  gap: var(--spacing-2);
+  padding: 0 0 var(--spacing-5) calc(var(--dot) + var(--spacing-3));
 }
 
 .trajectory__stop:last-child {
@@ -90,7 +90,7 @@
 .trajectory__when {
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--text-label);
   font-weight: 700;
   line-height: var(--dot);
 }
@@ -112,7 +112,7 @@
 .trajectory__role {
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--text-label);
 }
 
 @keyframes trajectory-failsafe {
@@ -148,7 +148,7 @@
 
   .trajectory__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-4);
+    gap: var(--spacing-5) var(--spacing-4);
   }
 
   .trajectory__stop {
@@ -185,11 +185,11 @@
 
   .trajectory__list {
     grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
-    column-gap: var(--space-4);
+    column-gap: var(--spacing-4);
   }
 
   .trajectory__stop {
-    padding: calc(var(--dot) + var(--space-3)) 0 0;
+    padding: calc(var(--dot) + var(--spacing-3)) 0 0;
   }
 
   .trajectory__stop:last-child::after {
