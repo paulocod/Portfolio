@@ -141,6 +141,20 @@ describe('metadata do post', () => {
     })
     expect(metadata.twitter).toMatchObject({ description: post?.summary })
   })
+
+  it.each(['pt', 'en'] as const)(
+    'em %s, aponta a versão em markdown e mantém o RSS',
+    async (locale) => {
+      const slug = getPostSlugs()[0]
+      const metadata = await (await page()).generateMetadata({
+        params: Promise.resolve({ locale, slug }),
+      })
+      expect(metadata.alternates?.types).toMatchObject({
+        'text/markdown': [{ url: `${base}/${locale}/journal/${slug}.md` }],
+        'application/rss+xml': [{ url: `${base}/${locale}/journal/feed.xml` }],
+      })
+    },
+  )
 })
 
 describe('layout', () => {
