@@ -77,14 +77,14 @@ describe('carregador do Journal', () => {
   it('getPost extrai os títulos h2 para o índice, com ids estáveis e únicos no HTML', async () => {
     const post = await journal.getPost('pt', 'primeiro')
     expect(post?.headings).toEqual([
-      { id: 'o-problema', text: 'O problema' },
-      { id: 'por-que-a-chave-importa', text: 'Por que a chave importa' },
-      { id: 'o-problema-2', text: 'O problema' },
+      { id: 'o-problema', text: 'O problema', depth: 2 },
+      { id: 'por-que-a-chave-importa', text: 'Por que a chave importa', depth: 2 },
+      { id: 'o-problema-1', text: 'O problema', depth: 2 },
     ])
     const html = renderToString(createElement(post?.Body ?? 'div'))
-    expect(html).toContain('<h2 id="o-problema">')
-    expect(html).toContain('<h2 id="por-que-a-chave-importa">')
-    expect(html).toContain('<h2 id="o-problema-2">')
+    expect(html).toContain('id="o-problema"')
+    expect(html).toContain('id="por-que-a-chave-importa"')
+    expect(html).toContain('id="o-problema-1"')
   })
 
   it('getPost numera as figuras na ordem do texto', async () => {

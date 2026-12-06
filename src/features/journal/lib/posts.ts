@@ -4,9 +4,17 @@ import { evaluate } from '@mdx-js/mdx'
 import matter from 'gray-matter'
 import type { MDXContent } from 'mdx/types'
 import * as runtime from 'react/jsx-runtime'
+import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypeExternalLinks from 'rehype-external-links'
+import rehypePrettyCode from 'rehype-pretty-code'
+import rehypeSlug from 'rehype-slug'
+import remarkGfm from 'remark-gfm'
+import { createHighlighter } from 'shiki'
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import type { Frontmatter, PostSummary } from '@/lib/content/journalPost'
 import { type Locale, routing } from '@/lib/i18n/routing'
-import { type Heading, remarkOutline } from './outline'
+import { messages } from '@/messages'
+import { type Heading, rehypeOutline, remarkFigureNumbers } from './outline'
 import { parseFrontmatter } from './schema'
 
 export type { PostSummary }
@@ -22,6 +30,20 @@ const refuse = (): never => {
 }
 
 const MATTER_OPTIONS = { engines: { js: refuse, javascript: refuse } }
+
+const PRETTY_CODE = {
+  theme: { light: 'github-light', dark: 'github-dark' },
+  keepBackground: false,
+  getHighlighter: (options: Parameters<typeof createHighlighter>[0]) =>
+    createHighlighter({ ...options, engine: createJavaScriptRegexEngine() }),
+}
+
+const newTabNotice = (locale: Locale) => ({
+  type: 'element' as const,
+  tagName: 'span',
+  properties: { className: ['visually-hidden'] },
+  children: [{ type: 'text' as const, value: ` ${messages[locale].Layout.NewTab}` }],
+})
 
 const FILE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.([a-z]{2})\.mdx$/
 
@@ -93,7 +115,17 @@ export const createJournal = (dir: string, { cache = false }: JournalOptions = {
     const { default: Body } = await evaluate(entry.body, {
       ...runtime,
       development: false,
-      remarkPlugins: [remarkOutline(headings)],
+      remarkPlugins: [remarkGfm, remarkFigureNumbers()],
+      rehypePlugins: [
+        rehypeSlug,
+        rehypeOutline(headings),
+        [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+        [
+          rehypeExternalLinks,
+          { target: '_blank', rel: ['noopener', 'noreferrer'], content: newTabNotice(locale) },
+        ],
+        [rehypePrettyCode, PRETTY_CODE],
+      ],
     })
     return { ...summary(entry), Body, headings }
   }
