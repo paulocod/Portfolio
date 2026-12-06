@@ -1,13 +1,25 @@
 'use client'
 
 import { type ReactNode, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { focusRing } from '@/components/ui/styles'
 import { createBodyClickCloser, headerAboveViewport } from './bodyClick'
+
+const SUMMARY = `group/summary grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-3 laptop:min-h-[96px] laptop:grid-cols-[minmax(0,1fr)_240px_44px] laptop:items-center laptop:gap-x-4 laptop:py-0 [&::-webkit-details-marker]:hidden ${focusRing}`
+
+const COMPANY =
+  'col-start-1 m-0 font-display text-[2.25rem] leading-[0.95] font-bold tracking-[-0.04em] wrap-anywhere uppercase laptop:leading-none'
+
+const TITLE =
+  'col-start-1 font-mono text-label tracking-label text-text-2 uppercase laptop:col-start-2'
+
+const BODY =
+  'flex flex-col gap-3 pt-2 pb-4 data-[with-image]:laptop:grid data-[with-image]:laptop:grid-cols-[minmax(0,1fr)_340px] data-[with-image]:laptop:gap-5 laptop:pt-1 laptop:pb-5 [&[hidden=until-found]]:py-0 [&[hidden]:not([hidden=until-found])]:hidden [details:not([open])+&]:hidden [details[open]+&]:motion-on:animate-experience-rise group-[[data-toggled][data-open]]/details:motion-on:animate-experience-rise'
 
 type RoleDisclosureProps = {
   id: string
   company: string
   title: string
-  bodyClassName: string
+  withImage?: boolean
   open: boolean
   children: ReactNode
 }
@@ -27,7 +39,7 @@ export const RoleDisclosureView = ({
   id,
   company,
   title,
-  bodyClassName,
+  withImage,
   enhanced,
   expanded,
   toggled,
@@ -38,39 +50,44 @@ export const RoleDisclosureView = ({
   bodyRef,
   children,
 }: RoleDisclosureViewProps) => {
-  const toggle = <span className="experience-role__toggle" aria-hidden="true" />
+  const toggle = (
+    <span
+      className="col-start-2 row-span-2 row-start-1 box-border grid size-[40px] place-items-center rounded-full border-bw border-solid border-border font-mono text-body text-text transition-[background-color,border-color,color] duration-160 ease-out before:content-['+'] group-open/disclosure:before:content-['–'] group-data-[open]/details:before:content-['–'] group-hover/summary:border-accent group-hover/summary:bg-accent group-hover/summary:text-on-accent group-focus-visible/summary:border-accent group-focus-visible/summary:bg-accent group-focus-visible/summary:text-on-accent motion-reduce:transition-none laptop:col-start-3 laptop:row-span-1 laptop:row-start-1 laptop:size-[44px] laptop:border-divider"
+      aria-hidden="true"
+    />
+  )
 
   return (
     <div
-      className="experience-role__details"
+      className="group/details col-start-3 row-start-1 min-w-0 border-t-bw border-solid border-divider group-last/role:border-b-bw"
       data-open={enhanced && expanded ? '' : undefined}
       data-toggled={enhanced && toggled ? '' : undefined}
     >
       {enhanced ? (
-        <h2 className="experience-role__heading">
+        <h2 className="m-0 [font:inherit]">
           <button
             ref={buttonRef}
             type="button"
-            className="experience-role__summary"
+            className={`${SUMMARY} w-full border-0 bg-transparent px-0 text-start text-inherit [font:inherit] focus:not-focus-visible:outline-none`}
             aria-expanded={expanded}
             aria-controls={id}
             onClick={onToggle}
           >
-            <span className="experience-role__company">{company}</span>
-            <span className="experience-role__title">{title}</span>
+            <span className={COMPANY}>{company}</span>
+            <span className={TITLE}>{title}</span>
             {toggle}
           </button>
         </h2>
       ) : (
-        <details ref={detailsRef} className="experience-role__disclosure" open={expanded}>
-          <summary ref={summaryRef} className="experience-role__summary">
-            <h2 className="experience-role__company">{company}</h2>
-            <span className="experience-role__title">{title}</span>
+        <details ref={detailsRef} className="group/disclosure" open={expanded}>
+          <summary ref={summaryRef} className={SUMMARY}>
+            <h2 className={COMPANY}>{company}</h2>
+            <span className={TITLE}>{title}</span>
             {toggle}
           </summary>
         </details>
       )}
-      <div ref={bodyRef} id={id} className={bodyClassName}>
+      <div ref={bodyRef} id={id} className={BODY} data-with-image={withImage ? '' : undefined}>
         {children}
       </div>
     </div>
