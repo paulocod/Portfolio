@@ -1,5 +1,4 @@
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .case-nav__link,
   html:not([data-motion="reduced"]) .post-toc__link,
   html:not([data-motion="reduced"]) .about-nav__link {
     transition:

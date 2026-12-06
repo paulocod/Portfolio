@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { focusRing } from '@/components/ui/styles'
 import { activeSection } from '@/lib/spy/spy'
-import '@/lib/motion/side-index.css'
 
 type Item = { id: string; label: string }
 
@@ -48,15 +48,18 @@ const CaseNav = ({ items, title }: Props) => {
   }, [items])
 
   return (
-    <nav className="case-nav" aria-label={title}>
-      <p className="case-nav__title" aria-hidden="true">
+    <nav className="hidden laptop:flex laptop:flex-col" aria-label={title}>
+      <p
+        className="m-0 pb-2 pl-3 font-mono text-label tracking-label text-accent-text uppercase"
+        aria-hidden="true"
+      >
         {title}
       </p>
-      <ol className="case-nav__list">
+      <ol className="m-0 flex list-none flex-col border-l-bw border-solid border-divider p-0">
         {items.map((item) => (
           <li key={item.id}>
             <a
-              className="case-nav__link"
+              className={`-ml-(--bw) flex gap-2 border-l-bw border-solid border-transparent py-2 pl-3 font-mono text-label tracking-button text-text-2 uppercase no-underline hover:text-text motion-on:transition-[color,border-left-color] motion-on:duration-200 motion-on:ease-out aria-[current=location]:border-accent aria-[current=location]:text-text ${focusRing}`}
               href={`#${item.id}`}
               aria-current={active === item.id ? 'location' : undefined}
             >
