@@ -10,6 +10,14 @@
   border-width: var(--bw);
 }
 
+@utility border-t-bw {
+  border-top-width: var(--bw);
+}
+
+@utility border-r-bw {
+  border-right-width: var(--bw);
+}
+
 @utility border-l-bw {
   border-left-width: var(--bw);
 }

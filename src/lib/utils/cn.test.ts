@@ -30,6 +30,12 @@ describe('cn', () => {
     )
   })
 
+  it('espessura de borda por lado e cor de borda não se anulam', () => {
+    expect(cn('border-t-bw', 'border-divider')).toBe('border-t-bw border-divider')
+    expect(cn('border-r-bw', 'border-divider')).toBe('border-r-bw border-divider')
+    expect(cn('border-b-0', 'border-b-bw')).toBe('border-b-bw')
+  })
+
   it('sombra do tema e cor de sombra não se anulam', () => {
     expect(cn('shadow-2', 'shadow-shadow')).toBe('shadow-2 shadow-shadow')
     expect(cn('shadow-2', 'shadow-3')).toBe('shadow-3')
