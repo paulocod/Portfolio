@@ -38,6 +38,11 @@ const PRETTY_CODE = {
     createHighlighter({ ...options, engine: createJavaScriptRegexEngine() }),
 }
 
+const HEADING_LINK = {
+  behavior: 'wrap' as const,
+  properties: { className: ['inline-flex min-h-[44px] items-center'] },
+}
+
 const newTabNotice = (locale: Locale) => ({
   type: 'element' as const,
   tagName: 'span',
@@ -119,7 +124,7 @@ export const createJournal = (dir: string, { cache = false }: JournalOptions = {
       rehypePlugins: [
         rehypeSlug,
         rehypeOutline(headings),
-        [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+        [rehypeAutolinkHeadings, HEADING_LINK],
         [
           rehypeExternalLinks,
           { target: '_blank', rel: ['noopener', 'noreferrer'], content: newTabNotice(locale) },

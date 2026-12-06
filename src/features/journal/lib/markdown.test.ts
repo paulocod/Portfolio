@@ -42,9 +42,11 @@ describe('markdown do post', () => {
 
   it('o título é um link para ele mesmo, com o nome do próprio título', () => {
     expect(pthtml).toMatch(
-      /<h2 id="decisão-e-ação"><a href="#decisão-e-ação">Decisão e ação<\/a><\/h2>/,
+      /<h2 id="decisão-e-ação"><a [^>]*href="#decisão-e-ação"[^>]*>Decisão e ação<\/a><\/h2>/,
     )
-    expect(pthtml).toMatch(/<h3 id="um-detalhe"><a href="#um-detalhe">Um detalhe<\/a><\/h3>/)
+    expect(pthtml).toMatch(
+      /<h3 id="um-detalhe"><a [^>]*href="#um-detalhe"[^>]*>Um detalhe<\/a><\/h3>/,
+    )
   })
 
   it('link externo abre em outra aba, sem referenciador, e avisa no idioma do post', () => {
