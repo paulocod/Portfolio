@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import Button, { buttonClassName } from '@/components/ui/Button'
+import { umamiEvent } from '@/lib/analytics/umami'
 import type { Project } from '@/lib/content/projects'
 import { cn } from '@/lib/utils/cn'
 
@@ -13,12 +14,17 @@ const ProjectLinks = ({ project, describedBy, className }: Props) => {
   const t = useTranslations('Projects')
   const layout = useTranslations('Layout')
   const entries = [
-    { href: project.repository, label: t('Links.Repository'), variant: 'secondary' },
-    { href: project.url, label: t('Links.Site'), variant: 'primary' },
+    {
+      href: project.repository,
+      label: t('Links.Repository'),
+      variant: 'secondary',
+      tipo: 'repositorio',
+    },
+    { href: project.url, label: t('Links.Site'), variant: 'primary', tipo: 'site' },
   ] as const
   return (
     <span className={cn('flex flex-wrap gap-2', className)} data-project-links>
-      {entries.map(({ href, label, variant }) =>
+      {entries.map(({ href, label, variant, tipo }) =>
         href ? (
           <a
             key={label}
@@ -31,6 +37,7 @@ const ProjectLinks = ({ project, describedBy, className }: Props) => {
             rel="noopener noreferrer"
             aria-describedby={describedBy}
             data-cursor="view"
+            {...umamiEvent('project-link', { tipo })}
           >
             {label} <span aria-hidden="true">↗</span>
             <span className="visually-hidden"> {layout('NewTab')}</span>

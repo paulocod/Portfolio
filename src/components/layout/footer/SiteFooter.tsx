@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { localizedHref, navItems } from '@/components/layout/nav'
 import { focusRing } from '@/components/ui/styles'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { getResumePath } from '@/lib/content/resume'
 import type { Locale } from '@/lib/i18n/routing'
 import { footerLinks } from './footerLinks'
@@ -30,9 +31,10 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
       ),
       href: footerLinks.email,
       newTab: false,
+      rede: 'email',
     },
-    { label: 'LinkedIn', href: footerLinks.linkedin, newTab: true },
-    { label: 'GitHub', href: footerLinks.github, newTab: true },
+    { label: 'LinkedIn', href: footerLinks.linkedin, newTab: true, rede: 'linkedin' },
+    { label: 'GitHub', href: footerLinks.github, newTab: true, rede: 'github' },
   ]
 
   return (
@@ -80,6 +82,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
                   className={LINK}
                   href={item.href}
                   {...(item.newTab ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}
+                  {...umamiEvent('contact-link', { rede: item.rede })}
                 >
                   {item.label} <span aria-hidden="true">↗</span>
                   {item.newTab ? <span className="visually-hidden"> {t('NewTab')}</span> : null}
@@ -96,6 +99,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
                 href={`/files/${getResumePath(locale)}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                {...umamiEvent('resume-download', { idioma: locale })}
               >
                 {f('ResumeFile')} <span aria-hidden="true">↓</span>
                 <span className="visually-hidden"> {t('NewTab')}</span>

@@ -195,3 +195,14 @@ describe('desmontar', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+describe('evento do Umami em CopyEmail', () => {
+  it('o botão conta como contact-email-copy', () => {
+    mount()
+    expect(
+      screen
+        .getByRole('button', { name: labels.copy, hidden: true })
+        .getAttribute('data-umami-event'),
+    ).toBe('contact-email-copy')
+  })
+})

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Button from '@/components/ui/Button'
+import { umamiEvent } from '@/lib/analytics/umami'
 import { cn } from '@/lib/utils/cn'
 import {
   type CopyState,
@@ -48,6 +49,7 @@ const CopyEmail = ({ email, targetId, labels, className }: CopyEmailProps) => {
         )}
         variant={feedbackVariant(view.state)}
         onClick={() => feedback.current?.copy(email)}
+        {...umamiEvent('contact-email-copy')}
       >
         {label}
       </Button>
