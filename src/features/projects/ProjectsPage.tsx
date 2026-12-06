@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
 import FilterChip from '@/components/ui/FilterChip'
+import { dotGrid } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import { getProjects } from '@/lib/content/projects'
 import { isLocale, routing } from '@/lib/i18n/routing'
@@ -15,8 +16,11 @@ import {
 import ProjectCard from './ProjectCard'
 import ProjectFeature from './ProjectFeature'
 import ProjectRow from './ProjectRow'
-import '@/lib/motion/list-swap.css'
-import './projects.css'
+
+const MAGNETIC =
+  '[&>.magnetic]:block [&>.magnetic>span]:block tablet:[&>.magnetic]:inline-block tablet:[&>.magnetic>span]:inline-block'
+
+const LABEL = 'hidden font-mono text-label tracking-label text-text-2 uppercase tablet:inline'
 
 const FILTERS_ID = 'projetos-filtros'
 
@@ -38,27 +42,42 @@ const ProjectsPage = ({ query }: Props) => {
 
   return (
     <>
-      <section className="projects-hero" aria-labelledby="projects-title">
-        <div className="projects-hero__dots" aria-hidden="true" />
-        <div className="page-container projects-hero__inner">
-          <p className="projects-hero__eyebrow">
-            <span className="projects-hero__dot" aria-hidden="true" />
+      <section
+        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
+        aria-labelledby="projects-title"
+      >
+        <div className={dotGrid} aria-hidden="true" />
+        <div className="page-container relative flex flex-col gap-4 py-5 tablet:gap-3 tablet:py-6">
+          <p className="m-0 flex items-center gap-2 font-mono text-label tracking-label text-text-2 uppercase tablet:gap-3">
+            <span
+              className="hidden size-[12px] rounded-full bg-accent tablet:block"
+              aria-hidden="true"
+            />
             {t('Eyebrow')} <span lang="ja">作品</span>
           </p>
-          <h1 id="projects-title" className="projects-hero__title">
+          <h1
+            id="projects-title"
+            className="m-0 font-display text-display-l leading-[0.86] font-bold tracking-[-0.04em] uppercase"
+          >
             {t('Title')}
           </h1>
         </div>
       </section>
-      <section className="projects">
-        <div id={FILTERS_ID} className="projects__band">
-          <div className="page-container projects__bar">
-            <form className="projects__filters" method="get" action={action}>
+      <section className="bg-bg text-text">
+        <div
+          id={FILTERS_ID}
+          className="pt-5 tablet:border-b-bw tablet:border-solid tablet:border-divider tablet:py-3"
+        >
+          <div className="page-container flex flex-col gap-4 tablet:flex-row tablet:items-center tablet:justify-between">
+            <form className="flex min-w-0 items-center tablet:gap-3" method="get" action={action}>
               {isList && <input type="hidden" name="vista" value="lista" />}
-              <span className="projects__label" aria-hidden="true">
+              <span className={LABEL} aria-hidden="true">
                 {t('FilterLabel')}
               </span>
-              <fieldset className="projects__chips" aria-label={t('FiltersLabel')}>
+              <fieldset
+                className="-m-2 flex min-w-0 flex-nowrap gap-2 overflow-x-auto border-0 p-2 tablet:flex-wrap tablet:overflow-x-visible [&>.ui-chip]:flex-none"
+                aria-label={t('FiltersLabel')}
+              >
                 <FilterChip type="submit" pressed={query.theme === null}>
                   {t('Themes.all')}
                 </FilterChip>
@@ -75,10 +94,16 @@ const ProjectsPage = ({ query }: Props) => {
                 ))}
               </fieldset>
             </form>
-            <p className="projects__count">{t('Count', { count: visible.length })}</p>
-            <form className="projects__view" method="get" action={action}>
+            <p className="m-0 font-mono text-label tracking-label text-text-2 uppercase tablet:hidden">
+              {t('Count', { count: visible.length })}
+            </p>
+            <form
+              className="hidden tablet:flex tablet:items-center tablet:gap-3"
+              method="get"
+              action={action}
+            >
               {query.theme && <input type="hidden" name="tema" value={query.theme} />}
-              <span className="projects__label" aria-hidden="true">
+              <span className={LABEL} aria-hidden="true">
                 {t('ViewLabel')}
               </span>
               <ViewToggle
@@ -92,12 +117,16 @@ const ProjectsPage = ({ query }: Props) => {
             </form>
           </div>
         </div>
-        <div className="page-container projects__body">
+        <div className="page-container pt-4 pb-5 tablet:py-6 [#projetos-filtros:target+&]:motion-on:animate-list-swap-in">
           {!isList && (
-            <div className="projects__grid-view">
+            <div className="hidden tablet:flex tablet:flex-col tablet:gap-5">
               {featured && <ProjectFeature project={featured} />}
               {cards.length > 0 && (
-                <ul className="projects__grid" aria-label={t('ListLabel')}>
+                <ul
+                  className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))]"
+                  data-projects-grid
+                  aria-label={t('ListLabel')}
+                >
                   {cards.map((project) => (
                     <ProjectCard key={project.slug} project={project} />
                   ))}
@@ -106,7 +135,8 @@ const ProjectsPage = ({ query }: Props) => {
             </div>
           )}
           <ul
-            className={isList ? 'projects__list' : 'projects__list projects__list--compact'}
+            className={`m-0 list-none border-b-bw border-solid border-divider p-0 ${isList ? '' : 'tablet:hidden'}`}
+            data-projects-list={isList ? 'list' : 'compact'}
             aria-label={t('ListLabel')}
           >
             {visible.map((project) => (
@@ -115,13 +145,21 @@ const ProjectsPage = ({ query }: Props) => {
           </ul>
         </div>
       </section>
-      <section className="projects-cta" aria-labelledby="projects-cta-title">
-        <div className="page-container projects-cta__inner">
-          <h2 id="projects-cta-title" className="projects-cta__title">
+      <section
+        className="border-t-bw border-solid border-divider bg-elevated text-text"
+        aria-labelledby="projects-cta-title"
+      >
+        <div
+          className={`page-container flex flex-col gap-4 py-5 tablet:flex-row tablet:items-start tablet:justify-between tablet:py-6 ${MAGNETIC}`}
+        >
+          <h2
+            id="projects-cta-title"
+            className="m-0 font-display text-h1 leading-[0.95] font-bold tracking-[-0.04em] uppercase tablet:max-w-[9em]"
+          >
             {t('CtaTitle')}
           </h2>
           <MagneticButton>
-            <ButtonLink className="projects-cta__button" href={localizedHref(locale, '/contato')}>
+            <ButtonLink className="w-full tablet:w-auto" href={localizedHref(locale, '/contato')}>
               {t('CtaButton')} <span aria-hidden="true">→</span>
             </ButtonLink>
           </MagneticButton>

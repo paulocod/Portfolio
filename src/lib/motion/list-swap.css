@@ -5,7 +5,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .projects__band:target + .projects__body,
   html:not([data-motion="reduced"]) .journal__filters:target ~ * {
     animation: list-swap-in 160ms ease-out;
   }

@@ -115,11 +115,9 @@ describe('filtro por tema', () => {
     expect(screen.getByRole('button', { name: 'Todos', pressed: true })).toBeTruthy()
     for (const name of ['Backend', 'IoT', 'Infra'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
-    expect(
-      document.querySelectorAll(
-        '.projects__list--compact > li, .projects__list--compact .projects__row-item',
-      ),
-    ).toHaveLength(all.length)
+    expect(document.querySelectorAll('[data-projects-list="compact"] > li')).toHaveLength(
+      all.length,
+    )
   })
 
   it('com tema, só o chip dele fica ligado, a lista filtra e o contador acompanha', () => {
@@ -222,7 +220,7 @@ describe('vista em grade', () => {
 
   it('os outros projetos são cartões com link para o caso, sem nome próprio duplicado', () => {
     const { container } = render('pt')
-    const cards = container.querySelector('.projects__grid') as HTMLElement
+    const cards = container.querySelector('[data-projects-grid]') as HTMLElement
     expect(linkHrefs(cards)).toEqual([
       '/pt/projetos/rede-de-maquinas',
       '/pt/projetos/pagamentos-e-cobranca',
@@ -245,7 +243,7 @@ describe('vista em grade', () => {
 
   it('o open source abre em nova aba e avisa', () => {
     const { container } = render('pt')
-    const cards = container.querySelector('.projects__grid') as HTMLElement
+    const cards = container.querySelector('[data-projects-grid]') as HTMLElement
     const open = within(cards).getByRole('link', { name: /Open source/, hidden: true })
     expect(open.getAttribute('href')).toBe('https://github.com/paulocod')
     expect(open.getAttribute('target')).toBe('_blank')
@@ -262,7 +260,7 @@ describe('vista em grade', () => {
 
   it('a lista compacta para o celular vem junto, sem destaque, com todos os projetos', () => {
     const { container } = render('pt')
-    const compact = container.querySelector('.projects__list--compact') as HTMLElement
+    const compact = container.querySelector('[data-projects-list="compact"]') as HTMLElement
     expect(linkHrefs(compact)).toHaveLength(all.length)
     expect(compact.querySelector('article')).toBeNull()
   })
@@ -288,7 +286,7 @@ describe('vista em lista', () => {
     const { container } = render('pt', list)
     expect(listNamed('Lista de projetos')).toBeTruthy()
     expect(container.querySelector('article')).toBeNull()
-    expect(container.querySelector('.projects__grid')).toBeNull()
+    expect(container.querySelector('[data-projects-grid]')).toBeNull()
     expect(container.querySelector('svg.wireframe')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
   })

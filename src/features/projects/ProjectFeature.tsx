@@ -5,6 +5,18 @@ import ButtonLink from '@/components/ui/ButtonLink'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
 import type { Project } from '@/lib/content/projects'
+import { cn } from '@/lib/utils/cn'
+import { CARD } from './styles'
+
+const MEDIA =
+  'relative m-0 grid min-h-[380px] place-items-center overflow-hidden border-b-bw border-solid border-divider bg-elevated tablet:border-r-bw tablet:border-b-0'
+
+const ART = 'absolute inset-0 size-full object-cover'
+
+const CAPTION = 'relative p-3 text-center font-mono text-label tracking-label text-text-2 uppercase'
+
+const WIRE =
+  'absolute top-3 right-3 box-border grid size-[44px] place-items-center border-bw border-solid border-divider bg-bg group-hover/card:[&_.wireframe]:text-accent [&_.wireframe]:size-[28px]'
 
 type Props = {
   project: Project
@@ -16,25 +28,31 @@ const ProjectFeature = ({ project }: Props) => {
   const titleId = `project-${project.slug}-title`
   const { visual, highlight } = project
   const wire = (
-    <span className="project-card__wire" aria-hidden="true">
+    <span className={WIRE} aria-hidden="true">
       <Wireframe />
     </span>
   )
 
   return (
-    <article className="project-card project-card--featured" aria-labelledby={titleId}>
+    <article
+      className={cn(
+        CARD,
+        'group/card grid grid-cols-[minmax(0,1fr)] p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))] tablet:gap-x-4',
+      )}
+      aria-labelledby={titleId}
+    >
       {visual.kind === 'none' ? (
-        <div className="project-card__media" aria-hidden="true">
-          <span className="project-card__caption">{t('DiagramPlaceholder')}</span>
+        <div className={MEDIA} aria-hidden="true">
+          <span className={CAPTION}>{t('DiagramPlaceholder')}</span>
           {wire}
         </div>
       ) : (
-        <figure className="project-card__media">
+        <figure className={MEDIA}>
           {visual.kind === 'diagram' ? (
-            <span className="project-card__art" role="img" aria-label={visual.alt}></span>
+            <span className={ART} role="img" aria-label={visual.alt}></span>
           ) : (
             <Image
-              className="project-card__art"
+              className={ART}
               src={visual.src}
               width={visual.width}
               height={visual.height}
@@ -42,28 +60,31 @@ const ProjectFeature = ({ project }: Props) => {
               sizes="(min-width: 768px) 50vw, 100vw"
             />
           )}
-          <figcaption className="project-card__caption">{visual.caption}</figcaption>
+          <figcaption className={CAPTION}>{visual.caption}</figcaption>
           {wire}
         </figure>
       )}
-      <div className="project-card__body">
-        <p className="project-card__label">
+      <div className="flex flex-col gap-3 p-5 tablet:border-l-bw tablet:border-solid tablet:border-transparent tablet:p-4">
+        <p className="m-0 font-mono text-label text-accent-text uppercase">
           {t('Featured')} · {project.year}
         </p>
-        <h2 id={titleId} className="project-card__title">
+        <h2
+          id={titleId}
+          className="m-0 font-display text-[1.75rem] leading-none font-bold tracking-[-0.04em] uppercase tablet:text-[2.25rem] laptop:text-[3.25rem] laptop:leading-[0.95]"
+        >
           {project.title}
         </h2>
-        <p className="project-card__highlight">
+        <p className="m-0 font-body text-body leading-[1.5] text-text-2 [&>span]:block">
           <span>{highlight.context}</span> <span>{highlight.decision}</span>{' '}
           <span>{highlight.result}</span>
         </p>
-        <span className="project-card__tags">
+        <span className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </span>
         <ButtonLink
-          className="project-card__cta"
+          className="self-start"
           href={localizedHref(locale, `/projetos/${project.slug}`)}
           aria-describedby={titleId}
         >
