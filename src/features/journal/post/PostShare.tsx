@@ -1,8 +1,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedHref } from '@/components/layout/nav'
+import { SHARE_ITEM } from '@/features/journal/styles'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import CopyLink from './CopyLink'
-import { SHARE_ITEM } from './styles'
 
 const PostShare = ({ slug }: { slug: string }) => {
   const t = useTranslations('Journal')

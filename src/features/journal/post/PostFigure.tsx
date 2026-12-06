@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { STRIPES } from './styles'
+import { STRIPES } from '@/features/journal/styles'
 
 type Props = {
   src: string

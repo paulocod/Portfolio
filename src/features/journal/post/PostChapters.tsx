@@ -2,7 +2,7 @@
 
 import { type MouseEvent, useState } from 'react'
 import { focusRing } from '@/components/ui/styles'
-import { ACCENT_LABEL } from './styles'
+import { ACCENT_LABEL } from '@/features/journal/styles'
 import { SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Chapter = { time: string; title: string; seconds: number }

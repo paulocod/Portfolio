@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { SHARE_ITEM } from './styles'
+import { SHARE_ITEM } from '@/features/journal/styles'
 
 type Props = { label: string; copied: string; failed: string }
 

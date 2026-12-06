@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { focusRing } from '@/components/ui/styles'
+import { ACCENT_LABEL } from '@/features/journal/styles'
 import type { CitedLink } from '@/lib/content/journalPost'
-import { ACCENT_LABEL } from './styles'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 

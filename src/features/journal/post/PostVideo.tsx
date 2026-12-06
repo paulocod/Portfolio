@@ -2,7 +2,7 @@
 
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { focusRing } from '@/components/ui/styles'
-import { STRIPES } from './styles'
+import { STRIPES } from '@/features/journal/styles'
 import { embedUrl, prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
 
 type Props = {
