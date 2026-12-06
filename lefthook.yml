@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: biome
+      glob: '*.{ts,tsx,mts,js,mjs,json,jsonc,css}'
+      run: npx biome check --no-errors-on-unmatched {staged_files}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: type-check
+      run: npm run type-check
+    - name: camadas
+      run: npm run camadas
