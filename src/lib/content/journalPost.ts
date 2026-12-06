@@ -18,9 +18,12 @@ export type Frontmatter = {
   type: PostType
   subject: string
   date: string
+  updatedAt?: string
   author: string
   title: string
   summary: string
+  tags: string[]
+  canonical?: string
   cover?: Cover
   video?: Video
   links: CitedLink[]

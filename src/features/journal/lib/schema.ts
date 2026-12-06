@@ -51,12 +51,14 @@ const positive = (file: string, data: Data, field: string, prefix: string): numb
   return value
 }
 
-const isoDate = (file: string, value: unknown): string => {
+const isoDate = (file: string, value: unknown, field = 'date'): string => {
   const raw = value instanceof Date ? value.toISOString().slice(0, 10) : value
   if (typeof raw !== 'string' || !ISO_DATE.test(raw) || Number.isNaN(Date.parse(raw)))
-    return fail(file, 'date', 'precisa ser uma data ISO (AAAA-MM-DD)')
+    return fail(file, field, 'precisa ser uma data ISO (AAAA-MM-DD)')
   return raw
 }
+
+const TAG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 const isHttps = (value: string): boolean => {
   try {
@@ -69,6 +71,32 @@ const isHttps = (value: string): boolean => {
 const url = (file: string, value: string, field: string): string => {
   if (!isHttps(value)) return fail(file, field, 'precisa ser uma URL https válida')
   return value
+}
+
+const updatedAt = (file: string, value: unknown, date: string): string | undefined => {
+  if (value === undefined) return undefined
+  const parsed = isoDate(file, value, 'updatedAt')
+  if (parsed < date) return fail(file, 'updatedAt', 'não pode ser anterior a date')
+  return parsed
+}
+
+const tags = (file: string, value: unknown): string[] => {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) return fail(file, 'tags', 'precisa ser uma lista')
+  const seen = new Set<string>()
+  return value.map((tag, index) => {
+    if (typeof tag !== 'string' || !TAG.test(tag))
+      return fail(file, `tags[${index}]`, 'precisa ser um slug (minúsculas, números e hífen)')
+    if (seen.has(tag)) return fail(file, `tags[${index}]`, 'está repetida')
+    seen.add(tag)
+    return tag
+  })
+}
+
+const canonical = (file: string, value: unknown): string | undefined => {
+  if (value === undefined) return undefined
+  if (typeof value !== 'string') return fail(file, 'canonical', 'precisa ser uma URL https válida')
+  return url(file, value, 'canonical')
 }
 
 const cover = (file: string, value: unknown): Cover | undefined => {
@@ -133,13 +161,19 @@ export const parseFrontmatter = (file: string, data: Data): Frontmatter => {
   if (type === 'video' && data.links !== undefined)
     return fail(file, 'links', 'no tipo video fica em video.links')
   const parsedVideo = type === 'video' ? video(file, data.video) : undefined
+  const date = isoDate(file, data.date)
+  const modified = updatedAt(file, data.updatedAt, date)
+  const canonicalUrl = canonical(file, data.canonical)
   return {
     type: type as PostType,
     subject: data.subject,
-    date: isoDate(file, data.date),
+    date,
+    ...(modified === undefined ? {} : { updatedAt: modified }),
     author: data.author,
     title: ogText(file, data, 'title'),
     summary: ogText(file, data, 'summary'),
+    tags: tags(file, data.tags),
+    ...(canonicalUrl === undefined ? {} : { canonical: canonicalUrl }),
     cover: cover(file, data.cover),
     video: parsedVideo,
     links: parsedVideo ? parsedVideo.links : citedLinks(file, data.links, 'links'),

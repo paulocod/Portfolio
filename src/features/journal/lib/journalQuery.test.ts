@@ -11,6 +11,7 @@ const post = (slug: string, extra: Partial<PostSummary>): PostSummary => ({
   author: 'paulo',
   title: slug,
   summary: '',
+  tags: [],
   links: [],
   readingMinutes: 1,
   ...extra,

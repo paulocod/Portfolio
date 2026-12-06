@@ -1,3 +1,6 @@
+import { cpSync, mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -174,6 +177,106 @@ describe('validação', () => {
 
   it('vídeo sem id do YouTube não passa', () => {
     expect(() => createJournal(fixtures('video-invalido')).getPosts('pt')).toThrow(/video\.id/)
+  })
+})
+
+describe('campos opcionais do cabeçalho', () => {
+  const base = {
+    type: 'article',
+    subject: 'infra',
+    author: 'paulo',
+    title: 'T',
+    summary: 'R',
+    date: '2026-02-03',
+  }
+
+  it('sem os campos, updatedAt e canonical ficam ausentes e tags vira lista vazia', () => {
+    const parsed = parseFrontmatter('x.pt.mdx', base)
+    expect(parsed).not.toHaveProperty('updatedAt')
+    expect(parsed).not.toHaveProperty('canonical')
+    expect(parsed.tags).toEqual([])
+  })
+
+  it('lê updatedAt, tags e canonical', () => {
+    const parsed = parseFrontmatter('x.pt.mdx', {
+      ...base,
+      updatedAt: '2026-03-01',
+      tags: ['mensageria', 'sqs-fifo'],
+      canonical: 'https://exemplo.com/post',
+    })
+    expect(parsed).toMatchObject({
+      updatedAt: '2026-03-01',
+      tags: ['mensageria', 'sqs-fifo'],
+      canonical: 'https://exemplo.com/post',
+    })
+  })
+
+  it('updatedAt precisa ser data ISO e não pode ser anterior à data do post', () => {
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, updatedAt: 'ontem' })).toThrow(
+      /x\.pt\.mdx.*updatedAt.*ISO/,
+    )
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, updatedAt: '2026-01-01' })).toThrow(
+      /updatedAt.*anterior/,
+    )
+    expect(parseFrontmatter('x.pt.mdx', { ...base, updatedAt: '2026-02-03' }).updatedAt).toBe(
+      '2026-02-03',
+    )
+  })
+
+  it('tags precisam ser uma lista de slugs sem repetição', () => {
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: 'a' })).toThrow(/tags.*lista/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: ['Com Espaço'] })).toThrow(
+      /x\.pt\.mdx.*tags\[0\]/,
+    )
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: [1] })).toThrow(/tags\[0\]/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, tags: ['fila', 'fila'] })).toThrow(
+      /tags\[1\].*repetida/,
+    )
+  })
+
+  it('canonical precisa ser uma URL https válida', () => {
+    expect(() =>
+      parseFrontmatter('x.pt.mdx', { ...base, canonical: 'http://exemplo.com' }),
+    ).toThrow(/x\.pt\.mdx.*canonical.*https/)
+    expect(() => parseFrontmatter('x.pt.mdx', { ...base, canonical: 12 })).toThrow(/canonical/)
+  })
+})
+
+describe('cache da leitura da pasta', () => {
+  const copiaDeOk = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'journal-'))
+    cpSync(fixtures('ok'), dir, { recursive: true })
+    return dir
+  }
+
+  const adicionaPostNovo = (dir: string) => {
+    for (const locale of ['pt', 'en'])
+      cpSync(join(dir, `primeiro.${locale}.mdx`), join(dir, `novo.${locale}.mdx`))
+  }
+
+  it('com cache, não relê a pasta depois da primeira consulta', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir, { cache: true })
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    expect(journal.getPosts('pt')).toHaveLength(2)
+  })
+
+  it('sem cache, enxerga o post que chegou depois', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir, { cache: false })
+    expect(journal.getPostSlugs()).toEqual(['primeiro', 'video'])
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toEqual(['novo', 'primeiro', 'video'])
+  })
+
+  it('por padrão não guarda cache', () => {
+    const dir = copiaDeOk()
+    const journal = createJournal(dir)
+    journal.getPostSlugs()
+    adicionaPostNovo(dir)
+    expect(journal.getPostSlugs()).toContain('novo')
   })
 })
 
