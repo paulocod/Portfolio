@@ -59,7 +59,7 @@ describe('navegação do rodapé', () => {
       '/pt/contato',
     ])
     expect(links.map((link) => link.textContent)).toEqual([
-      'Home',
+      pt.Layout.Nav.home,
       'Sobre',
       'Projetos',
       'Experiência',

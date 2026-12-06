@@ -58,7 +58,7 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             <li>
               <Link className={LINK} href={`/${locale}`}>
-                {f('Home')}
+                {t('Nav.home')}
               </Link>
             </li>
             {navItems.map((item) => (
