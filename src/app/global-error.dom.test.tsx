@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { en, pt } from '@/messages'
 import GlobalError from './global-error'
 
-vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
+vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 
 const mount = (path = '/') => {
   window.history.replaceState(null, '', path)

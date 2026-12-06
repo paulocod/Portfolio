@@ -21,7 +21,7 @@ vi.mock('next/font/google', () => ({
   },
 }))
 
-vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes' }))
+vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes' }))
 
 vi.mock('next/headers', () => ({
   headers: async () => {

@@ -8,7 +8,7 @@ import { pt } from '@/messages'
 
 const route = vi.hoisted(() => ({ locale: 'pt' as 'pt' | 'en' }))
 
-vi.mock('@/components/layout/fonts', () => ({ fontVariableClasses: 'fontes-teste' }))
+vi.mock('@/lib/fonts/siteFonts', () => ({ fontVariableClasses: 'fontes-teste' }))
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }))
 vi.mock('@vercel/speed-insights/next', () => ({ SpeedInsights: () => null }))
 

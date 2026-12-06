@@ -21,7 +21,7 @@ vi.mock('next/font/local', () => ({
   },
 }))
 
-const { fontVariableClasses } = await import('./fonts')
+const { fontVariableClasses } = await import('./siteFonts')
 
 const optionsOf = (family: string) => calls.find((call) => call.family === family)?.options ?? {}
 
