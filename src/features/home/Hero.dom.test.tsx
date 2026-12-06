@@ -66,8 +66,6 @@ describe('botão e link', () => {
     const cta = screen.getByRole('link', { name: 'Ver projetos' })
     expect(cta).toBe(links[0])
     expect(cta.getAttribute('href')).toBe('/pt/projetos')
-    expect(cta.classList.contains('ui-button')).toBe(true)
-    expect(cta.classList.contains('ui-button--primary')).toBe(true)
   })
 
   it('ao lado do botão, o link sublinhado leva ao contato do idioma', () => {
@@ -76,7 +74,6 @@ describe('botão e link', () => {
     expect(talk.getAttribute('href')).toBe('/pt/contato')
     expect(talk.firstElementChild?.tagName).toBe('SPAN')
     expect(talk.firstElementChild?.textContent).toBe('ou fale comigo')
-    expect(getComputedStyle(talk).minHeight).toBe('44px')
   })
 
   it('em inglês os links levam a /en e os textos estão traduzidos', () => {

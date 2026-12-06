@@ -26,7 +26,6 @@ describe('cabeçalho do Sobre', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     const title = screen.getByRole('heading', { level: 1, name: 'Sobre mim' })
     expect(title.lastElementChild?.textContent).toBe('mim')
-    expect(title.lastElementChild?.className).toBe('about-hero__outline')
     expect(container.textContent).toContain('Sobre · 私')
     expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('私')
   })
@@ -85,7 +84,7 @@ describe('stack do Sobre', () => {
         ),
       })
       expect(link.getAttribute('href')).toBe(stackHref('pt', item.id))
-      expect(link.classList.contains(`about-stack__item--${item.level}`)).toBe(true)
+      expect(link.dataset.level).toBe(item.level)
       const dot = link.firstElementChild as HTMLElement
       expect(dot.textContent).toBe('')
       expect(isInaccessible(dot)).toBe(true)
@@ -100,10 +99,8 @@ describe('chamada final do Sobre', () => {
     expect(within(cta).getByRole('heading', { level: 2 }).textContent).toBe('Ver o que eu construí')
     const projects = within(cta).getByRole('link', { name: 'Projetos →' })
     expect(projects.getAttribute('href')).toBe('/pt/projetos')
-    expect(projects.classList.contains('ui-button--primary')).toBe(true)
     const contact = within(cta).getByRole('link', { name: 'Falar comigo' })
     expect(contact.getAttribute('href')).toBe('/pt/contato')
-    expect(contact.classList.contains('ui-button--secondary')).toBe(true)
   })
 })
 

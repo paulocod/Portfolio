@@ -3,9 +3,11 @@ import { localizedHref } from '@/components/layout/nav'
 import ButtonLink from '@/components/ui/ButtonLink'
 import FilterChip from '@/components/ui/FilterChip'
 import SearchField from '@/components/ui/SearchField'
+import { dotGrid, focusRing } from '@/components/ui/styles'
 import ViewToggle from '@/components/ui/ViewToggle'
 import { SUBJECTS } from '@/lib/content/journalSubjects'
 import { isLocale, routing } from '@/lib/i18n/routing'
+import { cn } from '@/lib/utils/cn'
 import {
   filterPosts,
   JOURNAL_TYPES,
@@ -17,8 +19,26 @@ import PostCard from './PostCard'
 import PostFeature from './PostFeature'
 import PostRow from './PostRow'
 import type { PostSummary } from './posts'
-import './journal.css'
-import '@/lib/motion/list-swap.css'
+import { LABEL, SWAP } from './styles'
+
+const CHANNEL =
+  'inline-flex min-h-[44px] items-center border-bw border-solid border-divider bg-elevated px-3 py-2 font-mono text-caption font-bold tracking-label text-text no-underline uppercase tablet:min-h-0 tablet:bg-transparent tablet:text-label tablet:font-[400] tablet:text-text-2'
+
+const CHANNEL_LINK = cn(
+  'hover:border-accent hover:bg-accent hover:text-on-accent tablet:hover:bg-accent tablet:hover:text-on-accent',
+  'focus-visible:border-accent focus-visible:bg-accent focus-visible:text-on-accent tablet:focus-visible:bg-accent tablet:focus-visible:text-on-accent',
+  focusRing,
+)
+
+const SUBMIT =
+  'absolute size-[1px] overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus-visible:static focus-visible:h-[46px] focus-visible:w-auto focus-visible:overflow-visible focus-visible:border-bw focus-visible:border-solid focus-visible:border-border focus-visible:bg-surface focus-visible:px-3 focus-visible:font-mono focus-visible:text-sm focus-visible:font-bold focus-visible:text-text focus-visible:uppercase focus-visible:[clip-path:none]'
+
+const GROUP = 'm-0 flex min-w-0 flex-col gap-2 border-0 p-0 tablet:flex-row tablet:items-center'
+
+const CHIPS =
+  '-m-1 flex flex-nowrap gap-2 overflow-x-auto p-1 tablet:flex-wrap tablet:overflow-x-visible [&>*]:flex-none'
+
+const LIST = 'm-0 list-none border-b-bw border-solid border-divider p-0'
 
 const FILTERS_ID = 'journal-filtros'
 
@@ -39,38 +59,45 @@ const JournalPage = ({ query, posts }: Props) => {
 
   return (
     <>
-      <section className="journal-hero" aria-labelledby="journal-title">
-        <div className="journal-hero__dots" aria-hidden="true" />
-        <div className="page-container journal-hero__inner">
-          <div className="journal-hero__heading">
-            <p className="journal-hero__eyebrow">
-              <span className="journal-hero__dot" aria-hidden="true" />
+      <section
+        className="relative overflow-hidden border-b-bw border-solid border-divider bg-bg text-text"
+        aria-labelledby="journal-title"
+      >
+        <div className={dotGrid} aria-hidden="true" />
+        <div className="page-container relative flex flex-col gap-4 py-6 tablet:flex-row tablet:items-end tablet:justify-between">
+          <div className="flex flex-col gap-4">
+            <p className="m-0 flex items-center gap-2 font-mono text-label tracking-label text-text-2 uppercase tablet:gap-3">
+              <span
+                className="hidden size-[12px] rounded-full bg-accent tablet:block"
+                aria-hidden="true"
+              />
               {t('Eyebrow')} <span lang="ja">記事</span>
             </p>
-            <h1 id="journal-title" className="journal-hero__title">
+            <h1
+              id="journal-title"
+              className="m-0 font-display text-display-l leading-display-xl font-bold tracking-display-l uppercase"
+            >
               {t('Title')}
             </h1>
           </div>
-          <p className="journal-hero__channels">
+          <p className="m-0 flex flex-wrap gap-2 tablet:pb-2">
             <a
-              className="journal-hero__channel"
+              className={cn(CHANNEL, CHANNEL_LINK)}
               href={localizedHref(locale, '/journal/feed.xml')}
               type="application/rss+xml"
               title={t('RssLabel')}
             >
               {t('Rss')}
             </a>
-            <span className="journal-hero__channel journal-hero__channel--soon">
-              {t('Newsletter')}
-            </span>
+            <span className={CHANNEL}>{t('Newsletter')}</span>
           </p>
         </div>
       </section>
-      <section className="journal" aria-label={t('ListLabel')}>
-        <div className="page-container journal__body">
+      <section className="bg-bg text-text" aria-label={t('ListLabel')}>
+        <div className="page-container flex flex-col gap-4 py-6 tablet:gap-5">
           <form
             id={FILTERS_ID}
-            className="journal__filters"
+            className="flex flex-col gap-4 tablet:gap-3"
             method="get"
             action={`${localizedHref(locale, '/journal')}#${FILTERS_ID}`}
             aria-label={t('FiltersLabel')}
@@ -78,8 +105,8 @@ const JournalPage = ({ query, posts }: Props) => {
             {query.type && <input type="hidden" name="tipo" value={query.type} />}
             {query.subject && <input type="hidden" name="assunto" value={query.subject} />}
             {isList && <input type="hidden" name="vista" value="lista" />}
-            <div className="journal__row">
-              <div className="journal__search">
+            <div className="flex items-center gap-4">
+              <div className="min-w-0 flex-1">
                 <SearchField
                   label={t('SearchLabel')}
                   hideLabel
@@ -89,11 +116,11 @@ const JournalPage = ({ query, posts }: Props) => {
                   maxLength={QUERY_MAX}
                 />
               </div>
-              <button type="submit" className="journal__submit">
+              <button type="submit" className={cn(SUBMIT, focusRing)}>
                 {t('SearchSubmit')}
               </button>
-              <div className="journal__view">
-                <span className="journal__label" aria-hidden="true">
+              <div className="hidden tablet:flex tablet:items-center tablet:gap-3">
+                <span className={LABEL} aria-hidden="true">
                   {t('ViewLabel')}
                 </span>
                 <ViewToggle
@@ -106,12 +133,12 @@ const JournalPage = ({ query, posts }: Props) => {
                 />
               </div>
             </div>
-            <div className="journal__groups">
-              <fieldset className="journal__group" aria-label={t('TypeLabel')}>
-                <span className="journal__label" aria-hidden="true">
+            <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:gap-x-5">
+              <fieldset className={GROUP} aria-label={t('TypeLabel')}>
+                <span className={cn(LABEL, 'tablet:mr-2')} aria-hidden="true">
                   {t('TypeLabel')}
                 </span>
-                <span className="journal__chips">
+                <span className={CHIPS}>
                   <FilterChip type="submit" name="tipo" value="" pressed={query.type === null}>
                     {t('Types.all')}
                   </FilterChip>
@@ -128,11 +155,11 @@ const JournalPage = ({ query, posts }: Props) => {
                   ))}
                 </span>
               </fieldset>
-              <fieldset className="journal__group" aria-label={t('SubjectLabel')}>
-                <span className="journal__label" aria-hidden="true">
+              <fieldset className={GROUP} aria-label={t('SubjectLabel')}>
+                <span className={cn(LABEL, 'tablet:mr-2')} aria-hidden="true">
                   {t('SubjectLabel')}
                 </span>
-                <span className="journal__chips">
+                <span className={CHIPS}>
                   <FilterChip
                     type="submit"
                     name="assunto"
@@ -155,28 +182,41 @@ const JournalPage = ({ query, posts }: Props) => {
                 </span>
               </fieldset>
             </div>
-            <p className="journal__count">{t('Count', { count: visible.length })}</p>
+            <p className={cn(LABEL, 'tablet:visually-hidden')}>
+              {t('Count', { count: visible.length })}
+            </p>
           </form>
           {visible.length === 0 ? (
             <>
-              <section className="journal-empty" aria-labelledby="journal-empty-title">
-                <h2 id="journal-empty-title" className="journal-empty__title">
+              <section
+                className={cn(
+                  'flex flex-col items-start gap-3 border-bw border-solid border-divider bg-surface p-4 shadow-2 tablet:max-w-[560px]',
+                  SWAP,
+                )}
+                aria-labelledby="journal-empty-title"
+              >
+                <h2
+                  id="journal-empty-title"
+                  className="m-0 font-display text-[1.875rem] leading-h2 font-bold tracking-display-l"
+                >
                   {query.q ? t('Empty.Search', { query: query.q }) : t('Empty.Filters')}
                 </h2>
-                <p className="journal-empty__text">{t('Empty.Text')}</p>
+                <p className="m-0 leading-body text-text-2">{t('Empty.Text')}</p>
                 <ButtonLink
                   variant="secondary"
-                  className="journal-empty__clear"
                   href={journalHref(locale, { view: query.view, type: null, subject: null, q: '' })}
                 >
                   {t('Empty.Clear')}
                 </ButtonLink>
               </section>
-              <section className="journal-recent" aria-labelledby="journal-recent-title">
-                <h2 id="journal-recent-title" className="journal__label journal-recent__title">
+              <section
+                className={cn('flex flex-col gap-3', SWAP)}
+                aria-labelledby="journal-recent-title"
+              >
+                <h2 id="journal-recent-title" className={LABEL}>
                   {t('Empty.Recent')}
                 </h2>
-                <ul className="journal__list" aria-label={t('Empty.Recent')}>
+                <ul className={LIST} aria-label={t('Empty.Recent')}>
                   {posts.slice(0, RECENT).map((post) => (
                     <PostRow key={post.slug} post={post} level="h3" />
                   ))}
@@ -186,10 +226,13 @@ const JournalPage = ({ query, posts }: Props) => {
           ) : (
             <>
               {!isList && (
-                <div className="journal__grid-view">
+                <div className={cn('hidden tablet:flex tablet:flex-col tablet:gap-5', SWAP)}>
                   {featured && <PostFeature post={featured} />}
                   {cards.length > 0 && (
-                    <ul className="journal__grid" aria-label={t('ListLabel')}>
+                    <ul
+                      className="m-0 grid list-none grid-cols-[repeat(2,minmax(0,1fr))] gap-4 p-0 laptop:grid-cols-[repeat(3,minmax(0,1fr))]"
+                      aria-label={t('ListLabel')}
+                    >
                       {cards.map((post) => (
                         <PostCard key={post.slug} post={post} />
                       ))}
@@ -198,7 +241,7 @@ const JournalPage = ({ query, posts }: Props) => {
                 </div>
               )}
               <ul
-                className={isList ? 'journal__list' : 'journal__list journal__list--compact'}
+                className={cn(LIST, !isList && 'tablet:hidden', SWAP)}
                 aria-label={t('ListLabel')}
               >
                 {visible.map((post) => (

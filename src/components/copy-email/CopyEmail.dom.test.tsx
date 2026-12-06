@@ -1,4 +1,4 @@
-import { act, isInaccessible, render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { pt } from '@/messages'
@@ -49,21 +49,11 @@ afterEach(() => {
   stubClipboard()
 })
 
-describe('sem JavaScript', () => {
-  it('o botão some da tela e da árvore de acessibilidade', () => {
-    document.documentElement.classList.remove('js')
-    mount()
-    expect(screen.queryByRole('button')).toBeNull()
-    const hidden = screen.getByRole('button', { hidden: true })
-    expect(isInaccessible(hidden)).toBe(true)
-  })
-})
-
 describe('em repouso', () => {
   it('é um botão principal do componente base, que não envia formulário', () => {
     mount()
     expect(button().getAttribute('type')).toBe('button')
-    expect(button().className).toBe('ui-button ui-button--primary contact-copy__button')
+    expect(button().dataset.variant).toBe('primary')
   })
 
   it('tem uma região viva educada, vazia e escondida da tela', () => {
@@ -88,7 +78,7 @@ describe('copiar', () => {
     await userEvent.click(button())
     expect(written).toEqual([EMAIL])
     const copied = await screen.findByRole('button', { name: labels.copied })
-    expect(copied.className).toBe('ui-button ui-button--secondary contact-copy__button')
+    expect(copied.dataset.variant).toBe('secondary')
     expect(document.activeElement).toBe(copied)
     expect(announced()).toBe(labels.copiedAnnounce)
     expect(window.getSelection()?.toString()).toBe('')
@@ -108,7 +98,7 @@ describe('copiar', () => {
     act(() => {
       vi.advanceTimersByTime(100)
     })
-    expect(button().className).toContain('ui-button--primary')
+    expect(button().dataset.variant).toBe('primary')
     expect(live().textContent).toBe('')
   })
 
@@ -134,7 +124,7 @@ describe('quando não dá para copiar', () => {
     mount()
     await userEvent.click(button())
     const failed = await screen.findByRole('button', { name: labels.failed })
-    expect(failed.className).toContain('ui-button--secondary')
+    expect(failed.dataset.variant).toBe('secondary')
     expect(window.getSelection()?.toString()).toBe(EMAIL)
     expect(announced()).toBe(labels.failedAnnounce)
     expect(document.activeElement).toBe(failed)

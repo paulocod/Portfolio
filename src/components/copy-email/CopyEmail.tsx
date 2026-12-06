@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Button from '@/components/ui/Button'
+import { cn } from '@/lib/utils/cn'
 import {
   type CopyState,
   clipboardWrite,
@@ -11,15 +12,15 @@ import {
   feedbackVariant,
   selectContents,
 } from './copyFeedback'
-import './copy-email.css'
 
 type CopyEmailProps = {
   email: string
   targetId: string
   labels: FeedbackLabels
+  className?: string
 }
 
-const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
+const CopyEmail = ({ email, targetId, labels, className }: CopyEmailProps) => {
   const [view, setView] = useState<{ state: CopyState; seq: number }>({ state: 'idle', seq: 0 })
   const feedback = useRef<ReturnType<typeof createCopyFeedback> | null>(null)
 
@@ -39,9 +40,12 @@ const CopyEmail = ({ email, targetId, labels }: CopyEmailProps) => {
   const { label, announce } = feedbackText(view.state, labels, view.seq)
 
   return (
-    <span className="contact-copy">
+    <span className="hidden js:block">
       <Button
-        className="contact-copy__button"
+        className={cn(
+          'w-full min-w-[calc(18ch+18*var(--tracking-button)+2*var(--spacing-4))] data-[variant=primary]:border-bw data-[variant=primary]:border-solid data-[variant=primary]:border-transparent',
+          className,
+        )}
         variant={feedbackVariant(view.state)}
         onClick={() => feedback.current?.copy(email)}
       >

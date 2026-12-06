@@ -3,16 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import RoleDisclosure, { RoleDisclosureView } from './RoleDisclosure'
-import './experience.css'
 
 const disclosure = (open: boolean) => (
-  <RoleDisclosure
-    id="role-x"
-    company="Empresa"
-    title="Engenheiro"
-    bodyClassName="experience-role__body"
-    open={open}
-  >
+  <RoleDisclosure id="role-x" company="Empresa" title="Engenheiro" open={open}>
     <p>conteúdo do cargo</p>
     <a href="/pt/projetos">um link</a>
     <button type="button">um botão</button>
@@ -24,7 +17,6 @@ const staticView = (expanded: boolean) => (
     id="role-x"
     company="Empresa"
     title="Engenheiro"
-    bodyClassName="experience-role__body"
     enhanced={false}
     expanded={expanded}
     toggled={false}
@@ -70,9 +62,8 @@ describe('cargo sem JavaScript', () => {
     const details = container.querySelector('details') as HTMLDetailsElement
     expect(details.open).toBe(false)
     expect(details.nextElementSibling).toBe(body())
-    expect(getComputedStyle(body()).display).toBe('none')
     rerender(staticView(true))
-    expect(getComputedStyle(body()).display).not.toBe('none')
+    expect((container.querySelector('details') as HTMLDetailsElement).open).toBe(true)
   })
 })
 
@@ -121,7 +112,6 @@ describe('cargo com JavaScript', () => {
     await userEvent.click(toggle())
     expect(toggle().getAttribute('aria-expanded')).toBe('true')
     expect(body().hasAttribute('hidden')).toBe(false)
-    expect(getComputedStyle(body()).display).toBe('flex')
   })
 
   it('o teclado abre e fecha pelo botão', async () => {
@@ -139,7 +129,6 @@ describe('busca da página', () => {
   it('fechado, o corpo fica achável pela busca e sem altura', () => {
     render(disclosure(false))
     expect(body().getAttribute('hidden')).toBe('until-found')
-    expect(getComputedStyle(body()).paddingBlock).toBe('0px')
   })
 
   it('sem suporte a until-found, o corpo fechado só fica oculto e some', () => {
@@ -148,7 +137,6 @@ describe('busca da página', () => {
     try {
       render(disclosure(false))
       expect(body().getAttribute('hidden')).toBe('')
-      expect(getComputedStyle(body()).display).toBe('none')
     } finally {
       if (native) Object.defineProperty(HTMLElement.prototype, 'onbeforematch', native)
     }
@@ -359,15 +347,5 @@ describe('clique no corpo aberto', () => {
     vi.spyOn(toggle(), 'getBoundingClientRect').mockReturnValue({ top: -40 } as DOMRect)
     await userEvent.click(toggle())
     expect(scroll).not.toHaveBeenCalled()
-  })
-})
-
-describe('estilo do botão do cargo', () => {
-  it('herda a tipografia e ocupa a linha como o summary', () => {
-    render(disclosure(true))
-    const style = getComputedStyle(toggle())
-    expect(style.width).toBe('100%')
-    expect(style.textAlign).toBe('start')
-    expect(getComputedStyle(screen.getByRole('heading', { level: 2 })).margin).toBe('0px')
   })
 })

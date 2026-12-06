@@ -54,21 +54,19 @@ describe('tela de erro', () => {
     render(<ErrorScreen copy={copy} homeHref="/pt" onRetry={() => undefined} lang="pt" compact />)
     const region = screen.getByRole('region', { name: copy.Heading })
     expect(region.getAttribute('lang')).toBe('pt')
-    expect(region.classList.contains('error-screen--compact')).toBe(true)
   })
 
   it('sem pedido, não declara idioma nem é compacta', () => {
     render(<ErrorScreen copy={copy} homeHref="/pt" onRetry={() => undefined} />)
     const region = screen.getByRole('region', { name: copy.Heading })
     expect(region.hasAttribute('lang')).toBe(false)
-    expect(region.classList.contains('error-screen--compact')).toBe(false)
   })
 
   it('o fundo pontilhado é decorativo', () => {
     const { container } = render(
       <ErrorScreen copy={copy} homeHref="/pt" onRetry={() => undefined} />,
     )
-    const dots = container.querySelector('.error-screen__dots')
+    const dots = container.querySelector('section > div[aria-hidden="true"]')
     expect(dots?.getAttribute('aria-hidden')).toBe('true')
   })
 })

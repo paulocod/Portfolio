@@ -115,11 +115,9 @@ describe('filtro por tema', () => {
     expect(screen.getByRole('button', { name: 'Todos', pressed: true })).toBeTruthy()
     for (const name of ['Backend', 'IoT', 'Infra'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
-    expect(
-      document.querySelectorAll(
-        '.projects__list--compact > li, .projects__list--compact .projects__row-item',
-      ),
-    ).toHaveLength(all.length)
+    expect(document.querySelectorAll('[data-projects-list="compact"] > li')).toHaveLength(
+      all.length,
+    )
   })
 
   it('com tema, só o chip dele fica ligado, a lista filtra e o contador acompanha', () => {
@@ -199,7 +197,7 @@ describe('vista em grade', () => {
     ])
       expect(card.textContent).toContain(text)
     expect(card.textContent).toContain('Destaque')
-    expect(card.querySelectorAll('.ui-tag')).toHaveLength(project.tags.length)
+    for (const tag of project.tags) expect(within(card).getByText(tag)).toBeTruthy()
     const cta = within(card).getByRole('link', { name: /^Ler estudo de caso/, hidden: true })
     expect(cta.getAttribute('href')).toBe('/pt/projetos/plataforma-de-servicos')
     expect(cta.getAttribute('aria-describedby')).toBe(
@@ -214,15 +212,16 @@ describe('vista em grade', () => {
       within(card).getByRole('img', { name: 'Diagrama de arquitetura do caso', hidden: true }),
     ).toBeTruthy()
     expect(within(card).getByText('Figura 1 · visão geral')).toBeTruthy()
-    const wires = container.querySelectorAll('svg.wireframe')
+    const wires = container.querySelectorAll('svg[data-wireframe]')
     expect(wires).toHaveLength(1)
     expect(wires[0].closest('[aria-hidden="true"]')).toBeTruthy()
     expect(card.contains(wires[0])).toBe(true)
+    expect(wires[0].closest('[data-wireframe-card]')).toBe(card)
   })
 
   it('os outros projetos são cartões com link para o caso, sem nome próprio duplicado', () => {
     const { container } = render('pt')
-    const cards = container.querySelector('.projects__grid') as HTMLElement
+    const cards = container.querySelector('[data-projects-grid]') as HTMLElement
     expect(linkHrefs(cards)).toEqual([
       '/pt/projetos/rede-de-maquinas',
       '/pt/projetos/pagamentos-e-cobranca',
@@ -245,7 +244,7 @@ describe('vista em grade', () => {
 
   it('o open source abre em nova aba e avisa', () => {
     const { container } = render('pt')
-    const cards = container.querySelector('.projects__grid') as HTMLElement
+    const cards = container.querySelector('[data-projects-grid]') as HTMLElement
     const open = within(cards).getByRole('link', { name: /Open source/, hidden: true })
     expect(open.getAttribute('href')).toBe('https://github.com/paulocod')
     expect(open.getAttribute('target')).toBe('_blank')
@@ -262,7 +261,7 @@ describe('vista em grade', () => {
 
   it('a lista compacta para o celular vem junto, sem destaque, com todos os projetos', () => {
     const { container } = render('pt')
-    const compact = container.querySelector('.projects__list--compact') as HTMLElement
+    const compact = container.querySelector('[data-projects-list="compact"]') as HTMLElement
     expect(linkHrefs(compact)).toHaveLength(all.length)
     expect(compact.querySelector('article')).toBeNull()
   })
@@ -288,8 +287,8 @@ describe('vista em lista', () => {
     const { container } = render('pt', list)
     expect(listNamed('Lista de projetos')).toBeTruthy()
     expect(container.querySelector('article')).toBeNull()
-    expect(container.querySelector('.projects__grid')).toBeNull()
-    expect(container.querySelector('svg.wireframe')).toBeNull()
+    expect(container.querySelector('[data-projects-grid]')).toBeNull()
+    expect(container.querySelector('svg[data-wireframe]')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
   })
 
@@ -338,7 +337,7 @@ describe('bloco final', () => {
     ).toBeTruthy()
     const link = screen.getByRole('link', { name: /^Escrever/, hidden: true })
     expect(link.getAttribute('href')).toBe('/pt/contato')
-    expect(link.closest('.magnetic')).toBeTruthy()
+    expect(link.closest('[data-magnetic]')).toBeTruthy()
   })
 })
 

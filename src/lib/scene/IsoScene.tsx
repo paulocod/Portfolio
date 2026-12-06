@@ -6,7 +6,6 @@ import type { PlanOverride } from '@/lib/motion/capabilities'
 import { useScenePlan } from '@/lib/motion/hooks'
 import IsoFallback from './IsoFallback'
 import SceneBoundary from './SceneBoundary'
-import './scene.css'
 import type { SceneStats } from './types'
 
 const IsoCanvas = dynamic(() => import('./IsoCanvas'), { ssr: false })
@@ -32,12 +31,19 @@ const IsoScene = ({ label, intro = true, plan = 'auto', onStats }: Props) => {
   }, [resolved, setAppear])
 
   return (
-    <div ref={stageRef} className="iso-stage" data-plan={resolved}>
-      <div className="iso-stage__fallback">
+    <div
+      ref={stageRef}
+      className="group/stage relative aspect-[640/520] w-full"
+      data-plan={resolved}
+    >
+      <div className="absolute inset-0 opacity-[calc(1_-_var(--iso-appear,0))] group-data-[plan=static]/stage:opacity-100">
         <IsoFallback label={label} />
       </div>
       {resolved !== 'static' && !failed && (
-        <div className="iso-stage__canvas" aria-hidden="true">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[var(--iso-appear,0)]"
+          aria-hidden="true"
+        >
           <SceneBoundary
             onError={() => {
               setAppear(0)

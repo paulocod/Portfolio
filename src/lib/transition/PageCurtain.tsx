@@ -80,7 +80,13 @@ const PageCurtain = () => {
     }
   }, [])
 
-  return <div ref={overlayRef} className="page-curtain" aria-hidden="true" />
+  return (
+    <div
+      ref={overlayRef}
+      className="pointer-events-none invisible fixed inset-0 z-[9000] bg-accent motion-off:hidden"
+      aria-hidden="true"
+    />
+  )
 }
 
 export default PageCurtain

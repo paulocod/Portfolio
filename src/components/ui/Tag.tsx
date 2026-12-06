@@ -1,10 +1,23 @@
+import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode } from 'react'
-import './tag.css'
 
-type TagVariant = 'filled' | 'outline'
+const tag = cva(
+  'inline-flex w-fit items-center rounded-0 border-bw border-solid border-divider font-mono text-caption tracking-caption leading-caption font-bold text-text uppercase',
+  {
+    variants: {
+      variant: {
+        filled: 'bg-elevated px-2 py-1',
+        outline: 'bg-transparent px-2 py-0',
+      },
+    },
+    defaultVariants: { variant: 'filled' },
+  },
+)
 
-const Tag = ({ children, variant = 'filled' }: { children: ReactNode; variant?: TagVariant }) => (
-  <span className={variant === 'outline' ? 'ui-tag ui-tag--outline' : 'ui-tag'}>{children}</span>
+type TagProps = VariantProps<typeof tag> & { children: ReactNode }
+
+const Tag = ({ children, variant }: TagProps) => (
+  <span className={tag({ variant })}>{children}</span>
 )
 
 export default Tag

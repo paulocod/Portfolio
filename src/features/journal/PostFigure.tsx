@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import { STRIPES } from './styles'
 
 type Props = {
   src: string
@@ -13,13 +14,19 @@ type Props = {
 const PostFigure = ({ src, width, height, alt, caption, number }: Props) => {
   const t = useTranslations('Journal.Post')
   return (
-    <figure className="post-figure">
-      <span className="post-figure__frame" style={{ aspectRatio: `${width} / ${height}` }}>
-        <span className="post-figure__fallback" aria-hidden="true">
+    <figure className="flex flex-col gap-2">
+      <span
+        className={`relative block w-full overflow-hidden border-bw border-solid border-divider ${STRIPES}`}
+        style={{ aspectRatio: `${width} / ${height}` }}
+      >
+        <span
+          className="absolute inset-0 grid place-items-center p-3 text-center font-mono text-label tracking-label leading-label text-text-2 uppercase"
+          aria-hidden="true"
+        >
           {alt}
         </span>
         <Image
-          className="post-figure__img"
+          className="absolute inset-0 size-full bg-surface object-contain"
           src={src}
           width={width}
           height={height}
@@ -27,7 +34,7 @@ const PostFigure = ({ src, width, height, alt, caption, number }: Props) => {
           sizes="(min-width: 1024px) 740px, 100vw"
         />
       </span>
-      <figcaption className="post-figure__caption">
+      <figcaption className="font-mono text-caption tracking-label leading-caption text-text-2 uppercase">
         {number === undefined ? caption : `${t('Figure', { number: String(number) })} · ${caption}`}
       </figcaption>
     </figure>

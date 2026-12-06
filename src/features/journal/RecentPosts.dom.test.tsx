@@ -70,7 +70,6 @@ describe('posts recentes', () => {
       expect(photo.parentElement?.textContent).toBe('Paulo Campos')
       const link = within(item).getByRole('link')
       expect(link.firstElementChild?.tagName).toBe('SPAN')
-      expect(link.firstElementChild?.className).toMatch(/post-media/)
     }
   })
 
@@ -90,7 +89,6 @@ describe('posts recentes', () => {
       .getAllByRole('link', { hidden: true })
       .find((link) => link.textContent === pt.Home.Posts.More) as HTMLElement
     expect(more.getAttribute('href')).toBe('/pt/journal')
-    expect(more.classList.contains('ui-button--secondary')).toBe(true)
   })
 
   it('em inglês o título e os links vão para /en', () => {

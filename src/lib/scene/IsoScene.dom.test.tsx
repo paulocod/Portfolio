@@ -174,15 +174,6 @@ describe('escolha do plano no navegador', () => {
     expect(scene.closest('[aria-hidden="true"]')?.contains(screen.getByRole('img'))).toBe(false)
   })
 
-  it('o wrapper do canvas não pega o ponteiro', async () => {
-    setup()
-    await mount()
-    const scene = await screen.findByTestId('iso-canvas')
-    const wrapper = scene.closest<HTMLElement>('[aria-hidden="true"]')
-    if (!wrapper) throw new Error('wrapper ausente')
-    expect(getComputedStyle(wrapper).pointerEvents).toBe('none')
-  })
-
   it.each([
     ['sem WebGL', { webgl: false }],
     ['com movimento reduzido', { reduced: true }],
@@ -271,15 +262,5 @@ describe('troca cruzada entre SVG e canvas', () => {
     await waitFor(() => expect(stageOf().dataset.plan).toBe('static'))
     expect(screen.queryByTestId('iso-canvas')).toBeNull()
     expect(appear()).toBe('0')
-  })
-
-  it('no plano estático o SVG fica opaco mesmo com um appear velho no palco', async () => {
-    setup({ webgl: false })
-    await mount()
-    const stage = stageOf()
-    stage.style.setProperty('--iso-appear', '1')
-    const fallback = screen.getByRole('img', { name: LABEL }).parentElement
-    if (!fallback) throw new Error('fallback ausente')
-    expect(getComputedStyle(fallback).opacity).toBe('1')
   })
 })

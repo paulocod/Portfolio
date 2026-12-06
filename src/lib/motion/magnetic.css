@@ -1,8 +1,0 @@
-.magnetic {
-  display: inline-block;
-}
-
-.magnetic__inner {
-  display: inline-block;
-  will-change: transform;
-}

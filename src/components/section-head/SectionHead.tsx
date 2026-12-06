@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import './section-head.css'
+import { arrowLink, arrowLinkText } from '@/components/ui/styles'
+
+export const sectionClassName =
+  'border-b-bw border-solid border-divider bg-bg py-5 text-text laptop:py-7'
 
 type SectionHeadProps = {
   id: string
@@ -12,16 +15,19 @@ type SectionHeadProps = {
 }
 
 const SectionHead = ({ id, title, eyebrow, jp, href, linkLabel }: SectionHeadProps) => (
-  <header className="home-head">
-    <h2 id={id} className="home-head__title">
+  <header className="flex flex-col gap-2 pb-3 laptop:flex-row laptop:items-end laptop:justify-between laptop:pb-4">
+    <h2
+      id={id}
+      className="m-0 font-display text-h1 leading-[0.92] font-bold tracking-display-l uppercase [&>span]:block"
+    >
       {title}
     </h2>
-    <div className="home-head__aside">
-      <p className="home-head__eyebrow">
+    <div className="hidden flex-col items-start gap-2 laptop:flex laptop:max-w-[320px] laptop:items-end laptop:text-right">
+      <p className="m-0 font-mono text-label tracking-label text-text-2 uppercase">
         {eyebrow} · <span lang="ja">{jp}</span>
       </p>
-      <Link className="home-head__link" href={href} prefetch={false}>
-        <span className="home-head__link-text">
+      <Link className={arrowLink} href={href} prefetch={false}>
+        <span className={arrowLinkText}>
           {linkLabel} <span aria-hidden="true">→</span>
         </span>
       </Link>

@@ -144,9 +144,9 @@ describe('menu', () => {
   it('o CTA é o contato, um link chapado sem o botão magnético', () => {
     const { container } = render('pt', '/pt')
     const cta = pageLinks().at(-1)
-    expect(cta?.className).toBe('site-cta')
+    expect(cta?.dataset.variant).toBe('cta')
     expect(cta?.getAttribute('href')).toBe('/pt/contato')
-    expect(container.querySelector('.magnetic')).toBeNull()
+    expect(container.querySelector('[data-magnetic]')).toBeNull()
   })
 })
 

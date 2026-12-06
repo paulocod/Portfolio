@@ -1,16 +1,11 @@
-import '@/styles/tokens.css'
-import '@/components/layout/layout.css'
-import '@/lib/motion/magnetic.css'
-import '@/lib/motion/motion-off.css'
-import '@/lib/theme/theme-fade.css'
-import '@/styles/reset.css'
-import './[locale]/globals.css'
+import '@/styles/globals.css'
 import { headers } from 'next/headers'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { fontVariableClasses } from '@/components/layout/fonts'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
+import { skipLink } from '@/components/ui/styles'
 import NotFoundPage from '@/features/notfound/NotFoundPage'
 import { rubikGlitch } from '@/features/notfound/rubik'
 import { isLocale, routing } from '@/lib/i18n/routing'
@@ -38,7 +33,7 @@ export default async function GlobalNotFound() {
         />
       </head>
       <body>
-        <a className="site-skip-link" href="#main-content">
+        <a className={skipLink} href="#main-content">
           {t('SkipLink')}
         </a>
         <NextIntlClientProvider>

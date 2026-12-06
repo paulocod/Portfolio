@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SHARE_ITEM } from './styles'
 
 type Props = { label: string; copied: string; failed: string }
 
@@ -30,10 +31,10 @@ const CopyLink = ({ label, copied, failed }: Props) => {
 
   return (
     <>
-      <button className="post-share__item" type="button" onClick={copy} data-state={state}>
+      <button className={SHARE_ITEM} type="button" onClick={copy} data-state={state}>
         {state === 'idle' ? label : message}
       </button>
-      <span className="post-share__status" role="status">
+      <span className="visually-hidden" role="status">
         {message}
       </span>
     </>

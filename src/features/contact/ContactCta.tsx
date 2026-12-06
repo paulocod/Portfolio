@@ -1,10 +1,13 @@
 import { useTranslations } from 'next-intl'
 import CopyEmail from '@/components/copy-email/CopyEmail'
 import { buttonClassName } from '@/components/ui/Button'
+import { dotGrid, focusRing } from '@/components/ui/styles'
 import { channels, displayFor, withData } from '@/lib/content/channels'
-import './contact-cta.css'
 
 const EMAIL_ID = 'home-contact-email'
+
+const emailLink =
+  'self-start border-b-3 border-solid border-accent pb-1 font-mono text-[1.375rem] wrap-anywhere text-text no-underline pointer-coarse:min-h-[44px] laptop:self-center laptop:text-[1.875rem]'
 
 const ContactCta = () => {
   const t = useTranslations('Home')
@@ -15,23 +18,30 @@ const ContactCta = () => {
   const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
 
   return (
-    <section className="contact-cta" aria-labelledby="contact-title">
-      <div className="contact-cta__dots" aria-hidden="true" />
-      <div className="page-container contact-cta__inner">
-        <p className="contact-cta__eyebrow">
+    <section
+      className="relative overflow-hidden border-b-bw border-solid border-divider bg-elevated text-text"
+      aria-labelledby="contact-title"
+    >
+      <div className={`${dotGrid} hidden laptop:block`} aria-hidden="true" />
+      <div className="page-container relative flex flex-col items-stretch gap-4 py-6 laptop:items-center laptop:py-8 laptop:text-center">
+        <p className="m-0 font-mono text-label tracking-label text-text-2 uppercase">
           {t('ContactEyebrow')} · <span lang="ja">連絡</span>
         </p>
-        <h2 id="contact-title" className="contact-cta__title">
+        <h2
+          id="contact-title"
+          className="m-0 font-display text-display-l leading-display-l font-bold tracking-display-l wrap-anywhere uppercase laptop:text-[7.5rem] laptop:leading-display-xl [&>span]:block laptop:[&>span]:inline"
+        >
           <span>{t('ContactTitleA')}</span> <span>{t('ContactTitleB')}</span>
         </h2>
         {email ? (
-          <a className="contact-cta__email" href={email.href}>
+          <a className={`${emailLink} ${focusRing}`} href={email.href}>
             <span id={EMAIL_ID}>{displayFor(email.href)}</span>
           </a>
         ) : null}
-        <div className="contact-cta__actions">
+        <div className="flex flex-col gap-3 laptop:flex-row laptop:items-center">
           {email ? (
             <CopyEmail
+              className="laptop:w-auto"
               email={displayFor(email.href)}
               targetId={EMAIL_ID}
               labels={{
@@ -46,7 +56,7 @@ const ContactCta = () => {
           {links.map((channel) => (
             <a
               key={channel.key}
-              className={`${buttonClassName('secondary')} contact-cta__link`}
+              className={`${buttonClassName('secondary')} w-full laptop:w-auto`}
               href={channel.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -56,8 +66,8 @@ const ContactCta = () => {
             </a>
           ))}
         </div>
-        <p className="contact-cta__status">
-          <span className="contact-cta__dot" aria-hidden="true" />
+        <p className="m-0 flex items-center gap-2 font-mono text-label text-text-2">
+          <span className="block size-2 rounded-full bg-success" aria-hidden="true" />
           {t('ContactNote')}
         </p>
       </div>

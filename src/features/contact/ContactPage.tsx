@@ -1,8 +1,11 @@
 import { useTranslations } from 'next-intl'
 import CopyEmail from '@/components/copy-email/CopyEmail'
 import { buttonClassName } from '@/components/ui/Button'
+import { dotGrid, focusRing } from '@/components/ui/styles'
 import { channels, displayFor, withData } from '@/lib/content/channels'
-import './contact.css'
+
+const emailLink =
+  'max-w-full self-start border-b-3 border-solid border-accent pb-2 font-mono text-[1.375rem] wrap-anywhere text-text no-underline transition-[color] duration-160 ease-out motion-reduce:transition-none hover:text-accent-text laptop:self-center laptop:text-[2.25rem]'
 
 const breakAfterAt = (address: string) => {
   const at = address.indexOf('@')
@@ -24,23 +27,30 @@ const ContactPage = () => {
   const links = rows.flatMap((channel) => (channel.key === 'email' ? [] : [channel]))
 
   return (
-    <section className="contact-hero" aria-labelledby="contact-title">
-      <div className="contact-hero__dots" aria-hidden="true" />
-      <div className="page-container contact-hero__inner">
-        <p className="contact-hero__eyebrow">
+    <section
+      className="relative flex min-h-[620px] flex-col overflow-hidden bg-bg text-text laptop:min-h-[760px]"
+      aria-labelledby="contact-title"
+    >
+      <div className={dotGrid} aria-hidden="true" />
+      <div className="page-container relative flex flex-1 flex-col gap-4 py-6 laptop:items-center laptop:justify-center laptop:gap-5 laptop:py-8 laptop:text-center">
+        <p className="m-0 font-mono text-label tracking-label text-text-2 uppercase">
           {t('Eyebrow')} <span lang="ja">連絡</span>
         </p>
-        <h1 id="contact-title" className="contact-hero__title">
+        <h1
+          id="contact-title"
+          className="m-0 font-display text-[min(8.75rem,15vw)] leading-display-l font-bold tracking-display-l uppercase laptop:leading-display-xl [&_span]:block"
+        >
           <span>{t('TitleA')}</span> <span>{t('TitleB')}</span>
         </h1>
         {email ? (
-          <a className="contact-hero__email" href={email.href}>
+          <a className={`${emailLink} ${focusRing}`} href={email.href}>
             <span id="contact-email">{breakAfterAt(displayFor(email.href))}</span>
           </a>
         ) : null}
-        <div className="contact-hero__actions">
+        <div className="flex flex-col gap-4 laptop:flex-row laptop:items-center laptop:gap-3">
           {email ? (
             <CopyEmail
+              className="laptop:w-auto"
               email={displayFor(email.href)}
               targetId="contact-email"
               labels={{
@@ -55,7 +65,7 @@ const ContactPage = () => {
           {links.map((channel) => (
             <a
               key={channel.key}
-              className={`${buttonClassName('secondary')} contact-hero__link`}
+              className={buttonClassName('secondary')}
               href={channel.href}
               {...(channel.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
@@ -64,8 +74,8 @@ const ContactPage = () => {
             </a>
           ))}
         </div>
-        <p className="contact-hero__status">
-          <span className="contact-hero__dot" aria-hidden="true" />
+        <p className="m-0 flex items-center gap-2 font-mono text-label leading-label tracking-label text-text-2 uppercase laptop:tracking-[normal] laptop:normal-case">
+          <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
           {t('Status')}
         </p>
       </div>

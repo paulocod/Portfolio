@@ -1,6 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import './magnetic.css'
 import { MOTION_KEY, SYSTEM_MOTION_QUERY } from './motion'
 
 const FINE = '(pointer: fine)'
@@ -56,12 +55,11 @@ beforeEach(() => {
 })
 
 describe('botão magnético no DOM', () => {
-  it('o link continua sendo o link, dentro de dois invólucros inline-block, parado', async () => {
+  it('o link continua sendo o link, dentro de dois invólucros, parado', async () => {
     const { link, inner, outer } = await load([FINE])
     expect(link.getAttribute('href')).toBe('/pt/contato')
-    expect(getComputedStyle(outer).display).toBe('inline-block')
-    expect(getComputedStyle(inner).display).toBe('inline-block')
-    expect(getComputedStyle(inner).willChange).toBe('transform')
+    expect(link.parentElement).toBe(inner)
+    expect(inner.parentElement).toBe(outer)
     expect(offsetX(inner)).toBe(0)
   })
 

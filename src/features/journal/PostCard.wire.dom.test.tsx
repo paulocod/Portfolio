@@ -18,7 +18,7 @@ const mount = (node: ReactNode) =>
     </NextIntlClientProvider>,
   ).container
 
-const wire = (container: HTMLElement) => container.querySelector('.post-card__wire')
+const wire = (container: HTMLElement) => container.querySelector('[data-post-wire]')
 
 describe('quadradinho com wireframe nos cartões', () => {
   it('o cartão com imagem mostra o wireframe, escondido do leitor de tela', () => {

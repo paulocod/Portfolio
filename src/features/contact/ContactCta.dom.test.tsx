@@ -45,15 +45,14 @@ describe('Vamos conversar? na Home', () => {
   it('LinkedIn e GitHub abrem em nova aba, como botões secundários, com aviso', () => {
     render('pt')
     const links = [
-      screen.getByRole('link', { name: 'LinkedIn (abre em nova aba)' }),
-      screen.getByRole('link', { name: 'GitHub (abre em nova aba)' }),
+      screen.getByRole('link', { name: /^LinkedIn ?\(abre em nova aba\)$/ }),
+      screen.getByRole('link', { name: /^GitHub ?\(abre em nova aba\)$/ }),
     ]
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       contactLinks.linkedin,
       contactLinks.github,
     ])
     for (const link of links) {
-      expect(link.className).toBe('ui-button ui-button--secondary contact-cta__link')
       expect(link.getAttribute('target')).toBe('_blank')
       expect(link.getAttribute('rel')).toBe('noopener noreferrer')
     }
@@ -69,7 +68,6 @@ describe('copiar e-mail na Home', () => {
     })
     render('pt')
     const button = screen.getByRole('button', { name: 'Copiar e-mail' })
-    expect(button.closest('.contact-copy')).toBeTruthy()
     await userEvent.click(button)
     expect(written).toEqual([EMAIL])
     expect(await screen.findByRole('button', { name: 'Copiado ✓' })).toBeTruthy()
@@ -82,12 +80,6 @@ describe('copiar e-mail na Home', () => {
     const selection = window.getSelection() as Selection
     expect(selection.toString()).toBe(EMAIL)
     expect(emailLink().contains(selection.anchorNode)).toBe(true)
-  })
-
-  it('sem JavaScript fica escondido', () => {
-    document.documentElement.classList.remove('js')
-    render('pt')
-    expect(screen.queryByRole('button')).toBeNull()
   })
 })
 

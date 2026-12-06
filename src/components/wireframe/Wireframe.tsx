@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/lib/motion/hooks'
-import './wireframe.css'
+import { cn } from '@/lib/utils/cn'
 import {
   advanceAngle,
   edgesPath,
@@ -14,7 +14,7 @@ import {
 
 const MAX_FRAME_S = 0.1
 
-const Wireframe = () => {
+const Wireframe = ({ className }: { className?: string }) => {
   const svgRef = useRef<SVGSVGElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const reducedMotion = useReducedMotion()
@@ -23,7 +23,7 @@ const Wireframe = () => {
     const svg = svgRef.current
     const path = pathRef.current
     if (reducedMotion || !svg || !path) return
-    const card = svg.closest('.project-card, .post-card__link, .post-feature__link') ?? svg
+    const card = svg.closest('[data-wireframe-card]') ?? svg
     let angle = STATIC_ANGLE
     let speed = IDLE_DEG_PER_S
     let target = IDLE_DEG_PER_S
@@ -77,13 +77,22 @@ const Wireframe = () => {
   return (
     <svg
       ref={svgRef}
-      className="wireframe"
+      className={cn('flex-none text-text', className)}
+      data-wireframe
       viewBox="0 0 96 96"
       aria-hidden="true"
       focusable="false"
       tabIndex={-1}
     >
-      <path ref={pathRef} d={edgesPath(STATIC_ANGLE)} />
+      <path
+        ref={pathRef}
+        d={edgesPath(STATIC_ANGLE)}
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   )
 }

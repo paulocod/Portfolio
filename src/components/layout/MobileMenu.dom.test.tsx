@@ -1,7 +1,7 @@
 import { act, fireEvent, render as mount, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { en, pt } from '@/messages'
 import SiteHeader from './SiteHeader'
 
@@ -28,15 +28,7 @@ const render = (locale: 'pt' | 'en' = 'pt', pathname = `/${locale}`) => {
   return { ...view, navigate }
 }
 
-const phoneWidth = document.createElement('style')
-phoneWidth.textContent = '.mobile-menu { display: block !important; }'
-
-beforeEach(() => {
-  document.head.append(phoneWidth)
-})
-
 afterEach(() => {
-  phoneWidth.remove()
   document.documentElement.removeAttribute('data-menu-open')
 })
 
@@ -65,7 +57,6 @@ describe('botão que abre o menu', () => {
     expect(button.getAttribute('aria-expanded')).toBe('false')
     const panel = document.getElementById(button.getAttribute('aria-controls') ?? '')
     expect(panel?.getAttribute('role')).toBe('dialog')
-    expect(button.className).toBe('ui-icon-button')
   })
 
   it('o nome segue o idioma', () => {
@@ -76,15 +67,10 @@ describe('botão que abre o menu', () => {
   it('o ícone é o hambúrguer de três linhas, decorativo e fora do foco', () => {
     render()
     const icon = opener().querySelector('svg')
-    expect(icon?.getAttribute('class')).toBe('menu-icon')
+    expect(icon?.dataset.variant).toBe('menu')
     expect(icon?.getAttribute('aria-hidden')).toBe('true')
     expect(icon?.getAttribute('focusable')).toBe('false')
     expect(paths(icon)).toEqual(['M4 7h16', 'M4 12h16', 'M4 17h16'])
-    expect([...(icon?.querySelectorAll('path') ?? [])].map((path) => path.classList[1])).toEqual([
-      'menu-icon__line--top',
-      'menu-icon__line--middle',
-      'menu-icon__line--bottom',
-    ])
   })
 })
 
@@ -124,7 +110,7 @@ describe('abrir e fechar', () => {
     render()
     const panel = await openMenu()
     const icon = within(panel).getByRole('button', { name: 'Fechar menu' }).querySelector('svg')
-    expect(icon?.getAttribute('class')).toBe('menu-icon menu-icon--close')
+    expect(icon?.dataset.variant).toBe('close')
     expect(icon?.getAttribute('aria-hidden')).toBe('true')
     expect(paths(icon)).toEqual(['M4 7h16', 'M4 12h16', 'M4 17h16'])
   })
@@ -264,7 +250,7 @@ describe('itens do menu', () => {
     render()
     const cta = within(menuNav(await openMenu()))
       .getAllByRole('link')
-      .filter((link) => link.classList.contains('mobile-menu__cta'))
+      .filter((link) => link.dataset.variant === 'cta')
     expect(cta.map((link) => link.getAttribute('href'))).toEqual(['/pt/contato'])
   })
 
@@ -297,7 +283,7 @@ describe('rodapé do painel', () => {
     render()
     const panel = await openMenu()
     expect(panel.textContent).not.toContain('作品集')
-    const sun = panel.querySelector('svg.mobile-menu__sun')
+    const sun = panel.querySelector('svg[viewBox="0 0 200 200"]')
     expect(sun?.getAttribute('aria-hidden')).toBe('true')
   })
 })
@@ -380,7 +366,7 @@ describe('fechamento automático', () => {
     expect(isOpen()).toBe(true)
     media.widen(true)
     expect(isOpen()).toBe(false)
-    const logo = screen.getByRole('banner').querySelector('.site-header__bar > .site-logo')
+    const logo = screen.getByRole('banner').querySelector('[data-site-logo="header"]')
     expect(document.activeElement).toBe(logo)
     expect(media.listeners.size).toBe(0)
   })

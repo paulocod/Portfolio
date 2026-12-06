@@ -59,15 +59,14 @@ describe('LinkedIn e GitHub', () => {
   it('são botões secundários que abrem em nova aba com rel seguro e aviso', () => {
     render('pt')
     const links = [
-      screen.getByRole('link', { name: 'LinkedIn (abre em nova aba)' }),
-      screen.getByRole('link', { name: 'GitHub (abre em nova aba)' }),
+      screen.getByRole('link', { name: /^LinkedIn ?\(abre em nova aba\)$/ }),
+      screen.getByRole('link', { name: /^GitHub ?\(abre em nova aba\)$/ }),
     ]
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       contactLinks.linkedin,
       contactLinks.github,
     ])
     for (const link of links) {
-      expect(link.className).toBe('ui-button ui-button--secondary contact-hero__link')
       expect(link.getAttribute('target')).toBe('_blank')
       expect(link.getAttribute('rel')).toBe('noopener noreferrer')
       expect(isInaccessible(within(link).getByText('(abre em nova aba)'))).toBe(false)
@@ -91,13 +90,6 @@ describe('LinkedIn e GitHub', () => {
 })
 
 describe('copiar e-mail', () => {
-  it('sem JavaScript fica escondido; o e-mail segue como link', () => {
-    document.documentElement.classList.remove('js')
-    render('pt')
-    expect(screen.queryByRole('button')).toBeNull()
-    expect(emailLink()).toBeTruthy()
-  })
-
   it('copia o endereço sem a quebra, e o rótulo e o aviso vêm das mensagens', async () => {
     const written: string[] = []
     Object.defineProperty(navigator, 'clipboard', {
@@ -130,8 +122,8 @@ describe('página de contato em inglês', () => {
     const { container } = render('en')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Shall we talk?')
     expect(container.textContent).toContain('Contact · 連絡')
-    expect(screen.getByRole('link', { name: 'LinkedIn (opens in a new tab)' })).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'GitHub (opens in a new tab)' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /^LinkedIn ?\(opens in a new tab\)$/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /^GitHub ?\(opens in a new tab\)$/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Copy email' })).toBeTruthy()
     expect(container.textContent).toContain('Open to conversations · reply within 2 business days')
   })

@@ -69,7 +69,6 @@ describe('currículo', () => {
     expect(link.textContent).toBe('Currículo ↓')
     expect(link.hasAttribute('download')).toBe(true)
     expect(link.getAttribute('hreflang')).toBe('pt')
-    expect(link.className).toContain('ui-button ui-button--primary')
   })
 })
 
@@ -110,11 +109,11 @@ describe('lista de cargos', () => {
     const [current, ...past] = roleItems()
     expect(roleButton(current).getAttribute('aria-expanded')).toBe('true')
     expect(bodyOf(current).hasAttribute('hidden')).toBe(false)
-    expect(current.className).toContain('experience-role--current')
+    expect(current.hasAttribute('data-current')).toBe(true)
     for (const item of past) {
       expect(roleButton(item).getAttribute('aria-expanded')).toBe('false')
       expect(bodyOf(item).hasAttribute('hidden')).toBe(true)
-      expect(item.className).not.toContain('experience-role--current')
+      expect(item.hasAttribute('data-current')).toBe(false)
     }
   })
 
@@ -147,7 +146,7 @@ describe('corpo do cargo', () => {
     expect(image.closest('figure')).toBeTruthy()
     const body = document.getElementById(`experience-role-${role.slug}`) as HTMLElement
     expect(body.contains(image)).toBe(true)
-    expect(body.className).toBe('experience-role__body experience-role__body--with-image')
+    expect(body.hasAttribute('data-with-image')).toBe(true)
   })
 })
 

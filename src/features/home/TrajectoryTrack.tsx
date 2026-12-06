@@ -22,7 +22,7 @@ const TrajectoryTrack = ({ stops, children }: { stops: number; children: ReactNo
   return (
     <div
       ref={ref}
-      className="trajectory__track"
+      className="group/track relative [--dot:22px] [--stops:4]"
       style={{ '--stops': stops } as CSSProperties}
       data-state={phase}
     >

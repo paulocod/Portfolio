@@ -71,11 +71,11 @@ const setup = (reduce = false) => {
   )
 }
 
-const mount = async (wrapper?: 'project-card' | 'post-card__link' | 'post-feature__link') => {
+const mount = async (wrapper = false) => {
   const Wireframe = (await import('./Wireframe')).default
   const view = render(
     wrapper ? (
-      <a href="/pt/projetos/caso" className={wrapper}>
+      <a href="/pt/projetos/caso" data-wireframe-card>
         Caso
         <Wireframe />
       </a>
@@ -176,28 +176,25 @@ describe('animação', () => {
     expect(path.getAttribute('d')).toBe(before)
   })
 
-  it.each(['project-card', 'post-card__link', 'post-feature__link'] as const)(
-    'acelera com o ponteiro no card .%s e volta ao soltar',
-    async (wrapper) => {
-      const { svg, path, card } = await mount(wrapper)
-      if (!card) throw new Error('card ausente')
-      expect(observers[0]?.targets).toEqual([svg])
-      intersect(true)
-      runFrame(1000)
-      fireEvent.pointerEnter(card)
-      runFrame(1100)
-      const fast = stepSpeed(IDLE_DEG_PER_S, HOVER_DEG_PER_S, 0.1)
-      const angle = advanceAngle(STATIC_ANGLE, fast, 0.1)
-      expect(path.getAttribute('d')).toBe(edgesPath(angle))
-      fireEvent.pointerLeave(card)
-      runFrame(1200)
-      const slower = stepSpeed(fast, IDLE_DEG_PER_S, 0.1)
-      expect(path.getAttribute('d')).toBe(edgesPath(advanceAngle(angle, slower, 0.1)))
-    },
-  )
+  it('acelera com o ponteiro no card e volta ao soltar', async () => {
+    const { svg, path, card } = await mount(true)
+    if (!card) throw new Error('card ausente')
+    expect(observers[0]?.targets).toEqual([svg])
+    intersect(true)
+    runFrame(1000)
+    fireEvent.pointerEnter(card)
+    runFrame(1100)
+    const fast = stepSpeed(IDLE_DEG_PER_S, HOVER_DEG_PER_S, 0.1)
+    const angle = advanceAngle(STATIC_ANGLE, fast, 0.1)
+    expect(path.getAttribute('d')).toBe(edgesPath(angle))
+    fireEvent.pointerLeave(card)
+    runFrame(1200)
+    const slower = stepSpeed(fast, IDLE_DEG_PER_S, 0.1)
+    expect(path.getAttribute('d')).toBe(edgesPath(advanceAngle(angle, slower, 0.1)))
+  })
 
   it('acelera com o foco no card e volta ao perder o foco', async () => {
-    const { path, card } = await mount('project-card')
+    const { path, card } = await mount(true)
     if (!card) throw new Error('card ausente')
     intersect(true)
     runFrame(1000)
@@ -214,7 +211,7 @@ describe('animação', () => {
   })
 
   it('só desacelera quando o card não tem mais ponteiro nem foco', async () => {
-    const { path, card } = await mount('project-card')
+    const { path, card } = await mount(true)
     if (!card) throw new Error('card ausente')
     intersect(true)
     runFrame(1000)
@@ -238,7 +235,7 @@ describe('animação', () => {
   })
 
   it('ao desmontar para de girar, solta o card e volta ao desenho fixo', async () => {
-    const { path, card, unmount } = await mount('project-card')
+    const { path, card, unmount } = await mount(true)
     if (!card) throw new Error('card ausente')
     intersect(true)
     runFrame(1000)

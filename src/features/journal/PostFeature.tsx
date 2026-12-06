@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import Tag from '@/components/ui/Tag'
 import Wireframe from '@/components/wireframe/Wireframe'
+import { cn } from '@/lib/utils/cn'
 import PostAuthor from './PostAuthor'
 import PostMedia from './PostMedia'
 import PostMeta from './PostMeta'
 import type { PostSummary } from './posts'
+import { CARD_LINK, POST_TITLE, WIRE, WIRE_ICON } from './styles'
 import usePost from './usePost'
 
 type Props = { post: PostSummary }
@@ -13,25 +15,30 @@ const PostFeature = ({ post }: Props) => {
   const { t, href } = usePost(post)
   const titleId = `feature-${post.slug}-title`
   return (
-    <article className="post-feature" aria-labelledby={titleId}>
-      <Link className="post-feature__link" href={href} prefetch={false}>
+    <article aria-labelledby={titleId}>
+      <Link
+        className={cn(CARD_LINK, 'laptop:grid laptop:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]')}
+        href={href}
+        prefetch={false}
+        data-wireframe-card
+      >
         <PostMedia
           post={post}
-          className="post-feature__media"
+          className="min-h-[340px] border-b-bw border-solid border-divider laptop:border-r-bw laptop:border-b-0"
           sizes="(min-width: 1024px) 55vw, 100vw"
         >
-          <span className="post-card__wire" aria-hidden="true">
-            <Wireframe />
+          <span className={WIRE} data-post-wire aria-hidden="true">
+            <Wireframe className={WIRE_ICON} />
           </span>
         </PostMedia>
-        <span className="post-feature__body">
-          <PostMeta post={post} lead={t('Latest')} minutes className="post-meta" />
-          <h2 id={titleId} className="post-feature__title">
+        <span className="flex flex-1 flex-col gap-3 p-5">
+          <PostMeta post={post} lead={t('Latest')} minutes />
+          <h2 id={titleId} className={cn(POST_TITLE, 'text-[2.75rem] leading-none')}>
             {post.title}
           </h2>
-          <span className="post-feature__summary">{post.summary}</span>
+          <span className="text-body leading-body text-text-2">{post.summary}</span>
           <Tag variant="outline">{t(`Kinds.${post.type}`)}</Tag>
-          <PostAuthor id={post.author} />
+          <PostAuthor id={post.author} className="mt-auto self-end pt-1" />
         </span>
       </Link>
     </article>

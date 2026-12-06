@@ -1,11 +1,5 @@
 import type { Metadata } from 'next'
-import '@/styles/tokens.css'
-import '@/components/layout/layout.css'
-import '@/lib/motion/magnetic.css'
-import '@/lib/motion/motion-off.css'
-import '@/lib/theme/theme-fade.css'
-import '@/styles/reset.css'
-import './globals.css'
+import '@/styles/globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -15,6 +9,7 @@ import { fontVariableClasses } from '@/components/layout/fonts'
 import ScrollToTop from '@/components/layout/ScrollToTop'
 import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
+import { skipLink } from '@/components/ui/styles'
 import { requireLocale } from '@/lib/i18n/requireLocale'
 import { routing } from '@/lib/i18n/routing'
 import MotionProvider from '@/lib/motion/MotionProvider'
@@ -60,7 +55,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <a className="site-skip-link" href="#main-content">
+        <a className={skipLink} href="#main-content">
           {t('SkipLink')}
         </a>
         <NextIntlClientProvider>

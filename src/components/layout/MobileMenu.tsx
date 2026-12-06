@@ -4,9 +4,11 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import IconButton from '@/components/ui/IconButton'
+import { dotGrid, siteLogo, siteLogoMark } from '@/components/ui/styles'
 import type { Locale } from '@/lib/i18n/routing'
 import MotionToggle from '@/lib/motion/MotionToggle'
 import ThemeToggle from '@/lib/theme/ThemeToggle'
+import { cn } from '@/lib/utils/cn'
 import { LanguageSwitch } from './LanguageSwitch'
 import { MenuIcon } from './MenuIcon'
 import {
@@ -17,14 +19,29 @@ import {
   shouldCloseOnNavigation,
 } from './mobileMenu'
 import { ctaItem, homeItem, isActive, localizedHref, mainItems } from './nav'
-import './mobile-menu.css'
 
 type MobileMenuProps = {
   locale: Locale
   pathname: string
 }
 
+const INSET_FOCUS =
+  'focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-3'
+
+const LINK = `group/link box-border flex min-h-[76px] items-center gap-3 border-b-[1px] border-solid border-divider text-text no-underline aria-[current=page]:text-text-2 ${INSET_FOCUS}`
+
+const CTA =
+  '-mx-(--page-margin) border-b-bw border-border bg-accent px-(--page-margin) text-on-accent focus-visible:outline-on-accent aria-[current=page]:text-on-accent'
+
+const NUMBER =
+  'w-[28px] shrink-0 font-mono text-sm font-bold text-accent-text group-aria-[current=page]/link:text-text-2'
+
+const LABEL =
+  'min-w-0 font-display text-[min(2.75rem,11.3vw)] leading-none font-bold tracking-display-l wrap-anywhere uppercase group-aria-[current=page]/link:underline group-aria-[current=page]/link:decoration-(length:--bw) group-aria-[current=page]/link:underline-offset-(--spacing-1)'
+
 const FOCUSABLE = 'a[href], button:not([disabled])'
+
+const TOGGLE = 'min-h-[44px] min-w-[44px]'
 
 export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   const t = useTranslations('Layout')
@@ -73,7 +90,7 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
     const onWide = () => {
       if (!media.matches) return
       if (panel.current?.contains(document.activeElement)) {
-        document.querySelector<HTMLElement>('.site-header .site-logo')?.focus()
+        document.querySelector<HTMLElement>('[data-site-logo="header"]')?.focus()
       }
       setOpen(false)
     }
@@ -91,87 +108,100 @@ export const MobileMenu = ({ locale, pathname }: MobileMenuProps) => {
   const items = [homeItem, ...mainItems]
 
   return (
-    <div className="mobile-menu">
-      <div ref={opener} className="mobile-menu__opener">
+    <div className="laptop:hidden">
+      <div ref={opener} className="block [&_svg]:size-[22px]">
         <IconButton
           label={t('MenuOpen')}
           icon={<MenuIcon />}
           aria-expanded={open}
           aria-controls={MENU_ID}
+          className="min-h-[44px] min-w-[44px]"
           onClick={() => setOpen(true)}
         />
       </div>
       <div
         ref={panel}
         id={MENU_ID}
-        className="mobile-menu__panel"
+        className="fixed inset-0 z-60 flex flex-col overflow-x-hidden overflow-y-auto bg-bg font-body text-text [&[hidden]]:hidden"
         role="dialog"
         aria-modal="true"
         aria-label={t('MenuLabel')}
         hidden={!open}
       >
-        <div className="mobile-menu__dots" aria-hidden="true" />
+        <div className={cn(dotGrid, 'pointer-events-none')} aria-hidden="true" />
         <svg
-          className="mobile-menu__sun"
+          className="pointer-events-none absolute -right-[90px] bottom-[90px] hidden size-[260px] fill-accent [@media(min-height:790px)]:block"
           viewBox="0 0 200 200"
           aria-hidden="true"
           focusable="false"
         >
           <circle cx="100" cy="100" r="96" />
         </svg>
-        <div className="mobile-menu__bar">
+        <div className="relative box-border flex h-[64px] shrink-0 items-center justify-between border-b-bw border-solid border-divider bg-bg px-(--page-margin)">
           <Link
-            className="site-logo"
+            className={cn(siteLogo, 'min-h-[44px]')}
             prefetch={false}
             href={`/${locale}`}
             onClick={() => close(false)}
           >
-            <span className="site-logo__mark" aria-hidden="true" />
+            <span className={siteLogoMark} aria-hidden="true" />
             {t('Home')}
           </Link>
           <button
             ref={closeButton}
             type="button"
-            className="mobile-menu__close"
+            className={`box-border grid size-[44px] cursor-pointer place-items-center border-2 border-solid border-text bg-text p-0 text-bg ${INSET_FOCUS}`}
             aria-label={t('MenuClose')}
             onClick={() => close(true)}
           >
             <MenuIcon variant="close" />
           </button>
         </div>
-        <nav aria-label={t('NavLabel')} className="mobile-menu__nav">
+        <nav
+          aria-label={t('NavLabel')}
+          className="relative flex flex-1 flex-col px-(--page-margin) pt-3"
+        >
           {items.map((item) => (
             <Link
               key={item.key}
-              className="mobile-menu__link"
+              className={LINK}
               prefetch={false}
               href={localizedHref(locale, item.href)}
               aria-current={current(item.href)}
               onClick={() => close(false)}
             >
-              <span className="mobile-menu__number">{item.number}</span>{' '}
-              <span className="mobile-menu__label">{t(`Nav.${item.key}`)}</span>
+              <span className={NUMBER}>{item.number}</span>{' '}
+              <span className={LABEL}>{t(`Nav.${item.key}`)}</span>
             </Link>
           ))}
           <Link
-            className="mobile-menu__link mobile-menu__cta"
+            className={cn(LINK, CTA)}
+            data-variant="cta"
             prefetch={false}
             href={localizedHref(locale, ctaItem.href)}
             aria-current={current(ctaItem.href)}
             onClick={() => close(false)}
           >
-            <span className="mobile-menu__number">{ctaItem.number}</span>{' '}
-            <span className="mobile-menu__label">
+            <span
+              className={cn(NUMBER, 'text-on-accent group-aria-[current=page]/link:text-on-accent')}
+            >
+              {ctaItem.number}
+            </span>{' '}
+            <span className={LABEL}>
               {`${t('Nav.contact')} `}
               <span aria-hidden="true">→</span>
             </span>
           </Link>
         </nav>
-        <div className="mobile-menu__footer">
-          <LanguageSwitch locale={locale} pathname={pathname} />
-          <span className="mobile-menu__tools">
-            <ThemeToggle />
-            <MotionToggle />
+        <div className="relative flex items-center justify-between border-t-bw border-solid border-divider bg-bg px-(--page-margin) py-3">
+          <LanguageSwitch
+            locale={locale}
+            pathname={pathname}
+            className="text-sm [&_a]:min-h-[44px] [&_a]:min-w-[44px]"
+          />
+          <span className="flex items-center gap-2">
+            <ThemeToggle className={TOGGLE} />
+            <MotionToggle className={TOGGLE} />
           </span>
         </div>
       </div>
