@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
-import CopyEmail from '@/components/copy-email/CopyEmail'
 import { buttonClassName } from '@/components/ui/Button'
+import CopyEmail from '@/components/ui/CopyEmail'
 import { type Channel, displayFor } from '@/lib/content/channels'
 import { cn } from '@/lib/utils/cn'
 
