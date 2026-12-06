@@ -1,6 +1,7 @@
 'use client'
 
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { PlayIcon } from '@/components/ui/icons'
 import { focusRing } from '@/components/ui/styles'
 import { STRIPES } from '@/features/journal/post/styles'
 import { embedUrl, prefersStill, SEEK_EVENT, watchUrl } from './videoSeek'
@@ -72,7 +73,7 @@ const PostVideo = ({ id, playLabel, frameTitle, badge, children }: Props) => {
             href={watchUrl(id)}
             onClick={play}
           >
-            <span aria-hidden="true">▶</span>
+            <PlayIcon className="size-[50%]" />
             <span className="visually-hidden">{playLabel}</span>
           </a>
           <span
