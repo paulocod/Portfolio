@@ -1,0 +1,60 @@
+import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { buttonClassName } from '@/components/ui/Button'
+import { type JournalQuery, journalHref } from '@/features/journal/lib/journalQuery'
+import { cn } from '@/lib/utils/cn'
+
+type Props = {
+  query: JournalQuery
+  page: number
+  pages: number
+}
+
+const STEP = cn(buttonClassName('secondary'), 'justify-center')
+
+const Pagination = ({ query, page, pages }: Props) => {
+  const t = useTranslations('Journal.Pagination')
+  const locale = useLocale()
+  if (pages <= 1) return null
+
+  return (
+    <nav
+      aria-label={t('Label')}
+      className="flex flex-wrap items-center justify-between gap-3 border-t-bw border-solid border-divider pt-4"
+    >
+      {page > 1 ? (
+        <Link
+          className={STEP}
+          href={journalHref(locale, query, page - 1)}
+          prefetch={false}
+          rel="prev"
+          data-variant="secondary"
+        >
+          <span aria-hidden="true">← </span>
+          {t('Previous')}
+        </Link>
+      ) : (
+        <span />
+      )}
+      <p className="m-0 font-mono text-label font-bold tracking-label text-text-2 uppercase">
+        {t('Status', { page, pages })}
+      </p>
+      {page < pages ? (
+        <Link
+          className={STEP}
+          href={journalHref(locale, query, page + 1)}
+          prefetch={false}
+          rel="next"
+          data-variant="secondary"
+        >
+          {t('Next')}
+          <span aria-hidden="true"> →</span>
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}
+
+export default Pagination

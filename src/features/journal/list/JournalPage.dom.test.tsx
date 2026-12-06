@@ -284,3 +284,79 @@ describe('cursor VER nos posts', () => {
     }
   })
 })
+
+describe('paginação no DOM', () => {
+  const newestFirst = getPosts('pt')
+
+  const renderPage = (page: number, pageSize: number, query: JournalQuery = none) =>
+    mount(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <JournalPage query={query} posts={newestFirst} page={page} pageSize={pageSize} />
+      </NextIntlClientProvider>,
+    )
+
+  const shown = () =>
+    newestFirst.filter((post) => linksTo('pt', post.slug).length > 0).map((post) => post.slug)
+
+  const pagination = () => screen.queryByRole('navigation', { name: pt.Journal.Pagination.Label })
+
+  it('a página 1 mostra só os primeiros posts e o link para a 2', () => {
+    renderPage(1, 3)
+    expect(shown()).toEqual(newestFirst.slice(0, 3).map((post) => post.slug))
+    const next = within(pagination() as HTMLElement).getByRole('link', {
+      name: pt.Journal.Pagination.Next,
+    })
+    expect(next.getAttribute('href')).toBe('/pt/journal/pagina/2')
+  })
+
+  it('a página 2 mostra os posts seguintes, sem repetir os da 1', () => {
+    renderPage(2, 3)
+    expect(shown()).toEqual(newestFirst.slice(3, 6).map((post) => post.slug))
+  })
+
+  it('a última página mostra a sobra', () => {
+    renderPage(3, 3)
+    expect(shown()).toEqual(newestFirst.slice(6).map((post) => post.slug))
+    expect(
+      within(pagination() as HTMLElement).queryByRole('link', { name: pt.Journal.Pagination.Next }),
+    ).toBeNull()
+  })
+
+  it('a contagem continua sendo a do total filtrado, não a da página', () => {
+    renderPage(1, 3)
+    expect(screen.getByText(`${newestFirst.length} posts`)).toBeTruthy()
+  })
+
+  it('com todos os posts numa página só, não há navegação', () => {
+    renderPage(1, newestFirst.length)
+    expect(pagination()).toBeNull()
+    expect(shown()).toHaveLength(newestFirst.length)
+  })
+
+  it('o tamanho padrão é 20: os posts de hoje cabem numa página', () => {
+    mount(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <JournalPage query={none} posts={newestFirst} />
+      </NextIntlClientProvider>,
+    )
+    expect(shown()).toHaveLength(newestFirst.length)
+    expect(pagination()).toBeNull()
+  })
+
+  it('a paginação vale para o resultado filtrado e leva o filtro nos links', () => {
+    const query: JournalQuery = { ...none, type: 'artigo' }
+    const articles = newestFirst.filter((post) => post.type === 'article')
+    renderPage(1, 2, query)
+    expect(shown()).toEqual(articles.slice(0, 2).map((post) => post.slug))
+    const next = within(pagination() as HTMLElement).getByRole('link', {
+      name: pt.Journal.Pagination.Next,
+    })
+    expect(next.getAttribute('href')).toBe('/pt/journal/pagina/2?tipo=artigo')
+  })
+
+  it('o formulário de filtro continua enviando para o /journal, que volta à página 1', () => {
+    renderPage(2, 3)
+    const form = screen.getByRole('form', { name: 'Buscar e filtrar posts' }) as HTMLFormElement
+    expect(form.getAttribute('action')).toBe('/pt/journal#journal-filtros')
+  })
+})
