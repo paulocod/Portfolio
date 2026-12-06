@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl'
 import IconButton from '@/components/ui/IconButton'
 import { ThemeIcon } from '@/components/ui/icons'
 import { useTheme } from './useTheme'
-import './theme-toggle.css'
 
 const ThemeToggle: React.FC = () => {
   const t = useTranslations('Theme')
@@ -15,6 +14,7 @@ const ThemeToggle: React.FC = () => {
     <IconButton
       label={t('Label')}
       icon={<ThemeIcon />}
+      className="hover:bg-elevated aria-pressed:bg-surface aria-pressed:text-text"
       data-toggle="theme"
       onClick={toggle}
       aria-pressed={dark}

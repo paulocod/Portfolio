@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl'
 import IconButton from '@/components/ui/IconButton'
 import { PauseIcon } from '@/components/ui/icons'
 import { useMotion } from './hooks'
-import './motion-toggle.css'
 
 const MotionToggle: React.FC = () => {
   const t = useTranslations('Motion')
@@ -16,6 +15,7 @@ const MotionToggle: React.FC = () => {
     <IconButton
       label={label}
       icon={state.reduced ? <Play weight="fill" aria-hidden="true" /> : <PauseIcon />}
+      className="aria-disabled:cursor-default"
       data-toggle="motion"
       onClick={toggle}
       aria-pressed={state.reduced}

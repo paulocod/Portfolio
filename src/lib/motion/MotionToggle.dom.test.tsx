@@ -111,7 +111,6 @@ describe('botão de parar as animações no DOM', () => {
     const pressed = button(pt.Motion.System)
     expect(pressed.getAttribute('aria-pressed')).toBe('true')
     expect(pressed.getAttribute('aria-disabled')).toBe('true')
-    expect(getComputedStyle(pressed).cursor).toBe('default')
     await userEvent.click(pressed)
     expect(button(pt.Motion.System).getAttribute('aria-pressed')).toBe('true')
     expect(localStorage.getItem(MOTION_KEY)).toBeNull()

@@ -15,14 +15,21 @@ const icon = 'ui-icon-button__icon inline-flex [&_svg]:size-[18px]'
 
 type IconButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  'type' | 'className' | 'children' | 'aria-label' | 'title'
+  'type' | 'children' | 'aria-label' | 'title'
 > & {
   label: string
   icon: ReactNode
+  className?: string
 }
 
-const IconButton = ({ label, icon: glyph, ...rest }: IconButtonProps) => (
-  <button type="button" className={button} aria-label={label} title={label} {...rest}>
+const IconButton = ({ label, icon: glyph, className, ...rest }: IconButtonProps) => (
+  <button
+    type="button"
+    className={cn(button, className)}
+    aria-label={label}
+    title={label}
+    {...rest}
+  >
     <span className={icon} aria-hidden="true">
       {glyph}
     </span>
