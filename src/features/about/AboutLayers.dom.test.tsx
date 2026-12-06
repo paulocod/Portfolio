@@ -46,7 +46,7 @@ const box = (element: Element, top: number, height: number) => {
 
 const mount = () => {
   const view = render(
-    <section className="about-hero" aria-label="Cabeçalho">
+    <section data-about-hero aria-label="Cabeçalho">
       <AboutLayers>
         <AboutPhoto
           photo={{ src: '/sobre.jpg', width: 680, height: 600 }}
@@ -92,7 +92,6 @@ afterEach(() => {
 describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
   it('três planos, na ordem grade, formas e foto, cada um com o seu fator; só a foto é lida', () => {
     const { layers } = mount()
-    expect(layers.className).toBe('about-layers')
     const planes = [...layers.children] as HTMLElement[]
     expect(planes.map((plane) => plane.style.getPropertyValue('--plane-factor'))).toEqual([
       '0.1',
@@ -208,7 +207,7 @@ describe('planos 2.5D do cabeçalho do Sobre no DOM', () => {
       </NextIntlClientProvider>,
     )
     const hero = screen.getByRole('region', { name: 'Sobre mim' })
-    const layers = hero.querySelector('.about-layers') as HTMLElement
+    const layers = hero.querySelector('[data-about-layers]') as HTMLElement
     box(hero, 0, 400)
     box(layers, 100, 300)
     scrollTo(100)

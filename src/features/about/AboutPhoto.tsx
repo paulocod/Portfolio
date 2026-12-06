@@ -9,7 +9,7 @@ type Props = {
 const AboutPhoto = ({ photo, alt, placeholder }: Props) =>
   photo ? (
     <Image
-      className="about-photo__image"
+      className="object-cover"
       src={photo}
       alt={alt}
       fill
@@ -17,7 +17,7 @@ const AboutPhoto = ({ photo, alt, placeholder }: Props) =>
       loading="eager"
     />
   ) : (
-    <span className="about-photo__placeholder" aria-hidden="true">
+    <span className="font-mono text-sm font-bold text-text" aria-hidden="true">
       {placeholder}
     </span>
   )
