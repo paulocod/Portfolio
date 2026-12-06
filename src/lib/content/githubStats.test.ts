@@ -30,14 +30,15 @@ describe('parseGithubRepo', () => {
 })
 
 describe('fetchRepoStats', () => {
-  it('pede o repositório à API do GitHub, com revalidação em um dia, e devolve estrelas e forks', async () => {
+  it('pede o repositório à API do GitHub, uma vez, com cache fixo do build, e devolve estrelas e forks', async () => {
     const request = reply({ stargazers_count: 12, forks_count: 3 })
     expect(await fetchRepoStats(REPO, request)).toEqual({ stars: 12, forks: 3 })
     expect(request).toHaveBeenCalledTimes(1)
     const [url, init] = request.mock.calls[0] as unknown as [string, RequestInit]
     expect(url).toBe('https://api.github.com/repos/exemplo/repositorio')
     expect((init.headers as Record<string, string>).Accept).toBe('application/vnd.github+json')
-    expect((init as { next?: { revalidate?: number } }).next?.revalidate).toBe(86400)
+    expect(init.cache).toBe('force-cache')
+    expect(init).not.toHaveProperty('next')
   })
 
   it('não chama a API quando o endereço não é de um repositório', async () => {

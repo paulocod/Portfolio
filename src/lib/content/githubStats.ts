@@ -8,8 +8,6 @@ type Request = typeof fetch
 
 const API = 'https://api.github.com/repos'
 
-const REVALIDATE_SECONDS = 86400
-
 export const parseGithubRepo = (url: string): { owner: string; name: string } | null => {
   let parsed: URL
   try {
@@ -35,7 +33,7 @@ export const fetchRepoStats = async (
   try {
     const response = await request(`${API}/${repo.owner}/${repo.name}`, {
       headers: { Accept: 'application/vnd.github+json' },
-      next: { revalidate: REVALIDATE_SECONDS },
+      cache: 'force-cache',
     })
     if (!response.ok) return null
     const data: unknown = await response.json()
