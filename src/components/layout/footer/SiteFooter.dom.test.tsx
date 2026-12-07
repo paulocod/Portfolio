@@ -49,7 +49,7 @@ describe('landmark do rodapé', () => {
 })
 
 describe('navegação do rodapé', () => {
-  it('lista a home e os cinco destinos, no idioma da página', () => {
+  it('lista a home, os cinco destinos e a política de IA, no idioma da página', () => {
     render('pt')
     const links = within(screen.getByRole('navigation', { name: 'Rodapé' })).getAllByRole('link')
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
@@ -59,6 +59,7 @@ describe('navegação do rodapé', () => {
       '/pt/experiencia',
       '/pt/journal',
       '/pt/contato',
+      '/pt/ai-policy',
     ])
     expect(links.map((link) => link.textContent)).toEqual([
       pt.Layout.Nav.home,
@@ -67,7 +68,17 @@ describe('navegação do rodapé', () => {
       'Experiência',
       'Conteúdo',
       'Contato',
+      pt.Footer.AiPolicy,
     ])
+  })
+
+  it('em inglês, a política de IA é o último link e leva ao /en/ai-policy', () => {
+    render('en')
+    const links = within(screen.getByRole('navigation', { name: 'Footer' })).getAllByRole('link')
+    const last = links[links.length - 1]
+    expect(last.getAttribute('href')).toBe('/en/ai-policy')
+    expect(last.textContent).toBe(en.Footer.AiPolicy)
+    expect(last.textContent).toBe('AI policy')
   })
 })
 
