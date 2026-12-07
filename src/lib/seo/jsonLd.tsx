@@ -1,6 +1,7 @@
 import { contactLinks } from '@/lib/content/contactLinks'
 import { getAuthor } from '@/lib/content/journalAuthors'
 import type { PostSummary } from '@/lib/content/journalPost'
+import { CONTENT_LICENSE } from '@/lib/content/license'
 import { HREFLANG, localizedUrl } from '@/lib/i18n/alternates'
 import type { Locale } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/utils/siteUrl'
@@ -67,6 +68,7 @@ export const postJsonLd = (
     url,
     description: post.summary,
     datePublished: published,
+    license: CONTENT_LICENSE.url,
     inLanguage: HREFLANG[locale],
     author: person(locale, getAuthor(post.author).name),
   }
