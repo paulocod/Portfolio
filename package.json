@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build && npm run index",
+    "build": "next build && npm run diagnose && npm run index",
+    "diagnose": "echo VERCEL=$VERCEL; ls .next/server/app | head -20; find .next -name '*.html' -path '*journal*' | head -20; find .next -name '*.html' | wc -l; find .vercel -name '*.html' -path '*journal*' 2>/dev/null | head -20; true",
     "index": "pagefind --site .next/server/app --glob \"{pt,en}/journal/*.html\" --output-path public/pagefind",
     "start": "next start",
     "lint": "biome check .",
