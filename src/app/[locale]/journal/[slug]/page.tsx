@@ -28,7 +28,11 @@ export const generateMetadata = async ({ params }: { params: Params }): Promise<
     { key: 'post', title: post.title },
     {
       description: post.summary,
-      article: { publishedTime: post.date, authors: [getAuthor(post.author).name] },
+      article: {
+        publishedTime: post.date,
+        ...(post.updatedAt && { modifiedTime: post.updatedAt }),
+        authors: [getAuthor(post.author).name],
+      },
     },
   )
   return {
