@@ -91,3 +91,59 @@ describe('limite do RSS do Journal', () => {
     expect(buildFeed('pt', posts, SITE)).toContain(`<lastBuildDate>${first}</lastBuildDate>`)
   })
 })
+
+describe('datas de atualização no RSS do Journal', () => {
+  const [first] = getPosts('pt')
+  const post = (slug: string, date: string, updatedAt?: string) => ({
+    ...first,
+    slug,
+    date,
+    updatedAt,
+  })
+  const itemOf = (xml: string, slug: string) =>
+    xml.split('<item>').find((chunk) => chunk.includes(`/journal/${slug}</link>`)) ?? ''
+
+  it('o item com updatedAt leva atom:updated em ISO 8601, e o sem não leva', () => {
+    const xml = buildFeed(
+      'pt',
+      [post('novo', '2026-12-08'), post('editado', '2026-12-01', '2026-12-05')],
+      SITE,
+    )
+    expect(itemOf(xml, 'editado')).toContain('<atom:updated>2026-12-05T00:00:00Z</atom:updated>')
+    expect(itemOf(xml, 'novo')).not.toContain('atom:updated')
+  })
+
+  it('a data da publicação do item continua a mesma, mesmo com atualização', () => {
+    const xml = buildFeed('pt', [post('editado', '2026-12-01', '2026-12-05')], SITE)
+    expect(itemOf(xml, 'editado')).toContain(
+      `<pubDate>${new Date('2026-12-01T00:00:00Z').toUTCString()}</pubDate>`,
+    )
+  })
+
+  it('lastBuildDate é a data mais recente entre publicação e atualização de todos os itens', () => {
+    const xml = buildFeed(
+      'pt',
+      [post('novo', '2026-12-08'), post('editado', '2026-12-01', '2026-12-09')],
+      SITE,
+    )
+    expect(xml).toContain(
+      `<lastBuildDate>${new Date('2026-12-09T00:00:00Z').toUTCString()}</lastBuildDate>`,
+    )
+  })
+
+  it('sem nenhuma atualização, lastBuildDate segue sendo a do post mais recente', () => {
+    const xml = buildFeed('pt', [post('novo', '2026-12-08'), post('velho', '2026-12-01')], SITE)
+    expect(xml).toContain(
+      `<lastBuildDate>${new Date('2026-12-08T00:00:00Z').toUTCString()}</lastBuildDate>`,
+    )
+  })
+
+  it('o atom:updated só conta os itens que entram no feed', () => {
+    const many = Array.from({ length: FEED_LIMIT }, (_, index) => post(`p-${index}`, '2026-12-01'))
+    const xml = buildFeed('pt', [...many, post('fora', '2026-11-01', '2026-12-30')], SITE)
+    expect(xml).not.toContain('atom:updated')
+    expect(xml).toContain(
+      `<lastBuildDate>${new Date('2026-12-01T00:00:00Z').toUTCString()}</lastBuildDate>`,
+    )
+  })
+})
