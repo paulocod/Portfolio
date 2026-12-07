@@ -70,6 +70,11 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link className={LINK} href={localizedHref(locale, '/ai-policy')} prefetch={false}>
+                {f('AiPolicy')}
+              </Link>
+            </li>
           </ul>
         </nav>
 
