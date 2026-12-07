@@ -23,7 +23,7 @@ export default defineConfig({
           ...common,
           name: 'node',
           environment: 'node',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
           exclude: ['src/**/*.dom.test.{ts,tsx}'],
         },
       },
