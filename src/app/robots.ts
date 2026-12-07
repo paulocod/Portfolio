@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
-import { searchCrawlers, trainingCrawlers } from '@/seo/aiCrawlers'
-import { siteUrl } from '@/utils/siteUrl'
+import { searchCrawlers, trainingCrawlers } from '@/lib/seo/aiCrawlers'
+import { siteUrl } from '@/lib/utils/siteUrl'
 
 const internalPaths = ['/api/', '/_next/']
 

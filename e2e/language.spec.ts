@@ -1,5 +1,5 @@
 import { expect, test } from 'playwright/test'
-import layout from '../src/messages/pt/Layout.json'
+import layout from '../src/messages/pt/Layout.json' with { type: 'json' }
 import { hydrated } from './hydration'
 
 test('trocar de idioma mantém o caminho, a query e o hash', async ({ page }) => {

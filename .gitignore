@@ -12,6 +12,7 @@
 
 # production
 /build
+/public/pagefind/
 .env
 
 # misc
@@ -36,3 +37,9 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# storybook
+/storybook-static/
+
+# lighthouse
+/.lighthouseci/

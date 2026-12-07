@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import Hero from '@/home/Hero'
-import HomeSections from '@/home/HomeSections'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { requireLocale } from '@/i18n/requireLocale'
-import PersonJsonLd from '@/seo/PersonJsonLd'
+import ContactCta from '@/features/contact/ContactCta'
+import Hero from '@/features/home/Hero'
+import Trajectory from '@/features/home/Trajectory'
+import RecentPosts from '@/features/journal/list/RecentPosts'
+import FeaturedProjects from '@/features/projects/FeaturedProjects'
+import { getProjectStats } from '@/lib/content/githubStats'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { requireLocale } from '@/lib/i18n/requireLocale'
+import PersonJsonLd from '@/lib/seo/PersonJsonLd'
 
 export const generateMetadata = ({
   params,
@@ -18,7 +22,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <PersonJsonLd />
       <Hero />
-      <HomeSections />
+      <Trajectory />
+      <FeaturedProjects stats={await getProjectStats()} />
+      <RecentPosts />
+      <ContactCta />
     </>
   )
 }

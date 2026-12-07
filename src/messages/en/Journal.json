@@ -50,8 +50,6 @@
     "CopyFailed": "Could not copy",
     "LinkedIn": "LinkedIn",
     "LinkedInLabel": "Share on LinkedIn (opens in a new tab)",
-    "Talk": "Liked it? Let's talk",
-    "Contact": "Talk to me",
     "Neighbors": "More posts",
     "Previous": "Previous",
     "Next": "Next",
@@ -60,5 +58,16 @@
     "Player": "Video: {title}",
     "VideoBadge": "YouTube video",
     "Figure": "Figure {number}"
+  },
+  "BodySearch": {
+    "Title": "In the text of the posts",
+    "Count": "{count, plural, =0 {no results} one {# result} other {# results}} in the text of the posts"
+  },
+  "Pagination": {
+    "Label": "Pagination",
+    "Previous": "Previous page",
+    "Next": "Next page",
+    "Status": "Page {page} of {pages}",
+    "TitleSuffix": "Page {page}"
   }
 }

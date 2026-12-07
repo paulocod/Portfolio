@@ -65,7 +65,6 @@ Run these checks before opening a pull request.
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md) — Coding guidelines and instructions for AI coding agents.
-- [`docs/`](docs) — Design decisions, motion, security, and release documentation.
 
 ## License
 

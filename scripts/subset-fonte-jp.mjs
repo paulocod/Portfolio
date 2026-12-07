@@ -9,7 +9,7 @@ import {
   SITE_ROOTS,
   SUBSET_CHARS,
   SUBSET_FONT,
-} from '../src/fonts/notoSansJp.ts'
+} from '../src/lib/fonts/notoSansJp.ts'
 
 const { values } = parseArgs({ options: { fonte: { type: 'string' } } })
 if (!values.fonte) {

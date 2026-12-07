@@ -15,12 +15,15 @@
   "ViewGrid": "Ver em grade",
   "ViewList": "Ver em lista",
   "Featured": "Destaque",
-  "DiagramPlaceholder": "diagrama do caso em destaque",
-  "Kinds": {
-    "case": "Caso",
-    "open": "Open source"
+  "ImagePlaceholder": "imagem do projeto",
+  "Links": {
+    "Repository": "GitHub",
+    "Site": "Site"
   },
-  "ReadCase": "Ler estudo de caso",
+  "Stats": {
+    "Stars": "{count, plural, one {# estrela} other {# estrelas}}",
+    "Forks": "{count, plural, one {# fork} other {# forks}}"
+  },
   "CtaTitle": "Tem um problema parecido?",
   "CtaButton": "Escrever"
 }

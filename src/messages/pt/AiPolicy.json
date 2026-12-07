@@ -1,0 +1,28 @@
+{
+  "Title": "Política de IA",
+  "Eyebrow": "Política ·",
+  "Intro": "Como assistentes e crawlers de IA podem usar o conteúdo deste site. A regra vale para os dois idiomas e é a mesma que o robots.txt publica.",
+  "Search": {
+    "Title": "Busca e assistentes",
+    "Text": "Podem rastrear e citar o conteúdo. São agentes que respondem a uma pergunta de uma pessoa, e a citação deve levar de volta à página de origem."
+  },
+  "Training": {
+    "Title": "Treinamento de modelos",
+    "Text": "Não autorizo o uso do conteúdo para treinar modelos. Estes agentes estão bloqueados no robots.txt."
+  },
+  "Files": {
+    "Title": "Arquivos para máquinas",
+    "Robots": "robots.txt",
+    "Llms": "llms.txt",
+    "Sitemap": "sitemap.xml"
+  },
+  "Contact": {
+    "Text": "Dúvida ou pedido de exceção? Fale comigo.",
+    "Link": "Ir para o contato"
+  },
+  "License": {
+    "Title": "Licença",
+    "Text": "Os textos deste site são licenciados sob CC BY-NC 4.0: pode compartilhar e adaptar, citando a autoria e sem uso comercial. O código do repositório é MIT.",
+    "Link": "Ler a licença CC BY-NC 4.0"
+  }
+}

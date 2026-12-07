@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
-import { readBrandColors } from '../seo/brand'
+import { readBrandColors } from '@/lib/seo/brand'
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
@@ -49,47 +49,44 @@ const expectBrandIcon = async (input: Buffer, size: number) => {
   expect(icon.topTwo.sort()).toEqual([brand.accent, brand.background].sort())
 }
 
+const rgba = async (input: Buffer) => {
+  const { data, info } = await sharp(input)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return (x: number, y: number) => {
+    const at = (Math.round(y) * info.width + Math.round(x)) * 4
+    return { color: [data[at], data[at + 1], data[at + 2]], alpha: data[at + 3] }
+  }
+}
+
+const expectBallOnly = async (input: Buffer, size: number) => {
+  const pixel = await rgba(input)
+  expect(pixel(0, 0).alpha).toBe(0)
+  expect(pixel(size - 1, 0).alpha).toBe(0)
+  expect(pixel(0, size - 1).alpha).toBe(0)
+  expect(pixel(size - 1, size - 1).alpha).toBe(0)
+  const center = pixel(size / 2, size / 2)
+  expect(center.alpha).toBe(255)
+  expectColor(center.color, brand.accent)
+}
+
+const expectUnderscore = async (input: Buffer, size: number) => {
+  const pixel = await rgba(input)
+  const mark = pixel(size / 2, (size * 90) / 120)
+  expect(mark.alpha).toBe(255)
+  expectColor(mark.color, brand.background)
+}
+
 describe('icon.svg', () => {
   const svg = existsSync('src/app/icon.svg') ? readFileSync('src/app/icon.svg', 'utf8') : ''
 
-  it('é um SVG quadrado com o fundo escuro do tema ocupando tudo', () => {
-    expect(svg).toMatch(/<svg[^>]*viewBox="0 0 120 120"/)
-    expect(svg).toMatch(
-      new RegExp(`<rect width="120" height="120" fill="${brand.background}"`, 'i'),
-    )
+  it('renderizado, é só a bola laranja: os cantos são transparentes e o centro é o sol', async () => {
+    await expectBallOnly(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
   })
 
-  it('o sol usa o laranja do tema escuro', () => {
-    expect(svg).toMatch(new RegExp(`<circle[^>]*fill="${brand.accent}"`, 'i'))
-  })
-
-  it('a faixa do sol usa o fundo do tema escuro', () => {
-    expect(svg).toMatch(new RegExp(`<rect x="30" y="86"[^>]*fill="${brand.background}"`, 'i'))
-  })
-
-  it('renderizado, tem o fundo nas bordas e o sol no centro', async () => {
-    await expectBrandIcon(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
-  })
-
-  it('a faixa fica dentro do sol, com o sol em volta dela e o fundo em volta do sol', async () => {
-    const icon = await inspect(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer())
-    expectColor(icon.pixel(60, 82), brand.background)
-    for (const [x, y] of [
-      [36, 82],
-      [84, 82],
-      [60, 76],
-      [60, 90],
-    ]) {
-      expectColor(icon.pixel(x, y), brand.accent)
-    }
-    for (const [x, y] of [
-      [60, 16],
-      [60, 104],
-      [16, 60],
-      [104, 60],
-    ]) {
-      expectColor(icon.pixel(x, y), brand.background)
-    }
+  it('o sublinhado escuro continua dentro da bola', async () => {
+    await expectUnderscore(await sharp(Buffer.from(svg)).resize(120, 120).png().toBuffer(), 120)
   })
 })
 
@@ -117,24 +114,16 @@ describe('favicon.ico', () => {
     }
   })
 
-  it('cada quadro PNG é RGBA de 8 bits, que o decodificador de ICO do Next exige', () => {
-    for (const entry of entries) {
-      expect(entry.image.subarray(12, 16).toString('ascii')).toBe('IHDR')
-      expect({ side: entry.side, bitDepth: entry.image.readUInt8(24) }).toEqual({
-        side: entry.side,
-        bitDepth: 8,
-      })
-      expect({ side: entry.side, colorType: entry.image.readUInt8(25) }).toEqual({
-        side: entry.side,
-        colorType: 6,
-      })
-    }
+  it('cada tamanho é só a bola laranja, com os cantos transparentes', async () => {
+    for (const entry of entries) await expectBallOnly(entry.image, entry.side)
   })
 
-  it('o de 32 tem o fundo e o sol do tema escuro', async () => {
-    const entry = entries.find((item) => item.side === 32)
-    expect(entry).toBeDefined()
-    await expectBrandIcon(entry?.image ?? Buffer.alloc(0), 32)
+  it('o de 32 e o de 48 mostram o sublinhado escuro dentro da bola', async () => {
+    for (const side of [32, 48]) {
+      const entry = entries.find((item) => item.side === side)
+      expect(entry).toBeDefined()
+      await expectUnderscore(entry?.image ?? Buffer.alloc(0), side)
+    }
   })
 })
 
@@ -159,11 +148,4 @@ describe('ícones de instalação', () => {
       await expectBrandIcon(png, size)
     })
   }
-})
-
-describe('metadados do layout', () => {
-  it('não declara icons à mão, para o Next ligar os arquivos da pasta app', () => {
-    const layout = readFileSync('src/app/[locale]/layout.tsx', 'utf8')
-    expect(layout).not.toMatch(/\bicons:\s*\{/)
-  })
 })

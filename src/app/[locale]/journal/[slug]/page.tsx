@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getAuthor } from '@/content/journalAuthors'
-import { localizedMetadata } from '@/i18n/localizedMetadata'
-import { requireLocale } from '@/i18n/requireLocale'
-import { routing } from '@/i18n/routing'
-import PostPage from '@/journal/PostPage'
-import { getNeighbors, getPost, getPostSlugs } from '@/journal/posts'
+import { getNeighbors, getPost, getPostSlugs } from '@/features/journal/lib/posts'
+import PostPage from '@/features/journal/post/PostPage'
+import { getAuthor } from '@/lib/content/journalAuthors'
+import { localizedUrl } from '@/lib/i18n/alternates'
+import { MARKDOWN_SUFFIX } from '@/lib/i18n/knownRoutes'
+import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
+import { requireLocale } from '@/lib/i18n/requireLocale'
+import { routing } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
 
 type Params = Promise<{ locale: string; slug: string }>
 
@@ -15,18 +18,35 @@ export const generateStaticParams = () =>
   routing.locales.flatMap((locale) => getPostSlugs().map((slug) => ({ locale, slug })))
 
 export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {
-  const { locale, slug } = await params
-  const post = await getPost(requireLocale(locale), slug)
+  const { locale: raw, slug } = await params
+  const locale = requireLocale(raw)
+  const post = await getPost(locale, slug)
   if (!post) notFound()
-  return localizedMetadata(
+  const metadata = await localizedMetadata(
     params,
     `/journal/${slug}`,
     { key: 'post', title: post.title },
     {
       description: post.summary,
-      article: { publishedTime: post.date, authors: [getAuthor(post.author).name] },
+      article: {
+        publishedTime: post.date,
+        ...(post.updatedAt && { modifiedTime: post.updatedAt }),
+        authors: [getAuthor(post.author).name],
+      },
     },
   )
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      types: {
+        ...metadata.alternates?.types,
+        'text/markdown': [
+          { url: localizedUrl(siteUrl, locale, `/journal/${slug}${MARKDOWN_SUFFIX}`) },
+        ],
+      },
+    },
+  }
 }
 
 export default async function JournalPost({ params }: { params: Params }) {

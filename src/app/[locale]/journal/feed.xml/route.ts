@@ -1,7 +1,7 @@
-import { isLocale, routing } from '@/i18n/routing'
-import { buildFeed } from '@/journal/feed'
-import { getPosts } from '@/journal/posts'
-import { siteUrl } from '@/utils/siteUrl'
+import { buildFeed } from '@/features/journal/lib/feed'
+import { getPosts } from '@/features/journal/lib/posts'
+import { isLocale, routing } from '@/lib/i18n/routing'
+import { siteUrl } from '@/lib/utils/siteUrl'
 
 export const dynamic = 'force-static'
 
