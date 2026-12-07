@@ -193,6 +193,48 @@ describe('figura no DOM', () => {
     expect(screen.getByRole('img', { name: 'Diagrama do fluxo' })).toBeTruthy()
     expect(figure.querySelector('figcaption')?.textContent).toBe('Figura 2 · O fluxo')
   })
+
+  describe('carregamento da imagem', () => {
+    const figure = (number?: string) =>
+      wrap(
+        'pt',
+        <PostFigure
+          src="/imgs/x.svg"
+          width={1600}
+          height={900}
+          alt="Diagrama"
+          caption="Legenda"
+          number={number}
+        />,
+      )
+
+    it('a primeira figura do texto carrega já, com prioridade, porque costuma estar na primeira tela', () => {
+      figure('1')
+      const image = screen.getByRole('img', { name: 'Diagrama' })
+      expect(image.getAttribute('loading')).toBe('eager')
+      expect(image.getAttribute('fetchpriority')).toBe('high')
+    })
+
+    it.each(['2', '3', '10'])('a figura %s carrega só perto da tela', (number) => {
+      figure(number)
+      const image = screen.getByRole('img', { name: 'Diagrama' })
+      expect(image.getAttribute('loading')).toBe('lazy')
+      expect(image.getAttribute('fetchpriority')).toBeNull()
+    })
+
+    it('sem número, a figura carrega só perto da tela', () => {
+      figure()
+      expect(screen.getByRole('img', { name: 'Diagrama' }).getAttribute('loading')).toBe('lazy')
+    })
+
+    it('o número 1 como número do JavaScript também vale', () => {
+      wrap(
+        'pt',
+        <PostFigure src="/imgs/x.svg" width={10} height={10} alt="Um" caption="L" number={1} />,
+      )
+      expect(screen.getByRole('img', { name: 'Um' }).getAttribute('loading')).toBe('eager')
+    })
+  })
 })
 
 describe('artigo em vídeo no DOM', () => {
