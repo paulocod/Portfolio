@@ -13,6 +13,7 @@ type Props = {
 
 const PostFigure = ({ src, width, height, alt, caption, number }: Props) => {
   const t = useTranslations('Journal.Post')
+  const first = String(number) === '1'
   return (
     <figure className="flex flex-col gap-2">
       <span
@@ -32,6 +33,8 @@ const PostFigure = ({ src, width, height, alt, caption, number }: Props) => {
           height={height}
           alt={alt}
           sizes="(min-width: 1024px) 740px, 100vw"
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : undefined}
         />
       </span>
       <figcaption className="font-mono text-caption tracking-label leading-caption text-text-2 uppercase">
