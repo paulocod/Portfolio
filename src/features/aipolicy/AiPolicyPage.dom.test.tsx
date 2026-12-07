@@ -60,3 +60,22 @@ describe('política de IA', () => {
     )
   })
 })
+
+describe('licença na política de IA', () => {
+  it.each(['pt', 'en'] as const)(
+    'em %s, a seção Licença diz que os textos são CC BY-NC 4.0 e o código é MIT, com link para a licença',
+    (locale) => {
+      mount(locale)
+      const messages = locale === 'pt' ? pt : en
+      const region = section(messages.AiPolicy.License.Title)
+      expect(region.getAttribute('id')).toBe('licenca')
+      expect(within(region).getByText(messages.AiPolicy.License.Text)).toBeTruthy()
+      expect(messages.AiPolicy.License.Text).toMatch(/CC BY-NC 4\.0/)
+      expect(messages.AiPolicy.License.Text).toMatch(/MIT/)
+      const link = within(region).getByRole('link', { name: messages.AiPolicy.License.Link })
+      expect(link.getAttribute('href')).toBe('https://creativecommons.org/licenses/by-nc/4.0/')
+      expect(link.getAttribute('rel')).toBe('license noopener noreferrer')
+      expect(link.getAttribute('target')).toBe('_blank')
+    },
+  )
+})
