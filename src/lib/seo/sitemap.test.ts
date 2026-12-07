@@ -47,6 +47,31 @@ describe('buildSitemap', () => {
   })
 })
 
+describe('última modificação dos posts no sitemap', () => {
+  const TODAY = new Date('2026-12-10T12:00:00Z')
+  const [first] = fixture.getPosts('pt')
+  const lastModified = (post: typeof first) =>
+    buildSitemap(SITE, [post], TODAY).find((entry) =>
+      entry.url.endsWith(`/pt/journal/${post.slug}`),
+    )?.lastModified
+
+  it('com updatedAt, vale a data da atualização', () => {
+    expect(lastModified({ ...first, date: '2026-12-01', updatedAt: '2026-12-05' })).toBe(
+      '2026-12-05',
+    )
+  })
+
+  it('sem updatedAt, vale a data de publicação', () => {
+    expect(lastModified({ ...first, date: '2026-12-01', updatedAt: undefined })).toBe('2026-12-01')
+  })
+
+  it('a atualização no futuro é limitada a hoje', () => {
+    expect(lastModified({ ...first, date: '2026-12-01', updatedAt: '2027-05-01' })).toBe(
+      '2026-12-10',
+    )
+  })
+})
+
 describe('sitemap.xml e robots.txt do site', () => {
   it('o sitemap usa a URL do site e os posts publicados, sem página de projeto', () => {
     const urls = sitemap().map((entry) => entry.url)

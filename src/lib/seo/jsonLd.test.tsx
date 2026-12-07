@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { getNeighbors, getPost, getPosts } from '@/features/journal/lib/posts'
 import PostPage from '@/features/journal/post/PostPage'
 import { contactLinks } from '@/lib/content/contactLinks'
+import type { PostSummary } from '@/lib/content/journalPost'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
 import JsonLd, { breadcrumbJsonLd, personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
@@ -101,6 +102,37 @@ describe('dados estruturados do post', () => {
     expect(new Set(getPosts(locale).map((post) => post.type))).toEqual(
       new Set(['article', 'video']),
     )
+  })
+
+  describe('dateModified', () => {
+    const TODAY = new Date('2026-12-10T12:00:00Z')
+    const base = () => getPosts('pt')
+    const article = () => base().find((post) => post.type === 'article') as PostSummary
+    const video = () => base().find((post) => post.type === 'video') as PostSummary
+
+    it.each([
+      ['artigo', article],
+      ['vídeo', video],
+    ])('o %s sem updatedAt não declara dateModified', (_, pick) => {
+      const post = { ...pick(), updatedAt: undefined }
+      expect(postJsonLd('pt', post, TODAY)).not.toHaveProperty('dateModified')
+    })
+
+    it.each([
+      ['artigo', article],
+      ['vídeo', video],
+    ])('o %s com updatedAt declara dateModified com essa data', (_, pick) => {
+      const post = { ...pick(), date: '2026-12-01', updatedAt: '2026-12-05' }
+      expect(postJsonLd('pt', post, TODAY)).toMatchObject({
+        datePublished: '2026-12-01',
+        dateModified: '2026-12-05',
+      })
+    })
+
+    it('um updatedAt no futuro é limitado a hoje', () => {
+      const post = { ...article(), date: '2026-12-01', updatedAt: '2027-03-01' }
+      expect(postJsonLd('pt', post, TODAY)).toMatchObject({ dateModified: '2026-12-10' })
+    })
   })
 
   it.each(['pt', 'en'] as const)(

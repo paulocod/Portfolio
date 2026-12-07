@@ -10,7 +10,7 @@ import { pageTitle, type TitleSpec } from './titles'
 
 export const OG_LOCALE: Readonly<Record<Locale, string>> = { pt: 'pt_BR', en: 'en_US' }
 
-export type ArticleMetadata = { publishedTime: string; authors: string[] }
+export type ArticleMetadata = { publishedTime: string; modifiedTime?: string; authors: string[] }
 
 export type MetadataOptions = { description?: string; article?: ArticleMetadata }
 

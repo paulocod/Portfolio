@@ -14,7 +14,17 @@ const escapeXml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
 
-const pubDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toUTCString()
+const midnight = (iso: string) => new Date(`${iso}T00:00:00Z`)
+
+const pubDate = (iso: string) => midnight(iso).toUTCString()
+
+const atomDate = (iso: string) => midnight(iso).toISOString().replace('.000Z', 'Z')
+
+const latest = (posts: readonly PostSummary[]) =>
+  posts
+    .map((post) => post.updatedAt ?? post.date)
+    .sort()
+    .at(-1) ?? ''
 
 export const buildFeed = (locale: Locale, posts: readonly PostSummary[], site: string): string => {
   const base = site.replace(/\/+$/, '')
@@ -29,6 +39,7 @@ export const buildFeed = (locale: Locale, posts: readonly PostSummary[], site: s
       `<link>${url}</link>`,
       `<guid isPermaLink="true">${url}</guid>`,
       `<pubDate>${pubDate(post.date)}</pubDate>`,
+      ...(post.updatedAt ? [`<atom:updated>${atomDate(post.updatedAt)}</atom:updated>`] : []),
       `<description>${escapeXml(post.summary)}</description>`,
       '</item>',
     ].join('')
@@ -42,7 +53,7 @@ export const buildFeed = (locale: Locale, posts: readonly PostSummary[], site: s
     `<description>${escapeXml(Description)}</description>`,
     `<language>${LANGUAGE[locale]}</language>`,
     `<atom:link href="${journal}/feed.xml" rel="self" type="application/rss+xml"/>`,
-    ...(recent[0] ? [`<lastBuildDate>${pubDate(recent[0].date)}</lastBuildDate>`] : []),
+    ...(recent.length > 0 ? [`<lastBuildDate>${pubDate(latest(recent))}</lastBuildDate>`] : []),
     ...items,
     '</channel>',
     '</rss>',
