@@ -6,6 +6,7 @@ import { HREFLANG, localizedUrl } from '@/lib/i18n/alternates'
 import type { Locale } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { messages } from '@/messages'
+import { modifiedDate } from './modifiedDate'
 import { notAfterToday } from './notAfterToday'
 
 type JsonLdData = Record<string, unknown>
@@ -68,6 +69,7 @@ export const postJsonLd = (
     url,
     description: post.summary,
     datePublished: published,
+    ...(post.updatedAt && { dateModified: modifiedDate(post, today) }),
     license: CONTENT_LICENSE.url,
     inLanguage: HREFLANG[locale],
     author: person(locale, getAuthor(post.author).name),
