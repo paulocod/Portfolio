@@ -103,6 +103,18 @@ describe('dados estruturados do post', () => {
     )
   })
 
+  it.each(['pt', 'en'] as const)(
+    'em %s, todo post declara a licença CC BY-NC 4.0, artigo ou vídeo',
+    (locale) => {
+      const posts = getPosts(locale)
+      expect(posts.length).toBeGreaterThan(0)
+      for (const post of posts)
+        expect(postJsonLd(locale, post)).toMatchObject({
+          license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+        })
+    },
+  )
+
   it.each([
     ['idempotencia-em-apis-de-pagamento', 'BlogPosting'],
     ['entrega-pelo-menos-uma-vez', 'VideoObject'],

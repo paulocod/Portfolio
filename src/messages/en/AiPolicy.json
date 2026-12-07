@@ -19,5 +19,10 @@
   "Contact": {
     "Text": "Question or exception request? Get in touch.",
     "Link": "Go to contact"
+  },
+  "License": {
+    "Title": "License",
+    "Text": "The texts on this site are licensed under CC BY-NC 4.0: you may share and adapt them, with attribution and no commercial use. The code in the repository is MIT.",
+    "Link": "Read the CC BY-NC 4.0 license"
   }
 }

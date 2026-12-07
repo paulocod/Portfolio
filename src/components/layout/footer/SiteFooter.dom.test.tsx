@@ -153,10 +153,13 @@ describe('currículo', () => {
 })
 
 describe('faixa final e marca', () => {
-  it('a faixa final traz só os direitos, sem os rótulos de idioma e de tema', () => {
+  it('a faixa final traz os direitos e a licença, sem os rótulos de idioma e de tema', () => {
     for (const locale of ['pt', 'en'] as const) {
       const { unmount } = render(locale)
-      expect(footer().lastElementChild?.textContent).toBe('© 2026 Paulo Campos')
+      const messages = locale === 'pt' ? pt : en
+      expect(footer().lastElementChild?.textContent).toBe(
+        `${messages.Footer.Rights}${messages.Footer.License}`,
+      )
       expect(footer().textContent).not.toMatch(
         /Bilíngue|Bilingual|Tema escuro · claro|Dark · light theme/,
       )
@@ -196,4 +199,21 @@ describe('eventos do Umami no rodapé', () => {
       expect(link.getAttribute('data-umami-event-idioma')).toBe(locale)
     },
   )
+})
+
+describe('licença dos textos no rodapé', () => {
+  it.each([
+    ['pt', 'Textos sob CC BY-NC 4.0'],
+    ['en', 'Texts under CC BY-NC 4.0'],
+  ] as const)('em %s, a faixa final diz a licença e leva à seção da política', (locale, text) => {
+    render(locale)
+    expect((locale === 'pt' ? pt : en).Footer.License).toBe(text)
+    const link = within(footer()).getByRole('link', { name: text })
+    expect(link.getAttribute('href')).toBe(`/${locale}/ai-policy#licenca`)
+  })
+
+  it('não vira link externo: os links de fora continuam sendo só e-mail, LinkedIn e GitHub', () => {
+    render('pt')
+    expect(externalLinks()).toHaveLength(3)
+  })
 })

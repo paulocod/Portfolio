@@ -134,6 +134,13 @@ const SiteFooter = ({ locale }: SiteFooterProps) => {
       <div className="border-t-[1px] border-solid border-divider">
         <div className="page-container flex min-h-[56px] items-center justify-between gap-x-4 gap-y-2 pe-[60px] font-mono text-caption tracking-button text-text-2 uppercase max-laptop:flex-col max-laptop:items-start max-laptop:justify-between max-laptop:py-3">
           <span>{f('Rights')}</span>
+          <Link
+            className={LINK}
+            href={localizedHref(locale, '/ai-policy#licenca')}
+            prefetch={false}
+          >
+            {f('License')}
+          </Link>
         </div>
       </div>
     </footer>

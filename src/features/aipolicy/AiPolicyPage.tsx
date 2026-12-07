@@ -5,6 +5,7 @@ import Eyebrow from '@/components/ui/Eyebrow'
 import PageHero from '@/components/ui/PageHero'
 import { focusRing } from '@/components/ui/styles'
 import Tag from '@/components/ui/Tag'
+import { CONTENT_LICENSE } from '@/lib/content/license'
 import { searchCrawlers, trainingCrawlers } from '@/lib/seo/aiCrawlers'
 import BreadcrumbJsonLd from '@/lib/seo/BreadcrumbJsonLd'
 
@@ -87,6 +88,20 @@ const AiPolicyPage = () => {
                 </li>
               ))}
             </ul>
+          </section>
+          <section id="licenca" className={BLOCK} aria-labelledby="ai-license-title">
+            <h2 id="ai-license-title" className={BLOCK_TITLE}>
+              {t('License.Title')}
+            </h2>
+            <p className={TEXT}>{t('License.Text')}</p>
+            <a
+              className={FILE_LINK}
+              href={CONTENT_LICENSE.url}
+              target="_blank"
+              rel="license noopener noreferrer"
+            >
+              {t('License.Link')}
+            </a>
           </section>
           <section className={BLOCK} aria-labelledby="ai-contact-title">
             <h2 id="ai-contact-title" className="visually-hidden">
