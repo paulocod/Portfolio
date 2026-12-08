@@ -1,0 +1,55 @@
+---
+type: article
+subject: nodejs
+date: "2024-05-02"
+author: paulo
+title: "Sailing the Seas of Programming with Node.js: Engine Trouble"
+summary: "Second stop of the Node.js series: how a JavaScript engine like V8 works, with its memory heap, call stack, garbage collector and the Stack Overflow."
+cover:
+  src: /imgs/journal/nodejs-problemas-no-motor-1.jpeg
+  width: 1024
+  height: 717
+  alt: "A three-masted galleon anchored in shallow water at dusk, under dark clouds tinged with orange"
+tags:
+  - nodejs
+  - javascript-engine
+  - v8-engine
+---
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-1.jpeg" width={1024} height={717} alt="A three-masted galleon anchored in shallow water at dusk, under dark clouds tinged with orange" caption="Photo by Zoltan Tasi on Unsplash" />
+
+Dear sailors, before we set off on our journey, we ran into trouble with the heart of our vessel: the JavaScript engine, represented by V8. This component is the driving force that pushes our ship forward, letting us sail the seas.
+
+Recently, however, our navigators detected a problem in the vessel's auxiliary engine, which brought us to an unexpected halt. Digging deeper, we found out the problem was caused by a “Stack Overflow”, an overload that hurt V8's performance.
+
+Luckily, our skilled crew is working hard to fix the engine and get our vessel back on course. In the meantime, let's take the chance to better understand how a JavaScript engine works.
+
+## JavaScript Engine
+
+Today, the best-known engine is V8, created by Google to be used in Chrome, but it's not the only one. There are others like Chakra (Microsoft), SpiderMonkey (Netscape/Firefox), and many more.
+
+Our engine has two main components, the memory heap and the call stack.
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-2.png" width={1024} height={1024} alt="Diagram with the JavaScript logo on top and, below it, two boxes: Memory Heap, with colored squares scattered around, and Call Stack, with stacked blue bars" caption="The engine's two main components: memory heap and call stack" />
+
+## Memory heap.
+
+The memory heap is an area of memory where our engine stores all kinds of information from our code in an unordered way, such as variables, objects and so on. But, as we all know, memory isn't infinite, so we have a special little guy to take care of that, the GC (Garbage Collector).
+
+## Call Stack
+
+The call stack is a stack data structure that follows the “LIFO” (Last In First Out) pattern. It's a mechanism that organizes how code runs and the order in which functions are called. When we run JavaScript code in Node.js, it pushes functions onto the call stack and, as they return, it pops them off.
+
+## Garbage Collector
+
+It's responsible for automatically cleaning up the memory allocated for data. When we create objects, arrays and closures, they're allocated on the memory heap (local primitive values live on the stack). Once nothing points to them anymore, the garbage collector comes along and removes that data from the heap. And how does it do that? Well, there are several algorithms a GC can implement, but we won't get into that topic in this article.
+
+Because it's expensive, the GC runs from time to time, and it only takes what's left without references: if we keep something alive by mistake (listeners, caches, global variables), memory leaks happen.
+
+## Stack Overflow
+
+As many of you are thinking, yes, the Stack Overflow website is named after an error we have in computing, which happens when we endlessly pile function calls onto the call stack, for example with a recursive function without a base case, piling up on the stack and never popping. When we hit the stack's maximum limit, we break through it, causing a Stack Overflow.
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-3.webp" width={498} height={498} alt="A brown dog with floppy ears and wide eyes, looking to the side with a startled expression" caption="The face of someone who just watched the stack blow up" />
+
+New crew members, I hope you learned a bit about how the **V8** engine works. Now that it's fixed after that Stack Overflow problem, we'll continue our adventure. See you at the next island!

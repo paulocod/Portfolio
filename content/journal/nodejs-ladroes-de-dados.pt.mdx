@@ -1,0 +1,99 @@
+---
+type: article
+subject: nodejs
+date: "2024-07-31"
+author: paulo
+title: "Navegando pelos mares da programação com Node.js: Ladrões de dados"
+summary: "Bytecode e registradores do Ignition e o funcionamento do garbage collector do V8, com new space, old space, Scavenge e Mark-Sweep."
+cover:
+  src: /imgs/journal/nodejs-ladroes-de-dados-1.jpeg
+  width: 1024
+  height: 667
+  alt: "Placa pendurada numa fachada de tijolos, com o nome Jan Zonder Vrees, a palavra Taverne e o desenho de duas pessoas"
+tags:
+  - nodejs
+  - garbage-collection
+  - computer-science
+---
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-1.jpeg" width={1024} height={667} alt="Placa pendurada numa fachada de tijolos, com o nome Jan Zonder Vrees, a palavra Taverne e o desenho de duas pessoas" caption="Photo by João Guimarães on Unsplash" />
+
+Enquanto o nosso navio estava sendo reparado no estaleiro, aproveitamos o merecido descanso e nos aventuramos pelas tavernas da ilha portuária. Entre risadas e brindes, compartilhamos histórias de nossas jornadas passadas e sonhamos com as aventuras que ainda estavam por vir.
+
+No entanto, nossa paz foi interrompida por uma notícia alarmante: ladrões de cargas tentaram roubar nossos tesouros preciosos enquanto dormíamos! Ouvindo o alvoroço na taverna, corremos de volta ao porto, temendo pelo que poderíamos encontrar.
+
+Ao chegarmos ao estaleiro, nos deparamos com a cena caótica. Nossos valiosos tesouros estavam sendo disputados por uma gangue de ladrões, determinados a levar tudo o que tínhamos conquistado em nossas jornadas. Sem hesitar, nos lançamos na batalha, defendendo com unhas e dentes o que era nosso por direito.
+
+Com golpes de espadas, conseguimos repelir os ladrões e proteger nossos tesouros dos ladrões. A batalha foi intensa. Após o confronto, recolhemos nossos tesouros e os guardamos em segurança.
+
+## Bytecode
+
+Nos artigos passados falamos muito de bytecodes e agora vim trazer um pouco mais sobre o assunto. Bytecodes são abstrações de códigos de máquina. Pense neles como algo entre o código que podemos ler e o código que as máquinas executam. No entanto, os bytecodes são independentes de arquitetura, o que significa que eles podem ser compilados em qualquer arquitetura de máquina em que você esteja executando — no entanto, compilar bytecode em código de máquina é muito mais fácil se você gerar bytecode que foi projetado com o mesmo modelo computacional da CPU que o está executando.
+
+No final, o bytecode é traduzido em código assembly/máquina que pode ser enviado ao processador e executado.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-2.jpeg" width={1024} height={423} alt="Escala de melhor para humanos a melhor para máquinas: linguagem de alto nível (let result = 1 + obj.x), bytecode do V8 (LdaSmi, Star, LdaNamedProperty, Add) e código de máquina x86_64" caption="Do JavaScript ao código de máquina, passando pelo bytecode" />
+
+Você pode pensar no JavaScript como uma série de pequenos blocos de construção. Cada operador (ou conjuntos de operadores) possui uma notação de bytecode no V8. Portanto, temos bytecodes para operadores como typeof, add, sub.
+
+## Registradores
+
+O Ignition usa registradores como r0, r1, r2 … para armazenar entradas ou saídas de bytecodes e especifica quais estamos usando. Juntamente com os registrador de entrada, o Ignition também possui um acumulador, que armazena os resultados das operações, que chamaremos de acc. É praticamente o mesmo que registradores comuns, mas operandos não o especificam, por exemplo, sub r0 está subtraindo o valor em r0 do valor no do acumulador, deixando o resultado no próprio acc.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-3.gif" width={646} height={400} alt="Diagrama de uma CPU com unidade de controle, ULA e registradores (dados da memória, endereços da memória, acumulador em destaque, ponteiro de instruções e instruções)" caption="O acumulador entre os registradores da CPU" />
+
+Você verá que muitos bytecodes começam com Lda ou Sta. O ‘A’ significa ‘acumulador’, enquanto Ld é ‘load’ e St é ‘store’. Assim, LdaSmi [99] carrega o número inteiro 99 no acumulador, enquanto Star r0 armazena o valor do acumulador no registrador r0.
+
+Isso ocorre porque se escrevemos: “LoadSmallIntToAccumulator” em vez de “LdaSmi”, teríamos que alocar mais memória apenas para armazenar o nome do bytecode. É por isso que os bytecodes assustam muitas pessoas.
+
+> *Bytecodes menores = Menos memória usada.*
+
+## Garbage Collector
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-4.png" width={964} height={806} alt="Ilustração isométrica de funcionários despejando sacos de lixo num caminhão de coleta, com os textos Garbage Collecting e JavaScript" caption="Garbage Collector" />
+
+Houve um tempo em que os humanos precisavam escrever código pensando no gerenciamento de memória, mas, com o passar dos anos, não precisamos mais nos preocupar com isso. Isso ocorre devido a uma ferramenta mágica chamada Garbage Collector (GC).
+
+A coleta de lixo é uma prática comum para gerenciamento de memória na maioria das linguagens. O único trabalho de um GC é recuperar a memória que está sendo ocupada por objetos não utilizados.
+
+Como não precisamos mais nos preocupar com a memória, ela é totalmente gerenciada pelo runtime (o GC do V8). Portanto, a alocação de memória é feita automaticamente quando precisamos alocar uma nova variável, e é limpa automaticamente quando essa memória não é mais necessária.
+
+O GC determina quais objetos não são mais utilizados com base nas referências entre objetos. Se um objeto não é mais alcançável a partir das raízes, ele é considerado lixo e coletado (um ciclo isolado, que ninguém alcança, também é lixo). O processo é mais complexo e envolve grafos de referência e a marcação do que é alcançável, em vez de contar referências, para manter a coleta eficiente.
+
+> As desvantagens do uso de garbage collector são que eles podem ter um enorme impacto no desempenho e ter travamentos e freezes imprevisíveis.
+
+## New Space & Old Space
+
+Este é o método de garbage collector que o node usa, a heap possui dois segmentos principais: o new space e o old space. O new space é onde as alocações estão acontecendo ativamente; este é o local mais rápido para coletar lixo, o new space tem cerca de 1 a 8 MBs. Todos os objetos no new space são chamados de geração jovem (young generation).
+
+Por outro lado, o old space é o local onde os objetos que sobreviveram à última coleta de lixo residem. Eles são chamados de geração antiga (old generation). A alocação no old space é bastante rápida, no entanto, o GC é caro, por isso quase nunca é realizado.
+
+Porém, quase 20% da geração jovem sobrevive e é promovida à geração antiga; portanto, essa varredura no old space não precisa ser feita com muita frequência. Ele é executado apenas quando esse espaço está se esgotando, o que significa em torno de 512 MB, dependendo da versão do Node e da memória disponível.
+
+> Você pode definir esse limite com o sinalizador `--max-old-space-size` no Node.js.
+
+Para recuperar a memória antiga, o GC usa dois algoritmos de coleta diferentes.
+
+## Scavenge & Mark-Sweep Collection
+
+O método Scavenge é rápido, por isso roda somente na geração jovem. Enquanto o Mark-Sweep é mais lento e roda somente no old space.
+
+**Mark & Sweep**
+
+1. Começa com o objeto raiz. Raízes são variáveis globais que são referenciadas no código. Em JS, esse pode ser o objeto window ou, no Node, o objeto global. A lista completa de todas essas raízes é criada pelo GC.
+2. O algoritmo inspeciona todas as raízes e todos os seus filhos, marcando cada um como ativo — ou seja, que ainda não são lixo — logicamente, qualquer outra coisa que a raiz não possa alcançar não será marcada como ativa, o que significa: lixo.
+3. Após a execução do algoritmo Mark & Sweep, a memória que estava ocupada por objetos não ativos é liberada, permitindo que essa memória seja reutilizada para novas alocações. Este processo ajuda a manter o gerenciamento de memória eficiente, mas pode ser mais lento, especialmente em comparação com o método Scavenge.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-5.webp" width={700} height={370} alt="Diagrama Mark and sweep (MARK): a partir de uma raiz do GC, os objetos alocados alcançáveis pelas referências são marcados e os demais ficam sem marca" caption="A fase de marcação do Mark & Sweep" />
+
+**Scavenge Collection**
+
+O algoritmo Scavenge é otimizado para a geração jovem e é baseado em uma abordagem conhecida como “copying collection”. Esse método divide o new space em duas regiões: uma região **ativa** e uma região **livre**.
+
+O Scavenge coleta lixo copiando os objetos vivos da região ativa para a região livre, compactando a memória e eliminando a fragmentação. Essa abordagem garante que o New Space esteja limpo e pronto para novas alocações.
+
+> A gestão eficiente da memória é crucial para o desempenho de aplicações Node.js. Conhecer os detalhes sobre como o garbage collector funciona, os diferentes tipos de coleta e como ajustar os parâmetros pode ajudar os desenvolvedores a escrever código mais eficiente e a evitar problemas de desempenho relacionados à memória.
+
+Com nossos tesouros seguros e nosso navio reparado, estamos prontos para partir em nossa próxima aventura, renovados e determinados a enfrentar o que quer que os mares nos reservem.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-6.webp" width={533} height={300} alt="Pequenas figuras encapuzadas de olhos brilhantes num deserto, algumas de pé e uma caída no chão" caption="Os ladrões, de olho no próximo tesouro" />

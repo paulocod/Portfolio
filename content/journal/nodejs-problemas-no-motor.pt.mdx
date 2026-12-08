@@ -1,0 +1,55 @@
+---
+type: article
+subject: nodejs
+date: "2024-05-02"
+author: paulo
+title: "Navegando pelos mares da programação com Node.js: Problemas no motor"
+summary: "Segunda parada da série sobre Node.js: como funciona uma engine JavaScript como o V8, com heap de memória, call stack, garbage collector e o Stack Overflow."
+cover:
+  src: /imgs/journal/nodejs-problemas-no-motor-1.jpeg
+  width: 1024
+  height: 717
+  alt: "Um galeão de três mastros ancorado em águas rasas ao entardecer, sob nuvens escuras tingidas de laranja"
+tags:
+  - nodejs
+  - javascript-engine
+  - v8-engine
+---
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-1.jpeg" width={1024} height={717} alt="Um galeão de três mastros ancorado em águas rasas ao entardecer, sob nuvens escuras tingidas de laranja" caption="Foto de Zoltan Tasi no Unsplash" />
+
+Caros marujos, antes de partirmos em nossa jornada, enfrentamos um contratempo com o coração de nossa embarcação: a engine JavaScript, representada pelo V8. Este componente é a força propulsora que impulsiona nosso navio, permitindo que naveguemos pelos mares.
+
+No entanto, recentemente, nossos navegadores detectaram um problema no motor auxiliar da embarcação, o que nos levou a uma parada inesperada. Investigando mais a fundo, descobrimos que o problema foi causado por um “Stack Overflow”, uma sobrecarga que afetou o desempenho do V8.
+
+Felizmente, nossos habilidosos tripulantes estão trabalhando diligentemente para consertar o motor e colocar nossa embarcação de volta ao curso. Enquanto isso, vamos aproveitar a oportunidade para compreender melhor o funcionamento da engine JavaScript.
+
+## Engine JavaScript
+
+Atualmente, a engine mais conhecida é o V8, criado pelo Google para ser usado no Chrome, mas não é o único. Temos outros como Chakra (Microsoft), SpiderMonkey (Netscape/Firefox), além de muitos outros.
+
+Nossa engine tem dois componentes principais, o heap de memória e a pilha de chamadas (call stack).
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-2.png" width={1024} height={1024} alt="Diagrama com o logo do JavaScript no topo e, abaixo, duas caixas: Memory Heap, com quadrados coloridos espalhados, e Call Stack, com barras azuis empilhadas" caption="Os dois componentes principais da engine: memory heap e call stack" />
+
+## Heap de memória.
+
+O memory heap é uma área da memória onde a nossa engine armazena todo o tipo de informação do nosso código de forma não ordenada, como variáveis, objetos e outros. Mas, como todos sabemos, não existe memória infinita, então para isso temos um carinha especial para cuidar disso, o GC (Garbage Collector).
+
+## Call Stack
+
+A pilha de chamadas é uma estrutura de dados de pilha que segue o padrão de “LIFO” (Last In First Out) ou último a entrar, primeiro a sair. Ela é um mecanismo que organiza o funcionamento do código e a ordem de chamada das funções. Quando executamos um código JavaScript no Node.js, ele irá empilhar as funções na call stack e conforme essas forem retornando, ele vai desempilhando.
+
+## Garbage Collector
+
+Também conhecido como coletor de lixo, ele é responsável por limpar automaticamente a memória alocada para os dados. Ao criarmos objetos, arrays e closures, eles são alocados no heap de memória (valores primitivos locais ficam na stack). Quando nada mais aponta para eles, o garbage collector vai e remove esses dados do heap. E como ele faz isso? Bom, existem vários algoritmos que um GC implementa, mas não entraremos nesse tópico neste artigo.
+
+Por ser custoso, o GC roda de tempos em tempos, e ele só leva o que ficou sem referência: se mantemos algo vivo por engano (listeners, caches, variáveis globais), ocorrem vazamentos de memória (memory leaks).
+
+## Stack Overflow
+
+Como muitos estão pensando, sim, o site Stack Overflow é derivado de um erro que temos na computação quando empilhamos chamadas de função sem fim na pilha de chamadas, por exemplo, com uma função recursiva sem caso-base, proporcionando um empilhamento na stack e nunca desempilhando. Ao chegar no limite máximo da stack, acabamos rompendo esse limite, causando um Stack Overflow.
+
+<Figure src="/imgs/journal/nodejs-problemas-no-motor-3.webp" width={498} height={498} alt="Um cachorro marrom de orelhas caídas com os olhos arregalados, olhando para o lado com expressão de susto" caption="A cara de quem acabou de ver a stack estourar" />
+
+Novos tripulantes, espero que tenham aprendido um pouco sobre como funciona o motor do **V8**. Agora, com ele consertado após esse problema de Stack Overflow, continuaremos a nossa aventura. Vejo vocês na próxima ilha!

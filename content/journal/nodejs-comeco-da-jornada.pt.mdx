@@ -1,0 +1,47 @@
+---
+type: article
+subject: nodejs
+date: "2024-04-25"
+author: paulo
+title: "Navegando pelos mares da programação com Node.js: Começo da jornada"
+summary: "Primeira parada da série sobre Node.js: como ele nasceu e quais peças formam o runtime (V8, módulos principais, libuv, bindings em C++ e bibliotecas em C)."
+cover:
+  src: /imgs/journal/nodejs-comeco-da-jornada-1.jpeg
+  width: 1024
+  height: 717
+  alt: "Um galeão de três mastros ancorado em águas rasas ao entardecer, sob nuvens escuras tingidas de laranja"
+tags:
+  - nodejs
+  - javascript
+  - programming-languages
+---
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-1.jpeg" width={1024} height={717} alt="Um galeão de três mastros ancorado em águas rasas ao entardecer, sob nuvens escuras tingidas de laranja" caption="Foto de Zoltan Tasi no Unsplash" />
+
+Sejam bem-vindos, marujos! Sou o capitão deste navio e estou pronto para levar todos vocês a uma jornada emocionante pelos vastos mares da programação, apresentando-lhes o nosso navio Node.js. Preparem-se para explorar territórios desconhecidos, enfrentar desafios empolgantes e descobrir tesouros escondidos no mundo da programação.
+
+> Este artigo não se concentra em ensinar aplicações práticas com Node.js, mas sim em compreender o seu núcleo, suas funcionalidades e propósito.
+
+## Criação e arquitetura do Node.js.
+
+Aqui começamos a nossa jornada, mas antes, vamos fazer um tour pela embarcação.
+
+Node.js foi originalmente criado por Ryan Dahl em 2009. Enquanto apresentava na JSConf EU, ele percebeu um certo “problema”: a barra de progresso de arquivos não avançava, pois o servidor estava preso em alguma chamada de I/O. Com isso, ele propôs a ideia de um runtime que utilizasse I/O não bloqueante, nascendo assim o Node.js.
+
+> Agora, farei uma breve introdução sobre a nossa embarcação, e a seguir passaremos por cada uma das tecnologias.
+
+- **V8**: A engine que compila e executa o JavaScript; é com ela dentro do Node.js que executamos JavaScript no servidor.
+- **Módulos Principais**: Fornecem funcionalidades essenciais e básicas.
+- **libuv**: Gerencia a execução assíncrona e eventos.
+- **C++ bindings**: Permitem que o nosso código JavaScript interaja com bibliotecas escritas em C que rodam na máquina.
+- **Libs em C**: Essas são as bibliotecas criadas em C que vêm com o sistema operacional, como a “libc”.
+
+Além disso, temos o código escrito em JavaScript que, utilizando o runtime do Node.js, executará código no lado do servidor.
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-2.png" width={1024} height={575} alt="Diagrama em camadas: Your Code no topo; V8 à esquerda; Core Modules, C++ Bindings, libuv e c-ares/http à direita; The Operating System na base" caption="Os componentes do Node.js, da aplicação ao sistema operacional" />
+
+Estes são os componentes do Node.js. Graças a eles, temos a capacidade de executar JavaScript no lado do servidor e criar programas incríveis.
+
+À medida que nos preparamos para zarpar rumo a novas aventuras pelo mundo da programação, lembrem-se sempre da importância da determinação, da criatividade e da colaboração. Juntos, podemos conquistar os desafios mais difíceis e alcançar os tesouros mais valiosos que este vasto universo tem a oferecer. Até a próxima parada, marujos!
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-3.webp" width={500} height={500} alt="Animação de um navio pirata com vela de caveira e chapéu de palha navegando em mar azul, em estilo de anime" caption="O navio zarpando rumo à próxima parada" />

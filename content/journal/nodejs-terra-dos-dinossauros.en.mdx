@@ -1,0 +1,96 @@
+---
+type: article
+subject: nodejs
+date: "2024-05-13"
+author: paulo
+title: "Sailing the Seas of Programming with Node.js: Exploring Dinosaur Land"
+summary: "Third stop of the Node.js series: what libuv does, and how the event loop, callbacks, microtasks and macrotasks organize asynchronous code."
+cover:
+  src: /imgs/journal/nodejs-terra-dos-dinossauros-1.jpeg
+  width: 1024
+  height: 683
+  alt: "Silhouette of a sailing ship with large dark sails docked at a port with cranes, against a sunset sky"
+tags:
+  - nodejs
+  - programming-languages
+  - backend
+---
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-1.jpeg" width={1024} height={683} alt="Silhouette of a sailing ship with large dark sails docked at a port with cranes, against a sunset sky" caption="Photo by Raimond Klavins on Unsplash" />
+
+After fixing the problems with the V8 engine and getting back on our journey across the digital seas, we find ourselves facing a mysterious island, wrapped in dense vegetation and mystery. Curious to explore what hides beyond the thick foliage, we go ashore, ready to find out what awaits us.
+
+As we move into the island, we're greeted by a lush landscape, full of prehistoric creatures that have lived on these forgotten lands for a very long time. Among them stands out a peculiar mascot, a friendly and curious dinosaur, who invites us to explore the island's secrets.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-2.webp" width={638} height={339} alt="Animation scene of a dinosaur with its mouth open, with the caption “I have a big head...”" caption="The island's mascot introducing itself" />
+
+## libuv
+
+libuv is an open-source library built especially for Node.js, originally based on the Libev library. It's responsible for the event loop, but many people believe that's all it does. In fact, libuv is also responsible for the thread pool and for communication between processes. On top of that, it implements:
+
+- TCP and UDP sockets
+- Asynchronous DNS resolution
+- Asynchronous file system operations
+- File system events
+- Child processes and shell control
+- Thread control
+- Signal handling
+
+libuv is a library written entirely in C and it's not only in Node.js, but in many other pieces of software and libraries, mainly for non-blocking asynchronous I/O.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-3.png" width={1024} height={1024} alt="Diagram with the Node.js logo and two boxes: V8, which compiles the JavaScript code, and libuv, with thread pool, async I/O, event loop and C++ bindings" caption="V8 and libuv: what each one does inside Node.js" />
+
+## Event loop
+
+As some of you may know, JavaScript is single-threaded. This can cause problems when we run into functions that take a lot of processing time, which can make the browser stop responding until the processing is done. That can lead the browser to ask whether you want to keep waiting or stop. However, we can solve this problem with non-blocking I/O, which in Node.js is handled by libuv together with asynchronous callbacks.
+
+## Inside the event loop
+
+Up to ES6, asynchrony in Node.js was done with callbacks, EventEmitter and streams; Promises only arrived with ES6. While JavaScript is executed by V8, its JS engine, it doesn't have full control over its asynchronous functions. That's where the event loop comes in, working like a bouncer at the door of a restaurant, deciding who can come in and whether there's a table available, scheduling the execution of Node.js code, that is, the so-called events.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-4.png" width={1024} height={1024} alt="Diagram of the event loop (single thread) in the center: requests arrive at it, which registers the callback and sends the blocking operation (file system, database, network); when the operation finishes, the callback is triggered" caption="The event loop cycle between requests and blocking operations" />
+
+Web APIs are APIs of the environment (the browser) that can hand the work off to other threads, and we don't control them directly, we can only make calls to them. In a browser environment, these would be APIs like document, XMLHttpRequest or setTimeout.
+
+> In the Node.js runtime, that role falls to libuv, the thread pool and the C++ bindings.
+
+The event loop's job is to watch the call stack and the callback queue. When the call stack is empty, it sends the first event in the callback queue to be executed on the call stack. This process is known as a tick. It's worth mentioning that the callback queue is a different data structure from the stack: a queue uses the FIFO (First In First Out) pattern, meaning the first one in is the first one out.
+
+> This operation of taking the result from the callback queue and running it on the call stack is called a tick.
+
+## Callbacks
+
+Many Node.js beginners can get confused by callbacks. Understand that “right after” isn't always immediately after. In asynchronous calls in JavaScript, the “now” and the “later” can be at any moment, not necessarily a millisecond later. For example:
+
+```js
+const pokemon = call('http://api.pokeapi/v2')
+console.log(pokemon)
+```
+
+In this case, the console will print undefined, because the call won't finish a millisecond later. To tell the code that we want to wait for the call to finish before continuing, we use callbacks.
+
+```js
+const pokemon = call('http://api.pokeapi/v2', (pokemon) => {
+    console.log(pokemon)
+})
+```
+
+This way we show the engine that we want pokemon to return first and only then log it. On top of that, there's the timing of the callback queue itself, which, being a queue, won't always run at the defined time.
+
+```js
+console.log('Node.js')
+setTimeout(() => console.log('is'), 0)
+console.log('Awesome!')
+```
+
+In this example, instead of running in “real time”, since it's setting a 0-second timer, **setTimeout** goes into the queue and there may be other processes ahead of it, so it still has to wait for those processes to leave the queue before it can run.
+
+## Microtasks and Macrotasks
+
+In ES6, an extra layer was added to the event loop to optimize it: the Jobs queue (microtasks), alongside the Macrotasks queue. Microtasks are events that can be added during the execution of a callback and run still within the same loop, as soon as the current task finishes. Macrotasks (timers, I/O), on the other hand, are our own callback queue, and only run in the next loop. This allows promises and other functions that run as microtasks to be executed before callbacks that run as macrotasks.
+
+With the sun setting on the horizon and our minds full of new discoveries, we get ready to leave on our next adventure, taking with us the lessons learned and the stories lived on this fascinating island of dinosaurs.
+
+See you at the next stop, sailors! May new horizons await us!
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-5.webp" width={500} height={208} alt="Animation of a pirate in a tricorn hat and braided hair, tipping the brim of his hat in greeting" caption="See you at the next stop" />

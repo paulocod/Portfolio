@@ -1,0 +1,81 @@
+---
+type: article
+subject: nodejs
+date: "2024-07-12"
+author: paulo
+title: "Sailing the Seas of Programming with Node.js: The Harbor"
+summary: "A stop at the harbor to fix the ship's engine is the excuse to explain V8: the old pipeline, with Full-codegen and Crankshaft, and the new one, with Ignition and TurboFan."
+cover:
+  src: /imgs/journal/nodejs-o-porto-1.jpeg
+  width: 1024
+  height: 592
+  alt: "Three-masted sailing ship flying a Norwegian flag among smaller boats in a fjord at sunset"
+tags:
+  - nodejs
+  - web-development
+  - software-engineering
+---
+
+<Figure src="/imgs/journal/nodejs-o-porto-1.jpeg" width={1024} height={592} alt="Three-masted sailing ship flying a Norwegian flag among smaller boats in a fjord at sunset" caption="Photo by Vidar Nordli-Mathisen on Unsplash" />
+
+After exploring the secrets of the dinosaur island and marveling at its prehistoric wonders, we set off on our journey back to the open sea. However, our plans to leave without a hitch were quickly interrupted when we found ourselves in an unexpected clash with the dinosaurs living on the island.
+
+Despite our attempt to leave the island in peace, some of the dinosaurs weren't happy with our presence and decided to challenge us, blocking our way back to the ship. In the middle of a string of chaotic events, we were forced to retreat for a while and look for a new plan to repair our ship and continue our journey.
+
+With renewed determination and an eye on the horizon, we decided to sail to the next harbor island, where we hoped to find help and supplies to fix our ship, especially the engine that was damaged during the fights with the dinosaurs.
+
+When we reach the harbor island, we are warmly welcomed by the locals, who offer us help and hospitality. Sent to the island's shipyard, where the best ship repair specialists gather, we start working to restore our ship to its former glory.
+
+<Figure src="/imgs/journal/nodejs-o-porto-2.webp" width={400} height={400} alt="Person wearing aviator goggles, hair blowing in the wind and mouth wide open, as if moving at high speed" caption="Full speed ahead" />
+
+## V8
+
+This is not that car engine with 8 pistons in a V shape, but this V8 doesn't fall behind when it comes to power. If you haven't seen my previous articles, I recommend taking a look, because we will dive deeper into V8 in this one.
+
+It was originally designed to boost JavaScript performance in web browsers, built by Google for the Chrome browser, which made it take off ahead of the other browsers. Its differentiator is that, instead of just interpreting the code, it converts it to bytecode using an interpreter called Ignition and puts a JIT compiler, TurboFan, on top of it, which generates optimized machine code.
+
+## Compilers
+
+I won't go deep into this subject because, as some of you know, compilers are a whole course in college. But to understand V8 we have to know about compilers, and for that there are great articles, authors and the famous Dragon Book, Compilers: Principles, Techniques, and Tools (book), which I highly recommend to anyone who wants to dive deeper into the subject.
+
+## Old compilation model
+
+Before version 5.9 (Chrome 59), V8 worked with a compilation pipeline made of the full-codegen compiler and a JIT called crankshaft. Full-codegen was born to compile our code at the speed of light, with the downside of not optimizing it. V8 took that and created something like hot and cold functions, where the hot ones are those called all the time and the cold ones the opposite. After that came the crankshaft JIT compiler, which took those hot functions and created optimized functions using a technique called OSR (on-stack replacement) to swap the unoptimized function for the optimized one.
+
+<Figure src="/imgs/journal/nodejs-o-porto-3.png" width={1024} height={1024} alt="Diagram of the old V8 pipeline: JavaScript source code goes through the parser and becomes an AST, then goes to Full Codegen, which generates unoptimized bytecode, and then to CrankShaft, which does logic optimizations" caption="The old V8 pipeline, with Full Codegen and CrankShaft" />
+
+> Since this is the old pipeline I won't go much further than this, but for those who want to, crankshaft still has two interesting components: the hydrogen and lithium compilers.
+
+## New compilation model
+
+In this new model, V8 gets two new compilers: ignition and turbofan. The compilation process of turning the code into an AST (Abstract syntax tree), parsing it and so on stays the same, but these two new compilers do it in an optimized, performant way.
+
+<Figure src="/imgs/journal/nodejs-o-porto-4.png" width={1024} height={1024} alt="Diagram of the new V8 pipeline: JavaScript source code goes through the parser and becomes an AST, then goes to Ignition, which generates optimized bytecode, and then to Turbofan, which does logic optimizations" caption="The new V8 pipeline, with Ignition and Turbofan" />
+
+## Ignition
+
+Ignition is a bytecode interpreter for V8. Ignition was created mainly with the goal of reducing memory usage. One important thing is that Ignition is not a parser. It is a bytecode interpreter, which means the code is being read as an AST and emitted as bytecode. Basically, what Ignition does is take the AST and generate a much smaller bytecode and remove unused code. This makes the AST feed directly into ignition, thus generating an optimized bytecode.
+
+<Figure src="/imgs/journal/nodejs-o-porto-5.jpeg" width={1024} height={433} alt="JavaScript function f(a, b, c) with var d = c - 100 and return a + d * b, next to the generated bytecode: LdaSmi #100, Sub a2, Star r0, Ldar a1, Mul r0, Add a0 and Return" caption="Ignition bytecode" />
+
+Ignition bytecode: After walking the AST, the generated bytecode is fed one at a time into an optimization pipeline. So, before Ignition can interpret anything, some optimization techniques, like register optimization, peephole optimizations and dead-code elimination, are applied by the parser.
+
+<Figure src="/imgs/journal/nodejs-o-porto-6.jpeg" width={1024} height={521} alt="Slide titled Ignition Bytecode Pipeline: the parser generates the AST, which goes through the bytecode generator, register optimizer, peephole optimizer and dead-code elimination, down to the bytecode array writer, which hands the bytecode to the interpreter" caption="The Ignition bytecode pipeline" />
+
+Ignition is basically written using the back-end of the TurboFan compiler, a single-write macroassembler compiled for all architectures. On top of that, we can have a low-level optimization that TurboFan generates natively.
+
+## TurboFan
+
+TurboFan is the JS optimizing compiler that has now replaced CrankShaft as the official JIT compiler. But it wasn't always like this. TurboFan was initially designed to be a good optimizing compiler for JavaScript (asm.js and ES6) and only later started serving WebAssembly too. The initial version of TurboFan was really very smart, with many type and code optimizations that would perform very well on JavaScript in general.
+
+TurboFan uses what is called a Sea-of-Nodes representation, which by itself greatly improved the overall compilation performance of JavaScript code. The idea behind TurboFan is to implement everything Crankshaft already had, but also let V8 compile ES6 code faster, which Crankshaft didn't know how to handle. So TurboFan started out as a secondary compiler only for ES6 code. On top of that, TurboFan is clearly split into three separate layers: the front-end, the optimization layer and the back-end. The front-end layer is responsible for building the Sea-of-Nodes graph from the bytecode generated and run by the Ignition interpreter, and the optimization layer is responsible only for optimizing the code using TurboFan's optimizing compiler.
+
+<Figure src="/imgs/journal/nodejs-o-porto-7.jpeg" width={1024} height={346} alt="Slide titled TurboFan Optimizing Compiler: the bytecode becomes a Sea of Nodes graph, goes through the front-end (inlining and specialization, with profiling feedback) and then the optimization phase (typed optimization, redundancy elimination, escape analysis and representation selection)" caption="The TurboFan optimizing compiler" />
+
+Coming to the end, we have the whole process V8 goes through, from the Parser, AST, Ignition and TurboFan, not counting the internal optimizations that happen inside each of them.
+
+<Figure src="/imgs/journal/nodejs-o-porto-8.png" width={1024} height={255} alt="Full V8 flow: the source code goes through the parser and becomes an AST, the bytecode generator produces the bytecode and TurboFan turns it into code for Intel, ARM, MIPS, PowerPC and other architectures" caption="The full V8 process" />
+
+While we eagerly wait for the repairs to finish, we reflect on the adventures we lived on the dinosaur island and the challenges we overcame. Despite the difficulties, we remain determined on our journey and confident that, with hard work and cooperation, our ship will be ready to set sail soon.
+
+<Figure src="/imgs/journal/nodejs-o-porto-9.webp" width={640} height={360} alt="Wooden ship sailing toward an island with a dock, under a clear sky" caption="Arriving at the harbor" />

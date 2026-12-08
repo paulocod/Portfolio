@@ -1,0 +1,267 @@
+---
+type: article
+subject: infra
+date: "2023-05-20"
+author: paulo
+title: "Introdução a Docker: Tudo o que você precisa saber para criar seus primeiros contêineres"
+summary: "Um tutorial mão-na-massa de Docker: o que é, o que não é, e como criar, buildar, rodar e remover seus primeiros contêineres."
+cover:
+  src: /imgs/journal/introducao-docker-primeiros-conteineres-1.webp
+  width: 720
+  height: 480
+  alt: "Navio cargueiro visto de frente, carregado de contêineres coloridos, sobre o mar sob um céu nublado"
+tags:
+  - docker
+  - containers
+  - dockerfile
+links:
+  - label: "Site do Docker"
+    url: https://www.docker.com/
+  - label: "Docker no GitHub"
+    url: https://github.com/docker
+  - label: "Instalar Docker no Mac"
+    url: https://docs.docker.com/desktop/setup/install/mac-install/
+  - label: "Instalar Docker no Windows"
+    url: https://docs.docker.com/desktop/setup/install/windows-install/
+  - label: "Instalar Docker no Linux"
+    url: https://docs.docker.com/desktop/setup/install/linux/
+  - label: "Instalar Docker no Ubuntu"
+    url: https://docs.docker.com/engine/install/ubuntu/
+  - label: "Documentação da CLI do Docker"
+    url: https://docs.docker.com/reference/cli/docker/
+---
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-1.webp" width={720} height={480} alt="Navio cargueiro visto de frente, carregado de contêineres coloridos, sobre o mar sob um céu nublado" caption="Imagem de vecstock no Freepik" />
+
+Esse será um tutorial mão-na-massa, por isso pegue sua bebida preferida e acomode-se na cadeira que iremos aprender os conceitos básicos de contêineres em Docker criando, “buildando”, rodando e deletando os contêineres.
+
+Todos nós programadores conhecemos aquela famosa frase: funciona na minha máquina!
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-2.webp" size="small" width={400} height={387} alt="Meme do tapa do Batman no Robin: o balão do Robin diz “could not open input file: localhost:8080” e o do Batman está vazio" caption="Funciona na minha máquina" />
+
+Com o Docker podemos esquecer este problema, já que esta ferramenta consegue quase sempre (ou em todos os casos) criar um ambiente de produção idêntico ao nosso ou de outra pessoa.
+
+## Docker é…
+
+O Docker fornece a capacidade de empacotar e executar um aplicativo em um ambiente vagamente isolado chamado contêiner.
+
+Docker é uma plataforma de código aberto usada para implantar aplicativos dentro de contêineres virtuais. A conteinerização permite que vários aplicativos funcionem em diferentes ambientes complexos, além de permitir que pessoas da comunidade criem e compartilhem “imagens”, facilitando o uso de outros aplicativos e dependências.
+
+Foi lançado em março de 2013 e, quando escrevi este texto, em 2023, já era usado por grandes empresas como Adobe, AT&T, PayPal, Target, Snowflake e Stripe, entre outras mais. Site: docker.com.
+
+Código aberto: github.com/docker. 🐳
+
+## Docker não é…
+
+Docker não é considerado uma máquina virtual (VM).
+
+O contêiner Docker não é uma máquina virtual, pois, diferentemente dela, ele roda usando o kernel do sistema hospedeiro (host), enquanto a máquina virtual pode criar um sistema operacional com suas próprias bibliotecas, kernel e dependências em cima do sistema hospedeiro (host).
+
+Para fazer essa separação de recursos dentro do sistema host, o Docker usa vários conceitos já existentes no Linux, como o uso de namespaces, cgroups e netfilter, além do LXC nas primeiras versões.
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-3.webp" width={720} height={365} alt="Diagrama comparando máquinas virtuais, com apps, bins/libs e sistema operacional convidado sobre um hypervisor, e contêineres, com apps e bins/libs sobre um container engine e o sistema operacional do host" caption="Diferença entre máquinas virtuais e contêineres" />
+
+Como podemos ver na imagem acima, temos a principal diferença entre contêineres e máquinas virtuais.
+
+Neste artigo a ideia não é se aprofundar na arquitetura por debaixo do Docker, mas futuramente estarei lançando e linkando neste artigo.
+
+## Hands-on
+
+### Instalação
+
+Faça a instalação que seja compatível com o seu sistema operacional: Mac, Windows ou Linux. Também temos bons tutoriais para instalar Docker no Ubuntu. Os links de instalação estão em “Links citados”.
+
+### Construindo nosso primeiro hello world no Docker
+
+```bash
+docker run hello-world
+```
+
+```text
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+719385e32844: Pull complete
+Digest: sha256:fc6cf906cbfa013e80938cdf0bb199fbdbb86d6e3e013783e5a766f50f5dbce0
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+```
+
+Entendendo o código: basicamente na primeira linha da saída aparece algo como “Unable to find image 'hello-world:latest' locally”. Isso significa que ele não encontrou uma imagem local chamada hello-world, então na linha seguinte mostra que ele está dando um “pulling”, ou seja, baixando essa imagem de um Registry, sendo por padrão o Docker Hub.
+
+O registry funciona como um repositório centralizado para as imagens Docker, permitindo que os desenvolvedores carreguem suas imagens e compartilhem com outros usuários. Você também pode criar seu próprio registry particular.
+
+Parabéns, você rodou o seu primeiro contêiner, que basicamente retorna um hello from Docker!
+
+### Criando e rodando contêineres
+
+Agora que vimos a facilidade de rodarmos e também testarmos a instalação, com tudo certo vamos começar a avançar um pouco no conteúdo.
+
+Iremos utilizar a própria documentação do Docker e começar a mexer com algo mais sofisticado em Node.js. Rodaremos uma aplicação com back-end, front-end e banco de dados em contêineres e, com apenas alguns comandos, subir essa aplicação inteira. Vamos lá!
+
+Vamos criar uma pasta com o nome docker. Feito isso, iremos clonar um repositório git para dentro desta pasta e entrar na pasta `app`. Se necessário, faça a instalação do git.
+
+```bash
+git clone https://github.com/docker/getting-started.git
+
+cd getting-started
+
+cd app
+```
+
+Feito isso iremos criar um arquivo `Dockerfile` dentro da pasta `app` e colocar o seguinte código.
+
+```dockerfile
+# qual versão node usaremos
+FROM node:18-alpine
+
+# qual a pasta inicial dentro do contêiner
+WORKDIR /app
+
+# copiar tudo que está no path para dentro da pasta app do contêiner
+COPY . .
+
+# rodar o yarn para instalar os pacotes node
+RUN yarn install --production
+
+# depois de tudo pronto qual comando ele irá executar
+CMD ["node", "src/index.js"]
+
+# documentar a porta que o contêiner usa (quem publica é a flag -p do run)
+EXPOSE 3000
+```
+
+Agora iremos buildar essa imagem do arquivo `Dockerfile` usando a flag `-t` para especificarmos o nome e a versão da imagem.
+
+```bash
+docker image build -t getting-started:1.0 .
+docker image ls
+```
+
+```text
+REPOSITORY                                                   TAG
+getting-started                                              1.0
+```
+
+Imagem:
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-4.webp" width={720} height={256} alt="Diagrama em três etapas ligadas por setas: um arquivo Dockerfile, uma imagem Docker e um contêiner Docker" caption="Do Dockerfile para a imagem e para o contêiner" />
+
+Uma imagem Docker é um pacote autônomo que contém tudo o que é necessário para executar um aplicativo, incluindo código, bibliotecas, dependências, variáveis de ambiente e configurações. É uma representação estática de um contêiner Docker, que é um ambiente isolado no qual um aplicativo pode ser executado de forma consistente em diferentes sistemas operacionais.
+
+Basicamente, uma imagem é a descrição em arquivo do que é necessário para o seu aplicativo rodar, mas a imagem em si não executa nada, já um contêiner é uma instância em execução desta imagem criada.
+
+### Rodando o contêiner
+
+Feito o build da imagem iremos agora criar um contêiner usando a flag `-d` (detached) para rodarmos sem “prender” o nosso terminal e a flag `-p` para especificarmos qual porta da nossa máquina irá acessar a porta do contêiner.
+
+```bash
+docker container run -dp 3000:3000 getting-started:1.0
+```
+
+```text
+8485541da439134e0995589babb062fedcf01ba6e4457e191a3570ca4070ed86
+```
+
+A saída é o hash do contêiner que foi criado. Feito, você tem seu primeiro contêiner rodando!
+
+Use o comando `docker ps` para listar algumas informações do seu contêiner como id, porta e até o nome. Se você não definiu, o Docker cria um nome aleatório.
+
+```bash
+docker ps
+```
+
+```text
+CONTAINER ID   IMAGE                 COMMAND                  CREATED              STATUS              PORTS                                       NAMES
+8485541da439   getting-started:1.0   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:3000->3000/tcp, :::3000->3000/tcp   xenodochial_banach
+```
+
+Agora se você acessar seu `localhost:3000`, verá um aplicativo de to-do list que está dentro da pasta `app` do repositório que você baixou. Se quiser, pode dar uma mexida no código e se aventurar.
+
+### Parando e removendo contêineres
+
+Para pararmos um contêiner basta você usar o comando `docker container stop` passando o nome ou o id.
+
+```bash
+docker container stop xenodochial_banach
+docker container stop 8485541da439
+```
+
+**Dica:** você também pode passar os 3 primeiros dígitos do id.
+
+```bash
+docker container stop 848
+```
+
+Agora usando o comando `docker ps -a`, vemos todos os contêineres ativos e inativos. Com isso, basta passar `docker container rm` para remover o contêiner.
+
+```bash
+docker container rm xenodochial_banach
+```
+
+Lembrando que você pode passar o nome, o id ou os 3 primeiros dígitos do id.
+
+Para removermos a imagem criada anteriormente basta usar `docker image rm` e o nome ou id da imagem.
+
+```bash
+docker image rm getting-started:1.0
+```
+
+```text
+Untagged: getting-started:1.0
+Deleted: sha256:978a411030125bd9a139856f5219e4005830e1bafed63d35198324890a6452cb
+```
+
+Toda a CLI do Docker foi remodelada e facilitada, sendo `docker` mais o módulo que você irá usar, como `image`, `volume` ou `network`, e seus parâmetros. Veja a documentação do Docker.
+
+## Comandos básicos
+
+```bash
+# Build de imagem
+docker image build -t [nome_imagem]:[versão] .
+
+# Rodar contêiner passando um nome
+docker container run --name [nome_conteiner] [nome_imagem]:[versão]
+
+# Mostrar logs de um contêiner
+docker logs -f [nome_ou_id_conteiner]
+
+# Rodar um comando dentro do contêiner
+docker container exec -it [nome_ou_id_conteiner] bash
+
+# Mostrar contêineres rodando
+docker ps
+
+# Mostrar todos contêineres
+docker ps -a
+
+# Listar imagens
+docker image ls
+
+# Parar contêiner
+docker container stop [nome_ou_id_conteiner]
+
+# Remover um contêiner
+docker container rm [nome_ou_id_conteiner]
+
+# Remover uma imagem
+docker image rm [nome_ou_id_imagem]
+```
+
+## Comandos úteis
+
+```bash
+# Parar todos os contêineres rodando
+docker stop $(docker ps -q)
+
+# Remover todos os contêineres
+docker rm $(docker ps -aq)
+```
+
+Em 2023, o Docker tinha integração com a maior parte dos cloud providers que existem, sendo eles: Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, entre outros.
+
+Espero que vocês tenham gostado deste tutorial introdutório sobre Docker, imagens e contêineres, e em breve lançarei mais conteúdo sobre Docker.
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-5.webp" size="small" width={720} height={405} alt="Meme de Toy Story: Woody e Buzz Lightyear olhando para o horizonte, com o texto “container, container everywhere”" caption="Contêiner em todo lugar" />
+
+Vejo vocês em breve, até lá 🐳

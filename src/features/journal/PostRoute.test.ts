@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { getNeighbors, getPost, getPostSlugs, getPosts } from '@/features/journal/lib/posts'
 
-const ARTICLE = 'idempotencia-em-apis-de-pagamento'
-const VIDEO = 'entrega-pelo-menos-uma-vez'
+const ARTICLE = '10-conceitos-modernos-em-javascript'
 
 describe('rota do post', () => {
   it('gera os slugs publicados nos dois idiomas e não atende outros', async () => {
@@ -33,10 +32,10 @@ describe('rota do post', () => {
   it('a página entrega ao post os vizinhos do carregador', async () => {
     const page = await import('@/app/[locale]/journal/[slug]/page')
     const element = await page.default({
-      params: Promise.resolve({ locale: 'pt', slug: VIDEO }),
+      params: Promise.resolve({ locale: 'pt', slug: ARTICLE }),
     })
-    expect(element.props.neighbors).toEqual(getNeighbors('pt', VIDEO))
-    expect(element.props.post.slug).toBe(VIDEO)
+    expect(element.props.neighbors).toEqual(getNeighbors('pt', ARTICLE))
+    expect(element.props.post.slug).toBe(ARTICLE)
   })
 
   it.each(['pt', 'en'] as const)(

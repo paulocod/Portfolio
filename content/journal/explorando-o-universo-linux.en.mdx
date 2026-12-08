@@ -1,0 +1,112 @@
+---
+type: article
+subject: linux
+date: "2024-04-09"
+author: paulo
+title: "Exploring the Linux Universe: An Introduction to the Most Used Commands"
+summary: "A quick guide to the most used Linux terminal commands, grouped by task: text, files, processes, editors and storage."
+cover:
+  src: /imgs/journal/explorando-o-universo-linux-1.jpeg
+  width: 1024
+  height: 683
+  alt: "Rocky mountain range at dusk, with the sun painting the slopes red under a cloudy sky"
+tags:
+  - linux
+  - linux-commands
+  - developer-tools
+---
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-1.jpeg" width={1024} height={683} alt="Rocky mountain range at dusk, with the sun painting the slopes red under a cloudy sky" caption="Photo by JOHN TOWNER on Unsplash" />
+
+Good to see you here, so you want to learn Linux commands, or maybe just refresh a few you haven't used in a while. No problem, in this article we will go through some of the most used commands and what they are for.
+
+Welcome, you want to step into the amazing and wonderful world of the “black bars”, I mean, “black screens”, poking around terminals, writing lines of code and watching a pile of bytes slide down your computer screen. That's fine, as your field guide I will go through some commands so you can start walking your path in the Linux world.
+
+## Command syntax
+
+The vast majority of Linux commands follow a certain “syntax”, which is this one:
+
+```bash
+command <options> <arguments>
+```
+
+### Command.
+
+The command itself, like `mkdir`, `cd`, among others.
+
+### Options
+
+Usually preceded by a hyphen (`-`) or two hyphens (`--`). Options change the default behavior of the command. With `ls` we can pass `-a` to list all directories/files, including hidden ones (the ones starting with a dot), or `-h` (together with `-l`) to show sizes in a way that is easier for us to read.
+
+### Arguments.
+
+The items the command will operate on. It can be the name of a file, a directory or any other input the command needs to do its job.
+
+> *I won't go into every single option these commands have, otherwise we would have to write a whole other Linux command manual.*
+
+## Getting started with the CLI.
+
+- `pwd`: prints the folder you are in right now.
+- `man`: `man <command>` opens the command's manual (and most commands also accept `--help`).
+- `echo`: prints the text you write right after it.
+- `whoami`: the current terminal user.
+- `whatis`: a short explanation of what a command is for.
+- `clear`: clears everything written in the terminal.
+- `history`: shows the history of the commands you ran, including from previous shell sessions.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-2.png" width={815} height={616} alt="Terminal running pwd (/home/paulo), echo with the text olá medium, whoami (paulo) and whatis ls (ls (1) - list directory contents)" caption="pwd, echo, whoami and whatis in the terminal" />
+
+## Processing text and filters.
+
+- `cat`: reads the contents of a file.
+- `sort`: sorts the contents of a file.
+- `less`: like `cat`, but here you can “scroll” through the file.
+- `head`: shows the top (“head”) of a file's contents.
+- `tail`: shows the end (“tail”) of a file's contents.
+- `grep`: used to search for patterns in text files (RegEx).
+- `find`: used to look for files and directories in a directory tree.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-3.png" width={815} height={616} alt="Terminal with cat medium.txt printing “olá medium” and sort -n medium2.txt listing the numbers 1, 1, 1, 3, 4, 4, 5, 5, 6 and 8 in ascending order" caption="cat and sort in the terminal" />
+
+## Managing files.
+
+- `cd`: used to change directories.
+- `ls`: lists files and directories.
+- `touch`: the manual lists it as a way to change the time settings of a file, but it is also used to create files from the command line.
+- `cp`: copies files and directories.
+- `mv`: moves files and directories and also renames them, just use the command with a new name but in the same place.
+- `mkdir`: creates directories.
+- `rm`: removes files, or directories with `-r`.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-4.png" width={650} height={955} alt="Terminal with the sequence cd Projects, touch medium.txt, mkdir medium, cp, mv renaming the file to medium-novo.txt, two ls -lh and, finally, rm -rf medium*" caption="Creating, copying, moving and removing files" />
+
+## Managing processes.
+
+- `ps`: shows the processes and their settings.
+- `top`: an interface to see those processes and how many of the computer's resources they use.
+- `kill`: even though the name says kill, it actually sends “signals” to a process, and of course one of those signals can be the one that kills the process.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-5.png" width={1024} height={309} alt="Terminal with the output of ps a, which lists processes with PID, TTY, STAT, TIME and COMMAND, followed by kill -s KILL 77805" caption="ps and kill in the terminal" />
+
+## Terminals and editors.
+
+- `vi` | `vim`: text editors for the terminal. `vim` is a `vi` with superpowers.
+- `nano`: another terminal text editor, but it is considered simpler and easier to use than `vi` or `vim`.
+- `screen`: lets you create and manage several terminal sessions in a single window or in several windows.
+- `tmux`: very similar to `screen`, but with a few more features.
+- `uname`: shows system information, such as the kernel version and more.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-6.png" width={1024} height={554} alt="Terminal split by tmux into three panes: uname -s printing Linux, nano editing medium2.txt and vi with a new file, medium.txt" caption="tmux with the shell, nano and vi in the same window" />
+
+## Managing storage.
+
+- `du`: shows the disk space used by files and directories in a file system.
+- `df`: used to show information about free and used space in mounted file systems.
+- `lsusb`: lists the connected **USB** devices.
+- `lspci`: lists the connected **PCI** devices.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-7.png" width={1024} height={554} alt="Terminal with the output of du medium.txt, df /run, lsusb (USB hubs, keyboard and mouse) and lspci (PCI devices of an AMD processor)" caption="du, df, lsusb and lspci in the terminal" />
+
+Well, that's it, we've reached the end, but not of all the commands. I believe we covered about 30% of all Linux commands here, but don't be scared, because with these commands you can do a lot on Linux. The ones left out are for more specific jobs, but I highly recommend learning them.
+
+<Figure src="/imgs/journal/explorando-o-universo-linux-8.webp" width={480} height={270} alt="Two Muppets, Statler and Waldorf, typing on a keyboard, one with his head down and the other looking grumpy" caption="Time to practice" />

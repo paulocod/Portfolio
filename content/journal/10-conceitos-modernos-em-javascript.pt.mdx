@@ -1,0 +1,209 @@
+---
+type: article
+subject: javascript
+date: "2024-08-25"
+author: paulo
+title: "10 Conceitos Modernos em JavaScript para Desenvolvedores"
+summary: "Dez recursos modernos do JavaScript, do let e da desestruturação ao top-level await, cada um com o problema, a solução e um exemplo."
+tags:
+  - javascript
+  - web-development
+  - coding-tips
+cover:
+  src: /imgs/journal/10-conceitos-modernos-javascript.jpeg
+  width: 1024
+  height: 683
+  alt: "Ilustração de uma pessoa programando diante de dois monitores, numa sala escura cheia de telas"
+links:
+  - label: "let - JavaScript | MDN"
+    url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/let
+  - label: "Atribuição via desestruturação (destructuring assignment) - JavaScript | MDN"
+    url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
+  - label: "Arrow function expressions - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+  - label: "Spread syntax (...) - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+  - label: "Rest parameters - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters
+  - label: "Optional chaining (?.) - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining
+  - label: "Nullish coalescing operator (??) - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing
+  - label: "BigInt - JavaScript | MDN"
+    url: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/BigInt
+  - label: "Private properties - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties
+  - label: "await - JavaScript | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await
+  - label: "Shallow copy - Glossário do MDN"
+    url: https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy
+  - label: "Falsy - Glossário do MDN"
+    url: https://developer.mozilla.org/pt-BR/docs/Glossary/Falsy
+---
+
+<Figure src="/imgs/journal/10-conceitos-modernos-javascript.jpeg" width={1024} height={683} alt="Ilustração de uma pessoa programando diante de dois monitores, numa sala escura cheia de telas" caption="por iftikharalam, em vecteezy.com" />
+
+Ok, sabemos que nem todos os desenvolvedores amam o JavaScript e, até mesmo aqueles que trabalham com a linguagem (e eu também me incluo nesse grupo), têm seus problemas com ela, ainda mais quando você carrega bagagens de linguagens como C, C++, Rust, entre outras. Às vezes, a solução é abandonar ou colocar um TypeScript por cima para tentar trazer um pouco mais de atração para a linguagem.
+
+No entanto, após decidir estudar a fundo o JavaScript e trabalhar com ele por algum tempo, preparei algumas dicas rápidas e “novas” sobre a atual situação da linguagem. Estas dicas podem facilitar seu desenvolvimento e ajudar a tirar o máximo proveito do JavaScript. Vamos ver como esses conceitos podem transformar sua abordagem de desenvolvimento!
+
+## 1. Esqueça o `var`
+
+- **Problema**: A declaração usando `var` tem escopo de função, e não de bloco, então a variável vaza para fora de um `if` ou de um `for` e pode causar bugs que você nem vê de onde vêm.
+- **Solução**: No lugar, para escopo de bloco, você pode usar o `let` e, para valores constantes, ainda utilizar o `const`.
+
+```js
+// Exemplo com var
+function exampleVar() {
+    if (true) {
+        var x = 1;
+    }
+    console.log(x); // 1, pois var tem escopo de função e ignora o bloco do if.
+}
+
+// Exemplo com let
+function exampleLet() {
+    if (true) {
+        let y = 2;
+    }
+    console.log(y); // ReferenceError: y is not defined
+}
+// neste caso teria que iniciar o let y = 0 antes do if()
+```
+
+## 2. Desestruture
+
+- **Problema**: Quando temos um objeto e queremos extrair somente algumas partes, precisamos de várias variáveis e passar os valores uma por uma.
+- **Solução**: Nesse caso, podemos usar uma técnica chamada desestruturação, tanto com arrays quanto com objetos.
+
+```js
+// Exemplo com objeto
+const person = {name: 'Paulo', age: 23}
+const {name, age} = person // name = Paulo, age = 23
+
+// exemplo com array
+const numbers = [1,2,3]
+const [first, second] = numbers // first = 1, second = 2
+```
+
+## 3. Funções pequenas
+
+- **Problema**: Às vezes, temos funções que retornam coisas simples e, para isso, teríamos que criar todo o corpo da função.
+- **Solução**: Podemos usar as arrow functions. Quando temos apenas um retorno, podemos fazer da seguinte maneira:
+
+```js
+const add = (a,b) => a + b
+// recebo os args no () e falo o retorno com =>
+```
+
+> Lembre-se de que, no caso das arrow functions, perdemos os escopos de `this`, `arguments` e `yield`. Use somente para retornar valores simples e pequenos.
+
+## 4. Distribuindo valores
+
+- **Problema**: Na maioria das vezes, pode ser custoso mesclar, copiar ou passar elementos de arrays para funções.
+- **Solução**: Podemos usar o spread operator (`...`) para copiar e mesclar elementos.
+
+```js
+// exemplo 1
+const array1 = [1, 2, 3];
+const array2 = [4, 5, 6];
+const combinedArray = [...array1, ...array2];
+
+console.log(combinedArray); // [1, 2, 3, 4, 5, 6]
+
+// exemplo 2
+const originalObject = { name: 'Paulo', age: 23 };
+const updatedObject = { ...originalObject, age: 26 };
+
+console.log(updatedObject); // { name: 'Paulo', age: 26 }
+```
+
+> Mas cuidado, pois ele cria uma **shallow copy** do elemento original, o que pode causar bugs. Então, fique atento.
+
+## 5. Pegando os restos
+
+- **Problema**: Em oposição, às vezes pode ser custoso lidar com o resto de argumentos em funções.
+- **Solução**: Para isso, usamos o rest parameter (`...`) para agrupar esses valores, que também cria uma cópia na memória.
+
+```js
+function displayInfo(name, age, ...rest) {
+    console.log(`Name: ${name}`);
+    console.log(`Age: ${age}`);
+    console.log(`Other info: ${rest}`);
+}
+
+displayInfo('Paulo', 23, 'Engineer', 'Brazil');
+// Output:
+// Name: Paulo
+// Age: 23
+// Other info: Engineer,Brazil
+```
+
+> OBS: Rest vs. Spread — ambos utilizam a mesma sintaxe e às vezes pode confundir. Lembre-se de que o spread é um operador, enquanto o rest é um parâmetro. O spread pega valores de uma lista ou objeto e separa em valores individuais, enquanto o rest pega valores individuais e junta em uma lista.
+
+## 6. Acesso opcional
+
+- **Problema**: Acessar vários níveis de um objeto custa muitas verificações de `null` ou `undefined`.
+- **Solução**: Usando o acesso opcional, diminuímos a complexidade e a escrita desse código usando o `?.`.
+
+```js
+const user = { profile: { name: 'Paulo' } };
+console.log(user.profile?.name); // 'Paulo'
+console.log(user.address?.city); // undefined
+```
+
+## 7. Nullish Coalescing
+
+- **Problema**: Às vezes queremos dar um valor padrão caso não exista, sem descartar valores como 0 ou vazio.
+- **Solução**: Para isso, usamos `??`, que só aplica o valor padrão quando o valor é `null` ou `undefined`. Já o `||` também descartaria valores **falsy** como `0` e `''`.
+
+```js
+const value = null ?? 'default'; // 'default'
+const value2 = 0 ?? 42; // 0, pois 0 não é null nem undefined
+const value3 = 0 || 42; // 42, pois o || descarta qualquer valor falsy
+```
+
+## 8. Trabalhando com números grandes
+
+- **Problema**: Lidar com números muito grandes e com precisão sempre foi um problema em JS.
+- **Solução**: Agora temos o `BigInt` para representar números maiores que 2^(53) e mantendo a precisão.
+
+```js
+const bigNumber = BigInt(9007199254740991) // 9007199254740991n
+// ou, com o sufixo n
+const bigLiteral = 123456789012345678901234567890n;
+```
+
+## 9. Propriedades privadas
+
+- **Problema**: Não tínhamos como impedir o acesso a propriedades privadas. O que fazíamos era um acordo de cavalheiros usando o `_propriedade`.
+- **Solução**: Agora podemos restringir o acesso a nível de código a propriedades privadas usando o `#`.
+
+```js
+class Person {
+    #name;
+
+    constructor(name) {
+        this.#name = name;
+    }
+
+    getName() {
+        return this.#name;
+    }
+}
+```
+
+## 10. Top-level await
+
+- **Problema**: Para usarmos um `await`, devíamos sempre encapsulá-lo em uma função `async`, mesmo se precisássemos de apenas um único `await`.
+- **Solução**: Com o top-level await, podemos deixar isso mais simples, retornando somente o `await` na constante que queremos.
+
+```js
+const response = await fetch('https://api.example.com/data');
+const data = await response.json();
+console.log(data);
+```
+
+Espero que essas dicas tenham sido úteis. Lembre-se de que são apenas alguns conceitos, mas, no geral, ainda se trata do JavaScript puro. Conhecer a fundo a linguagem é crucial para um desenvolvimento mais eficiente. Experimente combinar essas dicas; por exemplo, use o optional chaining com o nullish coalescing para maximizar os benefícios de ambos.
+
+Fique atento para a parte dois, onde explorarei mais conceitos e técnicas para aprimorar ainda mais suas habilidades com JavaScript. Até lá, continuem experimentando e se aprimorando!

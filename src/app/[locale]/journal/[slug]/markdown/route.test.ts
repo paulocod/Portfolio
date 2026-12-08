@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getPost, getPostSlugs } from '@/features/journal/lib/posts'
+import { createJournal, getPost, getPostSlugs } from '@/features/journal/lib/posts'
 import { siteUrl } from '@/lib/utils/siteUrl'
 
 const route = () => import('./route')
@@ -31,13 +31,17 @@ describe('rota do post em markdown', () => {
   })
 
   it('as imagens saem com a URL absoluta do site', async () => {
-    const text = await (await call('pt', 'idempotencia-em-apis-de-pagamento')).text()
-    expect(text).toContain(`](${siteUrl}/imgs/journal/idempotencia-fluxo.svg)`)
-    expect(text).toContain('*o caminho da chave*')
+    const text = await (await call('pt', '10-conceitos-modernos-em-javascript')).text()
+    expect(text).toContain(`](${siteUrl}/imgs/journal/10-conceitos-modernos-javascript.jpeg)`)
+    expect(text).toContain('*por iftikharalam, em vecteezy.com*')
   })
 
   it('o vídeo traz o endereço do YouTube', async () => {
-    const text = await (await call('pt', 'entrega-pelo-menos-uma-vez')).text()
+    const text = createJournal('src/features/journal/fixtures/video').getPostMarkdown(
+      'pt',
+      'entrega-pelo-menos-uma-vez',
+      siteUrl,
+    )
     expect(text).toMatch(/<https:\/\/www\.youtube\.com\/watch\?v=[\w-]+>/)
   })
 

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { type JournalQuery, parseJournalQuery } from '@/features/journal/lib/journalQuery'
+import { pageCount } from '@/features/journal/lib/pagination'
 import { getPosts } from '@/features/journal/lib/posts'
 import { en, pt } from '@/messages'
 import JournalPage from './JournalPage'
@@ -212,8 +213,8 @@ describe('lista no DOM', () => {
 
 describe('estado vazio no DOM', () => {
   it('busca sem resultado: título com a palavra, texto e Limpar filtros', () => {
-    render('pt', { ...none, q: 'kubernetes' })
-    expect(screen.getByRole('heading', { name: 'Nenhum post para "kubernetes"' })).toBeTruthy()
+    render('pt', { ...none, q: 'xyzzyx' })
+    expect(screen.getByRole('heading', { name: 'Nenhum post para "xyzzyx"' })).toBeTruthy()
     expect(screen.getByText(/Tente outra palavra ou limpe os filtros/)).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Limpar filtros' }).getAttribute('href')).toBe(
       '/pt/journal',
@@ -221,7 +222,7 @@ describe('estado vazio no DOM', () => {
   })
 
   it('mostra os 3 posts mais recentes abaixo', () => {
-    render('pt', { ...none, q: 'kubernetes' })
+    render('pt', { ...none, q: 'xyzzyx' })
     expect(screen.getByRole('heading', { level: 2, name: 'Posts mais recentes' })).toBeTruthy()
     const titles = screen
       .getAllByRole('heading', { level: 3 })
@@ -315,8 +316,9 @@ describe('paginação no DOM', () => {
   })
 
   it('a última página mostra a sobra', () => {
-    renderPage(3, 3)
-    expect(shown()).toEqual(newestFirst.slice(6).map((post) => post.slug))
+    const last = pageCount(newestFirst.length, 3)
+    renderPage(last, 3)
+    expect(shown()).toEqual(newestFirst.slice((last - 1) * 3).map((post) => post.slug))
     expect(
       within(pagination() as HTMLElement).queryByRole('link', { name: pt.Journal.Pagination.Next }),
     ).toBeNull()

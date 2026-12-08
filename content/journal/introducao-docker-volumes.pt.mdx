@@ -1,0 +1,180 @@
+---
+type: article
+subject: infra
+date: "2023-06-02"
+author: paulo
+title: "Introdução a Docker: Volumes, o básico para salvar seus dados"
+summary: "Como os volumes do Docker guardam os dados dos contêineres, os tipos que existem e um passo a passo com named volumes e bind volumes."
+cover:
+  src: /imgs/journal/introducao-docker-volumes-1.webp
+  width: 720
+  height: 482
+  alt: "Pilhas de contêineres de carga coloridos em um porto, sob um céu nublado"
+tags:
+  - docker
+  - containers
+  - docker-volumes
+---
+
+<Figure src="/imgs/journal/introducao-docker-volumes-1.webp" width={720} height={482} alt="Pilhas de contêineres de carga coloridos em um porto, sob um céu nublado" caption="Parque de contêineres" />
+
+Todos nós já ouvimos a frase que contêineres têm que ser efêmeros, ou seja, que eles nascem para morrer. A todo momento seu contêiner pode cair e você ter que levantar outro no lugar.
+
+Quando um contêiner é executado, ele usa as várias camadas de uma imagem para seu sistema de arquivos. Cada contêiner também recebe seu próprio “espaço de rascunho” para criar/atualizar/remover arquivos. Quaisquer alterações não serão vistas em outro contêiner, mesmo que estejam usando a mesma imagem.
+
+Mas antes que você pense que isto já serve para seu aplicativo rodar em produção, pode esquecer. Este “espaço de rascunho” que é citado só persiste os dados enquanto o contêiner estiver ligado.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-2.webp" size="small" width={600} height={600} alt="Fry, de Futurama, de perfil, com os olhos semicerrados em desconfiança" caption="Fry, de Futurama, desconfiado" />
+
+Então agora acabou o sonho de trabalhar com Docker?
+
+Claro que não!
+
+Os volumes são o mecanismo preferencial para persistência de dados (gerados e usados pelos contêineres) e totalmente gerenciados pelo Docker.
+
+As vantagens de se utilizar volumes são:
+
+- Os volumes são mais fáceis de fazer backup ou migrar.
+- Os volumes funcionam em contêineres Linux e Windows.
+- Os volumes podem ser compartilhados com mais segurança entre vários contêineres.
+- Novos volumes podem ter seu conteúdo pré-preenchido por um contêiner.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-3.webp" width={502} height={255} alt="Diagrama do Docker: um contêiner no host pode gravar em um bind mount no sistema de arquivos, em um volume na área do Docker ou em um tmpfs mount na memória" caption="Onde um contêiner pode guardar dados: bind mount, volume ou memória" />
+
+Existem alguns tipos de volumes, sendo eles:
+
+- **Volumes de host (bind volumes):** esses volumes mapeiam um diretório no sistema de arquivos do host para um diretório dentro do contêiner.
+- **Volumes nomeados (named volumes):** os volumes nomeados são gerenciados pelo Docker e têm um nome atribuído a eles. O Docker cria e gerencia esses volumes em uma localização específica em seu sistema de arquivos.
+- **Volumes anônimos (anonymous volumes):** esses volumes são semelhantes aos volumes nomeados, mas não têm um nome atribuído e não persistem após a remoção do contêiner que os utiliza.
+- **Volumes de armazenamento externo (external storage volumes):** esses volumes permitem o uso de sistemas de armazenamento externo, como NFS (Network File System) ou drivers de armazenamento em nuvem, para armazenar dados de contêineres.
+
+## Compartilhe dados entre máquinas
+
+Criando e abstraindo a lógica de armazenamento de seu aplicativo, você consegue com ajuda de um NFS ou AWS S3 utilizar um volume compartilhado entre várias réplicas.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-4.webp" width={720} height={214} alt="Três nós, cada um com uma réplica de serviço rodando em Docker dentro de um datacenter, todos ligados a um mesmo armazenamento de arquivos compartilhado" caption="Um volume compartilhado entre três réplicas" />
+
+## Hands-on
+
+Finalmente iremos começar a brincar com Docker Volumes, para não estender irei mostrar os named volumes e os bind volumes.
+
+Estarei utilizando os ensinamentos prévios de outro artigo meu sobre Docker: [Introdução a Docker: Tudo o que você precisa saber para criar seus primeiros contêineres](/pt/journal/introducao-docker-primeiros-conteineres).
+
+### Named Volumes
+
+Os named volumes são totalmente gerenciados pelo Docker, o que permite você criar um volume sozinho ou no momento da criação do seu contêiner.
+
+Baixando repositório de exemplo e criando imagem Docker.
+
+```bash
+git clone https://github.com/docker/getting-started.git
+
+cd getting-started
+
+cd app
+
+vim Dockerfile
+```
+
+```dockerfile
+# imagem base
+FROM node:18-alpine
+
+# diretório que será criado dentro do contêiner
+WORKDIR /app
+
+# copiar tudo da raiz do host para raiz do contêiner
+COPY . .
+
+# instalar dependências
+RUN yarn install --production
+
+# iniciar o servidor node
+CMD ["node", "src/index.js"]
+
+# expor a porta do servidor
+EXPOSE 3000
+```
+
+Criando imagem:
+
+```bash
+docker image build -t super-mario .
+```
+
+Criando volume:
+
+```bash
+docker volume create mario-db
+```
+
+Criando um contêiner com este volume:
+
+```bash
+docker container run -dp 3000:3000 --mount type=volume,src=mario-db,target=/etc/todos super-mario
+```
+
+- `type=volume` (para especificar que é Named Volume)
+- `src=mario-db` (qual será a origem, no caso o volume criado antes)
+- `target=/etc/todos` (onde ele irá apontar dentro do contêiner)
+
+Nós podemos usar a flag `--mount` ou `-v`. A diferença é que a flag `--mount` é mais detalhada e completa.
+
+Deste jeito seus dados irão persistir no contêiner, mesmo que ele caia e outro suba no lugar, porque seus dados estarão na máquina host sendo gerenciados pelo Docker.
+
+### Bind Volumes
+
+Os bind volumes são muito utilizados quando queremos fazer uma ligação do host para com o contêiner, espelhando um arquivo da máquina para dentro do contêiner.
+
+```bash
+mkdir sonic
+
+cd sonic
+
+docker container run -it --mount type=bind,src="$(pwd)",target=/src ubuntu bash
+```
+
+- `type=bind` (para especificar que é Bind Volume)
+- `src="$(pwd)"` (qual será a origem, o próprio diretório em que estamos)
+- `target=/src` (onde ele irá apontar dentro do contêiner)
+
+Pronto, com isso criamos um “túnel” entre a pasta `sonic` e `/src` dentro do contêiner, agora tudo que fizermos na `sonic` irá replicar dentro da `/src` também sendo válido para o processo inverso.
+
+```bash
+# dentro da pasta sonic
+touch eggman.txt
+```
+
+Se você olhar tanto no host quanto no contêiner, o arquivo `eggman.txt` foi criado.
+
+```bash
+# dentro da pasta src do contêiner
+rm -f eggman.txt
+```
+
+Com isso ele irá remover o arquivo `eggman.txt` tanto dentro do contêiner quanto do host.
+
+## Comandos básicos
+
+```bash
+# Criar volume
+docker volume create [nome_ou_id_volume]
+
+# Inspecionar um volume
+docker volume inspect [nome_ou_id_volume]
+
+# Listar volumes
+docker volume ls
+
+# Apagar os volumes que não estão em uso
+docker volume prune
+
+# Remover um volume
+docker volume rm [nome_ou_id_volume]
+```
+
+Espero que vocês tenham gostado deste tutorial introdutório sobre Docker volumes, em breve lançarei mais conteúdo.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-5.webp" size="small" width={720} height={360} alt="Dois homens à noite, um segurando uma câmera de vídeo e o outro uma antena de controle remoto, com o texto: no futuro, tudo é dockerizado" caption="No futuro, tudo é dockerizado" />
+
+Vejo vocês em breve, até lá 🐳

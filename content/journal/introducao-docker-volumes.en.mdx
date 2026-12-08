@@ -1,0 +1,180 @@
+---
+type: article
+subject: infra
+date: "2023-06-02"
+author: paulo
+title: "Introduction to Docker: Volumes, the Basics for Saving Your Data"
+summary: "How Docker volumes keep container data, the types that exist and a hands-on walkthrough with named volumes and bind volumes."
+cover:
+  src: /imgs/journal/introducao-docker-volumes-1.webp
+  width: 720
+  height: 482
+  alt: "Stacks of colorful shipping containers in a port, under a cloudy sky"
+tags:
+  - docker
+  - containers
+  - docker-volumes
+---
+
+<Figure src="/imgs/journal/introducao-docker-volumes-1.webp" width={720} height={482} alt="Stacks of colorful shipping containers in a port, under a cloudy sky" caption="Container yard" />
+
+We've all heard the saying that containers must be ephemeral, that is, they are born to die. At any moment your container can go down and you have to bring another one up in its place.
+
+When a container runs, it uses the several layers of an image for its file system. Each container also gets its own "scratch space" to create/update/remove files. Any changes won't be seen by another container, even if they use the same image.
+
+But before you think this is already enough to run your application in production, forget it. This "scratch space" only keeps the data while the container is running.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-2.webp" size="small" width={600} height={600} alt="Fry, from Futurama, in profile, with narrowed eyes in suspicion" caption="Fry, from Futurama, suspicious" />
+
+So is the dream of working with Docker over?
+
+Of course not!
+
+Volumes are the preferred mechanism for persisting data (generated and used by containers) and are fully managed by Docker.
+
+The advantages of using volumes are:
+
+- Volumes are easier to back up or migrate.
+- Volumes work on both Linux and Windows containers.
+- Volumes can be shared more safely among several containers.
+- New volumes can have their content pre-populated by a container.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-3.webp" width={502} height={255} alt="Docker diagram: a container on the host can write to a bind mount on the file system, to a volume in the Docker area or to a tmpfs mount in memory" caption="Where a container can keep data: bind mount, volume or memory" />
+
+There are a few types of volumes, namely:
+
+- **Host volumes (bind volumes):** these volumes map a directory on the host's file system to a directory inside the container.
+- **Named volumes:** named volumes are managed by Docker and have a name assigned to them. Docker creates and manages these volumes in a specific location on your file system.
+- **Anonymous volumes:** these volumes are similar to named volumes, but have no name assigned and don't persist after the container that uses them is removed.
+- **External storage volumes:** these volumes let you use external storage systems, such as NFS (Network File System) or cloud storage drivers, to store container data.
+
+## Share data between machines
+
+By abstracting your application's storage logic, you can, with the help of an NFS or AWS S3, use a volume shared among several replicas.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-4.webp" width={720} height={214} alt="Three nodes, each with a service replica running on Docker inside a datacenter, all connected to the same shared file storage" caption="A volume shared among three replicas" />
+
+## Hands-on
+
+We're finally going to start playing with Docker Volumes. To keep it short, I'll show named volumes and bind volumes.
+
+I'll be using what we learned in another article of mine about Docker: [Introduction to Docker: Everything You Need to Know to Create Your First Containers](/en/journal/introducao-docker-primeiros-conteineres).
+
+### Named Volumes
+
+Named volumes are fully managed by Docker, which lets you create a volume on its own or at the moment you create your container.
+
+Downloading the example repository and building the Docker image.
+
+```bash
+git clone https://github.com/docker/getting-started.git
+
+cd getting-started
+
+cd app
+
+vim Dockerfile
+```
+
+```dockerfile
+# base image
+FROM node:18-alpine
+
+# directory that will be created inside the container
+WORKDIR /app
+
+# copy everything from the host root to the container root
+COPY . .
+
+# install dependencies
+RUN yarn install --production
+
+# start the node server
+CMD ["node", "src/index.js"]
+
+# expose the server port
+EXPOSE 3000
+```
+
+Building the image:
+
+```bash
+docker image build -t super-mario .
+```
+
+Creating the volume:
+
+```bash
+docker volume create mario-db
+```
+
+Creating a container with this volume:
+
+```bash
+docker container run -dp 3000:3000 --mount type=volume,src=mario-db,target=/etc/todos super-mario
+```
+
+- `type=volume` (to specify that it's a Named Volume)
+- `src=mario-db` (what the source will be, in this case the volume created before)
+- `target=/etc/todos` (where it will point inside the container)
+
+We can use the `--mount` flag or `-v`. The difference is that the `--mount` flag is more detailed and complete.
+
+This way your data will persist in the container, even if it goes down and another one comes up in its place, because your data will be on the host machine, managed by Docker.
+
+### Bind Volumes
+
+Bind volumes are widely used when we want to link the host to the container, mirroring a file from the machine into the container.
+
+```bash
+mkdir sonic
+
+cd sonic
+
+docker container run -it --mount type=bind,src="$(pwd)",target=/src ubuntu bash
+```
+
+- `type=bind` (to specify that it's a Bind Volume)
+- `src="$(pwd)"` (what the source will be, the very directory we're in)
+- `target=/src` (where it will point inside the container)
+
+Done, with this we created a "tunnel" between the `sonic` folder and `/src` inside the container. Now everything we do in `sonic` will be replicated inside `/src`, and the reverse also holds.
+
+```bash
+# inside the sonic folder
+touch eggman.txt
+```
+
+If you look at both the host and the container, the file `eggman.txt` was created.
+
+```bash
+# inside the container's src folder
+rm -f eggman.txt
+```
+
+With this it will remove the file `eggman.txt` both inside the container and on the host.
+
+## Basic commands
+
+```bash
+# Create a volume
+docker volume create [volume_name_or_id]
+
+# Inspect a volume
+docker volume inspect [volume_name_or_id]
+
+# List volumes
+docker volume ls
+
+# Remove volumes that are not in use
+docker volume prune
+
+# Remove a volume
+docker volume rm [volume_name_or_id]
+```
+
+I hope you enjoyed this introductory tutorial on Docker volumes, and I'll release more content soon.
+
+<Figure src="/imgs/journal/introducao-docker-volumes-5.webp" size="small" width={720} height={360} alt="Two men at night, one holding a video camera and the other a remote-control antenna, with the text: in the future, everything is dockerized" caption="In the future, everything is dockerized" />
+
+See you soon, until then 🐳

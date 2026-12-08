@@ -1,0 +1,267 @@
+---
+type: article
+subject: infra
+date: "2023-05-20"
+author: paulo
+title: "Introduction to Docker: Everything You Need to Know to Create Your First Containers"
+summary: "A hands-on Docker tutorial: what it is, what it is not, and how to create, build, run and remove your first containers."
+cover:
+  src: /imgs/journal/introducao-docker-primeiros-conteineres-1.webp
+  width: 720
+  height: 480
+  alt: "Cargo ship seen from the front, loaded with colorful containers, on the sea under a cloudy sky"
+tags:
+  - docker
+  - containers
+  - dockerfile
+links:
+  - label: "Docker website"
+    url: https://www.docker.com/
+  - label: "Docker on GitHub"
+    url: https://github.com/docker
+  - label: "Install Docker on Mac"
+    url: https://docs.docker.com/desktop/setup/install/mac-install/
+  - label: "Install Docker on Windows"
+    url: https://docs.docker.com/desktop/setup/install/windows-install/
+  - label: "Install Docker on Linux"
+    url: https://docs.docker.com/desktop/setup/install/linux/
+  - label: "Install Docker on Ubuntu"
+    url: https://docs.docker.com/engine/install/ubuntu/
+  - label: "Docker CLI documentation"
+    url: https://docs.docker.com/reference/cli/docker/
+---
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-1.webp" width={720} height={480} alt="Cargo ship seen from the front, loaded with colorful containers, on the sea under a cloudy sky" caption="Image by vecstock on Freepik" />
+
+This will be a hands-on tutorial, so grab your favorite drink and settle into your chair, because we're going to learn the basics of Docker containers by creating, "building", running and deleting containers.
+
+All of us programmers know that famous phrase: it works on my machine!
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-2.webp" size="small" width={400} height={387} alt="Batman slapping Robin meme: Robin's bubble says “could not open input file: localhost:8080” and Batman's is empty" caption="It works on my machine" />
+
+With Docker we can forget this problem, since this tool can almost always (or in every case) create a production environment identical to ours or to someone else's.
+
+## Docker is…
+
+Docker provides the ability to package and run an application in a loosely isolated environment called a container.
+
+Docker is an open-source platform used to deploy applications inside virtual containers. Containerization lets several applications work in different complex environments, and also lets people in the community create and share "images", making it easier to use other applications and dependencies.
+
+It was released in March 2013 and, when I wrote this text, in 2023, it was already used by large companies such as Adobe, AT&T, PayPal, Target, Snowflake and Stripe, among many others. Website: docker.com.
+
+Open source: github.com/docker. 🐳
+
+## Docker is not…
+
+Docker is not considered a virtual machine (VM).
+
+A Docker container is not a virtual machine because, unlike one, it runs using the kernel of the host system, while a virtual machine can create an operating system with its own libraries, kernel and dependencies on top of the host system.
+
+To separate resources within the host system, Docker uses several concepts that already exist in Linux, such as namespaces, cgroups and netfilter, plus LXC in the early versions.
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-3.webp" width={720} height={365} alt="Diagram comparing virtual machines, with apps, bins/libs and a guest operating system on top of a hypervisor, and containers, with apps and bins/libs on top of a container engine and the host operating system" caption="Difference between virtual machines and containers" />
+
+As we can see in the image above, this is the main difference between containers and virtual machines.
+
+In this article the idea is not to dive into the architecture underneath Docker, but I'll publish that in the future and link it here.
+
+## Hands-on
+
+### Installation
+
+Install the version that is compatible with your operating system: Mac, Windows or Linux. There are also good tutorials for installing Docker on Ubuntu. The installation links are under “Cited links”.
+
+### Building our first hello world on Docker
+
+```bash
+docker run hello-world
+```
+
+```text
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+719385e32844: Pull complete
+Digest: sha256:fc6cf906cbfa013e80938cdf0bb199fbdbb86d6e3e013783e5a766f50f5dbce0
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+```
+
+Understanding the output: basically, the first line shows something like "Unable to find image 'hello-world:latest' locally". This means it didn't find a local image called hello-world, so the next line shows it doing a "pulling", that is, downloading that image from a Registry, which by default is Docker Hub.
+
+The registry works as a centralized repository for Docker images, letting developers upload their images and share them with other users. You can also create your own private registry.
+
+Congratulations, you ran your first container, which basically returns a hello from Docker!
+
+### Creating and running containers
+
+Now that we've seen how easy it is to run something and also to test the installation, with everything in place let's start moving ahead a bit with the content.
+
+We'll use Docker's own documentation and start working with something more sophisticated in Node.js. We'll run an application with a back-end, a front-end and a database in containers and, with just a few commands, bring up that entire application. Let's go!
+
+Let's create a folder named docker. Once that's done, we'll clone a git repository into this folder and enter the `app` folder. If needed, install git.
+
+```bash
+git clone https://github.com/docker/getting-started.git
+
+cd getting-started
+
+cd app
+```
+
+Once that's done we'll create a `Dockerfile` file inside the `app` folder and put in the following code.
+
+```dockerfile
+# which node version we'll use
+FROM node:18-alpine
+
+# the starting folder inside the container
+WORKDIR /app
+
+# copy everything in the path into the container's app folder
+COPY . .
+
+# run yarn to install the node packages
+RUN yarn install --production
+
+# once everything is ready, the command it will run
+CMD ["node", "src/index.js"]
+
+# document the port the container uses (publishing is done by the -p flag of run)
+EXPOSE 3000
+```
+
+Now we'll build this image from the `Dockerfile` using the `-t` flag to specify the image name and version.
+
+```bash
+docker image build -t getting-started:1.0 .
+docker image ls
+```
+
+```text
+REPOSITORY                                                   TAG
+getting-started                                              1.0
+```
+
+Image:
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-4.webp" width={720} height={256} alt="Three-step diagram linked by arrows: a Dockerfile file, a Docker image and a Docker container" caption="From Dockerfile to image to container" />
+
+A Docker image is a self-contained package that has everything needed to run an application, including code, libraries, dependencies, environment variables and settings. It is a static representation of a Docker container, which is an isolated environment in which an application can run consistently across different operating systems.
+
+Basically, an image is the file description of what your application needs to run, but the image itself doesn't run anything, whereas a container is a running instance of the image you created.
+
+### Running the container
+
+With the image built, we'll now create a container using the `-d` (detached) flag to run without "locking" our terminal and the `-p` flag to specify which port on our machine will access the container's port.
+
+```bash
+docker container run -dp 3000:3000 getting-started:1.0
+```
+
+```text
+8485541da439134e0995589babb062fedcf01ba6e4457e191a3570ca4070ed86
+```
+
+The output is the hash of the container that was created. Done, you have your first container running!
+
+Use the `docker ps` command to list some information about your container, like id, port and even the name. If you didn't set one, Docker creates a random name.
+
+```bash
+docker ps
+```
+
+```text
+CONTAINER ID   IMAGE                 COMMAND                  CREATED              STATUS              PORTS                                       NAMES
+8485541da439   getting-started:1.0   "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:3000->3000/tcp, :::3000->3000/tcp   xenodochial_banach
+```
+
+Now if you open your `localhost:3000`, you'll see a to-do list application that lives in the `app` folder of the repository you downloaded. If you want, you can tinker with the code and venture out.
+
+### Stopping and removing containers
+
+To stop a container, just use the `docker container stop` command, passing the name or the id.
+
+```bash
+docker container stop xenodochial_banach
+docker container stop 8485541da439
+```
+
+**Tip:** you can also pass just the first 3 digits of the id.
+
+```bash
+docker container stop 848
+```
+
+Now, using the `docker ps -a` command, we see all containers, active and inactive. With that, just pass `docker container rm` to remove the container.
+
+```bash
+docker container rm xenodochial_banach
+```
+
+Remember you can pass the name, the id or the first 3 digits of the id.
+
+To remove the image created earlier, just use `docker image rm` and the image name or id.
+
+```bash
+docker image rm getting-started:1.0
+```
+
+```text
+Untagged: getting-started:1.0
+Deleted: sha256:978a411030125bd9a139856f5219e4005830e1bafed63d35198324890a6452cb
+```
+
+The whole Docker CLI was reshaped and made easier, being `docker` plus the module you'll use, like `image`, `volume` or `network`, and its parameters. See the Docker documentation.
+
+## Basic commands
+
+```bash
+# Build an image
+docker image build -t [image_name]:[version] .
+
+# Run a container giving it a name
+docker container run --name [container_name] [image_name]:[version]
+
+# Show a container's logs
+docker logs -f [container_name_or_id]
+
+# Run a command inside the container
+docker container exec -it [container_name_or_id] bash
+
+# Show running containers
+docker ps
+
+# Show all containers
+docker ps -a
+
+# List images
+docker image ls
+
+# Stop a container
+docker container stop [container_name_or_id]
+
+# Remove a container
+docker container rm [container_name_or_id]
+
+# Remove an image
+docker image rm [image_name_or_id]
+```
+
+## Useful commands
+
+```bash
+# Stop all running containers
+docker stop $(docker ps -q)
+
+# Remove all containers
+docker rm $(docker ps -aq)
+```
+
+In 2023, Docker integrated with most of the cloud providers that exist, namely: Google Cloud Platform (GCP), Amazon Web Services (AWS), Microsoft Azure, among others.
+
+I hope you enjoyed this introductory tutorial on Docker, images and containers, and I'll release more Docker content soon.
+
+<Figure src="/imgs/journal/introducao-docker-primeiros-conteineres-5.webp" size="small" width={720} height={405} alt="Toy Story meme: Woody and Buzz Lightyear looking at the horizon, with the text “container, container everywhere”" caption="Containers everywhere" />
+
+See you soon, until then 🐳

@@ -1,6 +1,7 @@
 import { expect, type Page, test } from 'playwright/test'
 import journal from '../src/messages/pt/Journal.json' with { type: 'json' }
 import layout from '../src/messages/pt/Layout.json' with { type: 'json' }
+import { VIDEO_SLUG } from './journalContent'
 import { menuDialog, openMenuButton, themeToggle } from './ui'
 
 type Violation = {
@@ -18,7 +19,7 @@ const QUERY_ROUTES = [
   '/pt/journal?q=idempotencia',
   '/pt/projetos?vista=lista',
 ]
-const VIDEO_ROUTE = '/pt/journal/entrega-pelo-menos-uma-vez'
+const VIDEO_ROUTE = VIDEO_SLUG ? `/pt/journal/${VIDEO_SLUG}` : undefined
 const SEARCH_ROUTE = '/pt/journal'
 const SEARCH_TERM = 'idempotencia'
 const THEME_ROUTE = '/pt'
@@ -67,7 +68,14 @@ test('nenhuma rota do site viola a CSP, e todas a trazem no cabeçalho', async (
 }) => {
   test.setTimeout(180_000)
   const sitemap = sitemapPaths(await (await request.get('/sitemap.xml')).text())
-  const routes = [...new Set([...sitemap, ...NOT_FOUND_ROUTES, ...QUERY_ROUTES, VIDEO_ROUTE])]
+  const routes = [
+    ...new Set([
+      ...sitemap,
+      ...NOT_FOUND_ROUTES,
+      ...QUERY_ROUTES,
+      ...(VIDEO_ROUTE ? [VIDEO_ROUTE] : []),
+    ]),
+  ]
   for (const route of routes) {
     const response = await page.goto(route, { waitUntil: 'networkidle' })
     expect.soft(response?.headers()['content-security-policy'], `${route}: sem CSP`).toBeTruthy()
@@ -79,7 +87,8 @@ test('nenhuma rota do site viola a CSP, e todas a trazem no cabeçalho', async (
 })
 
 test('tocar o vídeo do artigo não viola a CSP', async ({ page }) => {
-  await page.goto(VIDEO_ROUTE)
+  test.skip(!VIDEO_ROUTE, 'sem vídeo publicado no Journal')
+  await page.goto(VIDEO_ROUTE as string)
   await page.getByRole('link', { name: /^Assistir ao vídeo:/ }).click()
   await page.locator('iframe').first().waitFor({ state: 'attached' })
   await page.waitForLoadState('networkidle')
