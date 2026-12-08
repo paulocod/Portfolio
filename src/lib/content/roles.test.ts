@@ -36,15 +36,15 @@ describe('modelo de cargo', () => {
     ])
     expect(roles.map((role) => role.shortTitle)).toEqual([
       'Head de Tecnologia',
+      'Sênior',
       'Pleno',
       'Júnior',
-      'Estagiário',
     ])
     expect(roles.map((role) => role.title)).toEqual([
       'Head de Tecnologia',
+      'Engenheiro sênior',
       'Engenheiro pleno',
       'Engenheiro júnior',
-      'Estagiário',
     ])
   })
 
@@ -97,7 +97,7 @@ describe('modelo de cargo', () => {
     const role = getRoles('pt')[0]
     expect(role.title).toBe('Head de Tecnologia')
     expect(getRoles('en')[0].title).toBe('Head of Technology')
-    expect(getRoles('en')[1].title).toBe('Mid-level engineer')
+    expect(getRoles('en')[1].title).toBe('Senior engineer')
     for (const entry of ROLE_CONTENT)
       if (entry.image) {
         expect(entry.image.width).toBeGreaterThan(0)

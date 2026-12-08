@@ -59,8 +59,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
     text: {
       pt: {
         company: 'InHire',
-        title: 'Engenheiro pleno',
-        shortTitle: 'Pleno',
+        title: 'Engenheiro sênior',
+        shortTitle: 'Sênior',
         headline: 'Filtros e busca de uma plataforma de recrutamento.',
         responsibilities: [
           'Desenvolvi funcionalidades da plataforma de recrutamento em Node.js, TypeScript, React e Next.js.',
@@ -72,8 +72,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
       },
       en: {
         company: 'InHire',
-        title: 'Mid-level engineer',
-        shortTitle: 'Mid-level',
+        title: 'Senior engineer',
+        shortTitle: 'Senior',
         headline: 'Filters and search for a recruiting platform.',
         responsibilities: [
           'I built features for the recruiting platform in Node.js, TypeScript, React and Next.js.',
@@ -105,8 +105,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
     text: {
       pt: {
         company: '1Doc',
-        title: 'Engenheiro júnior',
-        shortTitle: 'Júnior',
+        title: 'Engenheiro pleno',
+        shortTitle: 'Pleno',
         headline: 'Plataforma de assinatura eletrônica com integração ao Gov.br.',
         responsibilities: [
           'Principal atuação na plataforma de assinatura eletrônica, integrada ao Gov.br.',
@@ -119,8 +119,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
       },
       en: {
         company: '1Doc',
-        title: 'Junior engineer',
-        shortTitle: 'Junior',
+        title: 'Mid-level engineer',
+        shortTitle: 'Mid-level',
         headline: 'E-signature platform integrated with Gov.br.',
         responsibilities: [
           'Main work on the e-signature platform, integrated with Gov.br.',
@@ -141,8 +141,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
     text: {
       pt: {
         company: 'Grupo Jacto',
-        title: 'Estagiário',
-        shortTitle: 'Estagiário',
+        title: 'Engenheiro júnior',
+        shortTitle: 'Júnior',
         headline: 'Aplicações de RH usadas por mais de 10 mil pessoas.',
         responsibilities: [
           'Telas web de aplicações de RH em Angular e TypeScript, com APIs GraphQL.',
@@ -154,8 +154,8 @@ export const ROLES_DATA: readonly RoleContent[] = [
       },
       en: {
         company: 'Grupo Jacto',
-        title: 'Intern',
-        shortTitle: 'Intern',
+        title: 'Junior engineer',
+        shortTitle: 'Junior',
         headline: 'HR applications used by more than 10,000 people.',
         responsibilities: [
           'Web screens for HR applications in Angular and TypeScript, with GraphQL APIs.',
