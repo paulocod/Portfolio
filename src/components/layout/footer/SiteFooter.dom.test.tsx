@@ -203,8 +203,8 @@ describe('eventos do Umami no rodapé', () => {
 
 describe('licença dos textos no rodapé', () => {
   it.each([
-    ['pt', 'Textos sob CC BY-NC 4.0'],
-    ['en', 'Texts under CC BY-NC 4.0'],
+    ['pt', 'Textos sob CC BY 4.0'],
+    ['en', 'Texts under CC BY 4.0'],
   ] as const)('em %s, a faixa final diz a licença e leva à seção da política', (locale, text) => {
     render(locale)
     expect((locale === 'pt' ? pt : en).Footer.License).toBe(text)
