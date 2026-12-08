@@ -22,11 +22,29 @@ describe('modelo de cargo', () => {
       false,
     ])
     const roles = getRoles('pt')
-    expect(roles.map((role) => role.shortTitle)).toEqual(['Tech lead', 'Sênior', 'Pleno', 'Júnior'])
-    expect(roles.slice(0, 3).map((role) => role.title)).toEqual([
-      'Tech lead',
-      'Engenheiro sênior',
+    expect(roles.map((role) => role.company)).toEqual([
+      'Rentbrella',
+      'InHire',
+      '1Doc',
+      'Grupo Jacto',
+    ])
+    expect(roles.map((role) => [role.start, role.end])).toEqual([
+      ['2025', undefined],
+      ['2024', '2025'],
+      ['2022', '2024'],
+      ['2020', '2022'],
+    ])
+    expect(roles.map((role) => role.shortTitle)).toEqual([
+      'Head de Tecnologia',
+      'Pleno',
+      'Júnior',
+      'Estagiário',
+    ])
+    expect(roles.map((role) => role.title)).toEqual([
+      'Head de Tecnologia',
       'Engenheiro pleno',
+      'Engenheiro júnior',
+      'Estagiário',
     ])
   })
 
@@ -77,8 +95,9 @@ describe('modelo de cargo', () => {
 
   it('a imagem é opcional e, quando existe, tem tamanho e texto alternativo nos dois idiomas', () => {
     const role = getRoles('pt')[0]
-    expect(role.title).toBe('Tech lead')
-    expect(getRoles('en')[1].title).toBe('Senior engineer')
+    expect(role.title).toBe('Head de Tecnologia')
+    expect(getRoles('en')[0].title).toBe('Head of Technology')
+    expect(getRoles('en')[1].title).toBe('Mid-level engineer')
     for (const entry of ROLE_CONTENT)
       if (entry.image) {
         expect(entry.image.width).toBeGreaterThan(0)
@@ -89,8 +108,8 @@ describe('modelo de cargo', () => {
 
   it('acha por slug e devolve undefined para slug que não existe', () => {
     const slug = ROLE_CONTENT[0].slug
-    expect(getRole('pt', slug)?.company).toBe('[Empresa atual]')
-    expect(getRole('en', slug)?.company).toBe('[Current company]')
+    expect(getRole('pt', slug)?.company).toBe('Rentbrella')
+    expect(getRole('en', slug)?.company).toBe('Rentbrella')
     expect(getRole('pt', 'nao-existe')).toBeUndefined()
   })
 
@@ -115,11 +134,11 @@ describe('modelo de cargo', () => {
   })
 
   it('aceita item de stack solto, que vira nome sem nível nem categoria, igual em PT e EN', () => {
-    const entry: RoleContent = { ...ROLE_CONTENT[0], stack: [{ custom: 'Kotlin' }, 'kafka'] }
+    const entry: RoleContent = { ...ROLE_CONTENT[0], stack: [{ custom: 'Kotlin' }, 'postgresql'] }
     for (const locale of routing.locales) {
       const [custom, known] = toRole(entry, locale).stack
       expect(custom, locale).toEqual({ name: 'Kotlin', custom: true })
-      expect(known, locale).toMatchObject({ id: 'kafka', name: 'Kafka', level: 'production' })
+      expect(known, locale).toMatchObject({ id: 'postgresql', name: 'PostgreSQL', level: 'daily' })
       expect(known.custom, locale).toBe(false)
     }
   })
@@ -141,14 +160,22 @@ describe('modelo de cargo', () => {
     expectTypeOf<Extract<RoleStackItem, { custom: false }>>().toExtend<StackItem>()
   })
 
-  it('o tech lead tem a stack do ExperienciaFinal, com Kotlin solto, igual em PT e EN', () => {
+  it('o 1Doc tem o SES como item solto, e o Terragrunt da Rentbrella é item conhecido, igual em PT e EN', () => {
     for (const locale of routing.locales) {
-      const stack = getRole(locale, 'tech-lead')?.stack ?? []
+      const docs = getRole(locale, '1doc')?.stack ?? []
+      expect(docs.at(-1), locale).toEqual({ name: 'SES', custom: true })
       expect(
-        stack.map((item) => item.name),
+        docs.map((item) => item.name),
         locale,
-      ).toEqual(['Kotlin', 'Kafka', 'AWS'])
-      expect(stack[0], locale).toEqual({ name: 'Kotlin', custom: true })
+      ).toContain('Vue.js')
+      const rentbrella = getRole(locale, 'rentbrella')?.stack ?? []
+      expect(
+        rentbrella.find((item) => item.name === 'Terragrunt'),
+        locale,
+      ).toMatchObject({
+        id: 'terragrunt',
+        custom: false,
+      })
     }
   })
 })
