@@ -45,12 +45,8 @@ describe('hero', () => {
   })
 
   it.each([
-    [
-      'pt',
-      'Engenheiro de software backend e tech lead.',
-      'Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.',
-    ],
-    ['en', 'Backend software engineer and tech lead.', en.Home.HeroBody],
+    ['pt', pt.Home.HeroLead, pt.Home.HeroBody],
+    ['en', en.Home.HeroLead, en.Home.HeroBody],
   ] as const)('em %s, a linha de apoio e o parágrafo vêm traduzidos', (locale, lead, body) => {
     render(locale)
     expect(screen.getByText(lead).tagName).toBe('P')

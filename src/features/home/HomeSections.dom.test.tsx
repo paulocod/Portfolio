@@ -50,7 +50,9 @@ describe('composição da Home', () => {
     expect(within(contact).getByRole('heading', { level: 2 }).textContent).toBe('Vamos conversar?')
     const marquee = hero.nextElementSibling as HTMLElement
     expect(isInaccessible(marquee)).toBe(true)
-    expect(marquee.textContent).toContain('Serviços')
+    for (const word of pt.Home.MarqueeWords) {
+      expect(marquee.textContent).toContain(word.text)
+    }
     expect(marquee.nextElementSibling).toBe(trajectory)
     expect(container.querySelector('script[type="application/ld+json"]')).toBeTruthy()
   })

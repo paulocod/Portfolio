@@ -2,24 +2,24 @@
   "HeroLead": "Engenheiro de software backend e tech lead.",
   "HeroSceneLabel": "Cena isométrica: um computador, uma torre e um cassete sobre uma plataforma, com o sol atrás.",
   "HeroEyebrow": "Home",
-  "HeroBody": "Construo serviços, nuvem e dispositivos que continuam de pé quando o tráfego dobra, e explico as decisões com calma.",
+  "HeroBody": "Construo serviços backend confiáveis e escaláveis em Node.js, TypeScript e AWS. Já trabalhei com microsserviços, APIs, filas e infraestrutura em nuvem, transformando ideia complexa em solução simples de manter.",
   "HeroCtaProjects": "Ver projetos",
   "HeroCtaTalk": "ou fale comigo",
   "MarqueeWords": [
-    {
-      "text": "Serviços",
-      "outline": false
-    },
-    {
-      "text": "Nuvem",
-      "outline": true
-    },
     {
       "text": "Backend",
       "outline": false
     },
     {
-      "text": "IoT",
+      "text": "Sistemas",
+      "outline": true
+    },
+    {
+      "text": "Nuvem",
+      "outline": false
+    },
+    {
+      "text": "Observabilidade",
       "outline": true
     },
     {
