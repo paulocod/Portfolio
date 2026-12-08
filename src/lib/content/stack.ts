@@ -66,6 +66,7 @@ export const STACK = [
   { id: 'vue', name: 'Vue.js', category: 'frameworks', level: 'production' },
   { id: 'angular', name: 'Angular', category: 'frameworks', level: 'production' },
   { id: 'ionic', name: 'Ionic', category: 'frameworks', level: 'production' },
+  { id: 'flutter', name: 'Flutter', category: 'frameworks', level: 'production' },
   { id: 'graphql', name: 'GraphQL', category: 'frameworks', level: 'production' },
   { id: 'jest', name: 'Jest', category: 'frameworks', level: 'production' },
   { id: 'playwright', name: 'Playwright', category: 'frameworks', level: 'production' },

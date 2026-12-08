@@ -49,6 +49,7 @@ const NAMES = {
     'Vue.js',
     'Angular',
     'Ionic',
+    'Flutter',
     'GraphQL',
     'Jest',
     'Playwright',
