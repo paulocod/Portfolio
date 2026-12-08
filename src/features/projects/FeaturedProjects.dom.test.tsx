@@ -96,8 +96,8 @@ describe('projetos em destaque', () => {
 
 describe('fonte dos dados', () => {
   it('qualquer projeto marcado como destaque pode ser o principal, sem depender de tipo', () => {
-    const open = getProjects('pt').find((project) => project.slug === 'projeto-pessoal')
-    if (!open) throw new Error('falta o projeto pessoal nos dados')
+    const open = getProjects('pt').find((project) => project.slug === 'devmenthors')
+    if (!open) throw new Error('falta o projeto devmenthors nos dados')
     render('pt', [{ ...open, featured: true }, ...featured])
     expect(screen.getByRole('article').textContent).toContain(open.title)
   })
@@ -132,6 +132,8 @@ describe('moldura de imagem', () => {
   it('o destaque principal mostra a moldura quando não há imagem', () => {
     render('pt', [{ ...main, image: undefined }])
     const card = screen.getByRole('article')
-    expect(within(card).getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
+    expect(card.querySelector('[data-media-placeholder]')?.textContent).toBe(
+      pt.Projects.Themes[main.theme],
+    )
   })
 })

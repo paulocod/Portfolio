@@ -31,8 +31,8 @@ describe('vínculos da stack', () => {
   it('devolve projetos e cargos no idioma pedido', () => {
     const pt = getStackUsage('pt', 'rabbitmq')
     const en = getStackUsage('en', 'rabbitmq')
-    expect(pt.projects.map((project) => project.title)).toContain('Plataforma de serviços')
-    expect(en.projects.map((project) => project.title)).toContain('Services platform')
+    expect(pt.projects.map((project) => project.title)).toContain('Rentbrella')
+    expect(en.projects.map((project) => project.title)).toContain('Rentbrella')
     const ptAws = getStackUsage('pt', 'aws')
     const enAws = getStackUsage('en', 'aws')
     expect(ptAws.roles.length).toBeGreaterThan(0)

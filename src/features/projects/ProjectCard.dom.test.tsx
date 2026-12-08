@@ -109,16 +109,31 @@ describe('métricas do GitHub no cartão', () => {
 })
 
 describe('imagem do cartão', () => {
-  it('sem imagem, mostra a moldura com o texto de imagem do projeto', () => {
-    const { container } = mount({ image: undefined })
-    expect(screen.getByText(pt.Projects.ImagePlaceholder)).toBeTruthy()
+  it('sem imagem, mostra a moldura com o tema do projeto', () => {
+    const { container } = mount({ image: undefined, theme: 'mobile' })
+    expect(container.querySelector('[data-media-placeholder]')?.textContent).toBe(
+      pt.Projects.Themes.mobile,
+    )
     expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('a imagem fica centrada, e só vai para o topo quando o projeto pede', () => {
+    const image = { src: '/captura.png', width: 1200, height: 800, alt: 'Tela do painel' }
+    const { unmount } = mount({ image })
+    expect(screen.getByRole('img', { name: 'Tela do painel' }).getAttribute('data-focus')).toBe(
+      'center',
+    )
+    unmount()
+    mount({ image: { ...image, focus: 'top' } })
+    expect(screen.getByRole('img', { name: 'Tela do painel' }).getAttribute('data-focus')).toBe(
+      'top',
+    )
   })
 
   it('com imagem, mostra a figura com o texto alternativo e sem o texto de moldura', () => {
     mount({ image: { src: '/captura.png', width: 1200, height: 800, alt: 'Tela do painel' } })
     const image = screen.getByRole('img', { name: 'Tela do painel' })
     expect(image.getAttribute('src')).toContain('captura.png')
-    expect(screen.queryByText(pt.Projects.ImagePlaceholder)).toBeNull()
+    expect(document.querySelector('[data-media-placeholder]')).toBeNull()
   })
 })

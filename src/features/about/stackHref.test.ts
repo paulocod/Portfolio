@@ -8,16 +8,16 @@ import { stackHref } from './stackHref'
 describe('link de cada item da stack', () => {
   it('com um projeto só, leva à lista filtrada pelo tema dele, sem página de projeto', () => {
     expect(stackHref('pt', 'rabbitmq')).toBe('/pt/projetos?tema=backend')
-    expect(stackHref('en', 'terraform')).toBe('/en/projetos?tema=infra')
+    expect(stackHref('en', 'terraform')).toBe('/en/projetos?tema=backend')
   })
 
   it('com vários projetos do mesmo tema, leva à lista filtrada pelo tema', () => {
-    expect(stackHref('pt', 'typescript')).toBe('/pt/projetos?tema=backend')
-    expect(stackHref('pt', 'github-actions')).toBe('/pt/projetos?tema=infra')
+    expect(stackHref('pt', 'postgresql')).toBe('/pt/projetos?tema=backend')
+    expect(stackHref('pt', 'github-actions')).toBe('/pt/projetos?tema=backend')
   })
 
-  it('item só do projeto open source leva à lista inteira, porque Projetos não tem esse filtro', () => {
-    expect(stackHref('pt', 'rust')).toBe('/pt/projetos')
+  it('item só de projeto open source leva à lista filtrada por open source', () => {
+    expect(stackHref('pt', 'rust')).toBe('/pt/projetos?tema=open-source')
   })
 
   it('item sem projeto leva à lista inteira', () => {
@@ -26,7 +26,7 @@ describe('link de cada item da stack', () => {
   })
 
   it('com projetos de temas diferentes, leva à lista inteira', () => {
-    expect(stackHref('pt', 'aws')).toBe('/pt/projetos')
+    expect(stackHref('pt', 'typescript')).toBe('/pt/projetos')
   })
 
   it('todo item da stack tem um destino dentro de Projetos', () => {

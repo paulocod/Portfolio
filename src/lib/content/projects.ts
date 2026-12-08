@@ -14,9 +14,10 @@ export type ProjectImage = {
   readonly width: number
   readonly height: number
   readonly alt: Localized<string>
+  readonly focus?: 'top'
 }
 
-export type ProjectTheme = 'backend' | 'infra' | 'iot' | 'open-source'
+export type ProjectTheme = 'backend' | 'mobile' | 'open-source' | 'comunidade'
 
 export type ProjectContent = {
   readonly slug: string

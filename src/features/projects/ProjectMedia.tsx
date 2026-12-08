@@ -15,11 +15,12 @@ const WIRE_ICON =
 
 type Props = {
   image: Project['image']
+  theme: Project['theme']
   className?: string
   sizes: string
 }
 
-const ProjectMedia = ({ image, className, sizes }: Props) => {
+const ProjectMedia = ({ image, theme, className, sizes }: Props) => {
   const t = useTranslations('Projects')
 
   const wire = (
@@ -32,7 +33,11 @@ const ProjectMedia = ({ image, className, sizes }: Props) => {
     return (
       <figure className={cn(FRAME, className)}>
         <Image
-          className="absolute inset-0 size-full object-cover"
+          className={cn(
+            'absolute inset-0 size-full object-cover',
+            image.focus === 'top' ? 'object-top' : 'object-center',
+          )}
+          data-focus={image.focus ?? 'center'}
           src={image.src}
           width={image.width}
           height={image.height}
@@ -45,8 +50,11 @@ const ProjectMedia = ({ image, className, sizes }: Props) => {
 
   return (
     <div className={cn(FRAME, className)} aria-hidden="true">
-      <span className="relative font-mono text-label tracking-label text-text-2 uppercase">
-        {t('ImagePlaceholder')}
+      <span
+        className="relative font-mono text-label tracking-label text-text-2 uppercase"
+        data-media-placeholder
+      >
+        {t(`Themes.${theme}`)}
       </span>
       {wire}
     </div>
