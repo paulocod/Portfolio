@@ -9,7 +9,7 @@ export const PROJECTS_DATA: readonly ProjectContent[] = [
     featured: true,
     repository: 'https://github.com/architecture-decision-record/architecture-decision-record',
     url: 'https://example.com',
-    stack: ['typescript', 'nodejs', 'nestjs', 'postgresql', 'kafka', 'aws'],
+    stack: ['typescript', 'nodejs', 'fastify', 'postgresql', 'rabbitmq', 'aws'],
     image: {
       src: '/imgs/projects/servicos.svg',
       width: 1200,

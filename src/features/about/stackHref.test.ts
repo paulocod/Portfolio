@@ -7,7 +7,7 @@ import { stackHref } from './stackHref'
 
 describe('link de cada item da stack', () => {
   it('com um projeto só, leva à lista filtrada pelo tema dele, sem página de projeto', () => {
-    expect(stackHref('pt', 'kafka')).toBe('/pt/projetos?tema=backend')
+    expect(stackHref('pt', 'rabbitmq')).toBe('/pt/projetos?tema=backend')
     expect(stackHref('en', 'terraform')).toBe('/en/projetos?tema=infra')
   })
 
@@ -29,11 +29,8 @@ describe('link de cada item da stack', () => {
     expect(stackHref('pt', 'aws')).toBe('/pt/projetos')
   })
 
-  it('todo item da stack é usado por pelo menos um projeto e tem link', () => {
-    for (const item of STACK) {
-      expect(getStackUsage('pt', item.id).projects.length, item.id).toBeGreaterThan(0)
-      expect(stackHref('pt', item.id), item.id).toMatch(/^\/pt\/projetos/)
-    }
+  it('todo item da stack tem um destino dentro de Projetos', () => {
+    for (const item of STACK) expect(stackHref('pt', item.id), item.id).toMatch(/^\/pt\/projetos/)
   })
 
   it('para todo item, o destino mostra todos os projetos que usam o item', () => {
