@@ -138,9 +138,9 @@ describe('slugs publicados lidos da variável de ambiente', () => {
   })
 
   it('o slug procurado tem de ser igual, não só parte de outro', () => {
-    vi.stubEnv('JOURNAL_SLUGS', 'filas-em-dez-minutos')
-    expect(notFoundTarget('/pt/journal/filas')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
-    expect(notFoundTarget('/pt/journal/filas-em-dez-minutos')).toBeNull()
+    vi.stubEnv('JOURNAL_SLUGS', 'artigo-de-teste')
+    expect(notFoundTarget('/pt/journal/artigo')).toBe(`/pt/${NOT_FOUND_SEGMENT}`)
+    expect(notFoundTarget('/pt/journal/artigo-de-teste')).toBeNull()
     vi.unstubAllEnvs()
   })
 })

@@ -18,13 +18,15 @@ const PostLinks = ({ links, titleId }: Props) => {
         {links.map((link) => (
           <li key={link.url}>
             <a
-              className={`group/link flex min-h-[44px] items-baseline justify-between gap-3 border-t-bw border-solid border-divider py-2 text-body text-text no-underline ${focusRing}`}
+              className={`group/link flex min-h-[44px] flex-col justify-center gap-1 border-t-bw border-solid border-divider py-2 text-body text-text no-underline ${focusRing}`}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="text-text group-hover/link:text-accent-text">{link.label}</span>
-              <span className="min-w-0 font-mono text-caption text-text-2">
+              <span className="min-w-0 text-text [overflow-wrap:anywhere] group-hover/link:text-accent-text">
+                {link.label}
+              </span>
+              <span className="min-w-0 font-mono text-caption text-text-2 [overflow-wrap:anywhere]">
                 {host(link.url)} <span aria-hidden="true">↗</span>
               </span>
             </a>

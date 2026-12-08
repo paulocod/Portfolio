@@ -1,6 +1,7 @@
 import { expect, test } from 'playwright/test'
 import { violationsOf } from './axe'
 import { hydrated } from './hydration'
+import { VIDEO_SLUG } from './journalContent'
 import { themeToggle } from './ui'
 
 const LOCALES = ['pt', 'en']
@@ -8,7 +9,7 @@ const EN_PATHS = [
   '',
   '/projetos',
   '/journal',
-  '/journal/idempotencia-em-apis-de-pagamento',
+  '/journal/10-conceitos-modernos-em-javascript',
   '/ai-policy',
 ]
 const THEMES = ['dark', 'light'] as const
@@ -19,8 +20,8 @@ const PATHS = [
   '/projetos',
   '/contato',
   '/journal',
-  '/journal/observabilidade-na-pratica',
-  '/journal/idempotencia-em-apis-de-pagamento',
+  ...(VIDEO_SLUG ? [`/journal/${VIDEO_SLUG}`] : []),
+  '/journal/10-conceitos-modernos-em-javascript',
   '/ai-policy',
 ]
 

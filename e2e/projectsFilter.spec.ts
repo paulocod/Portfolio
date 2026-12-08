@@ -16,10 +16,10 @@ test('filtrar por tema muda a URL, marca o filtro e reduz a lista; Todos volta a
   const total = await countOf(page)
   expect(total).toBeGreaterThan(1)
 
-  await page.getByRole('button', { name: projects.Themes.iot }).click()
+  await page.getByRole('button', { name: projects.Themes.mobile }).click()
 
-  await expect(page).toHaveURL(/\?tema=iot(#|$)/)
-  await expect(page.getByRole('button', { name: projects.Themes.iot })).toHaveAttribute(
+  await expect(page).toHaveURL(/\?tema=mobile(#|$)/)
+  await expect(page.getByRole('button', { name: projects.Themes.mobile })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
@@ -34,11 +34,11 @@ test('filtrar por tema muda a URL, marca o filtro e reduz a lista; Todos volta a
 })
 
 test('trocar a vista mantém o filtro', async ({ page }) => {
-  await page.goto('/pt/projetos?tema=iot')
+  await page.goto('/pt/projetos?tema=mobile')
   await hydrated(themeToggle(page))
 
   await page.getByRole('button', { name: projects.ViewList }).click()
 
-  await expect(page).toHaveURL(/tema=iot/)
+  await expect(page).toHaveURL(/tema=mobile/)
   await expect(page).toHaveURL(/vista=lista/)
 })

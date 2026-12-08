@@ -3,14 +3,17 @@ import userEvent from '@testing-library/user-event'
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
-import { getNeighbors, getPost } from '@/features/journal/lib/posts'
+import { createJournal, getNeighbors, getPost } from '@/features/journal/lib/posts'
+import { subjectLabel } from '@/lib/content/journalSubjects'
 import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
 import PostFigure from './PostFigure'
 import PostPage from './PostPage'
 
-const ARTICLE = 'idempotencia-em-apis-de-pagamento'
+const ARTICLE = '10-conceitos-modernos-em-javascript'
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const VIDEO = 'entrega-pelo-menos-uma-vez'
+const videoJournal = createJournal('src/features/journal/fixtures/video')
 
 const wrap = (locale: 'pt' | 'en', node: ReactNode) =>
   mount(
@@ -20,9 +23,10 @@ const wrap = (locale: 'pt' | 'en', node: ReactNode) =>
   )
 
 const open = async (locale: 'pt' | 'en', slug: string) => {
-  const post = await getPost(locale, slug)
+  const source = slug === VIDEO ? videoJournal : { getPost, getNeighbors }
+  const post = await source.getPost(locale, slug)
   if (!post) throw new Error('post')
-  const view = wrap(locale, <PostPage post={post} neighbors={getNeighbors(locale, slug)} />)
+  const view = wrap(locale, <PostPage post={post} neighbors={source.getNeighbors(locale, slug)} />)
   return { post, ...view }
 }
 
@@ -38,7 +42,7 @@ describe('cabeçalho do post no DOM', () => {
     const time = container.querySelector('time') as HTMLTimeElement
     expect(time.getAttribute('datetime')).toBe(post.date)
     const meta = time.closest('[data-post-meta]') as HTMLElement
-    expect(meta.textContent).toMatch(/^Arquitetura.*artigo/)
+    expect(meta.textContent).toMatch(new RegExp(`^${subjectLabel(post.subject, 'pt')}.*artigo`))
     expect(meta.textContent).not.toMatch(/\b(PT|pt-BR|Português)\b/)
     expect(meta.textContent).toContain(`Paulo Campos ${post.readingMinutes} min`)
     const byline = within(meta).getByText('Paulo Campos')
@@ -96,7 +100,9 @@ describe('corpo e lateral do artigo no DOM', () => {
     for (const section of sections) {
       for (const link of post.links) {
         const host = new URL(link.url).hostname.replace(/^www\./, '')
-        const anchor = within(section).getByRole('link', { name: new RegExp(link.label) })
+        const anchor = within(section).getByRole('link', {
+          name: new RegExp(escapeRegExp(link.label)),
+        })
         expect(anchor.getAttribute('href')).toBe(link.url)
         expect(anchor.getAttribute('rel')).toBe('noopener noreferrer')
         expect(anchor.getAttribute('target')).toBe('_blank')
@@ -192,6 +198,26 @@ describe('figura no DOM', () => {
     )
     expect(screen.getByRole('img', { name: 'Diagrama do fluxo' })).toBeTruthy()
     expect(figure.querySelector('figcaption')?.textContent).toBe('Figura 2 · O fluxo')
+  })
+
+  it('a figura pequena se marca como pequena e a comum não', () => {
+    wrap(
+      'pt',
+      <>
+        <PostFigure
+          src="/imgs/x.svg"
+          width={480}
+          height={360}
+          alt="Pequena"
+          caption="P"
+          size="small"
+        />
+        <PostFigure src="/imgs/x.svg" width={480} height={360} alt="Comum" caption="C" />
+      </>,
+    )
+    const [small, regular] = screen.getAllByRole('figure')
+    expect(small.getAttribute('data-size')).toBe('small')
+    expect(regular.hasAttribute('data-size')).toBe(false)
   })
 
   describe('carregamento da imagem', () => {

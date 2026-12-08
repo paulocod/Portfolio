@@ -14,9 +14,8 @@ describe('conteúdo do Journal', () => {
     }
   })
 
-  it('os exemplos migrados do Lab são artigos e vídeos, nunca o tipo lab', () => {
-    const types = new Set(getPosts('pt').map((post) => post.type))
-    expect([...types].sort()).toEqual(['article', 'video'])
+  it('todo post é artigo ou vídeo, nunca o tipo lab', () => {
+    for (const post of getPosts('pt')) expect(['article', 'video']).toContain(post.type)
   })
 
   it('só há arquivos .pt.mdx, .en.mdx e os dados de autor e assunto na pasta', () => {

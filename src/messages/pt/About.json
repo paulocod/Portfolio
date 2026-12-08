@@ -3,7 +3,7 @@
   "TitleA": "Sobre",
   "TitleB": "mim",
   "Lead": "Engenheiro de software com foco em backend, hoje liderando tecnicamente um time.",
-  "LeadMore": "[Duas frases sobre de onde você vem e o que gosta de resolver.]",
+  "LeadMore": "Comecei em 2019 como analista de sistemas numa empresa de alimentos em Marília e fui parar em RH corporativo, assinatura digital, recrutamento e locação. Gosto de problema difícil que dá para explicar com calma, e é por isso que escrevo.",
   "Photo": {
     "Alt": "Retrato de Paulo Campos",
     "Placeholder": "sua foto aqui"
@@ -23,20 +23,20 @@
         "text": "Serviços com contratos claros e bancos bem modelados."
       },
       {
-        "title": "Arquitetura distribuída",
-        "text": "Fronteiras, eventos e contratos que aguentam crescer."
+        "title": "Sistemas distribuídos",
+        "text": "Gosto de pensar onde cortar um sistema em serviços. Filas, mensageria e o que acontece quando uma parte falha."
       },
       {
         "title": "Nuvem e infraestrutura",
-        "text": "Infra como código, pipelines e observabilidade."
-      },
-      {
-        "title": "IoT e dispositivos",
-        "text": "Do firmware ao backend: identidade, sincronização e atualização."
+        "text": "Infra como código, pipelines de CI/CD e observabilidade."
       },
       {
         "title": "Liderança técnica",
-        "text": "Revisão, planejamento e mentoria para o time entregar bem."
+        "text": "Revisão de código, padrões de engenharia e decisões escritas, para o time seguir junto."
+      },
+      {
+        "title": "Escrita e ensino",
+        "text": "Artigos, vídeos e mentoria. Explicar é a melhor forma que conheço de entender de verdade."
       }
     ]
   },
@@ -46,6 +46,7 @@
       "languages": "Linguagens",
       "data": "Dados e mensageria",
       "cloud": "Nuvem e infra",
+      "observability": "Observabilidade",
       "frameworks": "Frameworks e testes"
     },
     "LevelsLabel": "Níveis",
@@ -55,36 +56,36 @@
       "learning": "Estudando"
     },
     "ItemTarget": "Projetos com {name}",
-    "Usage": "Cada item leva aos projetos que o usam →"
+    "Usage": "Os itens com link levam aos projetos que os usam →"
   },
   "Philosophy": {
     "Title": "Filosofia de engenharia",
     "Items": [
       {
         "title": "O simples primeiro",
-        "text": "A solução mais chata que resolve costuma ser a certa. Complexidade entra quando o dado pede."
+        "text": "Começo pela solução mais simples que resolve. A complexidade entra quando os dados pedem."
       },
       {
         "title": "Decisão escrita",
-        "text": "Toda escolha de peso fica registrada com o motivo e o que ficou de fora."
-      },
-      {
-        "title": "Falha é esperada",
-        "text": "Desenho para o que dá errado: tentar de novo, degradar com calma, avisar quem precisa."
+        "text": "Anoto o motivo das escolhas de peso e o que ficou de fora. Eu mesmo agradeço depois."
       },
       {
         "title": "Time antes de ferramenta",
-        "text": "Código que o time não entende é dívida. Revisão e documentação são parte da entrega."
+        "text": "Código que o time não entende pesa para todo mundo. Revisão e documentação fazem parte da entrega."
+      },
+      {
+        "title": "Explicar para entender",
+        "text": "Escrever e ensinar me obriga a entender de verdade o que fiz."
       }
     ]
   },
   "Method": {
     "Title": "Como penso e trabalho",
     "Items": [
-      "Escopo fechado primeiro",
-      "Teste antes do código",
-      "Decisão escrita",
-      "Revisão de fora"
+      "Entendo o problema antes de resolver",
+      "Escrevo o teste primeiro",
+      "Entrego em passos pequenos",
+      "Peço outro olhar antes de seguir"
     ]
   },
   "Cta": {

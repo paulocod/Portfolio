@@ -22,7 +22,7 @@
   },
   "License": {
     "Title": "License",
-    "Text": "The texts on this site are licensed under CC BY-NC 4.0: you may share and adapt them, with attribution and no commercial use. The code in the repository is MIT.",
-    "Link": "Read the CC BY-NC 4.0 license"
+    "Text": "The texts on this site are licensed under CC BY 4.0: you may share and adapt them, including for commercial purposes, with attribution. The code in the repository and the code snippets in the articles are MIT. Third-party images and materials are excluded, unless stated otherwise.",
+    "Link": "Read the CC BY 4.0 license"
   }
 }

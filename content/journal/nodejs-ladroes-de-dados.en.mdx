@@ -1,0 +1,99 @@
+---
+type: article
+subject: nodejs
+date: "2024-07-31"
+author: paulo
+title: "Sailing the Seas of Programming with Node.js: Data Thieves"
+summary: "Ignition's bytecode and registers, and how V8's garbage collector works, with new space, old space, Scavenge and Mark-Sweep."
+cover:
+  src: /imgs/journal/nodejs-ladroes-de-dados-1.jpeg
+  width: 1024
+  height: 667
+  alt: "Sign hanging from a brick facade, with the name Jan Zonder Vrees, the word Taverne and a drawing of two people"
+tags:
+  - nodejs
+  - garbage-collection
+  - computer-science
+---
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-1.jpeg" width={1024} height={667} alt="Sign hanging from a brick facade, with the name Jan Zonder Vrees, the word Taverne and a drawing of two people" caption="Photo by João Guimarães on Unsplash" />
+
+While our ship was being repaired at the shipyard, we enjoyed some well-deserved rest and ventured into the taverns of the harbor island. Amid laughter and toasts, we shared stories from our past journeys and dreamed of the adventures still to come.
+
+However, our peace was interrupted by alarming news: cargo thieves had tried to steal our precious treasures while we slept! Hearing the commotion in the tavern, we ran back to the harbor, fearing what we might find.
+
+When we got to the shipyard, we came upon a chaotic scene. Our valuable treasures were being fought over by a gang of thieves, determined to take everything we had earned on our journeys. Without hesitating, we threw ourselves into the battle, defending tooth and nail what was rightfully ours.
+
+With sword strikes, we managed to drive the thieves off and protect our treasures from the thieves. The battle was intense. After the fight, we gathered our treasures and stored them safely.
+
+## Bytecode
+
+In the past articles we talked a lot about bytecodes, and now I came to bring a bit more on the subject. Bytecodes are abstractions of machine code. Think of them as something between the code we can read and the code machines run. However, bytecodes are architecture-independent, which means they can be compiled to any machine architecture you are running on — still, compiling bytecode to machine code is much easier if you generate bytecode that was designed with the same computational model as the CPU running it.
+
+In the end, the bytecode is translated into assembly/machine code that can be sent to the processor and executed.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-2.jpeg" width={1024} height={423} alt="Scale from best for humans to best for machines: high-level language (let result = 1 + obj.x), V8 bytecode (LdaSmi, Star, LdaNamedProperty, Add) and x86_64 machine code" caption="From JavaScript to machine code, going through bytecode" />
+
+You can think of JavaScript as a series of small building blocks. Each operator (or set of operators) has a bytecode notation in V8. So we have bytecodes for operators like typeof, add, sub.
+
+## Registers
+
+Ignition uses registers like r0, r1, r2 … to store the inputs or outputs of bytecodes and specifies which ones we are using. Along with the input registers, Ignition also has an accumulator, which stores the results of operations, and we'll call it acc. It's pretty much the same as regular registers, but operands don't specify it, for example, sub r0 is subtracting the value in r0 from the value in the accumulator, leaving the result in acc itself.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-3.gif" width={646} height={400} alt="Diagram of a CPU with a control unit, an ALU and registers (memory data, memory addresses, accumulator highlighted, instruction pointer and instructions)" caption="The accumulator among the CPU registers" />
+
+You'll see that many bytecodes start with Lda or Sta. The 'A' stands for 'accumulator', while Ld is 'load' and St is 'store'. So, LdaSmi [99] loads the integer 99 into the accumulator, while Star r0 stores the accumulator's value in register r0.
+
+This happens because if we wrote “LoadSmallIntToAccumulator” instead of “LdaSmi”, we would have to allocate more memory just to store the bytecode's name. That's why bytecodes scare so many people.
+
+> *Smaller bytecodes = Less memory used.*
+
+## Garbage Collector
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-4.png" width={964} height={806} alt="Isometric illustration of workers dumping garbage bags into a collection truck, with the texts Garbage Collecting and JavaScript" caption="Garbage Collector" />
+
+There was a time when humans had to write code with memory management in mind, but over the years we no longer need to worry about it. That's thanks to a magical tool called the Garbage Collector (GC).
+
+Garbage collection is a common practice for memory management in most languages. A GC's only job is to reclaim the memory being taken up by unused objects.
+
+Since we no longer need to worry about memory, it is fully managed by the runtime (V8's GC). So memory allocation is done automatically when we need to allocate a new variable, and it is cleaned up automatically when that memory is no longer needed.
+
+The GC determines which objects are no longer used based on the references between objects. If an object is no longer reachable from the roots, it is considered garbage and collected (an isolated cycle that nobody can reach is garbage too). The process is more complex and involves reference graphs and marking what is reachable, instead of counting references, to keep collection efficient.
+
+> The downsides of using a garbage collector are that it can have a huge impact on performance and cause unpredictable stalls and freezes.
+
+## New Space & Old Space
+
+This is the garbage collection method node uses: the heap has two main segments, the new space and the old space. The new space is where allocations are actively happening; it is the fastest place to collect garbage, and the new space is about 1 to 8 MBs. All objects in the new space are called the young generation.
+
+On the other hand, the old space is where the objects that survived the last garbage collection live. They are called the old generation. Allocation in the old space is quite fast, however, GC there is expensive, so it almost never runs.
+
+Still, almost 20% of the young generation survives and is promoted to the old generation, so this sweep of the old space doesn't need to happen very often. It only runs when that space is running out, which means around 512 MB, depending on the Node version and the available memory.
+
+> You can set this limit with the `--max-old-space-size` flag in Node.js.
+
+To reclaim the old memory, the GC uses two different collection algorithms.
+
+## Scavenge & Mark-Sweep Collection
+
+The Scavenge method is fast, so it only runs on the young generation. The Mark-Sweep, on the other hand, is slower and only runs on the old space.
+
+**Mark & Sweep**
+
+1. It starts with the root object. Roots are global variables that are referenced in the code. In JS, this can be the window object or, in Node, the global object. The complete list of all these roots is built by the GC.
+2. The algorithm inspects all the roots and all of their children, marking each one as active — that is, not yet garbage — logically, anything else the root can't reach won't be marked as active, which means: garbage.
+3. After the Mark & Sweep algorithm runs, the memory that was taken up by non-active objects is freed, allowing that memory to be reused for new allocations. This process helps keep memory management efficient, but it can be slower, especially compared to the Scavenge method.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-5.webp" width={700} height={370} alt="Mark and sweep (MARK) diagram: starting from a GC root, the allocated objects reachable through references are marked and the others stay unmarked" caption="The mark phase of Mark & Sweep" />
+
+**Scavenge Collection**
+
+The Scavenge algorithm is optimized for the young generation and is based on an approach known as “copying collection”. This method splits the new space into two regions: an **active** region and a **free** region.
+
+Scavenge collects garbage by copying the live objects from the active region to the free region, compacting the memory and eliminating fragmentation. This approach guarantees that the New Space is clean and ready for new allocations.
+
+> Efficient memory management is crucial to the performance of Node.js applications. Knowing the details of how the garbage collector works, the different types of collection and how to tune the parameters can help developers write more efficient code and avoid memory-related performance problems.
+
+With our treasures safe and our ship repaired, we are ready to set off on our next adventure, renewed and determined to face whatever the seas have in store for us.
+
+<Figure src="/imgs/journal/nodejs-ladroes-de-dados-6.webp" width={533} height={300} alt="Small hooded figures with glowing eyes in a desert, some standing and one lying on the ground" caption="The thieves, eyeing the next treasure" />

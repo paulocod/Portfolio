@@ -1,5 +1,9 @@
 [
   { "id": "arquitetura", "pt": "Arquitetura", "en": "Architecture" },
   { "id": "infra", "pt": "Infra", "en": "Infra" },
-  { "id": "backend", "pt": "Backend", "en": "Backend" }
+  { "id": "backend", "pt": "Backend", "en": "Backend" },
+  { "id": "javascript", "pt": "JavaScript", "en": "JavaScript" },
+  { "id": "nodejs", "pt": "Node.js", "en": "Node.js" },
+  { "id": "linux", "pt": "Linux", "en": "Linux" },
+  { "id": "carreira", "pt": "Carreira", "en": "Career" }
 ]

@@ -5,7 +5,10 @@ import { focusRing } from '@/components/ui/styles'
 import type { Neighbors } from '@/features/journal/lib/posts'
 import { cn } from '@/lib/utils/cn'
 
-const LINK = `group/neighbor flex flex-col gap-2 border-bw border-solid border-divider bg-surface p-3 text-text no-underline ${focusRing}`
+const TITLE =
+  'line-clamp-2 font-display text-body-l leading-[1.25] font-bold group-hover/neighbor:text-accent-text'
+
+const LINK = `group/neighbor flex flex-col gap-1 border-bw border-solid border-divider bg-surface p-3 text-text no-underline ${focusRing}`
 
 const PostNeighbors = ({ neighbors }: { neighbors: Neighbors }) => {
   const t = useTranslations('Journal.Post')
@@ -28,9 +31,7 @@ const PostNeighbors = ({ neighbors }: { neighbors: Neighbors }) => {
             <span aria-hidden="true">← </span>
             {t('Previous')}
           </span>{' '}
-          <span className="font-display text-h3 leading-[1.1] font-bold tracking-h2 group-hover/neighbor:text-accent-text">
-            {older.title}
-          </span>
+          <span className={TITLE}>{older.title}</span>
         </Link>
       )}
       {newer && (
@@ -44,9 +45,7 @@ const PostNeighbors = ({ neighbors }: { neighbors: Neighbors }) => {
             {t('Next')}
             <span aria-hidden="true"> →</span>
           </span>{' '}
-          <span className="font-display text-h3 leading-[1.1] font-bold tracking-h2 group-hover/neighbor:text-accent-text">
-            {newer.title}
-          </span>
+          <span className={TITLE}>{newer.title}</span>
         </Link>
       )}
     </nav>

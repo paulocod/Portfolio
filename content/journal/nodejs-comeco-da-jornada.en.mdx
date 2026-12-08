@@ -1,0 +1,47 @@
+---
+type: article
+subject: nodejs
+date: "2024-04-25"
+author: paulo
+title: "Sailing the Seas of Programming with Node.js: The Start of the Journey"
+summary: "First stop of the Node.js series: how it was born and the pieces that make up the runtime (V8, core modules, libuv, C++ bindings and C libraries)."
+cover:
+  src: /imgs/journal/nodejs-comeco-da-jornada-1.jpeg
+  width: 1024
+  height: 717
+  alt: "A three-masted galleon anchored in shallow water at dusk, under dark clouds tinged with orange"
+tags:
+  - nodejs
+  - javascript
+  - programming-languages
+---
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-1.jpeg" width={1024} height={717} alt="A three-masted galleon anchored in shallow water at dusk, under dark clouds tinged with orange" caption="Photo by Zoltan Tasi on Unsplash" />
+
+Welcome aboard, sailors! I'm the captain of this ship and I'm ready to take all of you on a thrilling journey across the vast seas of programming, introducing you to our ship, Node.js. Get ready to explore unknown territories, face exciting challenges and discover hidden treasures in the world of programming.
+
+> This article doesn't focus on teaching practical applications with Node.js, but on understanding its core, its features and its purpose.
+
+## Creation and architecture of Node.js.
+
+Here our journey begins, but first, let's take a tour of the vessel.
+
+Node.js was originally created by Ryan Dahl in 2009. While presenting at JSConf EU, he noticed a certain “problem”: the file progress bar wasn't moving, because the server was stuck in some I/O call. So he proposed the idea of a runtime that used non-blocking I/O, and that's how Node.js was born.
+
+> Now I'll give a quick introduction to our vessel, and then we'll go through each of the technologies.
+
+- **V8**: The engine that compiles and runs JavaScript; with it inside Node.js, we get to run JavaScript on the server.
+- **Core Modules**: Provide essential, basic functionality.
+- **libuv**: Manages asynchronous execution and events.
+- **C++ bindings**: Let our JavaScript code interact with libraries written in C that run on the machine.
+- **C libs**: These are the libraries written in C that come with the operating system, like “libc”.
+
+On top of that, we have the code written in JavaScript which, using the Node.js runtime, will run on the server side.
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-2.png" width={1024} height={575} alt="Layered diagram: Your Code on top; V8 on the left; Core Modules, C++ Bindings, libuv and c-ares/http on the right; The Operating System at the bottom" caption="The components of Node.js, from the application down to the operating system" />
+
+These are the components of Node.js. Thanks to them, we can run JavaScript on the server side and build incredible programs.
+
+As we get ready to set sail toward new adventures in the world of programming, always remember the importance of determination, creativity and collaboration. Together, we can conquer the toughest challenges and reach the most valuable treasures this vast universe has to offer. See you at the next stop, sailors!
+
+<Figure src="/imgs/journal/nodejs-comeco-da-jornada-3.webp" width={500} height={500} alt="Animation of a pirate ship with a skull sail and a straw hat sailing on a blue sea, in anime style" caption="The ship setting sail for the next stop" />

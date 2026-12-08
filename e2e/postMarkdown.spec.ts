@@ -1,6 +1,6 @@
 import { expect, test } from 'playwright/test'
 
-const ARTICLE = 'idempotencia-em-apis-de-pagamento'
+const ARTICLE = '10-conceitos-modernos-em-javascript'
 
 for (const locale of ['pt', 'en']) {
   test(`/${locale}/journal/<slug>.md devolve o post em markdown`, async ({ request }) => {
@@ -9,7 +9,9 @@ for (const locale of ['pt', 'en']) {
     expect(response.headers()['content-type']).toContain('text/markdown')
     const text = await response.text()
     expect(text.startsWith('# ')).toBe(true)
-    expect(text).toMatch(/!\[[^\]]+\]\(https?:\/\/[^)]+\/imgs\/journal\/idempotencia-fluxo\.svg\)/)
+    expect(text).toMatch(
+      /!\[[^\]]+\]\(https?:\/\/[^)]+\/imgs\/journal\/10-conceitos-modernos-javascript\.jpeg\)/,
+    )
     expect(text).not.toContain('<Figure')
   })
 }

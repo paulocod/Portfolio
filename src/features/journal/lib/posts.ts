@@ -43,7 +43,7 @@ const PRETTY_CODE = {
 
 const HEADING_LINK = {
   behavior: 'wrap' as const,
-  properties: { className: ['inline-flex min-h-[44px] items-center'] },
+  properties: { className: ['inline-block min-h-[44px] leading-[44px]'] },
 }
 
 const newTabNotice = (locale: Locale) => ({

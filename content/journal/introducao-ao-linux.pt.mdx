@@ -1,0 +1,72 @@
+---
+type: article
+subject: linux
+date: "2024-04-01"
+author: paulo
+title: "Adentrando o Reino dos Pinguins: Descobrindo o Fascinante Mundo do Linux"
+summary: "Introdução ao Linux: de onde veio, o que são kernel e distribuições, como o sistema se organiza, seus pontos fortes e fracos e por que ele domina servidores e nuvem."
+cover:
+  src: /imgs/journal/introducao-ao-linux-1.jpeg
+  width: 1024
+  height: 768
+  alt: "Tela preta de terminal com o prompt ubuntu@ubuntu:~$ e o comando sudo sendo digitado"
+tags:
+  - linux
+  - operating-systems
+  - beginners
+---
+
+<Figure src="/imgs/journal/introducao-ao-linux-1.jpeg" width={1024} height={768} alt="Tela preta de terminal com o prompt ubuntu@ubuntu:~$ e o comando sudo sendo digitado" caption="Photo by Gabriel Heinzer on Unsplash" />
+
+Que ótimo que estamos nos vendo por aqui, significa que você veio para o lado bom da força. Provavelmente estava assistindo vídeos e lendo artigos sobre como se tornar um desenvolvedor, ou como melhorar suas habilidades, e a cada 10 palavras que as pessoas falavam, 11 eram sobre Linux. Então você começou a sonhar com aquele pinguim e a vê-lo em todo lugar, até chegar o momento de dizer basta, é “matar ou morrer”, e veio descobrir o que faz o Linux ser tão falado.
+
+> Claro que não irei entrar a fundo na história e em como funciona perfeitamente o Linux, pois para isso precisaríamos de mais de 20 artigos só para começar.
+
+<Figure src="/imgs/journal/introducao-ao-linux-2.webp" width={500} height={269} alt="Multidão de Minions amarelos de óculos, todos olhando na mesma direção" caption="Você, chegando no mundo Linux" />
+
+## The creation: Unix e Minix
+
+Para falarmos da criação do Linux, temos que falar de seus predecessores: o Unix, que foi um dos primeiros sistemas operacionais de sucesso por volta de 1970, que rodava em minicomputadores (como o PDP-7 e o PDP-11) e que já vinha com o propósito de multiusuários e multitarefa, nascido em assembly e reescrito em C por volta de 1973. E o Minix, um sistema Unix-like criado por Andrew S. Tanenbaum (vamos ouvir falar muito dele), que o fez para ensinar seus alunos da universidade como um sistema operacional funciona “o cara é fod# patroa”. Por fim, temos Linus Torvalds que, na época da faculdade, se inspirou no design do Unix, desenvolveu dentro do Minix e escreveu do zero o kernel do famigerado Linux.
+
+## O sistema operacional.
+
+Acredito que até esse momento do campeonato você tenha percebido, mas caso não, o Linux é um sistema operacional de código aberto. Na verdade, o termo Linux se refere ao seu kernel, o coração do sistema operacional e em cima dele outras bibliotecas e programas rodam juntos para fazer o sistema operacional funcionar.
+
+## Distribuições e flavours.
+
+Beleza, mas se o Linux é o kernel, o que são aqueles nomes que ouvimos falar como Ubuntu, Fedora, Pop!\_OS, entre outros? Esses são as chamadas distribuições ou flavors Linux, empresas que viram oportunidade de negócio em cima do kernel Linux criaram seus próprios sistemas operacionais com suas personalizações, a maioria de código aberto (e várias, como Debian, Arch e Gentoo, nasceram da comunidade).
+
+<Figure src="/imgs/journal/introducao-ao-linux-3.png" width={512} height={207} alt="Selos de distribuições Linux: Mandriva, SUSE, Ubuntu, Kubuntu, Arch Linux, Gentoo, Slackware, CentOS, Debian, Fedora, Xubuntu, Linux, KateOS e Edubuntu" caption="Algumas distribuições Linux" />
+
+## Arquitetura Linux.
+
+- **Kernel**: O Kernel é o coração do sistema operacional, ele quem irá fazer a ponte entre o software e o hardware. Quando você salva um arquivo, quem efetivamente o manda para o HD/SSD é o Kernel.
+- **File System**: O sistema de arquivos é a estrutura organizacional utilizada para armazenar, organizar e acessar dados no disco rígido ou outros dispositivos de armazenamento como SSD.
+- **Drivers**: Os drivers de dispositivo são componentes do sistema operacional responsáveis por permitir a comunicação entre diferentes fabricantes e marcas de hardware com o software.
+- **Serviços**: Os serviços do sistema são processos em execução em segundo plano (daemons) que fornecem funcionalidades específicas do sistema operacional, como gerenciamento de energia, gerenciamento de rede, gerenciamento de tempo, gerenciamento de usuários e autenticação.
+
+## It’s so good
+
+Agora você pode estar se perguntando “OK, mas por que ele é tão falado?” Vamos aos pontos positivos do Linux. Primeiramente, o kernel é totalmente open source, ou seja, você pode colaborar (algo que não é tão simples) ou até mesmo usar o Linux como base para o seu sistema operacional. Seu design robusto permite ao kernel Linux ser confiável e bem escalável, além de implementar ótimas medidas de segurança. Por ser de código aberto, ele tem uma alta taxa de personalização e é de baixo custo para as empresas, pois não precisam pagar por licenças proprietárias.
+
+## Problemas.
+
+Mas nem tudo são flores e, por mais que muitos falem de seus méritos e benefícios, o Linux também possui alguns problemas. Por ser o sistema base para muitos outros, o gerenciamento de pacotes é um pouco complicado nesse sistema e, com isso, vem a incompatibilidade de hardware e software. Então, para os gamers de plantão, infelizmente o Linux não é a primeira opção. Poderíamos falar também da curva de aprendizado, mas com o passar dos anos algumas distribuições Linux têm se mostrado bastante user-friendly.
+
+## A incrível comunidade.
+
+Como sabemos, o Linux é open-source e como tudo que é código aberto, grande parte da comunidade se faz presente. Aqui não é diferente, a presença da comunidade quando o assunto é Linux é incrível, tendo uma comunidade robusta e engajada. Tanto é que boa parte da compatibilidade com jogos triple-A vem de camadas como Proton, Wine e DXVK. Então, falar da comunidade é de suma importância, pois é por ela que o Linux se mantém o mais rápido possível.
+
+## `echo “desenvolvimento”`
+
+É um sistema muito utilizado e falado por profissionais e estudiosos da área da computação. Quando o sistema foi criado, muito pouca informação existia na internet e, com isso, muita gente aprendeu a mexer em computadores através do Linux, pois não queriam usar “artimanhas” para ter o Windows e nem pagar tão caro. Com isso, foi-se criando uma comunidade de pessoas que utilizavam o sistema e com isso, muitos softwares foram criados, pelo baixo custo e fácil acesso que o Linux possui. Sendo esse baixo custo alguns dos principais motivos de muitos servidores usarem Linux como sistema operacional principal.
+
+## A nuvem.
+
+Sim, o que foi citado neste artigo realmente não é nem a ponta do iceberg quando o assunto é Linux. Temos uma história de mais de 30 anos que usa conceitos do Unix que existem há mais de 50, então é um assunto bem denso e profundo. Aqui só demos uma breve pincelada na história dele e algumas vantagens e desvantagem do seu funcionamento. Mas o certo é que Linux é o passado, presente e futuro. Hoje, a maioria dos parques tecnológicos e datacenters usam Linux.
+
+<Figure src="/imgs/journal/introducao-ao-linux-4.jpeg" width={1024} height={684} alt="Corredor de um datacenter com fileiras de racks pretos de servidores, luzes verdes piscando e piso branco com ventoinhas" caption="Tudo Linux" />
+
+E sim, a famosa nuvem para onde enviamos nossos arquivos e fotos roda, em sua maior parte, em computadores Linux espalhados pelo mundo, então podemos dizer que as nuvens são feitas de pinguins.
+
+<Figure src="/imgs/journal/introducao-ao-linux-5.webp" width={400} height={225} alt="Homem de gravata-borboleta e suspensórios dançando num palco, num trecho de programa de TV" caption="Dançando com os pinguins" />

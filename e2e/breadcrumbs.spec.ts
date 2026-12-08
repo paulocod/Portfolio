@@ -2,6 +2,7 @@ import { expect, test } from 'playwright/test'
 import en from '../src/messages/en/Layout.json' with { type: 'json' }
 import ptPolicy from '../src/messages/pt/AiPolicy.json' with { type: 'json' }
 import pt from '../src/messages/pt/Layout.json' with { type: 'json' }
+import { ARTICLE_SLUG } from './journalContent'
 
 const ROUTES = [
   { path: '/pt/sobre', last: pt.Nav.about, size: 2 },
@@ -33,13 +34,13 @@ for (const { path, last, size } of ROUTES) {
 }
 
 test('um post tem Início, Conteúdo e o título do post', async ({ page }) => {
-  await page.goto('/pt/journal/observabilidade-na-pratica')
+  await page.goto(`/pt/journal/${ARTICLE_SLUG}`)
   const found = await breadcrumbs(page)
   expect(found).toHaveLength(1)
   const items = found[0].itemListElement
   expect(items.map((item: { position: number }) => item.position)).toEqual([1, 2, 3])
   expect(items[1].name).toBe(pt.Nav.journal)
-  expect(items[2].item).toContain('/pt/journal/observabilidade-na-pratica')
+  expect(items[2].item).toContain(`/pt/journal/${ARTICLE_SLUG}`)
 })
 
 test('a Home não tem BreadcrumbList', async ({ page }) => {

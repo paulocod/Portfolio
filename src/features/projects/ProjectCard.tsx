@@ -20,7 +20,8 @@ const ProjectCard = ({ project, stats }: Props) => {
       <div className={cn(CARD, 'group/card gap-0 p-0')} data-wireframe-card>
         <ProjectMedia
           image={project.image}
-          className="min-h-[160px]"
+          theme={project.theme}
+          className="aspect-[2/1]"
           sizes="(min-width: 1024px) 33vw, 100vw"
         />
         <div className="flex flex-1 flex-col gap-3 p-4">

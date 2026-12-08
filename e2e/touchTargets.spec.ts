@@ -1,4 +1,5 @@
 import { expect, test } from 'playwright/test'
+import { VIDEO_SLUG } from './journalContent'
 
 const MIN = 44
 
@@ -11,7 +12,7 @@ const ROUTES = [
   '/pt/contato',
   '/pt/ai-policy',
   '/pt/journal',
-  '/pt/journal/observabilidade-na-pratica',
+  ...(VIDEO_SLUG ? [`/pt/journal/${VIDEO_SLUG}`] : []),
 ]
 
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })

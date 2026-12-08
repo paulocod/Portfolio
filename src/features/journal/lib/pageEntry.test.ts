@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { PostSummary } from '@/lib/content/journalPost'
 import { localizedMetadata } from '@/lib/i18n/localizedMetadata'
 import { messages } from '@/messages'
 import { type JournalQuery, parseJournalQuery } from './journalQuery'
@@ -12,7 +13,7 @@ const none: JournalQuery = parseJournalQuery({})
 
 const posts = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
-    ...getPosts('pt')[0],
+    ...(getPosts('pt').find((post) => post.type === 'article') as PostSummary),
     slug: `post-${index}`,
   }))
 

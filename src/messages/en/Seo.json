@@ -1,9 +1,9 @@
 {
   "SiteName": "Paulo Campos",
   "Descriptions": {
-    "home": "Paulo Campos, backend software engineer and tech lead. Services, cloud and devices that stay up when traffic doubles.",
+    "home": "Paulo Campos, backend software engineer and tech lead. Distributed systems, cloud and observability, with articles on how they work.",
     "about": "Who Paulo Campos is: a software engineer focused on backend, his path, his stack and the way he works.",
-    "projects": "Projects by Paulo Campos in backend, cloud and devices, with the stack used and links to the code and the site.",
+    "projects": "Projects by Paulo Campos in backend, distributed systems and cloud, with the stack used and links to the code and the site.",
     "experience": "Paulo Campos's experience: roles, companies and what was delivered in each one.",
     "journal": "Paulo Campos's Journal: articles and videos about backend, architecture and infra.",
     "contact": "Talk to Paulo Campos about backend, architecture and technical leadership. Reply within 2 business days.",
@@ -12,13 +12,13 @@
   },
   "KnowsAbout": {
     "Backend": "Backend and APIs",
-    "Architecture": "Distributed architecture",
+    "Architecture": "Distributed systems",
     "Cloud": "Cloud and infrastructure",
-    "Iot": "IoT and devices",
+    "Observability": "Observability",
     "Leadership": "Technical leadership"
   },
   "Og": {
-    "Tagline": "Software engineer. Services, cloud and devices.",
+    "Tagline": "Software engineer. Distributed systems, cloud and observability.",
     "Role": "Backend and tech lead",
     "Tag": "portfolio",
     "article": "article",
