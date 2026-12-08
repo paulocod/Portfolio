@@ -128,14 +128,11 @@ const AboutPage = ({ photo = ABOUT_PHOTO }: { photo?: StaticImageData | null }) 
                 </h2>
               </div>
               <ol className="m-0 grid list-none gap-4 p-0 laptop:grid-cols-[repeat(4,minmax(0,1fr))]">
-                {principles.map((principle, index) => (
+                {principles.map((principle) => (
                   <li
                     key={principle}
                     className="flex flex-col gap-1 border-bw border-solid border-divider bg-surface p-3 shadow-2"
                   >
-                    <span className={`${NUMBER} text-[0.75rem]`} aria-hidden="true">
-                      {number(index)}
-                    </span>
                     <h3 className={`${TITLE} leading-h2`}>{principle}</h3>
                   </li>
                 ))}

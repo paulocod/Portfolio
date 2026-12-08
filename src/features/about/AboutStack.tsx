@@ -4,6 +4,7 @@ import { focusRing } from '@/components/ui/styles'
 import { getStackByCategory, STACK_LEVELS } from '@/lib/content/stack'
 import { getStackUsage } from '@/lib/content/usage'
 import type { Locale } from '@/lib/i18n/routing'
+import { cn } from '@/lib/utils/cn'
 import { stackHref } from './stackHref'
 import { BLOCK, BLOCK_HEAD, BLOCK_TITLE, TITLE } from './styles'
 
@@ -44,10 +45,13 @@ const AboutStack = () => {
         </ul>
       </div>
       <div className="grid gap-4 laptop:grid-cols-[repeat(2,minmax(0,1fr))]">
-        {groups.map((group) => (
+        {groups.map((group, index) => (
           <div
             key={group.category}
-            className="flex flex-col gap-3 border-bw border-solid border-divider bg-surface p-3 shadow-2 laptop:p-4"
+            className={cn(
+              'flex flex-col gap-3 border-bw border-solid border-divider bg-surface p-3 shadow-2 laptop:p-4',
+              groups.length % 2 === 1 && index === groups.length - 1 && 'laptop:col-span-2',
+            )}
           >
             <h3 className={`${TITLE} leading-none`}>{t(`Categories.${group.category}`)}</h3>
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
