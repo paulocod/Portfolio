@@ -67,7 +67,7 @@ describe('cabeçalho', () => {
   })
 
   it('todo id é único e todo aria-labelledby e aria-describedby aponta para um id existente', () => {
-    for (const query of [grid, list, { view: 'grade', theme: 'infra' } as ProjectsQuery]) {
+    for (const query of [grid, list, { view: 'grade', theme: 'mobile' } as ProjectsQuery]) {
       for (const locale of ['pt', 'en'] as const) {
         const { container, unmount } = render(locale, query)
         const ids = [...container.querySelectorAll('[id]')].map((node) => node.id)
@@ -87,14 +87,14 @@ describe('cabeçalho', () => {
 })
 
 describe('filtro por tema', () => {
-  it('é um grupo nomeado com Todos, Backend, IoT e Infra, e o rótulo "Filtrar" é só visual', () => {
+  it('é um grupo nomeado com Todos e um chip por tema, e o rótulo "Filtrar" é só visual', () => {
     const { container } = render('pt')
     const group = screen.getByRole('group', { name: 'Filtrar por tema' })
     expect(
       within(group)
         .getAllByRole('button')
         .map((button) => button.textContent),
-    ).toEqual(['Todos', 'Backend', 'IoT', 'Infra'])
+    ).toEqual(['Todos', 'Backend', 'Mobile', 'Open source', 'Comunidade'])
     const label = [...container.querySelectorAll('[aria-hidden="true"]')].find(
       (node) => node.textContent === 'Filtrar',
     )
@@ -117,7 +117,7 @@ describe('filtro por tema', () => {
   it('sem tema, o Todos fica ligado e todos os projetos aparecem', () => {
     render('pt')
     expect(screen.getByRole('button', { name: 'Todos', pressed: true })).toBeTruthy()
-    for (const name of ['Backend', 'IoT', 'Infra'])
+    for (const name of ['Backend', 'Mobile', 'Open source', 'Comunidade'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
     expect(document.querySelectorAll('[data-projects-list="compact"] > li')).toHaveLength(
       all.length,
@@ -125,22 +125,22 @@ describe('filtro por tema', () => {
   })
 
   it('com tema, só o chip dele fica ligado, a lista filtra e o contador acompanha', () => {
-    render('pt', { view: 'lista', theme: 'infra' })
-    expect(screen.getByRole('button', { name: 'Infra', pressed: true })).toBeTruthy()
-    for (const name of ['Todos', 'Backend', 'IoT'])
+    render('pt', { view: 'lista', theme: 'mobile' })
+    expect(screen.getByRole('button', { name: 'Mobile', pressed: true })).toBeTruthy()
+    for (const name of ['Todos', 'Backend', 'Open source'])
       expect(screen.getByRole('button', { name, pressed: false })).toBeTruthy()
     expect(
       within(listNamed('Lista de projetos'))
         .getAllByRole('heading', { level: 2, hidden: true })
         .map((heading) => heading.textContent),
-    ).toEqual(all.filter((project) => project.theme === 'infra').map((project) => project.title))
+    ).toEqual(all.filter((project) => project.theme === 'mobile').map((project) => project.title))
     expect(screen.getByText('2 projetos')).toBeTruthy()
   })
 
   it.each([
     ['Backend', grid, { view: 'grade', theme: 'backend' }],
-    ['Infra', list, { view: 'lista', theme: 'infra' }],
-    ['Todos', { view: 'lista', theme: 'iot' } as ProjectsQuery, { view: 'lista', theme: null }],
+    ['Mobile', list, { view: 'lista', theme: 'mobile' }],
+    ['Todos', { view: 'lista', theme: 'mobile' } as ProjectsQuery, { view: 'lista', theme: null }],
   ])('clicar em %s envia o tema e não perde a vista', async (name, from, expected) => {
     expect(await submittedQuery(from, name)).toEqual(expected)
   })
@@ -163,13 +163,13 @@ describe('vista', () => {
   it.each([
     [
       'Ver em lista',
-      { view: 'grade', theme: 'iot' } as ProjectsQuery,
-      { view: 'lista', theme: 'iot' },
+      { view: 'grade', theme: 'mobile' } as ProjectsQuery,
+      { view: 'lista', theme: 'mobile' },
     ],
     [
       'Ver em grade',
-      { view: 'lista', theme: 'iot' } as ProjectsQuery,
-      { view: 'grade', theme: 'iot' },
+      { view: 'lista', theme: 'mobile' } as ProjectsQuery,
+      { view: 'grade', theme: 'mobile' },
     ],
     ['Ver em lista', grid, { view: 'lista', theme: null }],
   ])('clicar em "%s" envia a vista e não perde o tema', async (name, from, expected) => {
@@ -181,9 +181,7 @@ describe('vista em grade', () => {
   it('o destaque é um artigo nomeado pelo título em h2, e é um só', () => {
     const { container } = render('pt')
     const card = featuredCard()
-    expect(
-      within(card).getByRole('heading', { level: 2, name: 'Plataforma de serviços' }),
-    ).toBeTruthy()
+    expect(within(card).getByRole('heading', { level: 2, name: 'Duck Tools' })).toBeTruthy()
     expect(card.getAttribute('aria-labelledby')).toBe(
       within(card).getByRole('heading', { level: 2 }).id,
     )
@@ -260,9 +258,9 @@ describe('vista em grade', () => {
   })
 
   it('com tema sem projeto marcado, o destaque é o primeiro do tema', () => {
-    render('pt', { view: 'grade', theme: 'infra' })
+    render('pt', { view: 'grade', theme: 'mobile' })
     const card = featuredCard()
-    expect(card.getAttribute('aria-labelledby')).toBe('project-infra-como-codigo-title')
+    expect(card.getAttribute('aria-labelledby')).toBe('project-app-1doc-title')
     expect(card.querySelector('figure')).toBeTruthy()
   })
 })
@@ -281,8 +279,8 @@ describe('vista em lista', () => {
     render('pt', list)
     const rows = within(listNamed('Lista de projetos')).getAllByRole('listitem', { hidden: true })
     expect(rows).toHaveLength(all.length)
-    expect(rows[0].textContent).toContain('Plataforma de serviços')
-    expect(rows[0].textContent).toContain('TypeScript · Eventos · Postgres')
+    expect(rows[0].textContent).toContain('Duck Tools')
+    expect(rows[0].textContent).toContain('Python · Ulauncher · Testes')
     expect(within(rows[0]).getByRole('heading', { level: 2, hidden: true })).toBeTruthy()
     const hrefs = rows.flatMap((row) =>
       within(row)
@@ -312,8 +310,8 @@ describe('contador', () => {
     const { unmount } = render('pt')
     expect(screen.getByText(`${all.length} projetos`)).toBeTruthy()
     unmount()
-    render('en', { view: 'grade', theme: 'iot' })
-    expect(screen.getByText('1 project')).toBeTruthy()
+    render('en', { view: 'grade', theme: 'mobile' })
+    expect(screen.getByText('2 projects')).toBeTruthy()
   })
 })
 
@@ -333,12 +331,12 @@ describe('inglês', () => {
   it('traduz e mantém as rotas internas em /en', () => {
     const { container } = render('en')
     expect(container.textContent).toContain('Have a similar problem?')
-    expect(container.textContent).toContain('Services platform')
+    expect(container.textContent).toContain('Rentbrella')
     expect(
       within(screen.getByRole('group', { name: /Filter/ }))
         .getAllByRole('button')
         .map((button) => button.textContent),
-    ).toEqual(['All', 'Backend', 'IoT', 'Infra'])
+    ).toEqual(['All', 'Backend', 'Mobile', 'Open source', 'Community'])
     for (const link of screen.getAllByRole('link', { hidden: true })) {
       const href = link.getAttribute('href') ?? ''
       if (!href.startsWith('https://')) expect(href).toMatch(/^\/en\//)
@@ -357,7 +355,7 @@ describe('métricas do GitHub', () => {
     expect(within(card).getByText('7 forks')).toBeTruthy()
     const grade = container.querySelector('[data-projects-grid]') as HTMLElement
     const withRepository = all.slice(1).filter((project) => project.repository === repository)
-    expect(within(grade).getAllByText('42 estrelas')).toHaveLength(withRepository.length)
+    expect(within(grade).queryAllByText('42 estrelas')).toHaveLength(withRepository.length)
   })
 
   it('sem números, nenhum cartão mostra estrelas nem forks', () => {
@@ -367,15 +365,17 @@ describe('métricas do GitHub', () => {
 })
 
 describe('moldura de imagem', () => {
-  it('só os projetos sem imagem mostram o texto da moldura', () => {
-    render('pt')
-    expect(screen.getAllByText(pt.Projects.ImagePlaceholder)).toHaveLength(
-      all.filter((project) => !project.image).length,
+  it('só os projetos sem imagem mostram a moldura, com o tema do projeto', () => {
+    const { container } = render('pt')
+    const frames = [...container.querySelectorAll('[data-media-placeholder]')]
+    const without = all.filter((project) => !project.image)
+    expect(frames.map((frame) => frame.textContent)).toEqual(
+      without.map((project) => pt.Projects.Themes[project.theme]),
     )
   })
 
   it('a vista em lista não tem moldura', () => {
-    render('pt', { view: 'lista', theme: null })
-    expect(screen.queryByText(pt.Projects.ImagePlaceholder)).toBeNull()
+    const { container } = render('pt', { view: 'lista', theme: null })
+    expect(container.querySelector('[data-media-placeholder]')).toBeNull()
   })
 })

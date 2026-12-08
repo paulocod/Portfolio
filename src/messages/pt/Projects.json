@@ -8,14 +8,14 @@
   "Themes": {
     "all": "Todos",
     "backend": "Backend",
-    "iot": "IoT",
-    "infra": "Infra"
+    "mobile": "Mobile",
+    "open-source": "Open source",
+    "comunidade": "Comunidade"
   },
   "ViewLabel": "Vista",
   "ViewGrid": "Ver em grade",
   "ViewList": "Ver em lista",
   "Featured": "Destaque",
-  "ImagePlaceholder": "imagem do projeto",
   "Links": {
     "Repository": "GitHub",
     "Site": "Site"

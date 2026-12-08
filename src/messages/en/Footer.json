@@ -1,6 +1,6 @@
 {
   "Label": "Footer",
-  "Tagline": "Backend software engineer and tech lead. Distributed systems, cloud and devices.",
+  "Tagline": "Backend software engineer and tech lead. Distributed systems, cloud and observability.",
   "Sheet": "Sheet no. 001 · Rev. 01",
   "Navigate": "Navigate",
   "Elsewhere": "Elsewhere",
@@ -8,5 +8,5 @@
   "ResumeFile": "Resume (PDF)",
   "Rights": "© 2026 Paulo Campos",
   "AiPolicy": "AI policy",
-  "License": "Texts under CC BY-NC 4.0"
+  "License": "Texts under CC BY 4.0"
 }

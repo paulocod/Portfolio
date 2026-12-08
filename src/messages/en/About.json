@@ -3,7 +3,7 @@
   "TitleA": "About",
   "TitleB": "me",
   "Lead": "Software engineer focused on backend, now leading a team technically.",
-  "LeadMore": "[Two sentences on where you come from and what you like to solve.]",
+  "LeadMore": "I started in 2019 as a systems analyst at a food company in Marília, Brazil, and ended up in corporate HR, digital signature, recruiting and rental. I like hard problems that can be explained calmly, which is why I write.",
   "Photo": {
     "Alt": "Portrait of Paulo Campos",
     "Placeholder": "your photo here"
@@ -23,20 +23,20 @@
         "text": "Services with clear contracts and well-modelled databases."
       },
       {
-        "title": "Distributed architecture",
-        "text": "Boundaries, events and contracts that can grow."
+        "title": "Distributed systems",
+        "text": "I like thinking about where to split a system into services. Queues, messaging and what happens when a part fails."
       },
       {
         "title": "Cloud and infrastructure",
-        "text": "Infrastructure as code, pipelines and observability."
-      },
-      {
-        "title": "IoT and devices",
-        "text": "From firmware to backend: identity, sync and updates."
+        "text": "Infrastructure as code, CI/CD pipelines and observability."
       },
       {
         "title": "Technical leadership",
-        "text": "Review, planning and mentoring so the team delivers well."
+        "text": "Code review, engineering standards and written decisions, so the team moves forward together."
+      },
+      {
+        "title": "Writing and teaching",
+        "text": "Articles, videos and mentoring. Explaining is the best way I know to truly understand."
       }
     ]
   },
@@ -46,6 +46,7 @@
       "languages": "Languages",
       "data": "Data and messaging",
       "cloud": "Cloud and infra",
+      "observability": "Observability",
       "frameworks": "Frameworks and testing"
     },
     "LevelsLabel": "Levels",
@@ -55,32 +56,37 @@
       "learning": "Learning"
     },
     "ItemTarget": "Projects with {name}",
-    "Usage": "Each item leads to the projects that use it →"
+    "Usage": "Items with a link lead to the projects that use them →"
   },
   "Philosophy": {
     "Title": "Engineering philosophy",
     "Items": [
       {
         "title": "Simple first",
-        "text": "The most boring solution that works is usually the right one. Complexity comes in when the data asks for it."
+        "text": "I start with the simplest thing that works. Complexity comes in when the data asks for it."
       },
       {
         "title": "Written decisions",
-        "text": "Every weighty choice is recorded with the reason and what was left out."
-      },
-      {
-        "title": "Failure is expected",
-        "text": "I design for what goes wrong: retry, degrade gracefully, tell whoever needs to know."
+        "text": "I write down why I made the heavy choices and what was left out. Future me says thanks."
       },
       {
         "title": "Team before tools",
-        "text": "Code the team does not understand is debt. Review and documentation are part of the delivery."
+        "text": "Code the team does not understand weighs on everyone. Review and documentation are part of the delivery."
+      },
+      {
+        "title": "Explain to understand",
+        "text": "Writing and teaching forces me to really understand what I built."
       }
     ]
   },
   "Method": {
     "Title": "How I think and work",
-    "Items": ["Scope closed first", "Test before code", "Written decisions", "Outside review"]
+    "Items": [
+      "I understand the problem before solving it",
+      "I write the test first",
+      "I ship in small steps",
+      "I ask for another pair of eyes before moving on"
+    ]
   },
   "Cta": {
     "Title": "See what I built",

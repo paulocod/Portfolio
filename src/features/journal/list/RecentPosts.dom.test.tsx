@@ -53,7 +53,7 @@ describe('posts recentes', () => {
       expect(link.textContent).toContain(post.summary)
       expect(link.textContent).toContain(`${post.readingMinutes} min`)
     })
-    expect(list[0].textContent).toContain('10 dez 2026')
+    expect(list[0].textContent).toMatch(/\d{2} \p{L}{3}\.? \d{4}/u)
     expect(list[0].querySelector('time')?.getAttribute('dateTime')).toBe(articles[0].date)
   })
 

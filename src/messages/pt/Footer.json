@@ -1,6 +1,6 @@
 {
   "Label": "Rodapé",
-  "Tagline": "Engenheiro de software backend e tech lead. Sistemas distribuídos, nuvem e dispositivos.",
+  "Tagline": "Engenheiro de software backend e tech lead. Sistemas distribuídos, nuvem e observabilidade.",
   "Sheet": "Ficha nº 001 · Rev. 01",
   "Navigate": "Navegar",
   "Elsewhere": "Fora daqui",
@@ -8,5 +8,5 @@
   "ResumeFile": "Currículo (PDF)",
   "Rights": "© 2026 Paulo Campos",
   "AiPolicy": "Política de IA",
-  "License": "Textos sob CC BY-NC 4.0"
+  "License": "Textos sob CC BY 4.0"
 }

@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { getNeighbors, getPost, getPosts } from '@/features/journal/lib/posts'
+import { createJournal, getNeighbors, getPost, getPosts } from '@/features/journal/lib/posts'
 import PostPage from '@/features/journal/post/PostPage'
 import { contactLinks } from '@/lib/content/contactLinks'
 import type { PostSummary } from '@/lib/content/journalPost'
@@ -9,6 +9,12 @@ import { siteUrl } from '@/lib/utils/siteUrl'
 import { en, pt } from '@/messages'
 import JsonLd, { breadcrumbJsonLd, personJsonLd, postJsonLd, serializeJsonLd } from './jsonLd'
 import { notAfterToday } from './notAfterToday'
+
+const videoJournal = createJournal('src/features/journal/fixtures/video')
+const postsWithVideos = (locale: 'pt' | 'en') => [
+  ...getPosts(locale),
+  ...videoJournal.getPosts(locale),
+]
 
 const setRequestLocale = vi.hoisted(() => vi.fn())
 
@@ -70,7 +76,7 @@ describe('Person na Home', () => {
 
 describe('dados estruturados do post', () => {
   it.each(['pt', 'en'] as const)('em %s, artigo é BlogPosting e vídeo é VideoObject', (locale) => {
-    for (const post of getPosts(locale)) {
+    for (const post of postsWithVideos(locale)) {
       const url = `${base}/${locale}/journal/${post.slug}`
       const data = postJsonLd(locale, post)
       const shared = {
@@ -99,7 +105,7 @@ describe('dados estruturados do post', () => {
           embedUrl: `https://www.youtube.com/embed/${post.video?.id}`,
         })
     }
-    expect(new Set(getPosts(locale).map((post) => post.type))).toEqual(
+    expect(new Set(postsWithVideos(locale).map((post) => post.type))).toEqual(
       new Set(['article', 'video']),
     )
   })
@@ -108,7 +114,7 @@ describe('dados estruturados do post', () => {
     const TODAY = new Date('2026-12-10T12:00:00Z')
     const base = () => getPosts('pt')
     const article = () => base().find((post) => post.type === 'article') as PostSummary
-    const video = () => base().find((post) => post.type === 'video') as PostSummary
+    const video = () => videoJournal.getPosts('pt')[0] as PostSummary
 
     it.each([
       ['artigo', article],
@@ -136,26 +142,27 @@ describe('dados estruturados do post', () => {
   })
 
   it.each(['pt', 'en'] as const)(
-    'em %s, todo post declara a licença CC BY-NC 4.0, artigo ou vídeo',
+    'em %s, todo post declara a licença CC BY 4.0, artigo ou vídeo',
     (locale) => {
       const posts = getPosts(locale)
       expect(posts.length).toBeGreaterThan(0)
       for (const post of posts)
         expect(postJsonLd(locale, post)).toMatchObject({
-          license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+          license: 'https://creativecommons.org/licenses/by/4.0/',
         })
     },
   )
 
   it.each([
-    ['idempotencia-em-apis-de-pagamento', 'BlogPosting'],
+    ['10-conceitos-modernos-em-javascript', 'BlogPosting'],
     ['entrega-pelo-menos-uma-vez', 'VideoObject'],
   ])('a página do post %s renderiza %s', async (slug, type) => {
-    const post = await getPost('pt', slug)
+    const source = type === 'VideoObject' ? videoJournal : { getPost, getNeighbors }
+    const post = await source.getPost('pt', slug)
     if (!post) throw new Error('post')
     const html = renderToString(
       <NextIntlClientProvider locale="pt" messages={pt} timeZone="UTC">
-        <PostPage post={post} neighbors={getNeighbors('pt', slug)} />
+        <PostPage post={post} neighbors={source.getNeighbors('pt', slug)} />
       </NextIntlClientProvider>,
     )
     expect(html).toContain(`"@type":"${type}"`)

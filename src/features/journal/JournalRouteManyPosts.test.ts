@@ -6,7 +6,8 @@ vi.mock('@/features/journal/lib/posts', async (importOriginal) => {
   return {
     ...original,
     getPosts: (locale: 'pt' | 'en') => {
-      const [first] = original.getPosts(locale)
+      const all = original.getPosts(locale)
+      const first = all.find((post) => post.type === 'article') ?? all[0]
       return Array.from({ length: PAGE_SIZE + 1 }, (_, index) => ({
         ...first,
         slug: `post-${index}`,

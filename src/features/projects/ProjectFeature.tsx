@@ -28,6 +28,7 @@ const ProjectFeature = ({ project, stats }: Props) => {
     >
       <ProjectMedia
         image={project.image}
+        theme={project.theme}
         className="min-h-[200px] tablet:min-h-[320px] tablet:border-r-bw tablet:border-b-0"
         sizes="(min-width: 768px) 50vw, 100vw"
       />

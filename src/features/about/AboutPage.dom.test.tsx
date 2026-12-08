@@ -2,6 +2,7 @@ import { isInaccessible, render as mount, screen, within } from '@testing-librar
 import { NextIntlClientProvider } from 'next-intl'
 import { describe, expect, it } from 'vitest'
 import { STACK } from '@/lib/content/stack'
+import { getStackUsage } from '@/lib/content/usage'
 import { en, pt } from '@/messages'
 import AboutPage from './AboutPage'
 import { stackHref } from './stackHref'
@@ -28,6 +29,19 @@ describe('cabeçalho do Sobre', () => {
     expect(title.lastElementChild?.textContent).toBe('mim')
     expect(container.textContent).toContain('Sobre · 私')
     expect(container.querySelector('span[lang="ja"]')?.textContent).toBe('私')
+  })
+})
+
+describe('foto do Sobre', () => {
+  it('mostra o retrato do Paulo por padrão, com o texto alternativo, e não o lugar reservado', () => {
+    mount(
+      <NextIntlClientProvider locale="pt" messages={pt}>
+        <AboutPage />
+      </NextIntlClientProvider>,
+    )
+    const image = screen.getByRole('img', { name: pt.About.Photo.Alt, hidden: true })
+    expect(image.getAttribute('src')).toMatch(/profile-pic-sm\.jpeg/)
+    expect(screen.queryByText(pt.About.Photo.Placeholder)).toBeNull()
   })
 })
 
@@ -74,10 +88,12 @@ describe('seções do Sobre', () => {
 })
 
 describe('stack do Sobre', () => {
-  it('cada item leva aos projetos que o usam, e o nome acessível diz o nível e o destino', () => {
+  it('item usado por projeto leva aos projetos, e o nome acessível diz o nível e o destino', () => {
     render('pt')
     const stack = region('Stack')
-    for (const item of STACK) {
+    const linked = STACK.filter((item) => getStackUsage('pt', item.id).projects.length > 0)
+    expect(linked.length).toBeGreaterThan(0)
+    for (const item of linked) {
       const link = within(stack).getByRole('link', {
         name: named(
           `${item.name}, ${pt.About.Stack.Levels[item.level]}. Projetos com ${item.name}`,
@@ -89,6 +105,34 @@ describe('stack do Sobre', () => {
       expect(dot.textContent).toBe('')
       expect(isInaccessible(dot)).toBe(true)
     }
+  })
+
+  it('item sem projeto é só uma etiqueta, sem link, que ainda diz o nível', () => {
+    render('pt')
+    const stack = region('Stack')
+    const plain = STACK.filter((item) => getStackUsage('pt', item.id).projects.length === 0)
+    expect(plain.length).toBeGreaterThan(0)
+    for (const item of plain) {
+      expect(
+        within(stack).queryByRole('link', { name: (name) => name.startsWith(`${item.name},`) }),
+        item.id,
+      ).toBeNull()
+      const chip = within(stack).getByText(item.name).parentElement as HTMLElement
+      expect(chip.dataset.level, item.id).toBe(item.level)
+      expect(chip.textContent, item.id).toContain(`, ${pt.About.Stack.Levels[item.level]}`)
+      expect(chip.closest('a'), item.id).toBeNull()
+    }
+  })
+
+  it('mostra a categoria Observabilidade com as suas ferramentas', () => {
+    render('pt')
+    const heading = within(region('Stack')).getByRole('heading', {
+      level: 3,
+      name: pt.About.Stack.Categories.observability,
+    })
+    const group = heading.parentElement as HTMLElement
+    for (const name of ['OpenTelemetry', 'Grafana', 'Prometheus'])
+      expect(within(group).getByText(name)).toBeTruthy()
   })
 })
 
@@ -144,10 +188,10 @@ describe('Sobre em inglês', () => {
     expect(screen.getByRole('navigation', { hidden: true }).getAttribute('aria-label')).toBe(
       'On this page',
     )
-    const kafka = screen.getByRole('link', {
-      name: named('Kafka, Used in production. Projects with Kafka'),
+    const rabbitmq = screen.getByRole('link', {
+      name: named('RabbitMQ, Used in production. Projects with RabbitMQ'),
     })
-    expect(kafka.getAttribute('href')).toBe(stackHref('en', 'kafka'))
+    expect(rabbitmq.getAttribute('href')).toBe(stackHref('en', 'rabbitmq'))
     expect(screen.getByRole('link', { name: 'Talk to me' }).getAttribute('href')).toBe(
       '/en/contato',
     )

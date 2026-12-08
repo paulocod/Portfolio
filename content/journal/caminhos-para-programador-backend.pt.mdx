@@ -1,0 +1,111 @@
+---
+type: article
+subject: carreira
+date: "2024-03-18"
+author: paulo
+title: "Caminhos Possíveis para se Tornar um Programador Back-end: Uma Exploração da Jornada de Aprendizado"
+summary: "Um roadmap pessoal para quem quer ser programador back-end, dividido em iniciante, intermediário e avançado, de Git e SQL a Kubernetes e observabilidade."
+cover:
+  src: /imgs/journal/caminhos-para-programador-backend-1.webp
+  width: 1100
+  height: 619
+  alt: "Render 3D de caixas douradas empilhadas em fileiras, iluminadas por uma luz quente e inclinada"
+tags:
+  - backend
+  - roadmap
+  - software-engineering
+---
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-1.webp" width={1100} height={619} alt="Render 3D de caixas douradas empilhadas em fileiras, iluminadas por uma luz quente e inclinada" caption="Caixas empilhadas em fileiras, como uma trilha organizada" />
+
+Então, você está pensando em virar um programador. E nesse momento, você já é um desenvolvedor multifuncional, como explico melhor [neste artigo](/pt/journal/desenvolvedor-multifuncional). Você se sente pronto para escolher um caminho e começar a trilhar, e dentre os vários que existem, você escolheu programador back-end. Ótimo, e adivinhem, foi o que escolhi. Então, hoje passarei uma possível “trilha” dos tópicos que você deveria ficar de olho.
+
+Claro, para mim, seguir uma trilha criada por terceiros nem sempre irá refletir nas melhores escolhas para você, mas claro, tudo que estiver escrito aqui embaixo são possíveis atalhos para aumentar a sua produtividade e eficiência.
+
+Dividirei esse roadmap em iniciante, intermediário e avançado.
+
+## Baby Steps: Iniciante
+
+### Escolha a linguagem
+
+Se você leu meu artigo sobre ser um desenvolvedor multifuncional nesta parte, você estará tranquilo, mas caso não tenha lido, escolher uma linguagem é o mesmo que escolher sua primeira ferramenta. Temos ferramentas específicas para trabalho específico e também temos aquelas que fazem trabalhos mais gerais, mas independentemente uma não invalida a outra.
+
+**Dica:** bônus, não vire defensor de linguagem.
+
+### Versionamento de código
+
+Basicamente, hoje toda empresa que se preze e usa tecnologia deve ter um sistema de versionamento de código. Ele permite criar versões do seu código e assim você poderá voltar no tempo caso faça algo de errado. E aqui não tem choro, o GIT é o melhor e mais conhecido.
+
+### Comunicação de sistemas
+
+Aqui o ponto focal será os protocolos de comunicação, sendo um conjunto de padrões e regras que devemos seguir para fazer uma máquina se comunicar com a outra através da internet e basicamente para isso temos o famoso HTTP. Eu também falaria para dar uma olhadinha rápida em DNS.
+
+### Banco de dados relacionais
+
+Sim, o seu MongoDB talvez fique para mais tarde, mas falando sério, hoje a maioria é feita usando banco de dados relacionais, então aprender modelagem de dados, linguagem SQL e um SGBD como MySQL, MariaDB e a minha recomendação PostgreSQL podem ser um bom começo. E uma dica bônus é aprender sobre ORMs, pelo menos escolhendo 1 que te agrade.
+
+### Segurança
+
+O terror dos crackers é a segurança em sistemas, aqui sendo algo bem inicial, o melhor seria aprender autenticação e autorização e suas diferenças. E um carinha que vocês já podem ir dando uma olhada é o famoso JWT.
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-2.webp" size="small" width={282} height={223} alt="Gatinho cinza com as patas sobre o teclado de um notebook enquanto duas mãos digitam" caption="Todo mundo precisa de ajuda para programar" />
+
+## The Middle: Intermediário
+
+### Design patterns e código
+
+Aqui estamos falando da arquitetura do seu "código", basicamente como você irá estruturá-lo, para que assim possa criar um "padrão" para facilitar o trabalho, além, é claro, de não precisar criar do zero, mas pode usar os mais conhecidos da área, como o exemplo da Gang of Four (GoF) e o seu livro Design Patterns. Isso irá facilitar a sua codificação para você e, mais importante, para os outros entenderem melhor o seu código. Já os padrões de código são convenções e nomenclaturas, além de padrões como SOLID (recomendo) e padrões de estruturação de código que irão aumentar sua produtividade.
+
+### APIs
+
+Usando o seu conhecimento anterior em protocolos de comunicação, colocaremos um pouco de tempero a mais nisso estudando as aplicações para eles. Deem uma olhada em REST API e GraphQL.
+
+### Criptografia
+
+Complementando o tópico de segurança, temos a parte de criptografia e aqui, para aqueles que não têm muito interesse na área de segurança, tomem muito cuidado, pois a área de segurança é um mundo a parte e isso pode acabar tomando muito do seu tempo. Foque mais em SHA, RSA e Bcrypt (para senhas). O MD5 você ainda vai encontrar por aí, mas não é mais seguro e não deve ser usado para proteger nada.
+
+### Testes
+
+O mais temido de todos os testes, mas são os testes que farão seu código perdurar pelo tempo. Eles farão seu código rodar assim como o planejado, então os testes unitários e de integração servem como uma rédea para o seu código não ficar desgovernado e no futuro você irá agradecer aos testes.
+
+### Banco de dados não relacionais
+
+Sim, agora podemos voltar para o nosso famoso MongoDB, e aqui é muito particular, temos vários bancos de dados para propostas diferentes, temos bancos chave-valor (Redis), documentos (MongoDB), colunar (Cassandra), grafos (Neo4j) e muitos outros, aqui meio que é a gosto do freguês e suas necessidades.
+
+### Contêineres e CI/CD
+
+Aqui parecido com versionamento temos “one champion”, o Docker. Com ele você irá começar a brincar com contêineres e deixar sua aplicação mais atômica, aqui você entra um pouco no mundo de “DevOps” e irá aprender a rodar sua aplicação independente do contexto e a automatizar seus ambientes de desenvolvimento e produção. Para a parte de CI/CD depende muito, pois temos softwares como Jenkins, CircleCI ou pela cloud como AWS, GCP ou Azure.
+
+### Segurança
+
+Espero que você não tenha pensado “ah, mas de novo esse cara”, pois segurança é muito mais que autenticação e autorização e nessa parte “intermediária” eu falaria para você conhecer o OWASP Top 10 para ficar de olho em quais possíveis ataques seu software pode sofrer e também de brinde aprender um pouco de OAuth e SSO (Single Sign-On).
+
+## The Goat: Avançado
+
+A partir daqui para quase todo tópico, você pode se tornar um especialista daquela área, por exemplo: comunicação entre sistemas (programador sênior), padrões de arquitetura (arquiteto de software), banco de dados avançado (DBA), DevOps e negócios (SRE), segurança e benchmarks (pentester).
+
+### Comunicação entre sistemas
+
+Sim, temos mais protocolos para vermos e aqui o mundo de possibilidades habita, e nesse mundo temos o HTTP/2, RPC e o seu irmão mais novo, o gRPC, além de alguns casos mais específicos como os webhooks e websockets que merecem um pouco de atenção.
+
+### Padrões de arquitetura
+
+Agora a brincadeira fica séria, nesse momento você perceberá que não é simplesmente sentar na cadeira e codar, padrões de arquitetura servem para pensarmos em qual padrão (modelo) o nosso projeto será criado e aqui é muito pessoal de cada projeto, mas alguns padrões que estão nos trends são os microsserviços, DDD, CQRS, messages.
+
+### Banco de dados avançado
+
+Claro que até o avançado de banco de dados neste artigo nem se compara aos verdadeiros tópicos avançados para quem quer ser um especialista em DBA (database administrator) como database tuning entre outros, mas já é um bom começo, conhecer um motor de busca como o Elasticsearch e, com ele, aprender replicação e sharding de dados irão te fornecer bastante conhecimento sobre bancos de dados.
+
+### DevOps e negócios
+
+Legal, você tem lá todos os seus contêineres rodando as suas aplicações, mas por algum motivo elas caem e você tem de sair dando `docker compose up` um por um, mas é claro que não faremos isso. Então, nesse ponto, temos que aprender Kubernetes (k8s), Infra as Code com Terraform e Ansible. A parte de negócios entra com o monitoramento e logging, pois você terá que monitorar a sua aplicação e gerar logs de tudo que acontece e para isso temos Prometheus, New Relic e Sentry, e caso seu sistema seja o core do negócio você também pode criar gráficos com Kibana e Grafana para mostrar para o conselho da empresa como o sistema está performando.
+
+### Segurança e benchmarks
+
+Todos queremos sempre muita segurança e em sistemas não é diferente, mas em especial nesse tópico, estudar um pouco de pentest e compliance fará você enxergar sua aplicação com os mesmos olhos dos encapuzados e sedentos por energéticos que ficam tentando invadir seus sistemas.
+
+Bom, chegamos ao fim, achou que eu realmente iria dizer isso, mas como já foi dito, esse pode ser um percurso que você pode tomar e conforme as suas necessidades e, se precisar, altere para aquilo que faz mais sentido para você.
+
+Um pequeno conselho para as pessoas ansiosas, é sim um caminho longo e demorado. Estamos falando das carreiras de alguns profissionais que foram chegar nesse patamar de 5 a 10 anos após começarem, então tenha calma e aproveitem a jornada, cada um tem suas próprias batalhas.
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-3.webp" size="small" width={480} height={268} alt="Homem de camiseta franzindo a testa, cercado por equações matemáticas desenhadas no ar" caption="A matemática aparece quando menos se espera" />

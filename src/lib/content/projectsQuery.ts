@@ -1,6 +1,11 @@
 import type { ProjectTheme } from '@/lib/content/projects'
 
-export const PROJECT_THEMES = ['backend', 'iot', 'infra'] as const satisfies readonly ProjectTheme[]
+export const PROJECT_THEMES = [
+  'backend',
+  'mobile',
+  'open-source',
+  'comunidade',
+] as const satisfies readonly ProjectTheme[]
 
 export type ProjectsFilter = (typeof PROJECT_THEMES)[number]
 

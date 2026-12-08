@@ -27,8 +27,8 @@ describe('rota /projetos', () => {
   it.each([
     [{}, { view: 'grade', theme: null }],
     [
-      { vista: 'lista', tema: 'iot' },
-      { view: 'lista', theme: 'iot' },
+      { vista: 'lista', tema: 'mobile' },
+      { view: 'lista', theme: 'mobile' },
     ],
     [
       { vista: 'mosaico', tema: 'nada' },

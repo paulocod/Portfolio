@@ -22,7 +22,7 @@ describe('texto da imagem de compartilhamento', () => {
       variant: 'name',
       brand: 'Paulo Campos',
       headline: 'Paulo Campos',
-      lead: 'Engenheiro de software. Serviços, nuvem e dispositivos.',
+      lead: pt.Seo.Og.Tagline,
       tag: 'portfólio',
       meta: ['Backend e tech lead', `· ${host}`],
     })
@@ -30,7 +30,7 @@ describe('texto da imagem de compartilhamento', () => {
 
   it('o padrão em inglês traz os mesmos campos traduzidos', () => {
     expect(defaultCard('en')).toMatchObject({
-      lead: 'Software engineer. Services, cloud and devices.',
+      lead: en.Seo.Og.Tagline,
       tag: 'portfolio',
       meta: ['Backend and tech lead', `· ${host}`],
     })

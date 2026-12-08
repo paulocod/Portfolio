@@ -44,6 +44,7 @@ const FeaturedProjects = ({ projects, stats }: Props) => {
             >
               <ProjectMedia
                 image={main.image}
+                theme={main.theme}
                 className="min-h-[200px] laptop:min-h-[320px] laptop:border-r-bw laptop:border-b-0"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />

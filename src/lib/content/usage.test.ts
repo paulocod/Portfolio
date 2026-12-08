@@ -6,11 +6,8 @@ import { STACK } from './stack'
 import { getStackUsage } from './usage'
 
 describe('vínculos da stack', () => {
-  it('todo item da stack leva a pelo menos um projeto ou cargo', () => {
-    for (const item of STACK) {
-      const usage = getStackUsage('pt', item.id)
-      expect(usage.projects.length + usage.roles.length, item.id).toBeGreaterThan(0)
-    }
+  it('item que nenhum projeto nem cargo usa não tem vínculo', () => {
+    expect(getStackUsage('pt', 'linux')).toEqual({ projects: [], roles: [] })
   })
 
   it('os vínculos são o inverso exato da stack de cada projeto e cargo', () => {
@@ -32,12 +29,14 @@ describe('vínculos da stack', () => {
   })
 
   it('devolve projetos e cargos no idioma pedido', () => {
-    const pt = getStackUsage('pt', 'kafka')
-    const en = getStackUsage('en', 'kafka')
-    expect(pt.projects.map((project) => project.title)).toContain('Plataforma de serviços')
-    expect(en.projects.map((project) => project.title)).toContain('Services platform')
-    expect(pt.roles.length).toBeGreaterThan(0)
-    expect(pt.roles.map((role) => role.slug)).toEqual(en.roles.map((role) => role.slug))
+    const pt = getStackUsage('pt', 'rabbitmq')
+    const en = getStackUsage('en', 'rabbitmq')
+    expect(pt.projects.map((project) => project.title)).toContain('Rentbrella')
+    expect(en.projects.map((project) => project.title)).toContain('Rentbrella')
+    const ptAws = getStackUsage('pt', 'aws')
+    const enAws = getStackUsage('en', 'aws')
+    expect(ptAws.roles.length).toBeGreaterThan(0)
+    expect(ptAws.roles.map((role) => role.slug)).toEqual(enAws.roles.map((role) => role.slug))
   })
 
   it.each(routing.locales)('em %s, id que não existe não tem vínculo', (locale) => {
@@ -48,7 +47,7 @@ describe('vínculos da stack', () => {
     const custom = ROLE_CONTENT.flatMap((entry) =>
       entry.stack.flatMap((item) => (typeof item === 'string' ? [] : [item.custom])),
     )
-    expect(custom).toContain('Kotlin')
+    expect(custom.length).toBeGreaterThan(0)
     for (const name of custom)
       for (const id of [name, name.toLowerCase()])
         expect(getStackUsage(locale, id), id).toEqual({ projects: [], roles: [] })

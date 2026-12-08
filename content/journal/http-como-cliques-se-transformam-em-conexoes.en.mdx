@@ -1,0 +1,142 @@
+---
+type: article
+subject: backend
+date: "2024-09-08"
+author: paulo
+title: "HTTP: How Clicks Become Connections"
+summary: "What HTTP is and how it works: client and server, statelessness, the structure of requests and responses, method idempotency and the flow of a transaction."
+cover:
+  src: /imgs/journal/http-como-cliques-se-transformam-em-conexoes-1.jpeg
+  width: 1024
+  height: 683
+  alt: "Desk with three monitors, a keyboard and a mouse in a dark room lit in shades of purple and blue"
+tags:
+  - http
+  - web-development
+  - web-protocol
+links:
+  - label: "RFC 9110: HTTP Semantics"
+    url: https://www.rfc-editor.org/rfc/rfc9110
+  - label: "RFC 2616: Hypertext Transfer Protocol -- HTTP/1.1"
+    url: https://www.rfc-editor.org/rfc/rfc2616
+  - label: "RFC 1945: Hypertext Transfer Protocol -- HTTP/1.0"
+    url: https://www.rfc-editor.org/rfc/rfc1945.html
+  - label: "Overview of HTTP - HTTP | MDN"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+  - label: "Idempotent - MDN Web Docs Glossary"
+    url: https://developer.mozilla.org/en-US/docs/Glossary/Idempotent
+  - label: "Marshalling (computer science) - Wikipedia"
+    url: https://en.wikipedia.org/wiki/Marshalling_(computer_science)
+  - label: "HTTP Cats"
+    url: https://http.cat/
+---
+
+<Figure src="/imgs/journal/http-como-cliques-se-transformam-em-conexoes-1.jpeg" width={1024} height={683} alt="Desk with three monitors, a keyboard and a mouse in a dark room lit in shades of purple and blue" caption="by iftikharalam, on vecteezy.com" />
+
+If you have ever browsed the web, visited a website or logged into an application, you have used HTTP. Even though it is an essential part of the internet, many developers and curious people still don't realize how crucial this protocol is for the communication between client and server. HTTP is much more than a simple hypertext transfer. It is the backbone that connects users to resources and content, and it is fundamental to how the modern web works.
+
+## What Is HTTP?
+
+First of all, why is it good to know HTTP?
+
+Basically, by simply understanding this protocol, you take some learning along with it.
+
+- **networking**, understanding how computers talk to each other.
+- **web architecture**, learning how the internet and the web work.
+- **programming**, being something quite intuitive to apply in code.
+
+HTTP, or *Hypertext Transfer Protocol*, is the protocol responsible for the communication between client and server in web applications, living in layer 7 (application) of the OSI model or in layer 4 of the TCP/IP model, also known as the application layer. As its name says, it is responsible for transferring hypertext between the client and the server. And what hypertext language do we know? That's right, the famous **HTML**.
+
+> Note: I won't go deep into the history, but it was created in the mid-90s and has been evolving ever since. Even though at the beginning it was used only for text, today it can handle images and other data.
+
+## Client and Server
+
+This client-server communication done by HTTP is something relatively “simple”. It is based on two entities: the **Request**, which is the call made from the client to the server, and the **Response**, which is the answer sent back from the server to the client. Basically, when we want to open a website, our browser makes a request asking for the HTML, and the server processes that call and returns the response with the HTML.
+
+<Figure src="/imgs/journal/http-como-cliques-se-transformam-em-conexoes-2.jpeg" width={1024} height={1024} alt="Isometric illustration of two servers connected by a cable to a laptop with a cloud on its screen" caption="by smashingstocks, on vecteezy.com" />
+
+### Client
+
+To understand it a bit better, in HTTP there is no browser or computer, but rather the **user-agent**, which can be any tool that acts on behalf of the user and starts an **HTTP** call following a previously agreed communication protocol. The best-known user-agent is the browser, but it can be a script or a program. The one who starts this communication is always the client, although today there are techniques to invert that.
+
+> But it ends up being didactic, because there is no way to have a **response** without a **question (request)**.
+
+### Server
+
+On the server side, we also have an abstraction, which only needs to be a single **virtual machine**. Even if our website uses several servers like databases, load balancers, caches, among others, for HTTP we need only a single access point.
+
+> **Note:** When you visit a website, it looks like your computer talks directly to the server, but there is a lot more involved. Between your computer and the server, there is equipment like proxies, CDNs and load balancers, which work as “intermediaries” (or proxies). They help carry the information, and can do things like store parts of the site to make future access easier (cache), filter data and distribute the workload across several servers (balancing). These elements work in “lower” layers of the communication system, staying invisible to the HTTP protocol you use to browse.
+
+## Fundamental Aspects of HTTP
+
+HTTP was designed to be simple and fully human-readable, except in recent versions like HTTP/2, which added some complexity.
+
+One point many people overlook is that HTTP is **stateless**, meaning it doesn't keep state. But what does that mean? Basically, it forgets everything it just carried. You may be thinking: “Then how do e-commerce sites know it was me who bought that air conditioner in 12 installments and not my neighbor?” Because of HTTP's evolution, it allows the use of **sessions** and **cookies**, so through these tools we can make the communication **stateful**, keeping state and a kind of history of the messages exchanged.
+
+Other important points are that it is **text-based**, meaning all of its communication is based on text, which requires the use of marshalling. Besides that, it is **connectionless**, where each message exchange opens and closes a connection. But, because of the high resource cost of that, today we have persistent connections with the `Connection: Keep-alive` header and HTTP Pipelining. Keep-alive already existed as an HTTP/1.0 extension, and persistent connections entered HTTP/1.1 as early as RFC 2068 (1997), later consolidated in RFC 2616 (1999).
+
+## Structure of a Request and a Response
+
+As we know, a protocol is nothing more than a set of rules we follow to keep things consistent between one or more entities, that is, a mutual agreement between the parties. Let's now see what these rules are in HTTP.
+
+### Request
+
+An HTTP request is made of several components that allow communication between the client and the server. Below are the main elements that make up an HTTP request:
+
+- **Method**: Usually a verb or noun that indicates the desired action. Examples:
+  - GET: Requests the retrieval of a resource.
+  - POST: Sends data to be processed on the server.
+  - OPTIONS: Checks which methods are supported by a resource.
+  - HEAD: Gets the headers of a resource without the body.
+- **Path**: Refers to the path that identifies the resource on the server, like `/docs`. The domain and port don't go here, they go in the `Host` header (`developer.mozilla.org:8080`).
+- **Protocol Version**: Indicates which HTTP version is being used in the request, like HTTP/1.1 or HTTP/2.
+- **Headers**: Key-value fields that give the server additional information, such as:
+  - `Content-Type`: Type of the data sent in the body (if applicable).
+- **Body**: It is optional and mainly used in methods like POST and PUT. It contains the data to be sent to the server, like login forms or the contents of a file.
+
+<Figure src="/imgs/journal/http-como-cliques-se-transformam-em-conexoes-3.png" width={819} height={364} alt="Annotated HTTP request: POST /posts HTTP/1.1 (method, path and version), headers Content-Length, Content-Type, Host and User-Agent, and a JSON body with title, body and userId" caption="Anatomy of an HTTP request" />
+
+### Response
+
+The server's response follows a format similar to the request, with components that return the requested information or the status of the request's processing.
+
+- **Protocol Version**: Indicates the HTTP version used by the server to process the response.
+- **Status Code**: A number that tells the state of the request, such as:
+  - 200 OK: The request was successful.
+  - 404 Not Found: The requested resource was not found.
+
+  > *See some status codes here HTTPCats*
+
+- **Status Message**: Complements the status code with a human-readable description (like “**OK**” for 200, “**Not Found**” for 404).
+- **Headers**: Just like in requests, the response headers carry additional information, such as:
+  - `Content-Type: text/html`: Defines the type of the returned content.
+- **Body**: Optional, depending on the nature of the response. For a GET request, the body can contain, for example, an **HTML** page, a **JSON** or an image file, depending on the requested content.
+
+<Figure src="/imgs/journal/http-como-cliques-se-transformam-em-conexoes-4.png" width={809} height={544} alt="Annotated HTTP response: HTTP/1.1 201 Created (version, status code and status message), headers such as Cache-Control, Content-Type and Location, and a JSON body with title, body, userId and id 101" caption="Anatomy of an HTTP response" />
+
+## Idempotency in HTTP Methods
+
+A fundamental but often debated concept is idempotency in HTTP methods. Idempotency refers to the property that, given the same **input**, an operation will produce the same **effect** on the server's **state**, without changing it any further. In other words, no matter how many times you run the same operation, the server's state will be the same (the response may even differ: a second DELETE usually returns 404). GET, HEAD, OPTIONS, PUT and DELETE are examples.
+
+For example:
+
+- **GET**: When you use the GET method to request a listing, the result will be the same list of items, no matter whether you make the request once or a hundred times. GET is idempotent (and also safe, in HTTP terms) because it doesn't change the server's state; PUT and DELETE are idempotent even though they change the state, because repeating the call changes nothing more.
+
+On the other hand, the **POST** method is not idempotent. Each POST request may create a new item, and making the same request several times will result in several different items being created.
+
+## HTTP Flow
+
+Before we talk about the HTTP flow, we need to understand that, since it sits in the upper layers, it leaves many things to other protocols, like TCP/IP, which is responsible for the communication and transport flows. HTTP only expects that there is a stable and reliable transport layer between client and server.
+
+The basic flow of an HTTP transaction is:
+
+1. The client opens a TCP connection with the server.
+2. It sends an HTTP message (**Request**).
+3. The server processes the request, generates the **Response** and sends it back to the client.
+4. The connection is closed or reused for future requests.
+
+Understanding HTTP is an essential step for anyone who wants to dive deeper into how the internet works or start their programming journey. The protocol, although simple, is incredibly powerful and flexible, allowing everything, from simple HTML pages to complex applications, to be delivered to users. Even with its stateless and connectionless nature, HTTP has evolved to adapt to modern demands, becoming one of the pillars of the web.
+
+Now that you know the fundamentals of HTTP, you are better prepared to understand how the pages and applications you visit every day work. Keep exploring and building your skills, because HTTP is only the beginning!
+
+> **Note:** I know that at this point RFC 2068 is obsolete, as is RFC 2616, which succeeded it, and that RFCs 7230–7235 were themselves replaced in 2022 by **9110, 9111 and 9112**, the current definitions of HTTP/1.1 (9113 covers HTTP/2 and 9114, HTTP/3). These newer RFCs bring up-to-date information and separate the protocol's specifications better. However, for an introductory article, RFC 2616, which was a **Draft Standard** for HTTP/1.1, brings many concepts that persisted in later versions.

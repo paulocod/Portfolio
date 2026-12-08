@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { STRIPES } from '@/features/journal/post/styles'
+import { cn } from '@/lib/utils/cn'
 
 type Props = {
   src: string
@@ -9,13 +10,17 @@ type Props = {
   alt: string
   caption: string
   number?: string | number
+  size?: 'small'
 }
 
-const PostFigure = ({ src, width, height, alt, caption, number }: Props) => {
+const PostFigure = ({ src, width, height, alt, caption, number, size }: Props) => {
   const t = useTranslations('Journal.Post')
   const first = String(number) === '1'
   return (
-    <figure className="flex flex-col gap-2">
+    <figure
+      className={cn('flex flex-col gap-2', size === 'small' && 'max-w-[360px]')}
+      data-size={size}
+    >
       <span
         className={`relative block w-full overflow-hidden border-bw border-solid border-divider ${STRIPES}`}
         style={{ aspectRatio: `${width} / ${height}` }}

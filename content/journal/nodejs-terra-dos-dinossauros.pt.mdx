@@ -1,0 +1,96 @@
+---
+type: article
+subject: nodejs
+date: "2024-05-13"
+author: paulo
+title: "Navegando pelos mares da programação com Node.js: Explorando a Terra dos Dinossauros"
+summary: "Terceira parada da série sobre Node.js: o que o libuv faz, como o event loop, os callbacks, as microtasks e as macrotasks organizam o código assíncrono."
+cover:
+  src: /imgs/journal/nodejs-terra-dos-dinossauros-1.jpeg
+  width: 1024
+  height: 683
+  alt: "Silhueta de um veleiro de grandes velas escuras atracado num porto com guindastes, contra um céu de pôr do sol"
+tags:
+  - nodejs
+  - programming-languages
+  - backend
+---
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-1.jpeg" width={1024} height={683} alt="Silhueta de um veleiro de grandes velas escuras atracado num porto com guindastes, contra um céu de pôr do sol" caption="Foto de Raimond Klavins no Unsplash" />
+
+Após resolvermos os problemas com o motor do V8 e retomarmos nossa jornada pelos mares digitais, encontramo-nos diante de uma ilha misteriosa, envolta em densa vegetação e mistério. Curiosos para explorar o que se esconde além da densa folhagem, desembarcamos em terra firme, preparados para descobrir o que nos aguarda.
+
+À medida que adentramos na ilha, somos recebidos por uma paisagem exuberante, repleta de criaturas pré-históricas que há muito tempo habitam essas terras esquecidas. Entre elas, destaca-se um mascote peculiar, um dinossauro amigável e curioso, que nos convida a explorar os segredos da ilha.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-2.webp" width={638} height={339} alt="Cena de animação de um dinossauro de boca aberta, com a legenda “I have a big head...”" caption="O mascote da ilha se apresentando" />
+
+## libuv
+
+O libuv é uma biblioteca open-source desenvolvida especialmente para o Node.js, originalmente baseada na biblioteca Libev. Ele é responsável pelo event loop, mas muitos acreditam que sua função se resume a isso. Na verdade, o libuv também é responsável pela thread-pool e pela comunicação entre processos. Além disso, implementa:
+
+- Sockets TCP e UDP
+- Resolução DNS assíncrona
+- Operações assíncronas em sistema de arquivos
+- Eventos em sistema de arquivos
+- Processos secundários e controle de shell
+- Controle de threads
+- Sinalização
+
+O Libuv é uma biblioteca escrita totalmente em C e não está presente apenas no Node.js, mas em muitos outros softwares e bibliotecas, principalmente para I/O assíncrono não bloqueante.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-3.png" width={1024} height={1024} alt="Diagrama com o logo do Node.js e duas caixas: V8, que compila o código JavaScript, e libuv, com thread pool, async I/O, event loop e C++ bindings" caption="V8 e libuv: o que cada um faz dentro do Node.js" />
+
+## Event loop
+
+Como alguns de vocês devem saber, o JavaScript é single-threaded. Isso pode gerar problemas quando nos deparamos com funções que requerem muito tempo de processamento, o que pode fazer com que o navegador pare de responder até que o processamento seja concluído. Isso pode levar o navegador a perguntar se deseja continuar ou parar. No entanto, podemos resolver esse problema com I/O não bloqueante, que no Node.js é feito pelo libuv junto com callbacks assíncronas.
+
+## Por dentro do event loop
+
+Até o ES6, o assincronismo no Node.js era feito com callbacks, EventEmitter e streams; as Promises só chegaram com o ES6. Enquanto o JavaScript é executado pelo V8, sua engine JS, não tem controle total sobre suas funções assíncronas. É aí que entra o event loop, que funciona como um segurança na porta de um restaurante, determinando quem pode entrar e se há lugar disponível, agendando a execução de código do Node.js, ou seja, os chamados eventos.
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-4.png" width={1024} height={1024} alt="Diagrama do event loop (single thread) no centro: requisições chegam a ele, que registra o callback e envia a operação bloqueante (file system, database, network); quando a operação termina, o callback é disparado" caption="O ciclo do event loop entre requisições e operações bloqueantes" />
+
+As Web APIs são APIs do ambiente (o navegador), que podem delegar o trabalho a outras threads e que não controlamos diretamente, apenas fazemos chamadas para elas. Em um ambiente de navegador, essas seriam APIs como document, XMLHttpRequest ou setTimeout.
+
+> No runtime do Node.js, esse papel fica com o libuv, a thread pool e os bindings em C++.
+
+A tarefa do event loop é observar a call stack e a fila de callbacks. Quando a call stack estiver vazia, ele envia o primeiro evento da fila de callbacks para ser executado na call stack. Esse processo é conhecido como tick. É importante mencionar que a fila de callbacks é uma estrutura de dados diferente da stack, uma queue ou fila usa o padrão FIFO (First In First Out), ou seja, o primeiro a entrar é o primeiro a sair.
+
+> Essa operação de pegar o retorno da callback queue e executá-lo na call stack, se dá o nome de tick.
+
+## Callbacks
+
+Muitos iniciantes em Node.js podem ficar confusos com callbacks. Entendam que nem sempre “logo após” é imediatamente após. Em chamadas assíncronas no JavaScript, o “agora” e o “posterior” podem ser em qualquer momento, não necessariamente um milissegundo depois. Por exemplo:
+
+```js
+const pokemon = call('http://api.pokeapi/v2')
+console.log(pokemon)
+```
+
+Neste caso, o console irá retornar undefined, pois a chamada não terminará um milissegundo depois. Para sinalizar ao código que queremos esperar a chamada terminar para continuar, utilizamos callbacks.
+
+```js
+const pokemon = call('http://api.pokeapi/v2', (pokemon) => {
+    console.log(pokemon)
+})
+```
+
+Dessa maneira mostramos à engine que queremos que pokemon retorne primeiro e depois faça o console disso. Além disso temos o tempo da própria callback queue que por se tratar de uma fila nem sempre será executada no tempo definido.
+
+```js
+console.log('Node.js')
+setTimeout(() => console.log('is'), 0)
+console.log('Awesome!')
+```
+
+Nesse exemplo em vez de executar em “tempo real” pois está colocando um timer de 0 segundos o **setTimeout** entra na fila e podem ter outros processos na frente então ainda tem o tempo desses processos saírem da fila para ele ser executado.
+
+## Microtasks e Macrotasks
+
+Na versão ES6, foi adicionada uma camada extra ao event loop para otimizá-lo: a fila de Jobs (microtasks), ao lado da Macrotasks queue. As microtasks são eventos que podem ser adicionados durante a execução de uma callback e são executadas ainda no mesmo loop, assim que a tarefa atual termina. Já as macrotasks (timers, I/O) são a nossa própria fila de callbacks, e só rodam no próximo loop. Isso permite que promessas e outras funções que rodam em microtasks sejam executadas antes de callbacks que rodam em macrotasks.
+
+Com o sol se pondo no horizonte e nossas mentes repletas de novas descobertas, nos preparamos para partir em nossa próxima aventura, levando conosco as lições aprendidas e as histórias vividas nesta ilha fascinante dos dinossauros.
+
+Até a próxima parada, marujos! Que novos horizontes nos aguardem!
+
+<Figure src="/imgs/journal/nodejs-terra-dos-dinossauros-5.webp" width={500} height={208} alt="Animação de um pirata de chapéu tricórnio e cabelo com tranças, tocando a aba do chapéu num cumprimento" caption="Até a próxima parada" />

@@ -1,0 +1,111 @@
+---
+type: article
+subject: carreira
+date: "2024-03-18"
+author: paulo
+title: "Possible Paths to Becoming a Back-end Developer: Exploring the Learning Journey"
+summary: "A personal roadmap for anyone who wants to become a back-end developer, split into beginner, intermediate and advanced, from Git and SQL to Kubernetes and observability."
+cover:
+  src: /imgs/journal/caminhos-para-programador-backend-1.webp
+  width: 1100
+  height: 619
+  alt: "3D render of golden boxes stacked in rows, lit by a warm, angled light"
+tags:
+  - backend
+  - roadmap
+  - software-engineering
+---
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-1.webp" width={1100} height={619} alt="3D render of golden boxes stacked in rows, lit by a warm, angled light" caption="Boxes stacked in rows, like an organized trail" />
+
+So, you're thinking about becoming a programmer. And right now you're already a multifunctional developer, as I explain in more detail in [this article](/en/journal/desenvolvedor-multifuncional). You feel ready to choose a path and start walking it, and among the many that exist, you chose back-end developer. Great, and guess what, that's the one I chose. So today I'll share a possible "trail" of the topics you should keep an eye on.
+
+Of course, following a trail created by someone else won't always reflect the best choices for you, but everything written below is a set of possible shortcuts to increase your productivity and efficiency.
+
+I'll split this roadmap into beginner, intermediate and advanced.
+
+## Baby Steps: Beginner
+
+### Choose a language
+
+If you read my article about being a multifunctional developer, you'll be fine in this part, but if you haven't, choosing a language is the same as choosing your first tool. We have specific tools for specific jobs and also ones that do more general jobs, but regardless, one doesn't invalidate the other.
+
+**Tip:** bonus, don't become a language fanboy.
+
+### Code versioning
+
+Basically, today every self-respecting company that uses technology should have a code versioning system. It lets you create versions of your code so you can go back in time if you do something wrong. And no whining here, GIT is the best and best known.
+
+### Systems communication
+
+The focus here will be communication protocols, which are a set of standards and rules we must follow to make one machine talk to another over the internet, and basically for that we have the famous HTTP. I would also say to take a quick look at DNS.
+
+### Relational databases
+
+Yes, your MongoDB may have to wait until later, but seriously, most systems today are built on relational databases, so learning data modeling, the SQL language and a DBMS like MySQL, MariaDB and my recommendation, PostgreSQL, can be a good start. And a bonus tip is to learn about ORMs, at least by picking 1 that you like.
+
+### Security
+
+The terror of crackers is systems security. Keeping it very basic here, the best thing would be to learn authentication and authorization and their differences. And a guy you can already start looking at is the famous JWT.
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-2.webp" size="small" width={282} height={223} alt="Gray kitten with its paws on a laptop keyboard while two hands type" caption="Everyone needs a little help programming" />
+
+## The Middle: Intermediate
+
+### Design patterns and code
+
+Here we're talking about the architecture of your "code", basically how you'll structure it, so you can create a "pattern" to make the work easier and, of course, not have to create everything from scratch, but use the best-known ones in the field, like the Gang of Four (GoF) and their book Design Patterns. This will make coding easier for you and, more importantly, make it easier for others to understand your code. Code standards, in turn, are conventions and naming, plus patterns like SOLID (I recommend it) and code structuring patterns that will increase your productivity.
+
+### APIs
+
+Using your previous knowledge of communication protocols, we'll add a bit more flavor by studying their applications. Take a look at REST APIs and GraphQL.
+
+### Cryptography
+
+Complementing the security topic, we have cryptography and here, for those who aren't very interested in security, be very careful, because security is a world of its own and it can end up taking a lot of your time. Focus more on SHA, RSA and Bcrypt (for passwords). You'll still run into MD5 out there, but it's no longer secure and shouldn't be used to protect anything.
+
+### Testing
+
+The most feared of all tests, but it's tests that will make your code last over time. They make your code run as planned, so unit and integration tests act as reins to keep your code from running wild, and in the future you'll thank the tests.
+
+### Non-relational databases
+
+Yes, now we can go back to our famous MongoDB, and here it's very personal, we have several databases for different purposes: key-value (Redis), document (MongoDB), columnar (Cassandra), graph (Neo4j) and many others, and here it's kind of up to you and your needs.
+
+### Containers and CI/CD
+
+Similar to versioning, here we have "one champion", Docker. With it you'll start playing with containers and making your application more atomic, you step a bit into the world of "DevOps" and learn to run your application regardless of context and to automate your development and production environments. For CI/CD it depends a lot, since we have software like Jenkins, CircleCI or, through the cloud, AWS, GCP or Azure.
+
+### Security
+
+I hope you didn't think "oh, this guy again", because security is much more than authentication and authorization and, in this "intermediate" part, I'd say get to know the OWASP Top 10 to keep an eye on which attacks your software may suffer, and as a bonus learn a bit of OAuth and SSO (Single Sign-On).
+
+## The Goat: Advanced
+
+From here on, for almost every topic you can become a specialist in that area, for example: systems communication (senior programmer), architecture patterns (software architect), advanced databases (DBA), DevOps and business (SRE), security and benchmarks (pentester).
+
+### Systems communication
+
+Yes, there are more protocols to look at and here a world of possibilities lives, and in that world we have HTTP/2, RPC and its younger brother gRPC, plus some more specific cases like webhooks and websockets that deserve a bit of attention.
+
+### Architecture patterns
+
+Now the fun gets serious, at this point you'll realize it's not simply sitting in the chair and coding. Architecture patterns help us think about which pattern (model) our project will be built on and here it's very specific to each project, but some patterns that are trending are microservices, DDD, CQRS, messaging.
+
+### Advanced databases
+
+Of course, even the advanced databases in this article don't compare to the real advanced topics for those who want to be a DBA (database administrator) specialist, like database tuning and others, but it's a good start, getting to know a search engine like Elasticsearch and, with it, learning replication and data sharding will give you plenty of knowledge about databases.
+
+### DevOps and business
+
+Cool, you have all your containers running your applications, but for some reason they go down and you have to go around running `docker compose up` one by one, but of course we won't do that. So, at this point, we have to learn Kubernetes (k8s), Infra as Code with Terraform and Ansible. The business side comes in with monitoring and logging, since you'll have to monitor your application and generate logs of everything that happens, and for that we have Prometheus, New Relic and Sentry, and if your system is the core of the business you can also build charts with Kibana and Grafana to show the company's board how the system is performing.
+
+### Security and benchmarks
+
+We all always want a lot of security, and in systems it's no different, but especially on this topic, studying a bit of pentesting and compliance will make you see your application through the same eyes as the hooded, energy-drink-fueled people who keep trying to break into your systems.
+
+Well, we've reached the end. Did you think I'd really say that? But as already said, this is a path you can take, according to your needs and, if necessary, change it to whatever makes the most sense for you.
+
+A small piece of advice for anxious people: yes, it's a long and slow path. We're talking about the careers of professionals who took 5 to 10 years after starting to reach this level, so stay calm and enjoy the journey, everyone has their own battles.
+
+<Figure src="/imgs/journal/caminhos-para-programador-backend-3.webp" size="small" width={480} height={268} alt="Man in a T-shirt frowning, surrounded by math equations drawn in the air" caption="Math shows up when you least expect it" />
