@@ -14,6 +14,7 @@ export const BODY = [
   '[&_h2]:mt-5 [&_h2]:scroll-mt-6 [&_h2]:font-display [&_h2]:text-h2 [&_h2]:leading-[1.1] [&_h2]:font-bold [&_h2]:tracking-h2',
   '[&_h3]:font-display [&_h3]:text-h3 [&_h3]:leading-h3',
   '[&_a]:text-text [&_a]:decoration-accent [&_a]:[text-decoration-thickness:var(--bw)] [&_a]:underline-offset-[3px]',
+  '[&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_li]:pl-1 [&_li>ul]:mt-1 [&_li>ol]:mt-1 [&_li+li]:mt-1 [&_li::marker]:text-accent-text',
   '[&_code]:font-mono [&_code]:text-[0.9em]',
   '[&_pre]:overflow-auto [&_pre]:border-bw [&_pre]:border-solid [&_pre]:border-divider [&_pre]:bg-surface [&_pre]:px-4 [&_pre]:py-3 [&_pre]:text-sm [&_pre]:leading-[1.6] [&_pre]:text-text-2',
   '[&_pre_code]:[font-size:inherit]',
